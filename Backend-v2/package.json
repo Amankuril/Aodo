@@ -13,6 +13,7 @@
     "dev:watch": "node --watch apps/api/server.js",
     "worker": "node apps/worker/index.js",
     "seed:admin": "node scripts/seedAdmin.js",
+    "admin:developer": "node scripts/setDeveloperAdmin.js",
     "seed:restaurants": "node scripts/seedRestaurants.js",
     "seed:menu": "node scripts/seedMenu.js",
     "seed:outlets": "node scripts/seedOutlets.js",

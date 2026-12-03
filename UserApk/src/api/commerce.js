@@ -19,6 +19,7 @@ import { freebieSummary } from '../utils/freebie';
  */
 import { prefetch } from '../hooks/useAsync';
 import { Image } from 'react-native';
+import { featureOn } from '../navigation/AppConfigContext';
 
 // Photos are fetched the moment a list answer arrives, so by the time its cards are drawn (a few at a time) each photo is already in
 // the image cache and shows at once instead of fading in late. Each address is warmed once.
@@ -325,7 +326,9 @@ const favoritePath = (type, id) =>
  * Returns { items, ids }: `ids` are every saved id even when the dish or store can no longer be shown.
  */
 export async function listFavorites() {
-  const [food, qc] = await Promise.all([api('/food/user/favorites'), api('/qc/user/favorites')]);
+  // a module switched off (Master > Feature flags) keeps no saved items in view
+  const none = { restaurants: [], foods: [] };
+  const [food, qc] = await Promise.all([featureOn('food') ? api('/food/user/favorites') : none, featureOn('qc') ? api('/qc/user/favorites') : none]);
   const dish = (f, type, vertical) => {
     const d = mapDish(f, f.restaurantName || '');
     return {

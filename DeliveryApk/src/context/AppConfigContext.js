@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { Image } from 'react-native';
+import { AppState, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fetchAppConfig } from '../api/rider';
 import { useTheme } from '../theme';
 import { deliveryAlert } from '../utils/deliveryAlert';
+import { setFeatures } from '../utils/features';
 
 const KEY = 'delivery.appConfig.v1';
 const EMPTY = { loginImageUrl: '', verifyImageUrl: '', welcomeImageUrl: '', primaryColor: '', headerColorFrom: '', headerColorTo: '', tagline: '', requestSoundUrl: '', rideSoundUrl: '', mapsApiKey: '', welcomeTitle: '', welcomeSubtitle: '', welcomePerks: [], brandName: '', legal: {}, ready: false };
@@ -40,6 +41,7 @@ export function AppConfigProvider({ children }) {
         const fresh = await within(fetchAppConfig(), CONFIG_WAIT_MS);
         if (fresh && typeof fresh === 'object') {
           current = { ...EMPTY, ...fresh };
+          if (fresh.features) setFeatures(fresh.features); // Master > Feature flags (an older server sends none: all on)
           AsyncStorage.setItem(KEY, JSON.stringify(fresh)).catch(() => {});
         }
       } catch { /* offline: keep what we have */ }
@@ -48,6 +50,18 @@ export function AppConfigProvider({ children }) {
       if (live) setReady(true);
     })();
     return () => { live = false; };
+  }, []);
+
+  // A module switched on or off by the admin reaches the app when it comes back to the front (the look is left as loaded).
+  useEffect(() => {
+    let asking = false;
+    const sub = AppState.addEventListener('change', async st => {
+      if (st !== 'active' || asking) return;
+      asking = true;
+      try { const fresh = await fetchAppConfig(); if (fresh?.features) setFeatures(fresh.features); } catch { /* offline: keep the flags we have */ }
+      asking = false;
+    });
+    return () => sub.remove();
   }, []);
 
   useEffect(() => { setBrandColor(config.primaryColor || ''); }, [config.primaryColor, setBrandColor]);

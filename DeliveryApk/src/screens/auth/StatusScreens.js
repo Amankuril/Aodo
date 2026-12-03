@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { CircleCheck, CircleX, Hourglass } from 'lucide-react-native';
 import { requestOtp } from '../../api/auth';
+import { entryVertical } from '../../utils/features';
 import { radius, space, useTheme } from '../../theme';
 import AppText from '../../components/AppText';
 import Badge from '../../components/Badge';
@@ -32,7 +33,7 @@ function useCheckStatus(phone, onCheck, sendCode) {
   const run = async () => {
     if (lock.current) return;
     lock.current = true; setBusy(true); setError('');
-    try { await (sendCode ? sendCode() : requestOtp(phone, 'food')); onCheck(); } catch (e) { setError(errorText(e, 'Could not send a code. Please try again.')); } finally { lock.current = false; setBusy(false); }
+    try { await (sendCode ? sendCode() : requestOtp(phone, entryVertical())); onCheck(); } catch (e) { setError(errorText(e, 'Could not send a code. Please try again.')); } finally { lock.current = false; setBusy(false); }
   };
   return { busy, error, run };
 }

@@ -13,6 +13,7 @@ const TermsPage = lazy(() => import('../modules/auth/pages/TermsPage'))
 const PrivacyPage = lazy(() => import('../modules/auth/pages/PrivacyPage'))
 const PartnerApp = lazy(() => import('../modules/partner/PartnerApp'))
 import ProtectedRoute from '@food/components/ProtectedRoute'
+import { useFeatureFlags } from '../config/featureFlags'
 
 const PageLoader = () => (
   <div className="fixed top-0 left-0 right-0 z-[9999] h-1 w-full overflow-hidden bg-slate-100/60 pointer-events-none">
@@ -32,7 +33,27 @@ const PageLoader = () => (
  * path nikalne ke baad FoodApp render karte hain. FoodApp internally BrowserRouter
  * nahi use karta (sirf Routes use karta hai), isliye ye directly kaam karta hai.
  */
+/*
+ * Master > Feature flags: a module switched off is gone from the site too.
+ *  - Taxi off: all of /taxi (the rider pages and the Taxi admin) goes to the start page.
+ *  - Food off: the customer and rider pages go; /food/restaurant stays only for a Quick Commerce store signed in
+ *    there (the same panel serves both, see RESTAURANT_VERTICAL_KEY in services/api/axios.js), the rest goes to /partner.
+ *  - Quick Commerce off: a store's panel goes to /partner.
+ */
+const restaurantOnQc = () => {
+  try { return localStorage.getItem('restaurant_vertical') === 'qc' } catch { return false }
+}
+
 const FoodAppWrapper = () => {
+  const flags = useFeatureFlags()
+  const { pathname } = useLocation()
+  const inRestaurant = /^\/food\/restaurant(\/|$)/.test(pathname)
+  if (inRestaurant) {
+    const onQc = restaurantOnQc()
+    if ((onQc && !flags.qc) || (!onQc && !flags.food)) return <Navigate to="/partner" replace />
+  } else if (!flags.food) {
+    return <Navigate to="/" replace />
+  }
   return (
     <Suspense fallback={<PageLoader />}>
       <FoodApp />
@@ -41,6 +62,8 @@ const FoodAppWrapper = () => {
 }
 
 const TaxiAppWrapper = () => {
+  const flags = useFeatureFlags()
+  if (!flags.taxi) return <Navigate to="/" replace />
   return (
     <Suspense fallback={<PageLoader />}>
       <TaxiApp />

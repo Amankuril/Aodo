@@ -13,7 +13,7 @@ describe('partner app: public config before sign-in', () => {
     test('nothing set in Master settings: empty values, so the app keeps its built-in look', async () => {
         const r = await app.call('GET', '/partner-app/config');
         assert.equal(r.status, 200);
-        assert.deepEqual(r.body.data, { loginImageUrl: '', verifyImageUrl: '', welcomeImageUrl: '', primaryColor: '', headerColorFrom: '', headerColorTo: '', tagline: '', promo: { title: '', subtitle: '', button: '', imageUrl: '' }, brandName: '', sounds: { orderUrl: '', rideUrl: '' }, mapsApiKey: '', legal: { terms: false, privacy: false, refund: false, cancellation: false, shipping: false } });
+        assert.deepEqual(r.body.data, { loginImageUrl: '', verifyImageUrl: '', welcomeImageUrl: '', primaryColor: '', headerColorFrom: '', headerColorTo: '', tagline: '', promo: { title: '', subtitle: '', button: '', imageUrl: '' }, brandName: '', sounds: { orderUrl: '', rideUrl: '' }, mapsApiKey: '', legal: { terms: false, privacy: false, refund: false, cancellation: false, shipping: false }, features: { food: true, taxi: true, qc: true, services: true } });
     });
 
     test('saved values come back; verify image falls back to the login image; a bad colour is never served', async () => {
@@ -60,7 +60,7 @@ describe('partner app: public config before sign-in', () => {
 
     test('delivery app config: empty by default, saved values served, bad colour dropped, pictures fall back, partner app untouched', async () => {
         const empty = (await app.call('GET', '/partner-app/delivery-config')).body.data;
-        assert.deepEqual(empty, { loginImageUrl: '', verifyImageUrl: '', welcomeImageUrl: '', primaryColor: '', headerColorFrom: '', headerColorTo: '', tagline: '', requestSoundUrl: '', rideSoundUrl: '', mapsApiKey: '', welcomeTitle: '', welcomeSubtitle: '', welcomePerks: [], brandName: '', legal: { terms: false, privacy: false, refund: false, cancellation: false, shipping: false } });
+        assert.deepEqual(empty, { loginImageUrl: '', verifyImageUrl: '', welcomeImageUrl: '', primaryColor: '', headerColorFrom: '', headerColorTo: '', tagline: '', requestSoundUrl: '', rideSoundUrl: '', mapsApiKey: '', welcomeTitle: '', welcomeSubtitle: '', welcomePerks: [], brandName: '', legal: { terms: false, privacy: false, refund: false, cancellation: false, shipping: false }, features: { food: true, taxi: true, qc: true, services: true } });
         await PlatformProfile.create({ _id: 'platform', partnerApp: { primaryColor: '#111111' }, deliveryApp: { loginImageUrl: '/api/v1/files/l.webp', primaryColor: '#12ab34', headerColorFrom: '#064e3b', headerColorTo: 'green', tagline: 'Ride on', requestSoundUrl: '/api/v1/files/ring.mp3', mapsApiKey: 'AIzaSyDemoKeyForTests_1234567890abcd', welcomeTitle: 'Ride with us', welcomeSubtitle: 'Earn every day', welcomePerk1: 'Daily pay', welcomePerk2: '  ', welcomePerk3: 'Any shift' } });
         const d = (await app.call('GET', '/partner-app/delivery-config')).body.data;
         assert.match(d.loginImageUrl, /^http.*\/api\/v1\/files\/l\.webp$/);

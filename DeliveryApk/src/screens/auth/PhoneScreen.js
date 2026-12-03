@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { ShieldCheck } from 'lucide-react-native';
 import { requestOtp } from '../../api/auth';
+import { deliveryOff, entryVertical, featureOn } from '../../utils/features';
 import { LIMITS, validate } from '../../utils/inputRules';
 import AppText from '../../components/AppText';
 import Button from '../../components/Button';
@@ -11,6 +12,12 @@ import { useAppConfig } from '../../context/AppConfigContext';
 import { useToast } from '../../context/ToastContext';
 import { AuthScreen, ErrorBanner, Heading } from './authKit';
 import { errorText } from '../../utils/errorText';
+
+// The built-in line under the title names only the work this platform offers (Master > Feature flags).
+const DEFAULT_TAGLINE = () => {
+  const work = [featureOn('food') && 'Food', featureOn('qc') && 'Quick Commerce'].filter(Boolean);
+  return work.length ? `Deliver ${work.join(' and ')} orders. Earn on every trip.` : 'Drive with us. Earn on every trip.';
+};
 
 export default function PhoneScreen({ initialPhone = '', onBack, onSent }) {
   const { loginImageUrl, tagline } = useAppConfig();
@@ -28,7 +35,8 @@ export default function PhoneScreen({ initialPhone = '', onBack, onSent }) {
     if (validate.phone(phone)) return;
     lock.current = true; setBusy(true); setError('');
     try {
-      await requestOtp(phone, 'food');
+      // Food and Quick Commerce both off: the rides sign-in sends its own code later (AuthFlow goes to the vehicle)
+      if (!deliveryOff()) await requestOtp(phone, entryVertical());
       onSent(phone);
     } catch (e) {
       setError(errorText(e, 'Could not send the code. Please try again.'));
@@ -40,7 +48,7 @@ export default function PhoneScreen({ initialPhone = '', onBack, onSent }) {
 
   return (
     <AuthScreen
-      hero={{ imageUrl: loginImageUrl, title: 'Delivery Partner', subtitle: tagline || 'Deliver Food and Quick Commerce orders. Earn on every trip.' }}
+      hero={{ imageUrl: loginImageUrl, title: 'Delivery Partner', subtitle: tagline || DEFAULT_TAGLINE() }}
       onBack={onBack}
       bottom={<Button title="Send code" onPress={submit} loadingTitle="Sending…" loading={busy} disabled={phone.length < LIMITS.phone} />}
     >

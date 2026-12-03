@@ -1,3 +1,5 @@
+import { serviceOn } from '../../utils/features';
+
 /**
  * The first question of signing in: which vehicle? The answer decides the work offered and which sign-up follows.
  * `services` are the work choices (keys of SERVICE_OPTIONS; `labels` renames one for this vehicle), `start` is ticked at first.
@@ -16,4 +18,18 @@ export const VEHICLE_KINDS = [
   { key: 'truck', label: 'Tempo / Mini Truck', hint: 'Parcel and goods', services: ['parcel'], start: ['parcel'], labels: {}, taxiIcon: isTruck },
 ];
 
-export const kindByKey = key => VEHICLE_KINDS.find(k => k.key === key) || VEHICLE_KINDS[0];
+/**
+ * The vehicles on offer with only the work whose module is on (Master > Feature flags); a vehicle left with no work is not offered.
+ * Read fresh each time: the flags can change while the app is open.
+ */
+export const availableKinds = () =>
+  VEHICLE_KINDS.map(k => {
+    const services = k.services.filter(serviceOn);
+    const start = k.start.filter(serviceOn);
+    return { ...k, services, start: start.length ? start : services.slice(0, 1) };
+  }).filter(k => k.services.length);
+
+export const kindByKey = key => {
+  const kinds = availableKinds();
+  return kinds.find(k => k.key === key) || kinds[0] || VEHICLE_KINDS[0];
+};

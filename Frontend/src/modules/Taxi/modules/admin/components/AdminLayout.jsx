@@ -58,6 +58,7 @@ import quickSpicyLogo from "@food/assets/super-app-logo.png";
 import { getCachedSettings, loadBusinessSettings, normalizeCompanyName } from "@food/utils/businessSettings";
 import { refreshAdminAccess, useAdminAccess, hasPanel, isRestricted, canOpenPath } from "@food/utils/adminAccess";
 import { SERVICE_PROVIDER_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, MEDICAL_ADMIN_ENABLED } from "@/config/features";
+import { useFeatureFlags } from "@/config/featureFlags";
 
 function cn(...inputs) {
   return twMerge(clsx(inputs));
@@ -672,7 +673,10 @@ const AdminLayout = () => {
 
   // Which panels this admin may switch to: a sub-admin only sees theirs.
   const panelAccess = useAdminAccess();
-  const showPanel = (service) => hasPanel(panelAccess, service);
+  // Master > Feature flags: a module switched off has no tab here either (Medical belongs to Quick Commerce).
+  const flags = useFeatureFlags();
+  const flagFor = { food: flags.food, quickCommerce: flags.qc, medical: flags.qc, serviceProvider: flags.services, taxi: flags.taxi };
+  const showPanel = (service) => flagFor[service] !== false && hasPanel(panelAccess, service);
   const restrictedAdmin = isRestricted(panelAccess);
   /*
    * Where Master opens from here. Not gated on owner: /admin/master/admins maps

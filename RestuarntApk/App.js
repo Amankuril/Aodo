@@ -19,9 +19,13 @@ import { startAppUpdateChecks } from './src/utils/appUpdate';
 import { onPushOpened } from './src/utils/push';
 import WorkerHomeScreen from './src/screens/worker/WorkerHomeScreen';
 import OfflineScreen from './src/components/OfflineScreen';
+import ServiceUnavailable from './src/components/ServiceUnavailable';
 import { orderAlert } from './src/utils/orderAlert';
 import { API_URL } from './src/config';
 import PermissionsScreen, { shouldAskPermissions } from './src/screens/PermissionsScreen';
+
+// Which module (Master > Feature flags) each partner kind and each signed-in vertical belongs to.
+const MODULE_OF = { restaurant: 'food', grocery: 'qc', worker: 'services', food: 'food', qc: 'qc' };
 
 function Content() {
   const { status, vertical, retry, signOut } = useAuth();
@@ -63,7 +67,13 @@ function Content() {
   // Signed in on this phone, but the server could not be reached to check it: a retry screen, not the sign-up screen.
   if (askPerms) return withBottomInset(<PermissionsScreen onDone={() => setAskPerms(false)} />);
   if (status === 'offline') return <OfflineScreen onRetry={retry} onSignOut={signOut} />;
-  if (status !== 'in' && !type) return withBottomInset(<PartnerTypeScreen onPick={choose} />);
+  // Master > Feature flags: every kind of partner switched off, or the signed-in partner's own kind: "service not available"
+  // (the session stays, so switching the module on again opens the app where it was).
+  const features = config.features || {};
+  const kindOn = k => features[MODULE_OF[k]] !== false;
+  if (!kindOn('restaurant') && !kindOn('grocery') && !kindOn('worker')) return <ServiceUnavailable onRetry={config.refreshFeatures} onSignOut={status === 'in' ? signOut : null} />;
+  if (status === 'in' && !kindOn(vertical)) return <ServiceUnavailable onRetry={config.refreshFeatures} onSignOut={signOut} />;
+  if (status !== 'in' && (!type || !kindOn(type))) return withBottomInset(<PartnerTypeScreen onPick={choose} features={features} />);
   if (status !== 'in') return withBottomInset(<AuthFlow key={type} kind={type} onChangeType={() => choose(null)} />);
   // A home-services worker has no restaurant or store: they get their own home screen, not the restaurant app.
   if (vertical === 'worker') return <WorkerHomeScreen />;

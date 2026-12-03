@@ -6,7 +6,7 @@ import AppText from '../../components/AppText';
 import Pressable from '../../components/Pressable';
 import Screen from '../../components/Screen';
 import { Heading } from './authKit';
-import { VEHICLE_KINDS } from './vehicleKinds';
+import { availableKinds } from './vehicleKinds';
 
 const ICONS = { bike: Bike, auto: CarTaxiFront, cab: Car, truck: Truck };
 
@@ -16,7 +16,7 @@ export default function VehicleSelectScreen({ selected, onSelect, onBack }) {
   return (
     <Screen title="Your vehicle" onBack={onBack}>
       <Heading title="What do you drive?" subtitle="Choose your vehicle to continue." style={{ marginBottom: space.lg }} />
-      {VEHICLE_KINDS.map(k => {
+      {availableKinds().map(k => {
         const on = k.key === selected;
         const Icon = ICONS[k.key];
         return (

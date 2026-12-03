@@ -9,6 +9,7 @@ import { stopPush } from '../utils/push';
 import { deliveryAlert } from '../utils/deliveryAlert';
 import { Alert } from '../components/AppAlert';
 import { VERTICAL_KEYS } from '../config';
+import { featureOn, getFeatures, onFeaturesChange } from '../utils/features';
 
 /**
  * Who is signed in. `stage`:
@@ -30,6 +31,7 @@ export function AuthProvider({ children }) {
   // Rides & Parcels: 'linked', or why it is not ('not_registered', 'pending' ...), or '' before anyone asked
   const [taxi, setTaxi] = useState('');
   const askTaxi = useCallback(async () => {
+    if (!featureOn('taxi')) return; // rides switched off (Master > Feature flags): not asked for
     const from = sessionVerticals()[0];
     if (hasSession('taxi')) { setTaxi('linked'); return; }
     if (!from) return;
@@ -97,6 +99,7 @@ export function AuthProvider({ children }) {
     (async () => {
       try { const raw = await AsyncStorage.getItem(PREFS_KEY); if (raw) setPrefsState({ ...DEFAULT_PREFS, ...JSON.parse(raw) }); } catch { /* defaults */ }
       await loadSessions();
+      setFeaturesState(getFeatures()); // the flags saved on the phone, read by loadSessions
       if (!sessionVerticals().length) { // no delivery account: a taxi / parcel driver may still be signed in on its own
         if (hasSession('taxi')) {
           // A session saved while the account waits for approval is dropped. No answer (offline): stay signed in.
@@ -113,7 +116,7 @@ export function AuthProvider({ children }) {
       // The reason a business has no session ("pending approval", "rejected") is not stored: ask again after a restart so Profile does not say "not registered" for a pending one.
       const have = sessionVerticals();
       if (have.length) {
-        for (const t of VERTICAL_KEYS.filter(v => !hasSession(v))) {
+        for (const t of VERTICAL_KEYS.filter(v => featureOn(v) && !hasSession(v))) {
           try { const r = await linkSession(have[0], t); if (live.current) setLinkNote(n => ({ ...n, [t]: r?.linked ? undefined : r?.reason || 'not_registered' })); } catch { /* the note stays empty */ }
         }
         if (live.current && !sessionVerticals().every(v => have.includes(v))) loadProfiles();
@@ -125,7 +128,7 @@ export function AuthProvider({ children }) {
   const signIn = useCallback(async (vertical, tokens) => {
     await saveSession(vertical, tokens);
     const other = vertical === 'food' ? 'qc' : 'food';
-    try {
+    if (featureOn(other)) try {
       const r = await linkSession(vertical, other);
       setLinkNote(n => ({ ...n, [other]: r?.linked ? undefined : r?.reason || 'not_registered' }));
     } catch { /* the other business can be linked later from Profile */ }
@@ -160,14 +163,28 @@ export function AuthProvider({ children }) {
     });
   }, []);
 
-  const verticals = VERTICAL_KEYS.filter(v => profiles[v] || hasSession(v));
+  // Master > Feature flags: a module switched on or off while the app runs. Its session counts again (or stops counting) at once,
+  // so the profiles, the rides half and the stage are worked out again.
+  const [features, setFeaturesState] = useState(getFeatures);
+  useEffect(() => onFeaturesChange(async f => {
+    if (!live.current) return;
+    setFeaturesState(f);
+    setProfiles({});
+    setTaxi(hasSession('taxi') ? 'linked' : '');
+    const have = sessionVerticals().length > 0;
+    if (have) await loadProfiles();
+    if (have) askTaxi();
+    if (live.current) setStage(st => (st === 'loading' ? st : have || hasSession('taxi') ? 'in' : 'out'));
+  }), [loadProfiles, askTaxi]);
+
+  const verticals = VERTICAL_KEYS.filter(v => features[v] !== false && (profiles[v] || hasSession(v)));
   const enabledVerticals = verticals.filter(v => prefs.enabled[v] !== false);
   const primary = profiles[verticals[0]] || null;
 
   const value = useMemo(() => ({
-    stage, profiles, profile: primary, verticals, enabledVerticals, prefs, linkNote, taxi, taxiOnly: taxi === 'linked' && !verticals.length,
+    stage, profiles, profile: primary, verticals, enabledVerticals, prefs, linkNote, taxi: features.taxi === false ? '' : taxi, taxiOnly: features.taxi !== false && taxi === 'linked' && !verticals.length, features,
     signIn, signInTaxi, signOut, reloadProfiles: loadProfiles, relink, setEnabled,
-  }), [stage, profiles, primary, verticals.join(), enabledVerticals.join(), prefs, linkNote, taxi, signIn, signInTaxi, signOut, loadProfiles, relink, setEnabled]);
+  }), [stage, profiles, primary, verticals.join(), enabledVerticals.join(), prefs, linkNote, taxi, features, signIn, signInTaxi, signOut, loadProfiles, relink, setEnabled]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

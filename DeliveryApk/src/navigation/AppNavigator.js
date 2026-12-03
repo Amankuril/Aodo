@@ -7,6 +7,7 @@ import { useTheme } from '../theme';
 import { useAuth } from '../context/AuthContext';
 import { useAppConfig } from '../context/AppConfigContext';
 import OfflineBanner from '../components/OfflineBanner';
+import ServiceUnavailable from '../components/ServiceUnavailable';
 import DutyOverlays from '../components/DutyOverlays';
 import JobOverlays from '../components/JobOverlays';
 import ActiveJobScreen from '../screens/trip/ActiveJobScreen';
@@ -65,13 +66,15 @@ function Splash() {
 }
 
 export default function AppNavigator() {
-  const { stage } = useAuth();
+  const { stage, features } = useAuth();
   const { ready } = useAppConfig();
   const { colors, isDark } = useTheme();
   const base = isDark ? DarkTheme : DefaultTheme;
   const theme = { ...base, colors: { ...base.colors, background: colors.bg, card: colors.surface, text: colors.text, border: colors.border, primary: colors.primary } };
 
   if (stage === 'loading' || !ready) return <Splash />;
+  // Food, Quick Commerce and Rides all switched off (Master > Feature flags): nothing to do here. The sessions stay for when one is back.
+  if (!features.food && !features.qc && !features.taxi) return <ServiceUnavailable />;
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <OfflineBanner />

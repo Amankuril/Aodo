@@ -28,7 +28,12 @@ const OPTIONS = [
 ];
 
 /** First screen after the splash: what kind of partner are you? The answer picks the sign-up (or sign-in) flow. */
-export default function PartnerTypeScreen({ onPick }) {
+// Which module (Master > Feature flags) each kind belongs to: a kind whose module is switched off is not offered.
+const MODULE_OF = { restaurant: 'food', grocery: 'qc', worker: 'services' };
+
+export default function PartnerTypeScreen({ onPick, features = {} }) {
+  const kindOn = k => features[MODULE_OF[k]] !== false;
+  const options = OPTIONS.filter(o => kindOn(o.type));
   const s = useAuthStyles();
   const { colors } = useTheme();
   const { width, height } = useWindowDimensions();
@@ -54,8 +59,8 @@ export default function PartnerTypeScreen({ onPick }) {
         <View style={{ flexGrow: 1, paddingBottom: insets.bottom + 96 }}>
           <Waves left={colors.primary} right={colors.primary} height={90} />
 
-          <View style={styles.cards}>
-            {OPTIONS.map(({ type, title, points, art, Icon }) => (
+          {options.length ? <View style={styles.cards}>
+            {options.map(({ type, title, points, art, Icon }) => (
               <TouchableOpacity
                 key={type}
                 activeOpacity={0.9}
@@ -90,10 +95,10 @@ export default function PartnerTypeScreen({ onPick }) {
                 </View>
               </TouchableOpacity>
             ))}
-          </View>
+          </View> : null}
 
           {/* Home services: a person who goes to the customer's address (own sign-up, no shop) */}
-          <TouchableOpacity
+          {kindOn('worker') ? <TouchableOpacity
             activeOpacity={0.9}
             onPress={() => onPick('worker')}
             accessibilityRole="button"
@@ -116,7 +121,7 @@ export default function PartnerTypeScreen({ onPick }) {
               </View>
             </View>
             <ChevronRight color={colors.textSecondary} size={20} />
-          </TouchableOpacity>
+          </TouchableOpacity> : null}
 
           {/* What the partner app really does and how an application is handled (nothing here is a claim about numbers or earnings) */}
           <View style={styles.note}>

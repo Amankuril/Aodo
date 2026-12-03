@@ -134,6 +134,7 @@ const MODULES = [
 
 // which picture of the admin's (app-config heroImages) belongs behind each tab; no picture set = the tab's own colour
 const SERVICE_FLAG = { Food: 'food', Rides: 'rides', Dailyneeds: 'dailyneeds', Services: 'services' };
+const FEATURE_OF = { Food: 'food', Rides: 'taxi', Dailyneeds: 'qc', Services: 'services' };
 const HERO_KEY = { Food: 'food', Rides: 'rides', Dailyneeds: 'dailyneeds' };
 const PAGE = 15; // restaurants (and grocery products) are added 15 at a time
 const matches = (text, q) => (text || '').toLowerCase().includes(q);
@@ -1679,7 +1680,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const nav = useNavigation();
   const { user } = useAuth();
-  const { heroImages, rideServices, enabledServices } = useAppConfig();
+  const { heroImages, rideServices, enabledServices, features } = useAppConfig();
   const { selected, addresses } = useAddresses();
   const modulesRef = useGuideTarget('modules', { radius: 22, pad: 4 });
   const searchRef = useGuideTarget('search', { radius: 23, pad: 4 });
@@ -1755,10 +1756,13 @@ export default function HomeScreen() {
 
   // The admin can switch a whole service off (Master > Platform settings > Customer app): its tab leaves the switcher.
   // If every one is off we keep them all rather than show an empty bar.
+  // A module switched off in Master > Feature flags is gone for good, even in that case (all of them off: App.js shows "service not available").
   const modules = useMemo(() => {
-    const on = MODULES.filter(m => enabledServices[SERVICE_FLAG[m.key]] !== false);
-    return (on.length ? on : MODULES).map(m => ({ ...m, color: colors.verticals[m.service].color, lightBg: colors.verticals[m.service].tint }));
-  }, [colors, enabledServices]);
+    const offered = MODULES.filter(m => features?.[FEATURE_OF[m.key]] !== false);
+    const pool = offered.length ? offered : MODULES;
+    const on = pool.filter(m => enabledServices[SERVICE_FLAG[m.key]] !== false);
+    return (on.length ? on : pool).map(m => ({ ...m, color: colors.verticals[m.service].color, lightBg: colors.verticals[m.service].tint }));
+  }, [colors, enabledServices, features]);
 
   const [heroH, setHeroH] = useState(() => 150 + Math.max(insets.top - 4, 0));
   const onHeroLayout = useCallback(e => {

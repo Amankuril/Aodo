@@ -39,7 +39,7 @@ export default function HomeScreen({ navigation }) {
   const { tagline } = useAppConfig();
   const insets = useSafeAreaInsets();
   const { toast } = useToast();
-  const { profile, verticals, enabledVerticals, setEnabled, linkNote } = useAuth();
+  const { profile, verticals, enabledVerticals, setEnabled, linkNote, features } = useAuth();
   const { isOnline, toggling, goOnline, goOffline: dutyGoOffline, gps, position, today, active, offers, syncAvailability, reloadToday } = useDuty();
   const jobs = useJobs();
   const ridesOnline = Boolean(jobs.enabled && jobs.isOnline);
@@ -132,7 +132,7 @@ export default function HomeScreen({ navigation }) {
 
               <AppText variant="caption" color="textMuted" style={{ marginTop: space.lg, marginBottom: space.sm }}>ORDER TYPE</AppText>
               <View style={{ flexDirection: 'row' }}>
-                {['food', 'qc'].map((v, i) => (
+                {['food', 'qc'].filter(v => features[v] !== false).map((v, i) => ( // a business switched off (Master > Feature flags) is not offered
                   <VerticalChip key={v} vertical={v} has={verticals.includes(v)} on={enabledVerticals.includes(v)} note={linkNote[v]} onPress={() => toggleVertical(v)} style={{ marginRight: i === 0 ? space.md : 0 }} />
                 ))}
               </View>

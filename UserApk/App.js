@@ -16,6 +16,7 @@ import { WishlistProvider } from './src/navigation/WishlistContext';
 import { GuideProvider } from './src/navigation/GuideContext';
 import { DialogProvider, ToastProvider, useToast } from './src/components/Kit';
 import UserGuideOverlay from './src/components/UserGuideOverlay';
+import ModulesGate from './src/components/ServiceUnavailable';
 import { navigationRef } from './src/navigation/ref';
 import { setForegroundPushHandler, startPush, onPushOpened } from './src/utils/push';
 import { startAppUpdateChecks } from './src/utils/appUpdate';
@@ -87,9 +88,12 @@ export default function App() {
                       <OrdersProvider>
                         <WishlistProvider>
                           <GuideProvider>
-                            <ThemedShell>
-                              <RootNavigator />
-                            </ThemedShell>
+                            {/* every module switched off (Master > Feature flags): "service not available" instead of the app */}
+                            <ModulesGate>
+                              <ThemedShell>
+                                <RootNavigator />
+                              </ThemedShell>
+                            </ModulesGate>
                             <UserGuideOverlay />
                             <PushToasts />
                           </GuideProvider>

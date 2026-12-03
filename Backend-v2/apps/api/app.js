@@ -14,6 +14,7 @@ import { createAuth } from '../../src/core/auth/guards.js';
 import { verifyAccessToken } from '../../src/core/auth/token.js';
 import { createRateLimiters } from '../../src/platform/http/rateLimit.js';
 import { getRedis } from '../../src/platform/redis/redis.js';
+import { createFeatureGate } from '../../src/core/settings/featureFlags.js';
 
 /**
  * Builds the Express app. A factory, not a singleton, so tests can build one with fake
@@ -24,6 +25,7 @@ import { getRedis } from '../../src/platform/redis/redis.js';
  *   rateLimit   true (default) puts the general rate limiter on every /api request and hands the
  *               specific limiters (sensitive actions, auth, realtime...) to the modules' mounts
  *   beforeApi   (app) => void, for what is not a module yet: static uploads, signed files
+ *   featureGate middleware that answers 404 for a module switched off in the feature flags (null = none)
  */
 export const createApp = ({
     modules = [],
@@ -32,6 +34,7 @@ export const createApp = ({
     apiGuards = [],
     rateLimit = true,
     beforeApi = null,
+    featureGate = createFeatureGate(),
 } = {}) => {
     // One auth instance for the whole app. The modules say how their accounts are looked up;
     // the instance is handed to any module whose mounts need a guard.
@@ -95,6 +98,8 @@ export const createApp = ({
     api.use(limiters.apiRateLimiter);
     for (const guard of apiGuards) api.use(guard);
     if (registry.pathAliases.length) api.use(createPathAliases(registry.pathAliases));
+    // A module switched off in Master > Feature flags is gone: its routes answer 404 (after the aliases, so it sees the real path).
+    if (featureGate) api.use(featureGate);
     for (const mount of registry.mounts) api.use(mount.path, ...mount.handlers);
     app.use('/api', api);
 

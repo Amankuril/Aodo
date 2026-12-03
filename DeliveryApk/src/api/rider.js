@@ -1,4 +1,5 @@
 import { api, publicApi, verticalPublic } from './client';
+import { entryVertical } from '../utils/features';
 
 /**
  * Everything the signed-in rider does, per business. The first argument is always the vertical ('food' | 'qc'): the same call
@@ -61,11 +62,11 @@ export const readInbox = (v, id) => api(v, `/notifications/${id}/read`, { method
 export const clearInbox = v => api(v, '/notifications/inbox/all', { method: 'DELETE' });
 
 // ---- before sign-in: sign-up form data and public texts
-export const fetchOnboardingOptions = () => verticalPublic('food', '/delivery/onboarding/options');
-export const fetchOnboardingRequirements = (driverClass, intents) => verticalPublic('food', `/delivery/onboarding/requirements${qs({ driverClass, intents: (intents || []).join(',') })}`);
-export const checkVehicle = number => verticalPublic('food', `/delivery/check-vehicle/${encodeURIComponent(number)}`);
-export const registerRider = form => verticalPublic('food', '/delivery/register', { method: 'POST', body: form, form: true });
-export const reverifyRider = form => verticalPublic('food', '/delivery/reverify', { method: 'POST', body: form, form: true });
+export const fetchOnboardingOptions = () => verticalPublic(entryVertical(), '/delivery/onboarding/options');
+export const fetchOnboardingRequirements = (driverClass, intents) => verticalPublic(entryVertical(), `/delivery/onboarding/requirements${qs({ driverClass, intents: (intents || []).join(',') })}`);
+export const checkVehicle = number => verticalPublic(entryVertical(), `/delivery/check-vehicle/${encodeURIComponent(number)}`);
+export const registerRider = form => verticalPublic(entryVertical(), '/delivery/register', { method: 'POST', body: form, form: true });
+export const reverifyRider = form => verticalPublic(entryVertical(), '/delivery/reverify', { method: 'POST', body: form, form: true });
 export const fetchAppConfig = () => publicApi('/partner-app/delivery-config');
 /** Which policy pages have text. Older servers have no delivery-config yet: their partner-app config lists the same pages. */
 export const fetchLegalFlags = () => fetchAppConfig().catch(e => (e?.status === 404 ? publicApi('/partner-app/config') : Promise.reject(e)));

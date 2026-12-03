@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { requestOtp, verifyOtp } from '../../api/auth';
+import { entryVertical } from '../../utils/features';
 import { digitsOnly, LIMITS } from '../../utils/inputRules';
 import { radius, space, TOUCH, useTheme } from '../../theme';
 import AppText from '../../components/AppText';
@@ -82,7 +83,7 @@ export default function OtpScreen({ phone, sendOnMount, onBack, onResult }) {
   const send = useCallback(async () => {
     setResending(true); setError(''); setInfo('');
     try {
-      await requestOtp(phone, 'food');
+      await requestOtp(phone, entryVertical());
       if (!alive.current) return;
       setCode(''); setLeft(RESEND_SECONDS); setInfo('A new code is on its way.');
     } catch (e) {
@@ -98,7 +99,7 @@ export default function OtpScreen({ phone, sendOnMount, onBack, onResult }) {
     if (lock.current || c.length !== LIMITS.otp) return;
     lock.current = true; setBusy(true); setError(''); setInfo('');
     try {
-      const result = await verifyOtp(phone, c, 'food');
+      const result = await verifyOtp(phone, c, entryVertical());
       await onResult(result || {});
     } catch (e) {
       if (!alive.current) return;

@@ -12,6 +12,7 @@ import ReverifyScreen from './ReverifyScreen';
 import { fetchDraft } from '../../api/draft';
 import { formFromDraft } from './registerDraft';
 import { RejectedScreen, UnderReviewScreen } from './StatusScreens';
+import { deliveryOff, entryVertical, serviceOn } from '../../utils/features';
 
 const SERVICE_KEYS = SERVICE_OPTIONS.map(o => o.key);
 
@@ -39,7 +40,7 @@ export default function AuthFlow() {
   const [justSubmitted, setJustSubmitted] = useState(false);
   const [submittedType, setSubmittedType] = useState('');
   const [vehicle, setVehicle] = useState(''); // key of VEHICLE_KINDS
-  const [services, setServices] = useState(DEFAULT_SERVICES); // what the partner wants to do: food | qc | rides | parcel | outstation
+  const [services, setServices] = useState(() => DEFAULT_SERVICES.filter(serviceOn)); // a module switched off (Master > Feature flags) is not offered // what the partner wants to do: food | qc | rides | parcel | outstation
   const [form, setForm] = useState(emptyForm);
   const [regStep, setRegStep] = useState(0);
   const [draftToken, setDraftToken] = useState(''); // opens this number's half-filled sign-up saved on the server
@@ -56,13 +57,15 @@ export default function AuthFlow() {
   const onSent = useCallback(p => {
     if (p !== phone) { setForm(emptyForm()); setRegStep(0); setDraftToken(''); }
     setPhone(p);
+    // Food and Quick Commerce both switched off: there is no delivery account to sign in to, only rides: straight to the vehicle, then the taxi sign-in.
+    if (deliveryOff()) { setStep('vehicle'); return; }
     openOtp(false);
   }, [openOtp, phone]);
 
   const onResult = useCallback(async r => {
     if (stepRef.current !== 'otp') return; // the rider left the code screen while it was checking
     if (r.accessToken) {
-      await signIn('food', { accessToken: r.accessToken, refreshToken: r.refreshToken });
+      await signIn(entryVertical(), { accessToken: r.accessToken, refreshToken: r.refreshToken });
       return;
     }
     if (r.needsRegistration) {
@@ -77,7 +80,7 @@ export default function AuthFlow() {
         setForm(formFromDraft(emptyForm(), draft));
         setRegStep(Math.min(Math.max(Number(draft.step) || 0, 0), 2));
         const saved = (Array.isArray(draft.data?.services) ? draft.data.services : []).filter(k => SERVICE_KEYS.includes(k));
-        if (hasDelivery(saved)) { setServices(saved); setVehicle('bike'); }
+        if (hasDelivery(saved.filter(serviceOn))) { setServices(saved.filter(serviceOn)); setVehicle('bike'); }
       }
       // a sign-up already past its first step carries on; anyone else starts with the vehicle
       setStep(typedHere || Number(draft?.step) > 0 ? 'register' : 'vehicle');

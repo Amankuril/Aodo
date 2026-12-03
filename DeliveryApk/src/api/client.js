@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API_URL, SERVICES, VERTICAL_KEYS } from '../config';
 import { isOnline, setOnline, checkInternet } from '../utils/network';
+import { featureOn, loadFeatures } from '../utils/features';
 
 /**
  * ONE app, TWO businesses. A rider is a separate account in Food and in Quick Commerce (QC), approved separately, so the app keeps
@@ -27,11 +28,14 @@ const refreshing = {};
 
 export const setOnSessionLost = fn => { onSessionLost = fn; };
 export const getSessions = () => sessions;
-export const hasSession = v => Boolean(sessions[v]?.accessToken);
+// A module switched off (Master > Feature flags) has no session as far as the app is concerned: its tokens stay on the phone, unused,
+// so everything built on it (orders, offers, tabs, the rides half) is gone until it is switched on again.
+export const hasSession = v => Boolean(sessions[v]?.accessToken) && featureOn(v);
 // The two delivery businesses that hold a session (the Rides & Parcels session, key 'taxi', is asked for separately).
 export const sessionVerticals = () => VERTICAL_KEYS.filter(hasSession);
 
 export async function loadSessions() {
+  await loadFeatures(); // the last known flags decide which saved sessions count
   try {
     const raw = await AsyncStorage.getItem(KEY);
     sessions = raw ? JSON.parse(raw) || {} : {};

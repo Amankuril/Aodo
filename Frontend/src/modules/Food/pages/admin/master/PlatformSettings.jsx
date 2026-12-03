@@ -5,6 +5,7 @@ import { toast } from "sonner"
 import { Loader2, Building2, Smartphone, Bike, PlugZap, Wallet, CheckCircle2, ExternalLink, ImagePlus, Volume2 } from "lucide-react"
 import CashLimitSettings from "./CashLimitSettings"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { useFeatureFlags } from "@/config/featureFlags"
 
 /**
  * Master settings: what every service shares, set once for the whole platform
@@ -432,6 +433,9 @@ function CustomerAppTab({ profile, onSaved }) {
   const rideOn = (k) => v.rideServices?.[k] !== false
   const setRide = (k) => (on) => setV((o) => ({ ...o, rideServices: { bikeTaxi: true, parcel: true, outstation: true, rental: true, ...(o.rideServices || {}), [k]: on } }))
   const svcOn = (k) => v.enabledServices?.[k] !== false
+  // A module switched off in Master > Feature flags is gone: its switch is not offered here.
+  const flags = useFeatureFlags()
+  const flagOfSvc = { food: flags.food, rides: flags.taxi, dailyneeds: flags.qc, services: flags.services }
   const setSvc = (k) => (on) => setV((o) => ({ ...o, enabledServices: { food: true, rides: true, dailyneeds: true, services: true, ...(o.enabledServices || {}), [k]: on } }))
   const okHex = (x) => !x || COLOR_RE.test(x)
   const colorsOk = okHex(v.authPrimaryColor) && okHex(v.authButtonFrom) && okHex(v.authButtonTo)
@@ -480,7 +484,7 @@ function CustomerAppTab({ profile, onSaved }) {
         }
       >
         <div className="grid gap-3 sm:grid-cols-2">
-          {[["food", "Food", "Restaurant food delivery"], ["rides", "Rides", "Bike taxi, parcel, outstation, rental"], ["dailyneeds", "Dailyneeds", "Grocery and quick commerce"], ["services", "Service providers", "Home services (workers)"]].map(([key, label, sub]) => (
+          {[["food", "Food", "Restaurant food delivery"], ["rides", "Rides", "Bike taxi, parcel, outstation, rental"], ["dailyneeds", "Dailyneeds", "Grocery and quick commerce"], ["services", "Service providers", "Home services (workers)"]].filter(([key]) => flagOfSvc[key] !== false).map(([key, label, sub]) => (
             <label key={key} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-neutral-200 px-4 py-3">
               <span>
                 <span className="block text-sm font-medium text-neutral-800">{label}</span>
@@ -490,7 +494,7 @@ function CustomerAppTab({ profile, onSaved }) {
             </label>
           ))}
         </div>
-        {!["food", "rides", "dailyneeds", "services"].some(svcOn) ? <p className="mt-2 text-xs text-red-600">Every service is off: customers will see nothing to order.</p> : null}
+        {!["food", "rides", "dailyneeds", "services"].some((k) => flagOfSvc[k] !== false && svcOn(k)) ? <p className="mt-2 text-xs text-red-600">Every service is off: customers will see nothing to order.</p> : null}
       </Card>
 
       <Card
