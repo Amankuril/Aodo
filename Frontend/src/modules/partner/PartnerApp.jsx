@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react"
-import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom"
+import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom"
+import { useFeatureFlags } from "@/config/featureFlags"
 import { CircleHelp, Loader2, Package } from "lucide-react"
 
 const ChoosePartner = lazy(() => import("./pages/ChoosePartner"))
@@ -19,6 +20,14 @@ const FONT_HREF = "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500
  *   /partner/apply/:type     the application, new or being fixed
  *   /partner/status          waiting for review, rejected, or approved
  */
+// Master > Feature flags: a store type whose module is switched off goes back to the chooser.
+const MODULE_OF = { restaurant: "food", store: "qc", medical: "qc" }
+function TypeGate({ children }) {
+  const { type } = useParams()
+  const flags = useFeatureFlags()
+  return flags[MODULE_OF[type]] === false ? <Navigate to="/partner" replace /> : children
+}
+
 export default function PartnerApp() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -88,9 +97,9 @@ export default function PartnerApp() {
         >
           <Routes>
             <Route index element={<ChoosePartner />} />
-            <Route path="login/:type" element={<PartnerLogin mode="login" />} />
-            <Route path="register/:type" element={<PartnerLogin mode="register" />} />
-            <Route path="apply/:type" element={<PartnerApply />} />
+            <Route path="login/:type" element={<TypeGate><PartnerLogin mode="login" /></TypeGate>} />
+            <Route path="register/:type" element={<TypeGate><PartnerLogin mode="register" /></TypeGate>} />
+            <Route path="apply/:type" element={<TypeGate><PartnerApply /></TypeGate>} />
             <Route path="status" element={<PartnerStatus />} />
             <Route path="*" element={<Navigate to="/partner" replace />} />
           </Routes>

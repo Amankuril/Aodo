@@ -65,7 +65,7 @@ import { cn } from "@food/utils/utils"
 import { Input } from "@food/components/ui/input"
 
 import { adminSidebarMenu } from "@food/utils/adminSidebarMenu"
-import { masterSidebarMenu } from "@food/utils/masterSidebarMenu"
+import { masterSidebarMenu, getMasterSidebarMenu } from "@food/utils/masterSidebarMenu"
 import { taxiSidebarMenu } from "@food/utils/taxiSidebarMenu"
 import { qcSidebarMenu } from "@food/utils/qcSidebarMenu"
 import { spSidebarMenu } from "@food/utils/spSidebarMenu"
@@ -76,6 +76,7 @@ import quickSpicyLogo from "@food/assets/super-app-logo.png"
 import { useSettings } from "../../../Taxi/shared/context/SettingsContext"
 import { useAdminAccess, filterMenuForAccess, hasPanel, isRestricted } from "@food/utils/adminAccess"
 import { SERVICE_PROVIDER_ENABLED, TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED } from "@/config/features"
+import { useFeatureFlags } from "@/config/featureFlags"
 /**
  * Which service tabs this admin may see.
  *
@@ -360,6 +361,8 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
   const location = useLocation()
   const adminBase = currentAdminBase(location.pathname)
   const access = useAdminAccess()
+  // Master > Feature flags: a module switched off is gone from the panel (its tile, its menu, its links in Master).
+  const flags = useFeatureFlags()
   // A sub-admin sees only what they were given. The server refuses the rest
   // anyway; hiding it here is what makes the panel usable rather than a wall of
   // "no access" screens.
@@ -399,7 +402,11 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
    */
   // Master has its own menu (utils/masterSidebarMenu.js), never rebased: its
   // links point at named services and must stay put whichever panel you came from.
-  const allowedMaster = useMemo(() => filterMenuForAccess(masterSidebarMenu, access) || [], [access])
+  const isDeveloper = access?.isDeveloper === true
+  const allowedMaster = useMemo(
+    () => filterMenuForAccess(getMasterSidebarMenu({ flags, isDeveloper }), access) || [],
+    [access, flags, isDeveloper],
+  )
   const masterItems = useMemo(
     () =>
       allowedMaster
@@ -408,8 +415,9 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
     [allowedMaster],
   )
   const verticalMenu = useMemo(
-    () => (inMaster ? allowedMaster : inTaxi ? allowedTaxi : inQC ? allowedQC : inSP ? allowedSP : allowedMenu.filter((node) => node.label !== "MASTER")),
-    [allowedMenu, allowedMaster, allowedTaxi, allowedQC, allowedSP, inMaster, inTaxi, inQC, inSP],
+    // Food switched off: the shared screens Master links to under /admin/food keep the Master menu, not Food's.
+    () => (inMaster || !flags.food ? allowedMaster : inTaxi ? allowedTaxi : inQC ? allowedQC : inSP ? allowedSP : allowedMenu.filter((node) => node.label !== "MASTER")),
+    [allowedMenu, allowedMaster, allowedTaxi, allowedQC, allowedSP, inMaster, inTaxi, inQC, inSP, flags.food],
   )
   const navigate = useNavigate()
   const storedAccess = useServiceAccess()
@@ -430,14 +438,15 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
       }
   const [searchQuery, setSearchQuery] = useState("")
   const [badges, setBadges] = useState({})
-  // The four modules, always shown. Only the ones this site has switched on (and this admin may open)
-  // are clickable; the rest stay visible but disabled.
+  // The four modules. A module switched off in Master > Feature flags is not shown at all; of the rest, only
+  // the ones this build has switched on (and this admin may open) are clickable, the others stay visible but disabled.
+  const flagOf = { food: flags.food, taxi: flags.taxi, quick: flags.qc, services: flags.services }
   const moduleTiles = [
     { key: "food", label: "Food", short: "Food", icon: UtensilsCrossed, to: "/admin/food", enabled: Boolean(serviceAccess.food), active: !inMaster && (location.pathname.includes("/admin/food") || location.pathname === "/admin" || location.pathname === "/admin/") },
     { key: "taxi", label: "Taxi", short: "Taxi", icon: Truck, to: "/taxi/admin/dashboard", enabled: Boolean(serviceAccess.taxi), active: location.pathname.startsWith("/taxi") },
     { key: "quick", label: "Quick Commerce", short: "Quick", icon: ShoppingBasket, to: "/admin/quick-commerce", enabled: Boolean(serviceAccess.quickCommerce), active: location.pathname.startsWith("/admin/quick-commerce") },
     { key: "services", label: "Service Provider", short: "Services", icon: Wrench, to: "/admin/sp/dashboard", enabled: Boolean(serviceAccess.serviceProvider), active: location.pathname.startsWith("/admin/sp") },
-  ]
+  ].filter((m) => flagOf[m.key] !== false)
 
   useEffect(() => {
     const fetchBadges = async () => {
@@ -1289,6 +1298,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                 </button>
               )}
 
+              {moduleTiles.length > 0 && (
               <div>
                 <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--sb-ink-faint)]">Modules</p>
                 <div className="grid grid-cols-4 gap-1.5">
@@ -1332,6 +1342,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                   })}
                 </div>
               </div>
+              )}
             </div>
           )}
 

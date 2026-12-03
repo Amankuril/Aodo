@@ -1,4 +1,4 @@
-import { TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED } from "@/config/features"
+import { adminModuleOn } from "@/config/featureFlags"
 
 /**
  * The Master panel's menu: what is managed ONCE for the whole company, in ten groups.
@@ -13,6 +13,9 @@ import { TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED } from "@/config/featu
  *  - /admin/master/* screens hold ONE value for every module.
  *  - "Food · ...", "Taxi · ..." entries are the modules' own screens, gathered here so
  *    each group is managed from one place.
+ *
+ * `modules: [...]` on an entry: shown while at least one of those modules is on
+ * (Master > Feature flags). `developerOnly`: only for the developer admin.
  *
  * Every entry is still filtered by the admin's permissions (filterMenuForAccess),
  * so a sub-admin sees only the screens they can open, and links into a panel that is
@@ -76,20 +79,20 @@ const fullMasterSidebarMenu = [
         subItems: [
           // Food, Quick and Medical share one rider pool; Taxi drivers are a separate pool.
           // countKey / alertKey name the sidebar-badges total shown beside the entry.
-          { label: "Delivery Partners", path: "/admin/master/delivery-partners", countKey: "masterRiders" },
-          { label: "Delivery Join Requests", path: "/admin/master/delivery-partners/join-requests", alertKey: "masterRiderRequests" },
+          { label: "Delivery Partners", path: "/admin/master/delivery-partners", countKey: "masterRiders", modules: ["food", "qc"] },
+          { label: "Delivery Join Requests", path: "/admin/master/delivery-partners/join-requests", alertKey: "masterRiderRequests", modules: ["food", "qc"] },
           { label: "Taxi Drivers", path: "/admin/master/taxi-drivers", countKey: "masterTaxiDrivers" },
           { label: "Taxi Pending Drivers", path: "/admin/master/taxi-drivers/pending", alertKey: "masterTaxiPending" },
           // One catalogue for every partner's sign-up documents, filtered by vehicle class.
           { label: "Partner Documents", path: "/admin/master/partner-documents" },
           // How a rider proves they collected the right order at the restaurant: OTP, QR, photo or a plain confirm.
-          { label: "Pickup Verification", path: "/admin/master/pickup-verification" },
+          { label: "Pickup Verification", path: "/admin/master/pickup-verification", modules: ["food", "qc"] },
           // When a big order counts as bulk, whether the store must approve it, seller discount limit, which vehicles carry it.
-          { label: "Bulk Orders", path: "/admin/master/bulk-orders" },
+          { label: "Bulk Orders", path: "/admin/master/bulk-orders", modules: ["food", "qc"] },
           // Which payment methods (cash, wallet, online) the customer app offers for Food and Quick Commerce.
-          { label: "Payment Methods", path: "/admin/master/payment-methods" },
-          { label: "Delivery Withdrawals", path: "/admin/food/delivery-withdrawal" },
-          { label: "Cash Settlements", path: "/admin/food/cash-limit-settlement" },
+          { label: "Payment Methods", path: "/admin/master/payment-methods", modules: ["food", "qc"] },
+          { label: "Delivery Withdrawals", path: "/admin/food/delivery-withdrawal", modules: ["food", "qc"] },
+          { label: "Cash Settlements", path: "/admin/food/cash-limit-settlement", modules: ["food", "qc"] },
         ],
       },
       {
@@ -97,7 +100,7 @@ const fullMasterSidebarMenu = [
         label: "Finance",
         icon: "Receipt",
         subItems: [
-          { label: "Delivery Earnings", path: "/admin/master/delivery-earnings" },
+          { label: "Delivery Earnings", path: "/admin/master/delivery-earnings", modules: ["food", "qc"] },
           { label: "Food · Transactions", path: "/admin/food/transaction-report" },
           { label: "Food · Restaurant Payouts", path: "/admin/food/disbursement-report/restaurants" },
           { label: "Food · Rider Payouts", path: "/admin/food/disbursement-report/deliverymen" },
@@ -152,7 +155,11 @@ const fullMasterSidebarMenu = [
         type: "expandable",
         label: "Admin & Access",
         icon: "UserCog",
-        subItems: [{ label: "Admin Accounts", path: "/admin/master/admins" }],
+        subItems: [
+          { label: "Admin Accounts", path: "/admin/master/admins" },
+          // Which whole modules this deployment offers. Only the developer admin sees it (the server refuses everyone else).
+          { label: "Feature Flags", path: "/admin/master/feature-flags", developerOnly: true },
+        ],
       },
       {
         type: "expandable",
@@ -161,7 +168,7 @@ const fullMasterSidebarMenu = [
         subItems: [
           { label: "Zones", path: "/admin/food/zone-setup" },
           { label: "Business Setup", path: "/admin/food/business-setup" },
-          { label: "Order Batching", path: "/admin/master/order-batching" },
+          { label: "Order Batching", path: "/admin/master/order-batching", modules: ["food", "qc"] },
           { label: "Third-party Setup", path: "/admin/food/3rd-party-configurations/party" },
           { label: "Taxi · Wallet Settings", path: "/taxi/admin/settings/app/wallet" },
         ],
@@ -172,29 +179,45 @@ const fullMasterSidebarMenu = [
 
 /**
  * The menu without links into panels that are switched off, so Master never
- * points at a Taxi / Quick screen on a site that has none.
+ * points at a Taxi / Quick / Food screen on a site that has none: off in this
+ * build (config/features.js) or switched off in Master > Feature flags.
+ *
+ *   flags        { food, taxi, qc, services } (config/featureFlags.js); all on if not given
+ *   isDeveloper  shows the developer-only entries (Feature Flags)
  */
-const offPrefixes = [
-  !TAXI_ADMIN_ENABLED && "/taxi",
-  !QUICK_COMMERCE_ADMIN_ENABLED && "/admin/quick-commerce",
-].filter(Boolean)
-
+const ALL_ON = { food: true, taxi: true, qc: true, services: true }
 const taxiDriverPath = /^\/admin\/master\/taxi-drivers/
 
-const isOff = (path) =>
-  typeof path === "string" &&
-  (offPrefixes.some((prefix) => path.startsWith(prefix)) ||
-    (!TAXI_ADMIN_ENABLED && taxiDriverPath.test(path)))
+const makeIsOff = (flags, isDeveloper) => {
+  const taxiOn = adminModuleOn(flags, "taxi")
+  const qcOn = adminModuleOn(flags, "quickCommerce")
+  const foodOn = adminModuleOn(flags, "food")
+  const on = { food: foodOn, qc: qcOn, taxi: taxiOn }
+  return (node) => {
+    if (node.developerOnly && !isDeveloper) return true
+    if (Array.isArray(node.modules) && !node.modules.some((m) => on[m])) return true
+    if (!foodOn && typeof node.label === "string" && node.label.startsWith("Food ·")) return true
+    const path = node.path
+    if (typeof path !== "string") return false
+    if (!taxiOn && (path.startsWith("/taxi") || taxiDriverPath.test(path))) return true
+    if (!qcOn && path.startsWith("/admin/quick-commerce")) return true
+    return false
+  }
+}
 
-const prune = (nodes) =>
+const prune = (nodes, isOff) =>
   nodes
-    .filter((node) => !isOff(node.path))
+    .filter((node) => !isOff(node))
     .map((node) => {
       const next = { ...node }
-      if (node.items) next.items = prune(node.items)
-      if (node.subItems) next.subItems = prune(node.subItems)
+      if (node.items) next.items = prune(node.items, isOff)
+      if (node.subItems) next.subItems = prune(node.subItems, isOff)
       return next
     })
     .filter((node) => !((node.items || node.subItems) && !(node.items || node.subItems).length))
 
-export const masterSidebarMenu = prune(fullMasterSidebarMenu)
+export const getMasterSidebarMenu = ({ flags = ALL_ON, isDeveloper = false } = {}) =>
+  prune(fullMasterSidebarMenu, makeIsOff(flags, isDeveloper))
+
+/** The menu with every module this build has (search index, route lookups): no runtime flags, no developer entries. */
+export const masterSidebarMenu = getMasterSidebarMenu()

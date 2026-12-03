@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react"
 import { PARTNER_TYPES } from "../partnerApi"
+import { useFeatureFlags } from "@/config/featureFlags"
 
 /*
  * Photos from Unsplash's CDN (free to use under the Unsplash licence), sized
@@ -106,8 +107,13 @@ function PartnerCard({ option, onStart }) {
   )
 }
 
+// Which module each partner type belongs to (Master > Feature flags): a switched-off module offers no sign-up.
+const MODULE_OF = { restaurant: "food", store: "qc", medical: "qc" }
+
 export default function ChoosePartner() {
   const navigate = useNavigate()
+  const flags = useFeatureFlags()
+  const options = OPTIONS.filter((option) => flags[MODULE_OF[option.type]] !== false)
 
   const open = (type) => {
     // Restaurants already have a complete sign-in and onboarding of their own.
@@ -154,9 +160,14 @@ export default function ChoosePartner() {
 
         {/* ---- partner types ---- */}
         <section id="choose" className="grid content-start gap-5 md:grid-cols-2">
-          {OPTIONS.map((option) => (
+          {options.map((option) => (
             <PartnerCard key={option.type} option={option} onStart={open} />
           ))}
+          {options.length === 0 && (
+            <p className="rounded-3xl border border-slate-200 bg-white p-6 text-slate-600 md:col-span-2">
+              New partner sign-ups are not open right now. Please check back later.
+            </p>
+          )}
         </section>
       </div>
 

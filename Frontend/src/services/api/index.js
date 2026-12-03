@@ -228,6 +228,10 @@ export const platformSettingsAPI = {
   /** Connection checks; nothing is saved. `kind` is razorpay | email | sms. */
   testIntegration: (kind, payload) =>
     apiClient.post(`/platform/settings/profile/test/${kind}`, payload, { contextModule: "admin" }),
+  /** Master > Feature flags (developer admin only): { flags: { food, taxi, qc, services } }. */
+  getFeatureFlags: () => apiClient.get("/platform/feature-flags", { contextModule: "admin" }),
+  /** Partial save, e.g. { taxi: false }. Answers the new flags. */
+  updateFeatureFlags: (payload) => apiClient.patch("/platform/feature-flags", payload, { contextModule: "admin" }),
 };
 
 

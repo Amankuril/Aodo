@@ -6,6 +6,9 @@ import VerticalVocabulary from "./VerticalVocabulary";
 import ProtectedRoute from "./ProtectedRoute";
 import AdminLayout from "./AdminLayout";
 import Loader from "@food/components/Loader";
+import { useFeatureFlags, adminModuleOn } from "@/config/featureFlags";
+import { useAdminAccess } from "@food/utils/adminAccess";
+import { masterSidebarMenu } from "@food/utils/masterSidebarMenu";
 
 const AdminOverview = lazy(() => import("@food/pages/admin/overview/AdminOverview"));
 const AdminHome = lazy(() => import("@food/pages/admin/AdminHome"));
@@ -14,6 +17,7 @@ const StatusMonitor = lazy(() => import("@food/pages/admin/dashboard/StatusMonit
 const AdminProfile = lazy(() => import("@food/pages/admin/AdminProfile"));
 const AdminSettings = lazy(() => import("@food/pages/admin/AdminSettings"));
 const PlatformSettings = lazy(() => import("@food/pages/admin/master/PlatformSettings"))
+const FeatureFlags = lazy(() => import("@food/pages/admin/master/FeatureFlags"))
 const MasterTickets = lazy(() => import("@food/pages/admin/master/MasterTickets"))
 const MasterEmergency = lazy(() => import("@food/pages/admin/master/MasterEmergency"))
 const MasterReviews = lazy(() => import("@food/pages/admin/master/MasterReviews"))
@@ -456,6 +460,57 @@ const verticalAdminRoutes = (
   </>
 );
 
+/*
+ * Master > Feature flags: a module switched off is gone from the panel. Its pages redirect to the first module
+ * still on (or Master), so an old bookmark or a typed URL does not open an empty screen. The server refuses the
+ * module's API anyway (404).
+ */
+const adminLandingPath = (flags) => {
+  if (adminModuleOn(flags, "food")) return "/admin/food";
+  if (adminModuleOn(flags, "quickCommerce")) return "/admin/quick-commerce";
+  if (adminModuleOn(flags, "taxi")) return "/taxi/admin/dashboard";
+  if (adminModuleOn(flags, "serviceProvider")) return "/admin/sp/dashboard";
+  return "/admin/master/settings";
+};
+
+/** /admin: the first module that is on. */
+function AdminLanding() {
+  const flags = useFeatureFlags();
+  return <Navigate to={adminLandingPath(flags)} replace />;
+}
+
+/** Renders the module's pages only while it is on (children, or the nested routes). */
+function ModuleGate({ module, children }) {
+  const flags = useFeatureFlags();
+  if (!adminModuleOn(flags, module)) return <Navigate to={adminLandingPath(flags)} replace />;
+  return children || <Outlet />;
+}
+
+/*
+ * Food off: the Food panel is gone, but Master keeps opening the shared screens that live under /admin/food
+ * (customers, CMS pages, fee settings, zones...). Those, and only those, stay reachable.
+ */
+const masterFoodPaths = masterSidebarMenu
+  .flatMap((section) => section.items || [])
+  .flatMap((item) => (item.path ? [item] : item.subItems || []))
+  .filter((item) => !String(item.label || "").startsWith("Food ·")) // Food's own screens gathered in Master go with Food
+  .map((item) => item.path)
+  .filter((path) => typeof path === "string" && path.startsWith("/admin/food/"));
+function FoodGate() {
+  const flags = useFeatureFlags();
+  const { pathname } = useLocation();
+  if (adminModuleOn(flags, "food")) return <Outlet />;
+  const shared = masterFoodPaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  return shared ? <Outlet /> : <Navigate to={adminLandingPath(flags)} replace />;
+}
+
+/** Only the developer admin (Master > Feature flags). Everyone else goes to Master settings. */
+function DeveloperOnly({ children }) {
+  const access = useAdminAccess();
+  if (!access) return <Loader />;
+  return access.isDeveloper === true ? children : <Navigate to="/admin/master/settings" replace />;
+}
+
 export default function AdminRouter() {
   return (
     <Suspense fallback={<Loader />}>
@@ -478,11 +533,11 @@ export default function AdminRouter() {
               (config/features.js); the Services tab in the panel switcher reads the same flag. Inside master's AdminLayout so it
               gets the same sidebar (menu: utils/spSidebarMenu.js) as every other panel. */}
           {SERVICE_PROVIDER_ENABLED && (
-            <Route path="sp/*" element={<SPAdminRoutes />} />
+            <Route path="sp/*" element={<ModuleGate module="serviceProvider"><SPAdminRoutes /></ModuleGate>} />
           )}
 
           {/* Default Admin Redirect */}
-          <Route path="/" element={<Navigate to="food" replace />} />
+          <Route path="/" element={<AdminLanding />} />
 
           {/*
             MASTER / GLOBAL
@@ -495,6 +550,7 @@ export default function AdminRouter() {
           */}
           <Route path="master/settings" element={<PlatformSettings />} />
           <Route path="master/settings/:tab" element={<PlatformSettings />} />
+          <Route path="master/feature-flags" element={<DeveloperOnly><FeatureFlags /></DeveloperOnly>} />
           {/* Help & Support: opened here, inside Master, never in the Food panel. */}
           <Route path="master/support" element={<Navigate to="/admin/master/support/tickets" replace />} />
           <Route path="master/support/tickets" element={<MasterTickets />} />
@@ -508,11 +564,13 @@ export default function AdminRouter() {
           <Route path="master/order-batching" element={<OrderBatching />} />
           <Route path="master/delivery-partners" element={<DeliverymanList />} />
           <Route path="master/delivery-partners/join-requests" element={<JoinRequest />} />
-          <Route path="master/taxi-drivers" element={<TaxiDriverList />} />
-          <Route path="master/taxi-drivers/pending" element={<TaxiPendingDrivers />} />
-          <Route path="master/taxi-drivers/create" element={<TaxiDriverCreate />} />
-          <Route path="master/taxi-drivers/edit/:id" element={<TaxiDriverEdit />} />
-          <Route path="master/taxi-drivers/:id" element={<TaxiDriverDetails />} />
+          <Route element={<ModuleGate module="taxi" />}>
+            <Route path="master/taxi-drivers" element={<TaxiDriverList />} />
+            <Route path="master/taxi-drivers/pending" element={<TaxiPendingDrivers />} />
+            <Route path="master/taxi-drivers/create" element={<TaxiDriverCreate />} />
+            <Route path="master/taxi-drivers/edit/:id" element={<TaxiDriverEdit />} />
+            <Route path="master/taxi-drivers/:id" element={<TaxiDriverDetails />} />
+          </Route>
           <Route path="master/partner-documents" element={<PartnerDocuments />} />
           <Route path="master/payment-methods" element={<PaymentMethodsSettings />} />
           <Route path="master/pickup-verification" element={<PickupVerificationSettings />} />
@@ -525,7 +583,7 @@ export default function AdminRouter() {
 
           {/* FOOD ADMIN - All food related routes nested here */}
           {/* FOOD ADMIN */}
-          <Route path="food/*">
+          <Route path="food/*" element={<FoodGate />}>
             {verticalAdminRoutes}
             {/* Brands with several outlets: Food only (a Quick Commerce store has no brand). */}
             {/* Food dishes are not counted per size; availability is set on the dish. (Quick Commerce has its own /stock.) */}
@@ -547,9 +605,11 @@ export default function AdminRouter() {
           <Route
             path="quick-commerce/*"
             element={
-              <VerticalVocabulary>
-                <Outlet />
-              </VerticalVocabulary>
+              <ModuleGate module="quickCommerce">
+                <VerticalVocabulary>
+                  <Outlet />
+                </VerticalVocabulary>
+              </ModuleGate>
             }
           >
             {verticalAdminRoutes}
