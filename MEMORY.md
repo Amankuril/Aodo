@@ -3,6 +3,14 @@
 Lasting facts, decisions and how-tos. What changed and when goes in `PROGRESS.md` (entries older than about 25 Nov 2026 are in `PROGRESS-ARCHIVE.md`). Both files are updated as work happens (see the last section).
 No passwords, keys or tokens in this file. Last updated: 2026-11-26 (Home services admin sidebar, customers, reports, support).
 
+## Feature flags (2026-12-03)
+- Module on/off per deployment: `food`, `taxi`, `qc` (incl. Medical), `services`. Stored in `platform_feature_flags` (`_id: 'flags'`); read via `getFeatureFlags()` (`Backend-v2/src/core/settings/featureFlags.js`).
+- Only an admin with `isDeveloper: true` sees Master > Feature Flags or can call `/v1/platform/feature-flags`. Set it on a new server with `npm run admin:developer -- <email>` (no API can set it).
+- Off = 404 from the gate in `apps/api/app.js` (`flagForPath`). Food is gated by a list of food-only prefixes, not all of `/v1/food`: auth, user, admin, platform, chat, inbox, banners, pages and webhooks are shared by every module. Add a new food-only route prefix to `FOOD_ONLY` there.
+- Clients read `features` from `/v1/app-config` (web, UserApk) or `/v1/partner-app/config` / `delivery-config` (partner apps). Web: `Frontend/src/config/featureFlags.js` (`useFeatureFlags`, `adminModuleOn` = runtime flag AND build VITE_ENABLE_*).
+- Rider sign-up/sign-in: QC has the same `/qc/auth/delivery/*` and `/qc/delivery/register` routes, so DeliveryApk uses QC when Food is off (`entryVertical()`).
+- If backend tests fail at start with MongoMemoryServer `fassert()`, clear stale `/tmp/mongo-mem-*` (tmpfs full).
+
 ## Referral codes
 
 Max 8 characters for everyone; generate only with `Backend-v2/src/core/referrals/referralCode.js`.
