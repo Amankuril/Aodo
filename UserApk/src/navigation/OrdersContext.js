@@ -9,6 +9,7 @@ import React, {
 } from 'react';
 import { AppState } from 'react-native';
 import { useAuth } from './AuthContext';
+import { featureOn } from './AppConfigContext';
 import {
   listOrders,
   getOrder as fetchOrder,
@@ -106,9 +107,10 @@ export function OrdersProvider({ children }) {
     setLoading(true);
     try {
       const [food, qc, rides] = await Promise.all([
-        listOrders('food').catch(e => e),
-        listOrders('qc').catch(e => e),
-        listRides().catch(e => e),
+        // a module switched off (Master > Feature flags) has no orders to show and its API answers 404: not asked for
+        featureOn('food') ? listOrders('food').catch(e => e) : [],
+        featureOn('qc') ? listOrders('qc').catch(e => e) : [],
+        featureOn('taxi') ? listRides().catch(e => e) : [],
       ]);
       const failed = [food, qc, rides].find(r => r instanceof Error);
       // A list that failed keeps what we already had for that type, so one slow endpoint does not blank the tab.

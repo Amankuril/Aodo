@@ -11,6 +11,8 @@ import { loadPref, savePref } from '../utils/storage';
  *   footer         { enabled, brand, food, dailyneeds }: the closing line at the end of the Food and Dailyneeds home pages
  *   rideServices   { bikeTaxi, parcel, outstation, rental }: which of the four tiles at the top of the Rides tab are shown
  *   heroImages     { food, rides, dailyneeds }: the picture behind the top of each home tab ('' = none set: the home shows a colour gradient)
+ *   features       { food, taxi, qc, services }: which whole modules this platform offers (Master > Feature flags). A module that is off is
+ *                  gone: no tab, no orders, no saved items from it; its API answers 404. All off: the app shows "service not available".
  * The last answer is kept on the phone so a start without internet shows the same app as before. Until the very first answer ever
  * arrives the wallet stays hidden: showing a wallet the admin may have switched off is the worse mistake.
  */
@@ -22,7 +24,13 @@ const EMPTY_FOOTER = { enabled: true, brand: 'appzeto', food: 'Great food, deliv
 const EMPTY_GROCERY = { searchHint: 'Search for products...', listHeading: 'Popular Products' };
 const EMPTY_RIDE_SERVICES = { bikeTaxi: true, parcel: true, outstation: true, rental: true };
 const EMPTY_ENABLED = { food: true, rides: true, dailyneeds: true, services: true };
-const DEFAULTS = { enabledServices: EMPTY_ENABLED, rideServices: EMPTY_RIDE_SERVICES, grocery: EMPTY_GROCERY, walletEnabled: false, heroImages: { food: '', rides: '', dailyneeds: '' }, auth: EMPTY_AUTH, legal: { terms: false, privacy: false }, footer: EMPTY_FOOTER };
+const ALL_FEATURES = { food: true, taxi: true, qc: true, services: true };
+const toFeatures = f => ({ food: f?.food !== false, taxi: f?.taxi !== false, qc: f?.qc !== false, services: f?.services !== false });
+// The last known flags, for code outside React (the order and saved-item loaders): a module that is off is not asked for.
+let liveFeatures = ALL_FEATURES;
+/** Is this module on? key: food | taxi | qc | services */
+export const featureOn = key => liveFeatures[key] !== false;
+const DEFAULTS = { features: ALL_FEATURES, enabledServices: EMPTY_ENABLED, rideServices: EMPTY_RIDE_SERVICES, grocery: EMPTY_GROCERY, walletEnabled: false, heroImages: { food: '', rides: '', dailyneeds: '' }, auth: EMPTY_AUTH, legal: { terms: false, privacy: false }, footer: EMPTY_FOOTER };
 
 const Ctx = createContext({ ...DEFAULTS, loaded: false, refresh: async () => {} });
 
@@ -36,6 +44,7 @@ export function AppConfigProvider({ children, initial }) {
       const h = d?.heroImages || {};
       const next = {
         walletEnabled: d?.walletEnabled !== false,
+        features: toFeatures(d?.features),
         enabledServices: { ...EMPTY_ENABLED, ...(d?.enabledServices || {}) },
         rideServices: { ...EMPTY_RIDE_SERVICES, ...(d?.rideServices || {}) },
         heroImages: { food: sized(h.food), rides: sized(h.rides), dailyneeds: sized(h.dailyneeds) },
@@ -68,7 +77,7 @@ export function AppConfigProvider({ children, initial }) {
       // the saved picture is fetched at once, before the first screen asks for it
       if (saved?.auth) ['loginImage', 'signupImage', 'verifyImage'].forEach(k => { if (saved.auth[k]) Image.prefetch(saved.auth[k]).catch(() => {}); });
       if (saved?.heroImages) Object.values(saved.heroImages).forEach(u => { if (u) Image.prefetch(u).catch(() => {}); });
-      if (saved) setConfig(c => ({ ...c, ...saved, heroImages: { ...c.heroImages, ...(saved.heroImages || {}) }, auth: { ...c.auth, ...(saved.auth || {}) }, legal: { ...c.legal, ...(saved.legal || {}) }, footer: { ...c.footer, ...(saved.footer || {}) }, grocery: { ...c.grocery, ...(saved.grocery || {}) }, rideServices: { ...c.rideServices, ...(saved.rideServices || {}) }, enabledServices: { ...c.enabledServices, ...(saved.enabledServices || {}) } }));
+      if (saved) setConfig(c => ({ ...c, ...saved, heroImages: { ...c.heroImages, ...(saved.heroImages || {}) }, auth: { ...c.auth, ...(saved.auth || {}) }, legal: { ...c.legal, ...(saved.legal || {}) }, footer: { ...c.footer, ...(saved.footer || {}) }, grocery: { ...c.grocery, ...(saved.grocery || {}) }, rideServices: { ...c.rideServices, ...(saved.rideServices || {}) }, enabledServices: { ...c.enabledServices, ...(saved.enabledServices || {}) }, features: toFeatures(saved.features) }));
     });
     refresh();
     // an admin change shows up when the app comes back to the front
@@ -78,6 +87,7 @@ export function AppConfigProvider({ children, initial }) {
     return () => sub.remove();
   }, [refresh, initial]);
 
+  liveFeatures = config.features || ALL_FEATURES;
   const value = useMemo(() => ({ ...config, loaded, refresh }), [config, loaded, refresh]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -85,3 +95,8 @@ export function AppConfigProvider({ children, initial }) {
 export const useAppConfig = () => useContext(Ctx);
 /** Does this app have a wallet right now? */
 export const useWalletEnabled = () => useContext(Ctx).walletEnabled === true;
+/** Is every module switched off (Master > Feature flags)? Then the app has nothing to offer. */
+export const useAllModulesOff = () => {
+  const f = useContext(Ctx).features || ALL_FEATURES;
+  return !f.food && !f.taxi && !f.qc && !f.services;
+};
