@@ -3,6 +3,8 @@ import subprocess
 import time
 import shutil
 
+import utils.transport
+import utils.session
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 HTML_FILE = os.path.abspath(r"scripts\taxi_showcase.html")
 OUTPUT_SHOWCASE = os.path.abspath(r"screenshots\taxi_screens_showcase.png")
