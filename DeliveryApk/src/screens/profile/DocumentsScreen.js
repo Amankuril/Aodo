@@ -31,7 +31,7 @@ const DOCS = [
 
 export default function DocumentsScreen({ navigation }) {
   const { toast } = useToast();
-  const { profile, profiles, verticals, linkNote, reloadProfiles } = useAuth();
+  const { profile, profiles, verticals, linkNote, reloadProfiles, features } = useAuth();
   const [target, setTarget] = useState(null); // the DOCS entry whose photo is being replaced
   const [busyField, setBusyField] = useState('');
   const [busy, run] = useBusy();
@@ -54,7 +54,7 @@ export default function DocumentsScreen({ navigation }) {
     <Screen title="Documents" onBack={() => navigation.goBack()}>
       <SectionTitle style={{ marginTop: 0 }}>Verification</SectionTitle>
       <Card>
-        {VERTICAL_KEYS.map((v, i) => {
+        {VERTICAL_KEYS.filter(v => features[v] !== false).map((v, i) => {
           const p = profiles[v];
           const r = p ? null : linkReason(v, linkNote?.[v]);
           return (

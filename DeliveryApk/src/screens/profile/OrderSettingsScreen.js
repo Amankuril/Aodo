@@ -24,7 +24,7 @@ const BLURB = {
 export default function OrderSettingsScreen({ navigation }) {
   const { colors } = useTheme();
   const { toast } = useToast();
-  const { verticals, enabledVerticals, prefs, linkNote, setEnabled, relink } = useAuth();
+  const { verticals, enabledVerticals, prefs, linkNote, setEnabled, relink, features } = useAuth();
   const { isOnline, active } = useDuty();
   const [checking, run] = useBusy();
   const [lastTry, setLastTry] = useState(false);
@@ -85,7 +85,7 @@ export default function OrderSettingsScreen({ navigation }) {
         ) : null}
       </Card>
 
-      {VERTICAL_KEYS.map(v => {
+      {VERTICAL_KEYS.filter(v => features[v] !== false).map(v => {
         const has = verticals.includes(v);
         const col = verticalColor(colors, v);
         const on = has && prefs.enabled[v] !== false;

@@ -32,7 +32,7 @@ const DELETE_REASON = {
 export default function ProfileScreen({ navigation }) {
   const { colors, isDark, toggleTheme } = useTheme();
   const { toast } = useToast();
-  const { profiles, profile, verticals, linkNote, taxi, signOut, reloadProfiles } = useAuth();
+  const { profiles, profile, verticals, linkNote, taxi, signOut, reloadProfiles, features } = useAuth();
   const { today, isOnline } = useDuty();
   const [unread, setUnread] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
@@ -87,7 +87,7 @@ export default function ProfileScreen({ navigation }) {
 
   const name = profile?.name || 'Delivery partner';
   const go = route => () => navigation.navigate(route);
-  const chips = VERTICAL_KEYS.map(v => {
+  const chips = VERTICAL_KEYS.filter(v => features[v] !== false).map(v => { // a business switched off (Master > Feature flags) is not shown
     const p = profiles[v];
     if (p) return p.status === 'approved' ? { v, label: `${verticalLabel(v)} approved`, tone: 'success' } : { v, label: `${verticalLabel(v)} ${p.status}`, tone: 'warning' };
     const r = linkReason(v, linkNote?.[v]);
