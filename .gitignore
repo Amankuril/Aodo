@@ -1,0 +1,25 @@
+config.bat
+node_modules
+
+# secrets and local env
+.env
+.env.*
+!.env.example
+*.keystore
+!debug.keystore
+*.jks
+
+# local data, logs, builds
+Backend-v2/uploads/
+*.log
+*.err
+build/
+.gradle/
+dist/
+*.apk
+*.aab
+
+# large local media and crawls
+*.mp4
+scripts/admin-crawl/
+scripts/taxi-video/

@@ -1,0 +1,37 @@
+{
+  "project_info": {
+    "project_number": "552696754658",
+    "project_id": "master-project-ce5ec",
+    "storage_bucket": "master-project-ce5ec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:552696754658:android:5e8f1b88405dc5c35409bb",
+        "android_client_info": { "package_name": "com.driver.superapp" }
+      },
+      "oauth_client": [],
+      "api_key": [ { "current_key": "AIzaSyBdimjBl_Ct22Y1Ib2wQ8NhaK0a3Ru1qSk" } ],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:552696754658:android:75697d5bd38ca8705409bb",
+        "android_client_info": { "package_name": "com.partner.superapp" }
+      },
+      "oauth_client": [],
+      "api_key": [ { "current_key": "AIzaSyBdimjBl_Ct22Y1Ib2wQ8NhaK0a3Ru1qSk" } ],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:552696754658:android:48d3a606ed0ef21d5409bb",
+        "android_client_info": { "package_name": "com.user.superapp" }
+      },
+      "oauth_client": [],
+      "api_key": [ { "current_key": "AIzaSyBdimjBl_Ct22Y1Ib2wQ8NhaK0a3Ru1qSk" } ],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}
