@@ -11,6 +11,7 @@ import { razorpay as paymentGateway } from '../../../../core/payments/razorpay.j
 import { enabledPaymentMethods, PAYMENT_METHOD_LABELS, requireWalletOn, isWalletEnabled } from '../../../../core/orders/paymentMethods.js';
 import { mapSettings } from '../../../../core/settings/mapSettings.js';
 import { PlatformProfile } from '../../../../core/settings/platformProfile.model.js';
+import { getFeatureFlags } from '../../../../core/settings/featureFlags.js';
 import { ttlMemo } from '../../../../platform/cache/ttlMemo.js';
 
 const str = (v, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '');
@@ -115,7 +116,7 @@ export const createCustomerAccountRouter = ({ limiters = {}, profile, wallet, ex
  * Public figures the customer app reads before anyone signs in. Mounted ahead of the admin guard:
  *   GET /v1/food/admin/fee-settings/public        { codOrderLimit?, maxAvailableCashLimit? }
  *   GET /v1/food/admin/cashback-settings/public   { cashbackSettings }
- *   GET /v1/app-config                            { walletEnabled, enabledServices: { food, rides, dailyneeds, services }, rideServices: { bikeTaxi, parcel, outstation, rental }, heroImages: { food, rides, dailyneeds }, footer: { enabled, brand, food, dailyneeds, rides }, grocery: { searchHint, listHeading }, auth: { loginImage, signupImage, verifyImage, primaryColor, buttonFrom, buttonTo }, legal: { terms, privacy } }   ('' = not set by the admin; legal says which policy pages have text)
+ *   GET /v1/app-config                            { walletEnabled, enabledServices: { food, rides, dailyneeds, services }, features: { food, taxi, qc, services }, rideServices: { bikeTaxi, parcel, outstation, rental }, heroImages: { food, rides, dailyneeds }, footer: { enabled, brand, food, dailyneeds, rides }, grocery: { searchHint, listHeading }, auth: { loginImage, signupImage, verifyImage, primaryColor, buttonFrom, buttonTo }, legal: { terms, privacy } }   ('' = not set by the admin; legal says which policy pages have text)
  *   GET /v1/food/referral-settings                { referralSettings: { referralRewardUser, referralRewardDelivery, referralLimitUser, referralLimitDelivery } }
  */
 // the admin's settings page changes rarely and every app start reads it: 10 s in this process
@@ -133,7 +134,8 @@ export const createCustomerPublicMounts = () => {
     appConfig.get('/', asyncHandler(async (req, res) => {
         res.setHeader('Cache-Control', 'no-store');
         // The pictures behind the top of each home tab, set in Master > Platform settings > Customer app. '' = none set.
-        const doc = (await appConfigDoc()) || {};
+        const [doc0, features] = await Promise.all([appConfigDoc(), getFeatureFlags()]);
+        const doc = doc0 || {};
         const c = doc.customerApp || {};
         const abs = (u) => (String(u || '').startsWith('/') ? `${req.protocol}://${req.get('host')}${u}` : (u || ''));
         const hex = (x) => (/^#[0-9a-fA-F]{6}$/.test(x || '') ? x : '');
@@ -141,7 +143,10 @@ export const createCustomerPublicMounts = () => {
         return sendResponse(res, 200, 'OK', {
             walletEnabled: await isWalletEnabled(),
             // which whole services the app offers (all on until the admin switches one off)
-            enabledServices: { food: c.enabledServices?.food !== false, rides: c.enabledServices?.rides !== false, dailyneeds: c.enabledServices?.dailyneeds !== false, services: c.enabledServices?.services !== false },
+            // A module switched off in Master > Feature flags is off here too, whatever the admin's own switch says.
+            enabledServices: { food: features.food && c.enabledServices?.food !== false, rides: features.taxi && c.enabledServices?.rides !== false, dailyneeds: features.qc && c.enabledServices?.dailyneeds !== false, services: features.services && c.enabledServices?.services !== false },
+            // which whole modules this deployment offers (Master > Feature flags)
+            features,
             heroImages: { food: abs(c.foodHeroUrl), rides: abs(c.ridesHeroUrl), dailyneeds: abs(c.dailyneedsHeroUrl) },
             // which of the four tiles at the top of the Rides tab are shown (all on until the admin switches one off)
             rideServices: { bikeTaxi: c.rideServices?.bikeTaxi !== false, parcel: c.rideServices?.parcel !== false, outstation: c.rideServices?.outstation !== false, rental: c.rideServices?.rental !== false },

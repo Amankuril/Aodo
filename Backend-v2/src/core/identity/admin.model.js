@@ -21,6 +21,8 @@ const adminSchema = new mongoose.Schema(
         permissions: { type: [String], default: [] },
         foodZoneIds: { type: [mongoose.Schema.Types.ObjectId], default: [] },
         isActive: { type: Boolean, default: true, index: true },
+        // The platform's developer (sees Master > Feature flags). Set only by scripts/setDeveloperAdmin.js, never through the API.
+        isDeveloper: { type: Boolean, default: false },
         createdBy: { type: mongoose.Schema.Types.ObjectId, default: null },
         lastLoginAt: { type: Date, default: null },
         failedLogins: { type: Number, default: 0 },
@@ -55,6 +57,7 @@ export const publicAdmin = (a) => {
         permissions: isSuper ? ['*'] : (o.permissions || []),
         food_zone_ids: (o.foodZoneIds || []).map(String),
         isActive: o.isActive !== false,
+        isDeveloper: o.isDeveloper === true,
         lastLoginAt: o.lastLoginAt || null,
         createdAt: o.createdAt, updatedAt: o.updatedAt,
     };

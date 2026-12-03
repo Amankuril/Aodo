@@ -4,12 +4,13 @@ import { sendResponse } from '../../platform/http/response.js';
 import { ApiError } from '../../platform/errors/ApiError.js';
 import { PlatformProfile } from './platformProfile.model.js';
 import { mapSettings } from './mapSettings.js';
+import { getFeatureFlags } from './featureFlags.js';
 
 /**
  * What the partner app (restaurant / grocery) asks for before anyone has signed in. No token, small, cacheable.
  *
- *   GET /v1/partner-app/config        { loginImageUrl, verifyImageUrl, welcomeImageUrl, primaryColor, headerColorFrom, headerColorTo, tagline, promo: { title, subtitle, button, imageUrl }, brandName, sounds: { orderUrl, rideUrl }, mapsApiKey, legal: { terms, privacy, refund, cancellation, shipping } }
- *   GET /v1/partner-app/delivery-config   { loginImageUrl, verifyImageUrl, welcomeImageUrl, primaryColor, headerColorFrom, headerColorTo, tagline, requestSoundUrl, mapsApiKey, welcomeTitle, welcomeSubtitle, welcomePerks[], brandName, legal }   (the delivery partner app)
+ *   GET /v1/partner-app/config        { features: { food, taxi, qc, services }, loginImageUrl, verifyImageUrl, welcomeImageUrl, primaryColor, headerColorFrom, headerColorTo, tagline, promo: { title, subtitle, button, imageUrl }, brandName, sounds: { orderUrl, rideUrl }, mapsApiKey, legal: { terms, privacy, refund, cancellation, shipping } }
+ *   GET /v1/partner-app/delivery-config   { features: { food, taxi, qc, services }, loginImageUrl, verifyImageUrl, welcomeImageUrl, primaryColor, headerColorFrom, headerColorTo, tagline, requestSoundUrl, mapsApiKey, welcomeTitle, welcomeSubtitle, welcomePerks[], brandName, legal }   (the delivery partner app)
  *   GET /v1/partner-app/legal/:kind   { kind, title, text }     kind: terms | privacy | refund | cancellation | shipping
  *
  * `legal` in the config says which of the admin's policy pages have text, so the app lists only those.
@@ -52,6 +53,8 @@ export const createPartnerAppRouter = () => {
             mapsApiKey: (await mapSettings.getGoogleMapsApiKey().catch(() => '')) || '',
             brandName: d.brand?.name || '',
             legal: Object.fromEntries(Object.keys(LEGAL).map((k) => [k, Boolean(toText(d.legal?.[k]))])),
+            // which whole modules this deployment offers (Master > Feature flags): the app hides a switched-off one
+            features: await getFeatureFlags(),
         });
     }));
 
@@ -79,6 +82,7 @@ export const createPartnerAppRouter = () => {
             welcomePerks: [p.welcomePerk1, p.welcomePerk2, p.welcomePerk3].map((x) => String(x || '').trim()).filter(Boolean),
             brandName: d.brand?.name || '',
             legal: Object.fromEntries(Object.keys(LEGAL).map((k) => [k, Boolean(toText(d.legal?.[k]))])),
+            features: await getFeatureFlags(), // Master > Feature flags: food/qc decide the delivery businesses, taxi the driver side
         });
     }));
 
