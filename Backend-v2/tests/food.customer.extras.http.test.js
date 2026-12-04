@@ -187,6 +187,22 @@ describe('food customer extras over HTTP (zones, fees, referrals, safety, suppor
             assert.equal(r.status, 200);
             assert.deepEqual(Object.keys(r.body.data).sort(), ['FIREBASE_CONFIG_SOURCE', 'VITE_GOOGLE_MAPS_API_KEY']);
         });
+
+        test('the public env also serves the Firebase web config when it is set, so the push service worker can start', async () => {
+            const keys = { FIREBASE_API_KEY: 'k', FIREBASE_PROJECT_ID: 'p', FIREBASE_APP_ID: '1:2:web:3', FIREBASE_MESSAGING_SENDER_ID: '2' };
+            Object.assign(process.env, keys);
+            try {
+                for (const path of ['/food/public/env', '/env/public']) {
+                    const r = await call('GET', path, { auth: null });
+                    assert.equal(r.status, 200);
+                    for (const [k, v] of Object.entries(keys)) assert.equal(r.body.data[k], v, `${path} ${k}`);
+                    assert.ok(!('FIREBASE_AUTH_DOMAIN' in r.body.data));
+                    assert.ok(!/private_key|client_email/.test(JSON.stringify(r.body.data)));
+                }
+            } finally {
+                for (const k of Object.keys(keys)) process.env[k] = '';
+            }
+        });
     });
 
     // ---------------------------------------------------------------------------------------------------- referrals

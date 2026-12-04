@@ -11,3 +11,5 @@ process.env.UPLOAD_STORAGE_ROOT ??= path.join(os.tmpdir(), 'superapp-v2-test-upl
 // Tests must never call Google with the developer's real key from .env (dotenv does not override a variable that is already set).
 process.env.GOOGLE_MAPS_API_KEY = '';
 process.env.VITE_GOOGLE_MAPS_API_KEY = '';
+// Nor serve the developer's Firebase web config: tests set it when they need it.
+for (const k of ['API_KEY', 'AUTH_DOMAIN', 'PROJECT_ID', 'STORAGE_BUCKET', 'MESSAGING_SENDER_ID', 'APP_ID', 'MEASUREMENT_ID']) process.env[`FIREBASE_${k}`] = '';
