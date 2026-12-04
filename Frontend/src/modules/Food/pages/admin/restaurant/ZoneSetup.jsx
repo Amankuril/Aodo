@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react"
 import { useNavigate } from "react-router-dom"
-import { MapPin, Plus, Search, Pencil, Trash2, Eye, Map, Bike, Hexagon, Circle, Layers, CheckCircle2, PauseCircle, AlertCircle, X, Loader2, Clock, User } from "lucide-react"
+import { MapPin, Plus, Search, Pencil, Trash2, Eye, Map, Bike, Hexagon, Circle, CheckCircle2, AlertCircle, X, Loader2, User } from "lucide-react"
 import { toast } from "sonner"
 import { adminAPI } from "@food/api"
 import { currentAdminBase } from "@food/components/admin/AdminSidebar"
@@ -39,21 +39,14 @@ const describeShape = (zone) => {
   return { icon: Hexagon, label: "Polygon", detail: n ? `${n} points` : "" }
 }
 
-function StatCard({ icon: Icon, label, value, tone }) {
-  const tones = {
-    indigo: "bg-indigo-50 text-indigo-600",
-    emerald: "bg-emerald-50 text-emerald-600",
-    slate: "bg-slate-100 text-slate-500",
-  }
+function StatCard({ label, value, dot }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${tones[tone]}`}>
-        <Icon className="h-5 w-5" />
+    <div className="px-5 py-4">
+      <div className="flex items-center gap-2 text-sm text-slate-500">
+        {dot && <span className={`h-2 w-2 rounded-full ${dot}`} />}
+        {label}
       </div>
-      <div>
-        <div className="text-2xl font-semibold leading-none text-slate-900">{value}</div>
-        <div className="mt-1 text-sm text-slate-500">{label}</div>
-      </div>
+      <div className="mt-1 font-mono text-2xl tabular-nums text-slate-900">{value}</div>
     </div>
   )
 }
@@ -198,37 +191,32 @@ export default function ZoneSetup() {
   const hasAnyZone = zones.length > 0
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100/60 p-4 lg:p-8">
+    <div className="min-h-screen bg-slate-50 p-4 lg:p-6">
       <div className="mx-auto w-full max-w-7xl">
         {/* Header */}
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex min-w-0 items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-lg bg-indigo-500">
-              <MapPin className="h-6 w-6 text-white" />
-            </div>
             <div className="min-w-0">
-              <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Zone Setup</h1>
-              <p className="truncate text-sm text-slate-500" title="Delivery areas where customers can order. Restaurants must belong to a zone.">Delivery areas where customers can order. Restaurants must belong to a zone.</p>
-            </div>
+            <h1 className="text-2xl font-semibold text-slate-900">Zones</h1>
+            <p className="mt-1 text-sm text-slate-500">Delivery areas where customers can order. Every restaurant belongs to one.</p>
           </div>
           <div className="flex shrink-0 flex-nowrap items-center gap-2 overflow-x-auto">
             <button
               onClick={() => navigate(`${zoneSetupBase()}/delivery-boy-view`)}
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+              className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
             >
-              <Bike className="h-4 w-4" /> Delivery boy view
+              <Bike className="h-4 w-4 text-slate-500" strokeWidth={1.5} /> Rider view
             </button>
             <button
               onClick={() => navigate(`${zoneSetupBase()}/map`)}
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+              className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
             >
-              <Map className="h-4 w-4" /> All zones map
+              <Map className="h-4 w-4 text-slate-500" strokeWidth={1.5} /> All zones map
             </button>
             <button
               onClick={() => navigate(`${zoneSetupBase()}/add`)}
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-indigo-700"
+              className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
             >
-              <Plus className="h-4 w-4" /> Add zone
+              <Plus className="h-4 w-4" strokeWidth={1.5} /> Add zone
             </button>
           </div>
         </div>
@@ -237,7 +225,7 @@ export default function ZoneSetup() {
         {notice && (
           <div
             role="status"
-            className={`mb-5 flex items-start gap-2 rounded-xl border px-4 py-3 text-sm ${
+            className={`mb-4 flex items-start gap-2 rounded-lg border px-4 py-3 text-sm ${
               notice.type === "error" ? "border-rose-200 bg-rose-50 text-rose-700" : "border-emerald-200 bg-emerald-50 text-emerald-700"
             }`}
           >
@@ -250,32 +238,32 @@ export default function ZoneSetup() {
         )}
 
         {/* Stats */}
-        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <StatCard icon={Layers} label="Total zones" value={counts.total} tone="indigo" />
-          <StatCard icon={CheckCircle2} label="Active" value={counts.active} tone="emerald" />
-          <StatCard icon={PauseCircle} label="Inactive" value={counts.inactive} tone="slate" />
+        <div className="mb-4 grid grid-cols-1 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <StatCard label="All zones" value={counts.total} />
+          <StatCard label="On" value={counts.active} dot="bg-emerald-500" />
+          <StatCard label="Off" value={counts.inactive} dot="bg-slate-300" />
         </div>
 
         {/* Search + filter */}
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center">
+        <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" strokeWidth={1.5} />
             <input
               type="text"
-              placeholder="Search zones by name or location…"
+              placeholder="Search zones"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none"
             />
           </div>
           <div className="flex items-center gap-2">
-            <div className="flex rounded-xl bg-slate-100 p-1">
+            <div className="flex rounded-lg bg-slate-200/70 p-0.5">
               {APPROVAL_FILTERS.map((f) => (
                 <button
                   key={f.key}
                   onClick={() => setApprovalFilter(f.key)}
-                  className={`flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition md:flex-none ${
-                    approvalFilter === f.key ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                  className={`flex-1 rounded-md px-3 py-1 text-sm transition-colors md:flex-none ${
+                    approvalFilter === f.key ? "bg-white font-medium text-slate-900 shadow-[0_1px_2px_rgba(0,0,0,0.08)]" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {f.label}
@@ -285,19 +273,19 @@ export default function ZoneSetup() {
             {pendingCount > 0 && (
               <button
                 onClick={() => setApprovalFilter("pending")}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-100"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20 hover:bg-amber-100"
               >
-                <Clock className="h-3.5 w-3.5" /> {pendingCount} waiting for approval
+                <span className="font-mono tabular-nums">{pendingCount}</span> waiting for approval
               </button>
             )}
           </div>
-          <div className="flex rounded-xl bg-slate-100 p-1">
+          <div className="flex rounded-lg bg-slate-200/70 p-0.5">
             {FILTERS.map((f) => (
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key)}
-                className={`flex-1 rounded-lg px-4 py-1.5 text-sm font-medium transition md:flex-none ${
-                  filter === f.key ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                className={`flex-1 rounded-md px-3 py-1 text-sm transition-colors md:flex-none ${
+                  filter === f.key ? "bg-white font-medium text-slate-900 shadow-[0_1px_2px_rgba(0,0,0,0.08)]" : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 {f.label}
@@ -310,15 +298,13 @@ export default function ZoneSetup() {
         {loading ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-48 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+              <div key={i} className="h-48 animate-pulse rounded-xl border border-slate-200 bg-white" />
             ))}
           </div>
         ) : filteredZones.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-14 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50">
-              <MapPin className="h-8 w-8 text-indigo-500" />
-            </div>
-            <h3 className="mb-1 text-lg font-semibold text-slate-900">{hasAnyZone ? "No zones match" : "No zones yet"}</h3>
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+            <MapPin className="mx-auto mb-3 h-6 w-6 text-slate-400" strokeWidth={1.5} />
+            <h3 className="mb-1 text-base font-medium text-slate-900">{hasAnyZone ? "No zones match" : "No zones yet"}</h3>
             <p className="mx-auto mb-6 max-w-sm text-sm text-slate-500">
               {hasAnyZone
                 ? "Try a different search or filter."
@@ -327,9 +313,9 @@ export default function ZoneSetup() {
             {!hasAnyZone && (
               <button
                 onClick={() => navigate(`${zoneSetupBase()}/add`)}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-indigo-700"
+                className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
               >
-                <Plus className="h-4 w-4" /> Add your first zone
+                <Plus className="h-4 w-4" strokeWidth={1.5} /> Add your first zone
               </button>
             )}
           </div>
@@ -342,54 +328,54 @@ export default function ZoneSetup() {
               return (
                 <div
                   key={id}
-                  className={`group rounded-2xl border bg-white p-5 shadow-sm transition hover:shadow-md ${
-                    zone.isActive ? "border-slate-200" : "border-slate-200 opacity-75"
+                  className={`group rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-300 ${
+                    zone.isActive ? "" : "bg-slate-50/60"
                   }`}
                 >
                   <div className="mb-4 flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${zone.isActive ? "bg-indigo-50 text-indigo-600" : "bg-slate-100 text-slate-400"}`}>
-                        <ShapeIcon className="h-5 w-5" />
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                        <ShapeIcon className="h-4 w-4" strokeWidth={1.5} />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="truncate text-base font-semibold text-slate-900">{zone.name || "Unnamed zone"}</h3>
+                        <h3 className="truncate text-base font-medium text-slate-900">{zone.name || "Unnamed zone"}</h3>
                         <p className="truncate text-xs text-slate-500">{zone.serviceLocation || zone.country || "India"}</p>
                       </div>
                     </div>
-                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${zone.isActive ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>
-                      {zone.isActive ? "Active" : "Inactive"}
+                    <span className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${zone.isActive ? "bg-emerald-50 text-emerald-700 ring-emerald-600/20" : "bg-slate-50 text-slate-600 ring-slate-500/20"}`}>
+                      {zone.isActive ? "On" : "Off"}
                     </span>
                   </div>
 
                   {(zone.approvalStatus && zone.approvalStatus !== "approved") || zone.isEdit || zone.ownerRestaurantId ? (
                     <div className="mb-3 flex flex-wrap items-center gap-1.5">
                       {zone.isEdit ? (
-                        <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">Edit of a live zone</span>
+                        <span className="rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20">Edit of a live zone</span>
                       ) : zone.approvalStatus === "pending" ? (
-                        <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">Pending approval</span>
+                        <span className="rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20">Pending approval</span>
                       ) : zone.approvalStatus === "rejected" ? (
-                        <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">Rejected</span>
+                        <span className="rounded-md bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/20">Rejected</span>
                       ) : null}
                       {zone.ownerRestaurantId && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
-                          <User className="h-3 w-3" /> Owner zone
+                        <span className="inline-flex items-center gap-1 rounded-md bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-500/20">
+                          <User className="h-3 w-3" strokeWidth={1.5} /> Owner zone
                         </span>
                       )}
                     </div>
                   ) : null}
 
                   {zone.isEdit && Array.isArray(zone.edits) && zone.edits.length > 0 && (
-                    <ul className="mb-3 space-y-1 rounded-xl border border-amber-100 bg-amber-50/50 p-3 text-xs text-slate-700">
+                    <ul className="mb-3 space-y-1 rounded-lg border border-amber-100 bg-amber-50/50 p-3 text-xs text-slate-700">
                       {zone.edits.map((e) => (
                         <li key={e.key}>
-                          <span className="font-semibold">{e.label}:</span> {String(e.before ?? "—")} <span className="text-slate-400">→</span> {String(e.after ?? "—")}
+                          <span className="font-medium">{e.label}:</span> {String(e.before ?? "—")} <span className="text-slate-400">→</span> {String(e.after ?? "—")}
                         </li>
                       ))}
                     </ul>
                   )}
 
                   {zone.approvalStatus === "rejected" && zone.rejectionReason && (
-                    <p className="mb-3 rounded-xl bg-rose-50 p-3 text-xs text-rose-700">Reason: {zone.rejectionReason}</p>
+                    <p className="mb-3 rounded-lg bg-red-50 p-3 text-xs text-red-700">Reason: {zone.rejectionReason}</p>
                   )}
 
                   {(zone.approvalStatus === "pending" || zone.isEdit) && (
@@ -397,21 +383,21 @@ export default function ZoneSetup() {
                       <button
                         onClick={() => handleApprove(zone)}
                         disabled={deciding === id}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60"
+                        className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 text-sm font-medium text-white transition-colors hover:bg-indigo-700 disabled:opacity-60"
                       >
                         {deciding === id && <Loader2 className="h-4 w-4 animate-spin" />} Approve
                       </button>
                       <button
                         onClick={() => { setRejectReason(""); setRejectZoneRow(zone) }}
                         disabled={deciding === id}
-                        className="flex-1 rounded-xl border border-rose-200 px-3 py-2 text-sm font-semibold text-rose-600 transition hover:bg-rose-50 disabled:opacity-60"
+                        className="h-9 flex-1 rounded-lg border border-slate-200 px-3 text-sm font-medium text-red-600 transition-colors hover:border-red-200 hover:bg-red-50 disabled:opacity-60"
                       >
                         Reject
                       </button>
                     </div>
                   )}
 
-                  <dl className="mb-4 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-sm">
+                  <dl className="mb-4 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-sm">
                     <div>
                       <dt className="text-xs text-slate-500">Shape</dt>
                       <dd className="font-medium text-slate-900">{shape.label}</dd>
@@ -435,32 +421,35 @@ export default function ZoneSetup() {
                       title={zone.isActive ? "Switch off" : "Switch on"}
                       className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 disabled:opacity-60"
                     >
-                      <span className={`relative h-5 w-9 rounded-full transition ${zone.isActive ? "bg-emerald-500" : "bg-slate-300"}`}>
-                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${zone.isActive ? "left-[18px]" : "left-0.5"}`} />
+                      <span className={`relative h-5 w-9 rounded-full transition-colors ${zone.isActive ? "bg-indigo-600" : "bg-slate-300"}`}>
+                        <span className={`absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${zone.isActive ? "translate-x-4" : ""}`} />
                       </span>
                       {zone.isActive ? "On" : "Off"}
                     </button>
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => navigate(`${zoneSetupBase()}/view/${id}`)}
-                        className="rounded-lg p-2 text-slate-500 transition hover:bg-indigo-50 hover:text-indigo-600"
+                        className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
                         title="View"
+                        aria-label="View"
                       >
-                        <Eye className="h-4 w-4" />
+                        <Eye className="h-4 w-4" strokeWidth={1.5} />
                       </button>
                       <button
                         onClick={() => navigate(`${zoneSetupBase()}/edit/${id}`)}
-                        className="rounded-lg p-2 text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-600"
+                        className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
                         title="Edit"
+                        aria-label="Edit"
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil className="h-4 w-4" strokeWidth={1.5} />
                       </button>
                       <button
                         onClick={() => setConfirmZone(zone)}
-                        className="rounded-lg p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600"
+                        className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
                         title="Delete"
+                        aria-label="Delete"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                       </button>
                     </div>
                   </div>
@@ -473,9 +462,9 @@ export default function ZoneSetup() {
 
       {/* Reject dialog */}
       {rejectZoneRow && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" onClick={() => deciding == null && setRejectZoneRow(null)}>
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-            <h3 className="text-lg font-semibold text-slate-900">Reject "{rejectZoneRow.name}"?</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onClick={() => deciding == null && setRejectZoneRow(null)}>
+          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-[0_16px_48px_rgba(0,0,0,0.16)]" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+            <h3 className="text-base font-semibold text-slate-900">Reject "{rejectZoneRow.name}"?</h3>
             <p className="mt-2 text-sm text-slate-500">The owner will see this reason. Minimum 3 characters.</p>
             <textarea
               value={rejectReason}
@@ -483,20 +472,20 @@ export default function ZoneSetup() {
               rows={3}
               maxLength={300}
               placeholder="Reason for rejection"
-              className="mt-3 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+              className="mt-3 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
             />
             <div className="mt-5 flex justify-end gap-3">
               <button
                 onClick={() => setRejectZoneRow(null)}
                 disabled={deciding != null}
-                className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                className="h-9 rounded-lg border border-slate-200 px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleReject}
                 disabled={deciding != null || rejectReason.trim().length < 3}
-                className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:opacity-60"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-medium text-white transition-colors hover:bg-red-700 disabled:opacity-60"
               >
                 {deciding != null && <Loader2 className="h-4 w-4 animate-spin" />} Reject zone
               </button>
@@ -507,12 +496,9 @@ export default function ZoneSetup() {
 
       {/* Delete confirmation */}
       {confirmZone && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" onClick={() => !deleting && setConfirmZone(null)}>
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100">
-              <Trash2 className="h-6 w-6 text-rose-600" />
-            </div>
-            <h3 className="text-lg font-semibold text-slate-900">Delete "{confirmZone.name}"?</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onClick={() => !deleting && setConfirmZone(null)}>
+          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-[0_16px_48px_rgba(0,0,0,0.16)]" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+            <h3 className="text-base font-semibold text-slate-900">Delete "{confirmZone.name}"?</h3>
             <p className="mt-2 text-sm text-slate-500">
               This cannot be undone. If restaurants are still in this zone it will not be deleted. Switch it off instead, or move those restaurants first.
             </p>
@@ -520,14 +506,14 @@ export default function ZoneSetup() {
               <button
                 onClick={() => setConfirmZone(null)}
                 disabled={deleting}
-                className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                className="h-9 rounded-lg border border-slate-200 px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleDeleteZone}
                 disabled={deleting}
-                className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:opacity-60"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-medium text-white transition-colors hover:bg-red-700 disabled:opacity-60"
               >
                 {deleting && <Loader2 className="h-4 w-4 animate-spin" />} Delete zone
               </button>
