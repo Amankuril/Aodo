@@ -8,6 +8,7 @@ import { recordAudit } from '../../../../core/audit/audit.js';
 import { PlatformProfile } from '../../../../core/settings/platformProfile.model.js';
 import { credentials } from '../../../../core/settings/credentials.js';
 import { mapSettings } from '../../../../core/settings/mapSettings.js';
+import { firebaseWebConfig } from '../../../../core/settings/firebaseWebConfig.js';
 import { catalogue, settings as settingsResolver } from '../../../../core/settings/resolver.js';
 import { SCOPE_LEVELS } from '../../../../core/settings/scope.js';
 import { PlatformSetting } from '../../../../core/settings/setting.model.js';
@@ -456,14 +457,15 @@ export const createPricingAdminRouter = () => {
 
 /**
  * GET /api/v1/env/public: the browser-safe keys every frontend reads at runtime, so a key changed in the admin panel is picked up
- * on the next page load without a rebuild. Only the Maps browser key is served (it is public by nature, restricted by referrer in
- * the Google console); every other key falls back to the frontend's own build-time value.
+ * on the next page load without a rebuild. The Maps browser key is served (it is public by nature, restricted by referrer in
+ * the Google console), plus the Firebase web config when set (the push service worker needs it); every other key falls back to the
+ * frontend's own build-time value.
  */
 export const createPublicEnvRouter = () => {
     const r = express.Router();
     r.get('/public', asyncHandler(async (_req, res) => {
         res.setHeader('Cache-Control', 'public, max-age=30');
-        ok(res, { VITE_GOOGLE_MAPS_API_KEY: await mapSettings.getGoogleMapsApiKey(), FIREBASE_CONFIG_SOURCE: 'environment' });
+        ok(res, { VITE_GOOGLE_MAPS_API_KEY: await mapSettings.getGoogleMapsApiKey(), FIREBASE_CONFIG_SOURCE: 'environment', ...firebaseWebConfig() });
     }));
     return r;
 };

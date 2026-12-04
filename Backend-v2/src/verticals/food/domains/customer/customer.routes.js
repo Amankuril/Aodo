@@ -10,6 +10,7 @@ import { referralSettings } from './referral.js';
 import { razorpay as paymentGateway } from '../../../../core/payments/razorpay.js';
 import { enabledPaymentMethods, PAYMENT_METHOD_LABELS, requireWalletOn, isWalletEnabled } from '../../../../core/orders/paymentMethods.js';
 import { mapSettings } from '../../../../core/settings/mapSettings.js';
+import { firebaseWebConfig } from '../../../../core/settings/firebaseWebConfig.js';
 import { PlatformProfile } from '../../../../core/settings/platformProfile.model.js';
 import { getFeatureFlags } from '../../../../core/settings/featureFlags.js';
 import { ttlMemo } from '../../../../platform/cache/ttlMemo.js';
@@ -166,13 +167,13 @@ export const createCustomerPublicMounts = () => {
         });
     }));
     const env = express.Router();
-    env.get('/', asyncHandler(async (_req, res) => { cache(res, 30); return sendResponse(res, 200, 'OK', { VITE_GOOGLE_MAPS_API_KEY: await mapSettings.getGoogleMapsApiKey(), FIREBASE_CONFIG_SOURCE: 'environment' }); }));
+    env.get('/', asyncHandler(async (_req, res) => { cache(res, 30); return sendResponse(res, 200, 'OK', { VITE_GOOGLE_MAPS_API_KEY: await mapSettings.getGoogleMapsApiKey(), FIREBASE_CONFIG_SOURCE: 'environment', ...firebaseWebConfig() }); }));
     return [
         { path: '/v1/food/admin/fee-settings/public', handlers: [fee] },
         { path: '/v1/food/admin/cashback-settings/public', handlers: [cashback] },
         { path: '/v1/food/referral-settings', handlers: [referral] },
         { path: '/v1/app-config', handlers: [appConfig] },
-        // Old name of /v1/env/public (browser-safe keys: the Maps JavaScript key only).
+        // Old name of /v1/env/public (browser-safe keys: the Maps JavaScript key and the Firebase web config).
         { path: '/v1/food/public/env', handlers: [env] },
     ];
 };

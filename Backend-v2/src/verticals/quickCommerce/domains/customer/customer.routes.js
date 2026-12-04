@@ -10,6 +10,7 @@ import { referralSettings } from './referral.js';
 import { razorpay as paymentGateway } from '../../../../core/payments/razorpay.js';
 import { enabledPaymentMethods, PAYMENT_METHOD_LABELS, requireWalletOn } from '../../../../core/orders/paymentMethods.js';
 import { mapSettings } from '../../../../core/settings/mapSettings.js';
+import { firebaseWebConfig } from '../../../../core/settings/firebaseWebConfig.js';
 
 const str = (v, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '');
 const roleOfRefresh = (token) => { try { return String(verifyRefreshToken(String(token || '')).role).toUpperCase(); } catch { return null; } };
@@ -124,12 +125,12 @@ export const createCustomerPublicMounts = () => {
     const referral = express.Router();
     referral.get('/', asyncHandler(async (_req, res) => { cache(res, 60); return sendResponse(res, 200, 'Referral settings fetched successfully', { referralSettings: await referralSettings() }); }));
     const env = express.Router();
-    env.get('/', asyncHandler(async (_req, res) => { cache(res, 30); return sendResponse(res, 200, 'OK', { VITE_GOOGLE_MAPS_API_KEY: await mapSettings.getGoogleMapsApiKey(), FIREBASE_CONFIG_SOURCE: 'environment' }); }));
+    env.get('/', asyncHandler(async (_req, res) => { cache(res, 30); return sendResponse(res, 200, 'OK', { VITE_GOOGLE_MAPS_API_KEY: await mapSettings.getGoogleMapsApiKey(), FIREBASE_CONFIG_SOURCE: 'environment', ...firebaseWebConfig() }); }));
     return [
         { path: '/v1/qc/admin/fee-settings/public', handlers: [fee] },
         { path: '/v1/qc/admin/cashback-settings/public', handlers: [cashback] },
         { path: '/v1/qc/referral-settings', handlers: [referral] },
-        // Old name of /v1/env/public (browser-safe keys: the Maps JavaScript key only).
+        // Old name of /v1/env/public (browser-safe keys: the Maps JavaScript key and the Firebase web config).
         { path: '/v1/qc/public/env', handlers: [env] },
     ];
 };
