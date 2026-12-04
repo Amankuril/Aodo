@@ -69,6 +69,7 @@ import { masterSidebarMenu, getMasterSidebarMenu } from "@food/utils/masterSideb
 import { taxiSidebarMenu } from "@food/utils/taxiSidebarMenu"
 import { qcSidebarMenu } from "@food/utils/qcSidebarMenu"
 import { spSidebarMenu } from "@food/utils/spSidebarMenu"
+import { adminAPI } from "@food/api"
 import { svAdmin } from "@/modules/ServiceProvider/admin/home/api"
 import { rulesFor, VERTICAL } from "@food/utils/verticalVocabulary"
 import { getCachedSettings, loadBusinessSettings } from "@food/utils/businessSettings"
@@ -1112,16 +1113,12 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
  font-family: inherit;
         }
         
-        /* No visible scrollbar: the list still scrolls (wheel, touch, keyboard). The
-           old thin bar was drawn by the browser's native scrollbar (the standard
-           scrollbar-width property wins over the ::-webkit rules), which read as a
-           fat grey strip beside a narrow rail. */
+        /* Thin graphite bar on no track, like the rest of the panel (adminTheme.css). Set
+           with the standard properties: when they are set the browser ignores ::-webkit
+           rules, which is why an older ::-webkit-only bar drew as a fat grey strip. */
         .admin-sidebar-scroll {
-          scrollbar-width: none;
-          -ms-overflow-style: none;
-        }
-        .admin-sidebar-scroll::-webkit-scrollbar {
-          display: none;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(23, 23, 23, 0.14) transparent;
         }
 
         /*
