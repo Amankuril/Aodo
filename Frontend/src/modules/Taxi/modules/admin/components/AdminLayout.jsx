@@ -647,10 +647,10 @@ const AdminLayout = () => {
   const notificationsMenuRef = useRef(null);
   const [adminProfile, setAdminProfile] = useState(() => readAdminProfile());
 
-  const appName = settings.general?.app_name || 'Super App';
+  const appName = settings.general?.app_name || 'Aodo';
   const [businessCompanyName, setBusinessCompanyName] = useState(() => {
     const cached = getCachedSettings();
-    return normalizeCompanyName(cached?.companyName) || settings.general?.app_name || 'Super App';
+    return normalizeCompanyName(cached?.companyName) || settings.general?.app_name || 'Aodo';
   });
 
   useEffect(() => {

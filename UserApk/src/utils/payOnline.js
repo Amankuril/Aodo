@@ -22,7 +22,7 @@ export async function openRazorpay(payment, user, description) {
       order_id: payment.orderId,
       amount: payment.amount,
       currency: payment.currency || 'INR',
-      name: 'SuperApp',
+      name: 'Aodo',
       description,
       prefill: { contact: user?.phone || '', name: user?.name || '', email: user?.email || '' },
       theme: { color: '#F5731F' },

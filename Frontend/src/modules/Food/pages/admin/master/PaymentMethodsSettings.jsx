@@ -15,7 +15,7 @@ const MODULES = [
 ]
 const METHODS = [
   { key: "cash", title: "Cash on delivery", Icon: Banknote, text: "The customer pays the rider in cash." },
-  { key: "wallet", title: "Wallet", Icon: Wallet, text: "Paid from the customer's SuperApp wallet balance." },
+  { key: "wallet", title: "Wallet", Icon: Wallet, text: "Paid from the customer's Aodo wallet balance." },
   { key: "razorpay", title: "Online (UPI / card)", Icon: CreditCard, text: "Paid through Razorpay before the order is sent." },
 ]
 const ALL_ON = { cash: true, wallet: true, razorpay: true }

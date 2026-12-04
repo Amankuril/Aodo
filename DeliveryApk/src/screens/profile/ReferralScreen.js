@@ -100,7 +100,7 @@ export default function ReferralScreen({ navigation }) {
 
   const share = async c => {
     try {
-      await Share.share({ message: `Deliver with Appzeto and earn on every trip. Use my referral code ${c} when you sign up as a delivery partner.` });
+      await Share.share({ message: `Deliver with Aodo and earn on every trip. Use my referral code ${c} when you sign up as a delivery partner.` });
     } catch (e) {
       toast({ type: 'error', title: 'Could not open share', message: errMsg(e) });
     }
@@ -164,7 +164,7 @@ export default function ReferralScreen({ navigation }) {
 
           <View style={[surface(colors), { padding: space.lg }]}>
             <AppText variant="bodyStrong" style={{ marginBottom: space.md }}>How it works</AppText>
-            <Step n={1} icon={Share2} title="Share your code" text="Send it to a friend who wants to deliver with Appzeto." />
+            <Step n={1} icon={Share2} title="Share your code" text="Send it to a friend who wants to deliver with Aodo." />
             <Step n={2} icon={UserPlus} title="They sign up" text="Your friend enters your code when registering as a delivery partner." />
             <Step n={3} icon={Wallet} title="You get paid" text="Once our team approves them, the reward is added to your wallet." last />
           </View>

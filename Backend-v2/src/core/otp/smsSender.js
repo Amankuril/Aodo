@@ -16,7 +16,7 @@ import { credentials as defaultCredentials } from '../settings/credentials.js';
  */
 export const DEFAULT_URL = 'http://cloud.smsindiahub.in/vendorsms/pushsms.aspx';
 export const DEFAULT_DLT_PARAM = 'dlttemplateid';
-export const DEFAULT_APP_NAME = 'Appzeto';
+export const DEFAULT_APP_NAME = 'Aodo';
 const TIMEOUT_MS = 10_000;
 
 /** Fill the template. Returns the message text. */

@@ -28,7 +28,7 @@ const DIM = 'rgba(5, 18, 12, 0.88)';
 const STEPS = [
   {
     target: 'modules',
-    title: 'Everything you need,\nall in one Super App',
+    title: 'Everything you need,\nall in one Aodo',
     cta: 'Next ➔',
   },
   {

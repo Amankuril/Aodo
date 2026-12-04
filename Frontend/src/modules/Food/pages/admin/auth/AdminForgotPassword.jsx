@@ -221,7 +221,7 @@ export default function AdminForgotPassword() {
   }
 
   const logoSrc = resolvedLogo || brandLogo
-  const name = companyName || "Super App"
+  const name = companyName || "Aodo"
   const titles = ["Reset your password", "Check your email", "Set a new password"]
   const subtitles = [
     "Enter your admin email and we will send a 6-digit code",

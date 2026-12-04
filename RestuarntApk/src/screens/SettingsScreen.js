@@ -94,7 +94,7 @@ export default function SettingsScreen() {
         <View style={[styles.actionRow, { borderTopWidth: 1, borderTopColor: colors.borderLight }]}>
           <Info color={colors.textSecondary} size={18} />
           <View style={{ flex: 1, marginLeft: 10 }}>
-            <AppText style={styles.infoTitle}>{isQc ? 'SuperApp Store Partner APK' : 'SuperApp Restaurant Partner APK'}</AppText>
+            <AppText style={styles.infoTitle}>{isQc ? 'Aodo Store Partner APK' : 'Aodo Restaurant Partner APK'}</AppText>
             <AppText style={styles.infoSub}>Version 1.0.0</AppText>
           </View>
         </View>

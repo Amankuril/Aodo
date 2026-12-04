@@ -377,10 +377,10 @@ export default function RegisterFlow({ phone, form, setForm, step, setStep, inne
           <Line label="Services" value={SERVICE_OPTIONS.filter(o => services.includes(o.key)).map(o => o.label).join(', ')} />
         </Card>
         <CheckRow checked={form.acceptTerms} onChange={v => set('acceptTerms', v)} error={e.acceptTerms}>
-          I confirm these details and documents are mine and correct, and I agree to the Appzeto partner terms and privacy policy.
+          I confirm these details and documents are mine and correct, and I agree to the Aodo partner terms and privacy policy.
         </CheckRow>
         <CheckRow checked={form.acceptBackground} onChange={v => set('acceptBackground', v)} error={e.acceptBackground}>
-          I agree to a background check and to Appzeto using my data to verify and manage my partner account.
+          I agree to a background check and to Aodo using my data to verify and manage my partner account.
         </CheckRow>
       </View>
     );

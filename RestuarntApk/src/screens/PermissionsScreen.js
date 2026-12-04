@@ -17,7 +17,7 @@ const SKIP_MS = 6 * 60 * 60 * 1000; // "Skip for now" is respected for 6 hours
 const FIRST_ASK_MS = 1200; // let the launch animation leave before the first dialog
 const ANDROID = Platform.OS === 'android';
 const P = PermissionsAndroid.PERMISSIONS;
-const OVERLAY_HOW = Platform.Version >= 30 ? 'In the list tap "Appzeto Partner" and switch it on.' : 'Switch it on.';
+const OVERLAY_HOW = Platform.Version >= 30 ? 'In the list tap "Aodo Partner" and switch it on.' : 'Switch it on.';
 
 // Runtime permissions: one system dialog for all of them. Notifications only need asking from Android 13.
 const RUNTIME = [

@@ -99,7 +99,7 @@ const TIPS = [0, 20, 30, 50];
 // The server's payment keys, shown with the same rows the app always had.
 const SERVER_PAY = {
   cash: { label: 'Cash on delivery', sub: 'Pay when it arrives', Icon: Banknote },
-  wallet: { label: 'Appzeto Wallet', Icon: Wallet },
+  wallet: { label: 'Aodo Wallet', Icon: Wallet },
   razorpay: { label: 'UPI', sub: 'GPay, PhonePe, Paytm, cards', Icon: Smartphone },
 };
 

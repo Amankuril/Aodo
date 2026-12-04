@@ -87,7 +87,7 @@ describe('address service (real MongoDB replica set)', () => {
     after(async () => { await db?.stop(); });
     beforeEach(async () => {
         await db.clear();
-        uid = String((await Customer.create({ phone: '9000000001', name: 'Rehan' }))._id);
+        uid = String((await Customer.create({ phone: '9000000001', name: 'Aman Kuril' }))._id);
     });
 
     const labels = async () => (await listAddresses(uid)).addresses.map((a) => a.label).sort();

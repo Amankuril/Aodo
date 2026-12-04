@@ -39,7 +39,7 @@ const EXIT_AT = BLOB_END + 1200; // the latest: if Home is not ready by now it f
 const EXIT_MS = 300;
 
 /**
- * The Appzeto launch animation, the same as the customer app: black, the logo, then a white blob pops in and fills the screen and the app fades in.
+ * The Aodo launch animation, the same as the customer app: black, the logo, then a white blob pops in and fills the screen and the app fades in.
  * `ready` = the session and the admin's look are loaded (the app underneath may be shown); `onCovered` fires once the screen is white (the moment
  * to mount the heavy navigator); `onDone` fires after the fade, when this overlay can be removed.
  */

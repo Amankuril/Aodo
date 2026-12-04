@@ -154,7 +154,7 @@ export const createCustomerPublicMounts = () => {
             // the closing line of the Food and Dailyneeds home pages (the admin's words, or the built-in ones)
             footer: {
                 enabled: c.footerEnabled !== false,
-                brand: c.footerBrand || 'appzeto',
+                brand: c.footerBrand || 'aodo',
                 food: c.footerFoodTagline || 'Great food, delivered to your door.',
                 dailyneeds: c.footerDailyneedsTagline || 'Fresh essentials, delivered to your doorstep.',
                 rides: c.footerRidesTagline || 'Safe rides, wherever you are going.',

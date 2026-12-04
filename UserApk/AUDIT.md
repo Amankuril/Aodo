@@ -749,7 +749,7 @@ Status key:
 |---|---|---|
 | AuthScreens.js:213 | Login user name `'Friend'` | Yes: GET /me after OTP verify |
 | AuthScreens.js:126-128, :146 | OTP accepted without verification; resend is a no-op | Yes: Backend-v2 `core/otp` exists (modified in git status) |
-| AuthScreens.js:249 | Placeholder "Rehan Multani" (real developer name) | n/a; use a generic placeholder |
+| AuthScreens.js:249 | Placeholder "Aman Kuril" (real developer name) | n/a; use a generic placeholder |
 | AuthContext.js:17-19 | In-memory session, no token | Yes |
 | AccountScreens.js:426-429 | "Premium User" badge for every user | Membership API, or remove |
 | AccountScreens.js:545 vs MoreScreens.js:437-439 | Referral offer copy (50%) contradicts itself | Referral config from admin |

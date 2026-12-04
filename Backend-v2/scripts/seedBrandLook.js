@@ -6,7 +6,7 @@ import { PlatformProfile } from '../src/core/settings/platformProfile.model.js';
 import { fileStorage } from '../src/core/files/storage.js';
 
 /**
- * Dev-only: sets the partner app colours to the Appzeto logo's (Master settings > Partner app) and gives the test owner's
+ * Dev-only: sets the partner app colours to the Aodo logo's (Master settings > Partner app) and gives the test owner's
  * restaurant a logo (a steaming bowl in those colours).
  *   node scripts/seedBrandLook.js <ownerPhone>
  */

@@ -22,7 +22,7 @@ import { loadRuntimeEnv } from "@/config/runtimeEnv"
 import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 
 /**
- * Google Maps API Key Management for the entire SuperApp / Super App platform.
+ * Google Maps API Key Management for the entire Aodo / Aodo platform.
  *
  * Stored in the shared database settings document and served to every module
  * (Food, Taxi, Delivery Logistics, Service Provider, Quick Commerce, and Admin dashboards)

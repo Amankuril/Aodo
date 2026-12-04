@@ -553,7 +553,7 @@ function LoginBody() {
             </LinearGradient>
           </Press>
           <View style={s.rowCenter}>
-            <Text style={s.hint}>New to SuperApp? </Text>
+            <Text style={s.hint}>New to Aodo? </Text>
             <Press onPress={() => nav.navigate('Signup')}>
               <Text style={s.link}>Create account</Text>
             </Press>
@@ -641,7 +641,7 @@ function SignupBody() {
             value={name}
             onChangeText={edit('name', setName)}
             onBlur={() => setErr('name', name ? nameMsg(name) : '')}
-            placeholder="Rehan Multani"
+            placeholder="Aman Kuril"
             autoCapitalize="words"
             maxLength={60}
             error={errs.name}

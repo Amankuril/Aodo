@@ -159,7 +159,7 @@ function BrandTab({ profile, onSaved }) {
       <Card title="Brand" description="One name and logo for Food, Quick Commerce and Taxi.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="App name" hint="Shown in every app, email and SMS" wide>
-            <input className={inputCls} value={brand.name} placeholder="Super App" onChange={(e) => setB("name")(e.target.value)} />
+            <input className={inputCls} value={brand.name} placeholder="Aodo" onChange={(e) => setB("name")(e.target.value)} />
           </Field>
           <ImageField label="Logo" value={brand.logoUrl} onChange={setB("logoUrl")} folder="platform/brand" />
           <ImageField label="Favicon" hint="The small icon in the browser tab" value={brand.faviconUrl} onChange={setB("faviconUrl")} folder="platform/brand" />
@@ -210,7 +210,7 @@ function BrandTab({ profile, onSaved }) {
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Registered company name" wide>
-            <input className={inputCls} value={business.legalName} placeholder="Super App India Pvt Ltd" onChange={setBiz("legalName")} />
+            <input className={inputCls} value={business.legalName} placeholder="Aodo India Pvt Ltd" onChange={setBiz("legalName")} />
           </Field>
           <Field label="GSTIN">
             <input className={inputCls} value={business.gstin} onChange={setBiz("gstin")} />
@@ -312,7 +312,7 @@ function PartnerAppTab({ profile, onSaved }) {
               style={{ background: `linear-gradient(135deg, ${COLOR_RE.test(v.headerColorFrom || "") ? v.headerColorFrom : "#062C2B"}, ${COLOR_RE.test(v.headerColorTo || "") ? v.headerColorTo : "#0E5A52"})` }}
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-semibold" style={{ background: COLOR_RE.test(v.primaryColor || "") ? v.primaryColor : "#0F8F7D" }}>RT</span>
-              <span className="text-sm font-semibold">Rehan Test Dhaba</span>
+              <span className="text-sm font-semibold">Aman Kuril Test Dhaba</span>
             </div>
           </div>
         </div>
@@ -537,8 +537,8 @@ function CustomerAppTab({ profile, onSaved }) {
             <input type="checkbox" checked={v.footerEnabled !== false} onChange={(e) => set("footerEnabled")(e.target.checked)} />
             Show the footer
           </label>
-          <Field label="Brand name" hint="Up to 24 characters. Empty = appzeto">
-            <input className={inputCls} value={v.footerBrand || ""} maxLength={24} placeholder="appzeto" onChange={(e) => set("footerBrand")(e.target.value)} />
+          <Field label="Brand name" hint="Up to 24 characters. Empty = aodo">
+            <input className={inputCls} value={v.footerBrand || ""} maxLength={24} placeholder="aodo" onChange={(e) => set("footerBrand")(e.target.value)} />
           </Field>
           <span />
           <Field label="Food tagline" hint="Up to 80 characters. Empty = Great food, delivered to your door.">
@@ -553,7 +553,7 @@ function CustomerAppTab({ profile, onSaved }) {
           <div className="sm:col-span-2">
             <p className="mb-1 text-xs font-medium text-neutral-600">Preview (Dailyneeds)</p>
             <div className="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-8 text-center">
-              <div className="text-5xl font-semibold tracking-tight text-neutral-900/15">{v.footerBrand || "appzeto"}</div>
+              <div className="text-5xl font-semibold tracking-tight text-neutral-900/15">{v.footerBrand || "aodo"}</div>
               <div className="mx-auto mt-2 h-0.5 w-8 rounded bg-emerald-600" />
               <div className="mt-3 text-sm text-neutral-500">{v.footerDailyneedsTagline || "Fresh essentials, delivered to your doorstep."}</div>
             </div>
@@ -738,7 +738,7 @@ function SmsCard({ sms, appName, onSaved }) {
   const [busy, setBusy] = useState("")
   const [more, setMore] = useState(false)
   const set = (k) => (e) => setValues((o) => ({ ...o, [k]: e.target.value }))
-  const app = (appName || "").trim() || sms.defaults?.appName || "Appzeto"
+  const app = (appName || "").trim() || sms.defaults?.appName || "Aodo"
   const live = sms.inUse.mode === "live"
   const filled = Boolean((values.apiKey || sms.hasApiKey) && values.senderId?.trim() && values.templateId?.trim() && /##var##|##otp##/i.test(values.templateText || ""))
   const passed = tested === JSON.stringify(values)
@@ -1030,7 +1030,7 @@ function IntegrationsTab({ profile, onSaved }) {
           { key: "port", label: "Port", type: "number", placeholder: "587" },
           { key: "user", label: "Username", placeholder: "you@yourdomain.com" },
           { key: "pass", label: "Password", secret: true, placeholder: "Leave as is to keep the saved one" },
-          { key: "from", label: "Send as", placeholder: "Super App <noreply@quickdropsindia.com>", wide: true },
+          { key: "from", label: "Send as", placeholder: "Aodo <noreply@quickdropsindia.com>", wide: true },
         ]}
         testExtra={{ key: "sendTo", placeholder: "Email to send a test (optional)" }}
         onSaved={onSaved}

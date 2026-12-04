@@ -28,7 +28,7 @@ export default function AdminLogin() {
     if (message) toast.error(message, { position: "top-right" })
   }
   const [businessLogo, setBusinessLogo] = useState(() => getCachedSettings()?.logo?.url || null)
-  const [companyName, setCompanyName] = useState(() => getCachedSettings()?.companyName || "Super App")
+  const [companyName, setCompanyName] = useState(() => getCachedSettings()?.companyName || "Aodo")
   const submittingRef = useRef(false)
 
   const resolvedLogo = activeLogo ||
@@ -135,7 +135,7 @@ export default function AdminLogin() {
     }
   }
 
-  const name = companyName || "Super App"
+  const name = companyName || "Aodo"
   const logo = resolvedLogo || quickSpicyLogo
 
   return (

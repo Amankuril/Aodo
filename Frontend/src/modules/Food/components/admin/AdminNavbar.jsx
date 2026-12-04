@@ -463,7 +463,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
   }, [adminData?.name]);
 
   const companyLogoUrl = businessSettings?.logo?.url || quickSpicyLogo;
-  const companyName = businessSettings?.companyName || "SuperApp";
+  const companyName = businessSettings?.companyName || "Aodo";
 
   return (
     <>

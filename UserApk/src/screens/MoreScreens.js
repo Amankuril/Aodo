@@ -857,7 +857,7 @@ export function ReferScreen() {
   const steps = [
     { Icon: Send, title: 'Share your code', sub: 'Send it to friends on WhatsApp, SMS or anywhere.' },
     { Icon: UserPlus, title: friendReward ? `Friend gets ₹${friendReward}` : 'Friend signs up', sub: friendReward ? 'They sign up with your code and ₹' + friendReward + ' lands in their wallet.' : 'They create an account with your code.' },
-    { Icon: WalletIcon, title: reward ? `You get ₹${reward}` : 'You get rewarded', sub: 'Your reward lands in your SuperApp wallet.' },
+    { Icon: WalletIcon, title: reward ? `You get ₹${reward}` : 'You get rewarded', sub: 'Your reward lands in your Aodo wallet.' },
   ];
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -884,7 +884,7 @@ export function ReferScreen() {
             </View>
             <Text style={s.rTitle}>{reward ? `Earn ₹${reward}` : friendReward ? `Gift ₹${friendReward}` : 'Invite friends'}</Text>
             <Text style={s.rTitleSub}>
-              {reward && friendReward ? `and your friend gets ₹${friendReward}` : reward ? 'for every friend who joins' : friendReward ? 'to every friend you invite' : 'and share SuperApp'}
+              {reward && friendReward ? `and your friend gets ₹${friendReward}` : reward ? 'for every friend who joins' : friendReward ? 'to every friend you invite' : 'and share Aodo'}
             </Text>
             <Text style={s.rSub}>
               {reward || friendReward

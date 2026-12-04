@@ -701,7 +701,7 @@ const EditDriver = () => {
                 <input 
                   type="text" 
                   name="companyName"
-                  placeholder="e.g. Super App Travels"
+                  placeholder="e.g. Aodo Travels"
                   value={formData.companyName}
                   onChange={handleChange}
                   className={inputClass}

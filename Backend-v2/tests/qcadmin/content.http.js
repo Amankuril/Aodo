@@ -346,7 +346,7 @@ describe('admin: CMS and landing, settings and secrets, notifications, support, 
         });
 
         test('safety reports come most urgent first with the reporter named; contact messages filter by status and count', async () => {
-            const who = await Customer.create({ phone: '9400000331', name: 'Rehan' });
+            const who = await Customer.create({ phone: '9400000331', name: 'Aman Kuril' });
             const rider = await QCDeliveryPartner.create({ phone: '9600000331', name: 'Salim', status: 'approved' });
             const mk = (over) => SafetyReport.create({ reporterType: 'USER', reporterId: who._id, description: 'help', ...over });
             await mk({ description: 'old and low', priority: 'low' });
@@ -357,7 +357,7 @@ describe('admin: CMS and landing, settings and secrets, notifications, support, 
             const list = (await call('GET', '/safety-emergency-reports')).body.data;
             assert.deepEqual(list.reports.map((r) => r.description), ['rider is in danger', 'high one', 'medium one', 'old and low', 'fixed already']);
             assert.equal(list.reports[0].reporterName, 'Salim'); // named from the reporter's own record
-            assert.equal(list.reports[1].reporterName, 'Rehan');
+            assert.equal(list.reports[1].reporterName, 'Aman Kuril');
             assert.deepEqual(list.stats, { open: 4, inProgress: 0, resolved: 1, criticalOpen: 1 });
             assert.equal((await call('GET', '/safety-emergency-reports?search=ORD-77')).body.data.reports.length, 1);
             assert.equal((await call('GET', '/safety-emergency-reports?priority=critical&status=open')).body.data.reports.length, 1);

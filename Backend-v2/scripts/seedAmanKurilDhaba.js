@@ -15,15 +15,15 @@ import { fileStorage } from '../src/core/files/storage.js';
 
 /**
  * Dev-only: two real-looking outlets for the owner who signs in with 6268204871, and a full menu for each (categories, dishes with
- * sizes, add-ons), every one with a real photo (Wikimedia Commons, free licences; authors in seedData/rehanDhaba/credits.json).
- *   node scripts/seedRehanDhaba.js            add it (safe to run again: anything that exists is refreshed or left alone)
- *   node scripts/seedRehanDhaba.js --remove   take the outlets' menus, add-ons and these categories out again (outlets keep their onboarding record)
+ * sizes, add-ons), every one with a real photo (Wikimedia Commons, free licences; authors in seedData/amanKurilDhaba/credits.json).
+ *   node scripts/seedAmanKurilDhaba.js            add it (safe to run again: anything that exists is refreshed or left alone)
+ *   node scripts/seedAmanKurilDhaba.js --remove   take the outlets' menus, add-ons and these categories out again (outlets keep their onboarding record)
  *
  * The owner's own onboarding record becomes the first outlet (Vijay Nagar); the second (Palasia, pure veg) is added next to it.
  * Pictures are stored for real (WebP, public), so every app and panel gets a full link.
  */
 const PHONE = '6268204871';
-const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'seedData/rehanDhaba');
+const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'seedData/amanKurilDhaba');
 const ALL_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 const CATEGORIES = [
@@ -108,7 +108,7 @@ const store = async (key) => {
 };
 
 const run = async () => {
-    if (config.nodeEnv === 'production') throw new Error('seedRehanDhaba is for development only and refuses to run in production');
+    if (config.nodeEnv === 'production') throw new Error('seedAmanKurilDhaba is for development only and refuses to run in production');
     const remove = process.argv.includes('--remove');
     await connectMongo();
     await FoodRestaurant.init();

@@ -20,7 +20,7 @@ const KEY = 'pref.appConfig';
 // the home backdrops are asked for 800 px wide (the screen is 720): decoding the 2000 px original froze the tab switch for about a second
 const sized = u => (typeof u === 'string' && u.includes('/api/v1/files/public/') && !u.includes('?') ? `${u}?w=800` : u || '');
 const EMPTY_AUTH = { loginImage: '', signupImage: '', verifyImage: '', primaryColor: '', buttonFrom: '', buttonTo: '' };
-const EMPTY_FOOTER = { enabled: true, brand: 'appzeto', food: 'Great food, delivered to your door.', dailyneeds: 'Fresh essentials, delivered to your doorstep.', rides: 'Safe rides, wherever you are going.' };
+const EMPTY_FOOTER = { enabled: true, brand: 'aodo', food: 'Great food, delivered to your door.', dailyneeds: 'Fresh essentials, delivered to your doorstep.', rides: 'Safe rides, wherever you are going.' };
 const EMPTY_GROCERY = { searchHint: 'Search for products...', listHeading: 'Popular Products' };
 const EMPTY_RIDE_SERVICES = { bikeTaxi: true, parcel: true, outstation: true, rental: true };
 const EMPTY_ENABLED = { food: true, rides: true, dailyneeds: true, services: true };

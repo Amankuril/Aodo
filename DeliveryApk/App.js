@@ -15,7 +15,7 @@ import LocationSharing from './src/components/LocationSharing';
 import AppNavigator from './src/navigation/AppNavigator';
 import { startAppUpdateChecks } from './src/utils/appUpdate';
 
-/** The app, with the Appzeto launch animation over it until the session and the admin's look are loaded. */
+/** The app, with the Aodo launch animation over it until the session and the admin's look are loaded. */
 function Root() {
   const { stage } = useAuth();
   const { ready } = useAppConfig();

@@ -470,7 +470,7 @@ export default function LocationSelectorOverlay({ isOpen, onClose }) {
         const map = new google.maps.Map(mapContainerRef.current, {
           center: initialLocation,
           zoom: 15,
-          disableDefaultUI: true, // Super App-style clean look
+          disableDefaultUI: true, // Aodo-style clean look
           zoomControl: true,
           mapTypeControl: false,
           streetViewControl: false,

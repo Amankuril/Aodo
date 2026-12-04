@@ -84,7 +84,7 @@ function Content() {
   );
 }
 
-/** The app, with the Appzeto launch animation over it until the session is checked and the admin's pictures are in. */
+/** The app, with the Aodo launch animation over it until the session is checked and the admin's pictures are in. */
 function Root() {
   const { status } = useAuth();
   const config = useAppConfig();

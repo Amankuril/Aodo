@@ -17,7 +17,7 @@ describe('home page footer: admin saves, the app reads (real app)', () => {
         assert.deepEqual(await footer(), { enabled: true, brand: 'Acme', food: 'Hot food, fast.', dailyneeds: 'Everything for home.', rides: 'Safe rides, wherever you are going.' });
         assert.equal((await save({ footerBrand: '', footerFoodTagline: '' })).status, 200);
         const f = await footer();
-        assert.equal(f.brand, 'appzeto'); assert.equal(f.food, 'Great food, delivered to your door.'); assert.equal(f.dailyneeds, 'Everything for home.');
+        assert.equal(f.brand, 'aodo'); assert.equal(f.food, 'Great food, delivered to your door.'); assert.equal(f.dailyneeds, 'Everything for home.');
     });
 
     test('the admin can switch the footer off and on again', async () => {

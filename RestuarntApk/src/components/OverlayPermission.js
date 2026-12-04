@@ -9,7 +9,7 @@ import { orderAlert } from '../utils/orderAlert';
 import { useBackgroundRun, BACKGROUND_HOW } from '../utils/backgroundRun';
 
 // From Android 11 an app can only open its own "App info" page, so the partner is told the one tap that is left.
-const HOW = Platform.Version >= 30 ? 'Tap Allow, then tap "Appzeto Partner" in the list and switch it on.' : 'Tap Allow and switch it on.';
+const HOW = Platform.Version >= 30 ? 'Tap Allow, then tap "Aodo Partner" in the list and switch it on.' : 'Tap Allow and switch it on.';
 const ASKED_KEY = 'overlay_permission_asked_at';
 const ASK_AGAIN_MS = 6 * 60 * 60 * 1000; // "Not now" is respected for 6 hours
 

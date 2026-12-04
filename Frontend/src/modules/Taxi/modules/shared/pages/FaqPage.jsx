@@ -7,7 +7,7 @@ const FaqPage = () => {
   const [openIndex, setOpenIndex] = useState(0);
 
   React.useEffect(() => {
-    document.title = "FAQs | Super App";
+    document.title = "FAQs | Aodo";
   }, []);
 
   const faqs = [

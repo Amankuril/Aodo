@@ -571,7 +571,7 @@ export function ProfileScreen() {
       </View>
     );
   }
-  const name = user.name || 'SuperApp user';
+  const name = user.name || 'Aodo user';
   const heroStats = [
     { label: 'Orders', value: String(orderCount), Icon: ShoppingBag, tint: colors.primary },
     { label: 'Addresses', value: String(addressCount), Icon: MapPin, tint: colors.blue, onPress: () => nav.navigate('Addresses') },

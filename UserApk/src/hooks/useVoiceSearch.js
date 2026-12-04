@@ -63,7 +63,7 @@ export function useVoiceSearch({ onText } = {}) {
       if (perm !== 'granted') {
         setError(
           perm === 'blocked'
-            ? { kind: 'blocked', message: 'Microphone permission is turned off. Open Settings > Apps > SuperApp > Permissions and allow the microphone.' }
+            ? { kind: 'blocked', message: 'Microphone permission is turned off. Open Settings > Apps > Aodo > Permissions and allow the microphone.' }
             : { kind: 'permission', message: 'Voice search needs the microphone. You can allow it, or type your search instead.' },
         );
         setStatus('error');

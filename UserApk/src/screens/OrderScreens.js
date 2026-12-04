@@ -1881,7 +1881,7 @@ export function OrderTrackingScreen() {
                 : o.cancellationCharge > 0
                 ? `A cancellation fee of ₹${o.cancellationCharge} applies. It is added to your next ride.`
                 : 'No payment was taken')
-              : 'Thanks for choosing Appzeto'}
+              : 'Thanks for choosing Aodo'}
           </Text>
           {o.status !== 'cancelled' ? (
             <View style={s.heroSteps} accessibilityLabel={`Step ${Math.min(o.stage + 1, STAGES[o.type].length)} of ${STAGES[o.type].length}`}>

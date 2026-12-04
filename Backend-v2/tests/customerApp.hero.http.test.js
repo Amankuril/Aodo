@@ -52,7 +52,7 @@ describe('customer app home pictures', () => {
 
     test('home page footer: built-in words until the admin sets them; what they save comes back; switched off is reported', async () => {
         let body = await (await fetch(`${base}/app-config`)).json();
-        assert.deepEqual(body.data.footer, { enabled: true, brand: 'appzeto', food: 'Great food, delivered to your door.', dailyneeds: 'Fresh essentials, delivered to your doorstep.', rides: 'Safe rides, wherever you are going.' });
+        assert.deepEqual(body.data.footer, { enabled: true, brand: 'aodo', food: 'Great food, delivered to your door.', dailyneeds: 'Fresh essentials, delivered to your doorstep.', rides: 'Safe rides, wherever you are going.' });
         await PlatformProfile.updateOne({ _id: 'platform' }, { $set: { 'customerApp.footerBrand': 'Acme', 'customerApp.footerDailyneedsTagline': 'Everything for home.' } }, { upsert: true });
         body = await (await fetch(`${base}/app-config`)).json();
         assert.equal(body.data.footer.brand, 'Acme');

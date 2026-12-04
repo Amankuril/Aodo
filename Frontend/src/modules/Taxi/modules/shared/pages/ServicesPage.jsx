@@ -6,7 +6,7 @@ const ServicesPage = () => {
   const navigate = useNavigate();
 
   React.useEffect(() => {
-    document.title = "Our Services | Super App";
+    document.title = "Our Services | Aodo";
   }, []);
 
   const services = [

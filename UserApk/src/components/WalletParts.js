@@ -35,7 +35,7 @@ export function WalletHero({ balance, txns = [], onAdd, loading }) {
         <View style={s.heroTop}>
           <View style={s.heroBadge}>
             <WalletIcon size={14} color={colors.onPrimary} />
-            <Text style={s.heroBadgeText}>SuperApp Wallet</Text>
+            <Text style={s.heroBadgeText}>Aodo Wallet</Text>
           </View>
           <View style={s.secure}>
             <ShieldCheck size={13} color={ON_DARK_SOFT} />

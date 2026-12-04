@@ -83,7 +83,7 @@ export function UnderReviewScreen({ phone, justSubmitted, deliveryType, taxiServ
       <Step n="2" text="Once approved, sign in with this number and the code we send." />
       <Step n="3" text="Go online and start taking orders." />
       <AppText variant="small" color="textMuted" style={{ marginTop: space.md }}>
-        Taking longer than expected? Contact Appzeto support and mention +91 {phone || 'your number'}.
+        Taking longer than expected? Contact Aodo support and mention +91 {phone || 'your number'}.
       </AppText>
     </AuthScreen>
   );

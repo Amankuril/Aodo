@@ -146,7 +146,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
   const [isWorkerMode, setIsWorkerMode] = useState(false);
   const [businessCompanyName, setBusinessCompanyName] = useState(() => {
     const cached = getCachedSettings();
-    return normalizeCompanyName(cached?.companyName) || 'Super App';
+    return normalizeCompanyName(cached?.companyName) || 'Aodo';
   });
   const [logoUrl, setLogoUrl] = useState(() => getCachedSettings()?.logo?.url || null);
 

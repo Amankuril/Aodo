@@ -25,7 +25,7 @@ export async function getCurrentCoords(purpose = 'use your location', opts = {})
   if (Platform.OS === 'android') {
     const g = await trackLocationAsk(PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION));
     if (g === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
-      throw new Error('Location permission is blocked. Open Settings > Apps > SuperApp > Permissions and allow location.');
+      throw new Error('Location permission is blocked. Open Settings > Apps > Aodo > Permissions and allow location.');
     }
     if (g !== PermissionsAndroid.RESULTS.GRANTED) {
       throw new Error(`Location permission is needed to ${purpose}.`);

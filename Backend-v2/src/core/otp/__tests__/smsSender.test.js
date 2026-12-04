@@ -80,7 +80,7 @@ describe('the OTP service with SMS on and off', () => {
         await svc.request('login', phone);
         const code = calls.at(-1).searchParams.get('msg').match(/is (\d{4})\./)[1];
         assert.deepEqual(await svc.verify('login', phone, code), { phone });
-        assert.match(msg, /^Welcome to the Appzeto powered by Appzeto\./);
+        assert.match(msg, /^Welcome to the Aodo powered by Appzeto\./);
     });
 
     test('SMS OFF (the mock): nothing is sent and the dev fixed code works', async () => {

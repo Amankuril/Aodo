@@ -1,5 +1,5 @@
 export const APP_CONFIG = {
-  NAME: 'Super App',
+  NAME: 'Aodo',
   VERSION: '1.0.0',
 };
 

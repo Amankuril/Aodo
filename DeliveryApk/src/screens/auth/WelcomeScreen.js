@@ -51,7 +51,7 @@ export default function WelcomeScreen({ onStart }) {
       <View style={[styles.top, { top: insets.top + space.sm }]}>
         <View style={styles.brand}>
           <View style={[styles.dot, { backgroundColor: colors.primary }]} />
-          <AppText variant="smallStrong" color="#FFFFFF">Appzeto Delivery</AppText>
+          <AppText variant="smallStrong" color="#FFFFFF">Aodo Delivery</AppText>
         </View>
         <ThemeToggle style={{ backgroundColor: 'rgba(255,255,255,0.22)' }} />
       </View>

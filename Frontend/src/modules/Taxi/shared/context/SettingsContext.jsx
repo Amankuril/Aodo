@@ -211,10 +211,10 @@ export const SettingsProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    let appName = settings.general?.app_name || 'Super App';
+    let appName = settings.general?.app_name || 'Aodo';
     const lowerAppName = appName.toLowerCase();
-    if (lowerAppName.includes('eqosy') || lowerAppName.includes('appzeto') || lowerAppName.includes('rideon') || lowerAppName.includes('rydon') || lowerAppName.includes('k9')) {
-      appName = 'Super App';
+    if (lowerAppName.includes('eqosy') || lowerAppName.includes('appzeto') || lowerAppName.includes('rideon') || lowerAppName.includes('rydon') || lowerAppName.includes('k9') || lowerAppName === 'super app' || lowerAppName === 'superapp') {
+      appName = 'Aodo';
     }
     document.title = appName;
 

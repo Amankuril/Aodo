@@ -43,7 +43,7 @@ function Line({ label, value }) {
  *  - The admin named photos: only those are asked for again (each shows its reason); the accepted ones are listed as approved and stay as they are.
  *  - The admin named none (an older rejection): every photo may be replaced, as before.
  * If the licence photo was turned away, the licence number and expiry date can be corrected too. Everything else stays as submitted;
- * to change a name or another number, contact Appzeto support.
+ * to change a name or another number, contact Aodo support.
  */
 export default function ReverifyScreen({ phone, applicant, reason, onBack, onSubmitted, onNeedOtp }) {
   const { colors } = useTheme();
@@ -145,7 +145,7 @@ export default function ReverifyScreen({ phone, applicant, reason, onBack, onSub
         <Line label="Aadhaar" value={last4(a.aadharNumber)} />
         {!licenceAsked ? <Line label="Licence" value={last4(a.drivingLicenseNumber)} /> : null}
         <AppText variant="small" color="textMuted" style={{ marginTop: space.sm }}>
-          These details stay as they are. To change a name or a document number, contact Appzeto support.
+          These details stay as they are. To change a name or a document number, contact Aodo support.
         </AppText>
       </Card>
     </AuthScreen>

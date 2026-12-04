@@ -6,7 +6,7 @@
  *     empty and the Master brand (Platform settings) fills the name and logo on read.
  */
 export const DEFAULT_GENERAL = Object.freeze({
-    app_name: 'Super App',
+    app_name: 'Aodo',
     contact_phone_1: '',
     contact_phone_2: '',
     contact_booking_number: '',

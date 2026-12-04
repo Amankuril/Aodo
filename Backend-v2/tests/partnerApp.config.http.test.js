@@ -17,7 +17,7 @@ describe('partner app: public config before sign-in', () => {
     });
 
     test('saved values come back; verify image falls back to the login image; a bad colour is never served', async () => {
-        await PlatformProfile.create({ _id: 'platform', brand: { name: 'Super App' }, partnerApp: { loginImageUrl: 'https://cdn.test/a.png', primaryColor: '#12ab34', headerColorFrom: '#0b1b3a', headerColorTo: 'navy', tagline: 'Great Mood', promoTitle: 'Flat 20% OFF', promoImageUrl: '/api/v1/files/p.png', orderSoundUrl: '/api/v1/files/o.mp3', rideSoundUrl: 'https://cdn.test/r.mp3' } });
+        await PlatformProfile.create({ _id: 'platform', brand: { name: 'Aodo' }, partnerApp: { loginImageUrl: 'https://cdn.test/a.png', primaryColor: '#12ab34', headerColorFrom: '#0b1b3a', headerColorTo: 'navy', tagline: 'Great Mood', promoTitle: 'Flat 20% OFF', promoImageUrl: '/api/v1/files/p.png', orderSoundUrl: '/api/v1/files/o.mp3', rideSoundUrl: 'https://cdn.test/r.mp3' } });
         let d = (await app.call('GET', '/partner-app/config')).body.data;
         assert.equal(d.loginImageUrl, 'https://cdn.test/a.png');
         assert.equal(d.verifyImageUrl, 'https://cdn.test/a.png');
@@ -30,7 +30,7 @@ describe('partner app: public config before sign-in', () => {
         assert.equal(d.sounds.rideUrl, 'https://cdn.test/r.mp3');
         assert.match(d.promo.imageUrl, /^http.*\/api\/v1\/files\/p\.png$/, 'a stored path becomes a full link');
         assert.equal(d.headerColorTo, '', 'a bad header colour is never served');
-        assert.equal(d.brandName, 'Super App');
+        assert.equal(d.brandName, 'Aodo');
         await PlatformProfile.updateOne({ _id: 'platform' }, { $set: { 'partnerApp.primaryColor': 'red', 'partnerApp.verifyImageUrl': 'https://cdn.test/b.png' } });
         d = (await app.call('GET', '/partner-app/config')).body.data;
         assert.equal(d.primaryColor, '');

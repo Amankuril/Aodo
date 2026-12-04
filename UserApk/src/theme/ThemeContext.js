@@ -5,7 +5,7 @@ const MODE_KEY = 'pref.themeMode';
 const ACCENT_KEY = 'pref.accent';
 
 export const USER_ACCENT_PRESETS = [
-  { id: 'orange', name: 'SuperApp Orange', color: '#FF6B00', dark: '#E05500', light: '#FFF4EC', gradient: ['#FF7A1A', '#FF5100'] },
+  { id: 'orange', name: 'Aodo Orange', color: '#FF6B00', dark: '#E05500', light: '#FFF4EC', gradient: ['#FF7A1A', '#FF5100'] },
   { id: 'green', name: 'Fresh Emerald', color: '#059669', dark: '#047857', light: '#ECFDF5', gradient: ['#10B981', '#059669'] },
   { id: 'blue', name: 'Speed Sapphire', color: '#2563EB', dark: '#1D4ED8', light: '#EFF6FF', gradient: ['#3B82F6', '#1D4ED8'] },
   { id: 'purple', name: 'Elite Violet', color: '#7C3AED', dark: '#6D28D9', light: '#F5F3FF', gradient: ['#8B5CF6', '#6D28D9'] },

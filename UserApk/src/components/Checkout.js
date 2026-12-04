@@ -13,7 +13,7 @@ import Press from './Pressable';
 import { useWallet } from '../navigation/WalletContext';
 import { useWalletEnabled } from '../navigation/AppConfigContext';
 export const PAYMENTS = {
-  wallet: { label: 'Appzeto Wallet', Icon: Wallet },
+  wallet: { label: 'Aodo Wallet', Icon: Wallet },
   upi: { label: 'UPI', sub: 'GPay, PhonePe, Paytm', Icon: Smartphone },
   card: { label: 'Credit / Debit card', Icon: CreditCard },
   cod: { label: 'Cash / Pay on delivery', Icon: Banknote },
