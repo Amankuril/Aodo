@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { useNavigate, useParams, useLocation } from "react-router-dom"
 import { platformSettingsAPI, uploadAPI } from "@food/api"
 import { toast } from "sonner"
@@ -1051,6 +1051,10 @@ export default function PlatformSettings() {
   const tabBase = pathname.startsWith("/admin/food") ? "/admin/food/platform-settings" : "/admin/master/settings"
   const setTab = (key) => navigate(`${tabBase}/${key}`, { replace: true })
   const [profile, setProfile] = useState(null)
+  const tabsRef = useRef(null)
+  useEffect(() => {
+    tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" })
+  }, [tab])
   const [version, setVersion] = useState(0)
 
   const load = useCallback(async () => {
@@ -1075,13 +1079,13 @@ export default function PlatformSettings() {
 
   return (
     <div className="min-h-full bg-neutral-50 p-4 lg:p-6">
-      <div className="mx-auto max-w-3xl space-y-5">
+      <div className="mx-auto max-w-4xl space-y-5">
         <div>
           <h1 className="text-2xl font-semibold text-neutral-900">Master settings</h1>
           <p className="mt-1 text-sm text-neutral-600">Set once here for Food, Quick Commerce and Taxi.</p>
         </div>
 
-        <div className="flex gap-1 overflow-x-auto border-b border-neutral-200">
+        <div ref={tabsRef} role="tablist" className="scrollbar-hide flex gap-1 overflow-x-auto rounded-lg bg-neutral-200/70 p-1">
           {/* shrink-0, not flex-1: with nowrap labels flex-1 squeezed each tab
               below its text width and they drew over one another. */}
           {TABS.map(({ key, label, icon: Icon }) => (
@@ -1089,9 +1093,11 @@ export default function PlatformSettings() {
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`-mb-px flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm transition-colors ${tab === key ? "border-indigo-600 text-neutral-900" : "border-transparent text-neutral-500 hover:text-neutral-900"}`}
+              role="tab"
+              aria-selected={tab === key}
+              className={`flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors ${tab === key ? "bg-white font-medium text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.08)]" : "text-neutral-600 hover:bg-white/60 hover:text-neutral-900"}`}
             >
-              <Icon className={`h-4 w-4 shrink-0 ${tab === key ? "text-indigo-600" : "text-neutral-400"}`} strokeWidth={1.5} />
+              <Icon className={`h-4 w-4 shrink-0 ${tab === key ? "text-indigo-600" : "text-neutral-500"}`} strokeWidth={1.5} />
               {label}
             </button>
           ))}
