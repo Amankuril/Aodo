@@ -882,6 +882,114 @@ function SmsCard({ sms, appName, onSaved }) {
   )
 }
 
+/**
+ * Push notifications: the one Firebase service account for the whole platform (it used to live in the Taxi panel). The key file is
+ * pasted or picked, sent once and never shown again: the server answers only with the project and the account email.
+ */
+function FirebaseCard() {
+  const [view, setView] = useState(null)
+  const [loadError, setLoadError] = useState("")
+  const [text, setText] = useState("")
+  const [busy, setBusy] = useState("")
+
+  const load = useCallback(async () => {
+    setLoadError("")
+    try {
+      const res = await platformSettingsAPI.getFirebaseAccount()
+      setView(res?.data?.data || null)
+    } catch (err) {
+      setLoadError(errText(err, "Could not load the push settings"))
+    }
+  }, [])
+  useEffect(() => { load() }, [load])
+
+  const pickFile = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ""
+    if (!file) return
+    if (file.size > 20000) return toast.error("That file is too big to be a service account key")
+    setText(await file.text())
+  }
+  const save = async () => {
+    if (busy || !text.trim()) return
+    setBusy("save")
+    try {
+      const res = await platformSettingsAPI.saveFirebaseAccount(text.trim())
+      setView(res?.data?.data || null)
+      setText("")
+      toast.success(res?.data?.message || "Saved")
+    } catch (err) {
+      toast.error(errText(err, "Could not save"))
+    } finally {
+      setBusy("")
+    }
+  }
+  const remove = async () => {
+    if (busy) return
+    if (!await confirmDialog("Remove the saved service account? Push notifications will then use the server's configuration file, or stop if it has none.")) return
+    setBusy("remove")
+    try {
+      const res = await platformSettingsAPI.removeFirebaseAccount()
+      setView(res?.data?.data || null)
+      toast.success(res?.data?.message || "Removed")
+    } catch (err) {
+      toast.error(errText(err, "Could not remove"))
+    } finally {
+      setBusy("")
+    }
+  }
+
+  const inUse = view?.inUse
+  return (
+    <Card
+      title="Push notifications (Firebase)"
+      description="The Firebase service account every app's push notifications are sent with. In Firebase: Project settings > Service accounts > Generate new private key."
+      footer={
+        view ? (
+          <>
+            {view.saved && (
+              <button type="button" className={ghostCls} disabled={!!busy} onClick={remove}>
+                {busy === "remove" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                Remove saved account
+              </button>
+            )}
+            <button type="button" className={btnCls} disabled={!!busy || !text.trim()} onClick={save}>
+              {busy === "save" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              Save
+            </button>
+          </>
+        ) : null
+      }
+    >
+      {loadError ? (
+        <div className="flex items-center gap-3 text-sm text-red-600">
+          {loadError}
+          <button type="button" className={ghostCls} onClick={load}>Retry</button>
+        </div>
+      ) : !view ? (
+        <div className="flex items-center gap-2 text-sm text-neutral-500"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</div>
+      ) : (
+        <>
+          {inUse?.source === "none" ? (
+            <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">No service account anywhere: push notifications are off until one is saved here or set on the server.</p>
+          ) : (
+            <InUse source={inUse?.source}>
+              Project <b>{inUse?.project_id}</b> ({inUse?.client_email})
+            </InUse>
+          )}
+          <Field label={view.saved ? "Replace with a new key file" : "Service account key (JSON)"} hint="Paste the file's text or pick the .json file. It is never shown again after saving." wide>
+            <textarea rows={4} className={`${inputCls} font-mono text-xs`} value={text} placeholder='{ "type": "service_account", ... }' onChange={(e) => setText(e.target.value)} disabled={!!busy} />
+          </Field>
+          <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-neutral-700 underline">
+            <input type="file" accept="application/json,.json" className="hidden" onChange={pickFile} disabled={!!busy} />
+            Pick the .json file
+          </label>
+        </>
+      )}
+    </Card>
+  )
+}
+
 function IntegrationsTab({ profile, onSaved }) {
   const { razorpay, sms, email } = profile.integrations
   return (
@@ -906,6 +1014,7 @@ function IntegrationsTab({ profile, onSaved }) {
         onSaved={onSaved}
       />
       <SmsCard sms={sms} appName={profile.brand?.name} onSaved={onSaved} />
+      <FirebaseCard />
       <IntegrationCard
         kind="email"
         title="Email"

@@ -228,6 +228,12 @@ export const platformSettingsAPI = {
   /** Connection checks; nothing is saved. `kind` is razorpay | email | sms. */
   testIntegration: (kind, payload) =>
     apiClient.post(`/platform/settings/profile/test/${kind}`, payload, { contextModule: "admin" }),
+  /** Push notifications: the Firebase service account. Gives { saved, inUse }, never the private key. */
+  getFirebaseAccount: () => apiClient.get("/platform/settings/profile/firebase", { contextModule: "admin" }),
+  /** `serviceAccount` is the JSON text of the key file (super admin). */
+  saveFirebaseAccount: (serviceAccount) =>
+    apiClient.put("/platform/settings/profile/firebase", { serviceAccount }, { contextModule: "admin" }),
+  removeFirebaseAccount: () => apiClient.delete("/platform/settings/profile/firebase", { contextModule: "admin" }),
   /** Master > Feature flags (developer admin only): { flags: { food, taxi, qc, services } }. */
   getFeatureFlags: () => apiClient.get("/platform/feature-flags", { contextModule: "admin" }),
   /** Partial save, e.g. { taxi: false }. Answers the new flags. */

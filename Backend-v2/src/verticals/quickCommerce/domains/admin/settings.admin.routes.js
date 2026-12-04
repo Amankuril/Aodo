@@ -8,6 +8,7 @@ import { recordAudit } from '../../../../core/audit/audit.js';
 import { PlatformProfile } from '../../../../core/settings/platformProfile.model.js';
 import { credentials } from '../../../../core/settings/credentials.js';
 import { mapSettings } from '../../../../core/settings/mapSettings.js';
+import { addFirebaseAccountRoutes } from '../../../../core/settings/firebaseAccount.routes.js';
 import { firebaseWebConfig } from '../../../../core/settings/firebaseWebConfig.js';
 import { catalogue, settings as settingsResolver } from '../../../../core/settings/resolver.js';
 import { SCOPE_LEVELS } from '../../../../core/settings/scope.js';
@@ -145,6 +146,9 @@ export const createPlatformSettingsRouter = () => {
         await recordAudit(req, 'settings.profile_update', { entity: 'settings', entityId: 'platform-profile', meta: { fields: changed } });
         ok(res, await presentProfile(await loadProfile()), 'Saved');
     }));
+
+    // The Firebase service account for push (moved here from the Taxi panel).
+    addFirebaseAccountRoutes(r, { ok });
 
     // A format check only: nothing here calls the provider, so a "pass" means the values are well-formed, not that they are live.
     r.post('/profile/test/:kind', need('settings', 'write'), needSuper, asyncHandler(async (req, res) => {
