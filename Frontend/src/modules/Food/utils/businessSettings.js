@@ -34,11 +34,23 @@ export const normalizeCompanyName = (value) => {
   return SEEDED_PLACEHOLDER_NAMES.has(raw.toLowerCase()) ? DEFAULT_COMPANY_NAME : raw;
 };
 
+/*
+ * The server sends logo and favicon as plain URLs (Master > Brand, `business-settings/public`), while every
+ * reader here asks for `.logo.url` / `.favicon.url`. Shape them once, so an uploaded logo and favicon show.
+ */
+const asImage = (v) => (typeof v === "string" ? (v.trim() ? { url: v.trim() } : null) : v || null);
+const shapeSettings = (settings) => ({
+  ...settings,
+  companyName: normalizeCompanyName(settings.companyName),
+  logo: asImage(settings.logo),
+  favicon: asImage(settings.favicon),
+});
+
 // Initialize from localStorage immediately so it's available for components on mount
 let cachedSettings = (() => {
   try {
     const saved = localStorage.getItem(SETTINGS_KEY);
-    return saved ? JSON.parse(saved) : null;
+    return saved ? shapeSettings(JSON.parse(saved)) : null;
   } catch (e) {
     return null;
   }
@@ -77,10 +89,7 @@ export const loadBusinessSettings = async () => {
       const settings = response?.data?.data || response?.data;
 
       if (settings) {
-        const normalizedSettings = {
-          ...settings,
-          companyName: normalizeCompanyName(settings.companyName),
-        };
+        const normalizedSettings = shapeSettings(settings);
         cachedSettings = normalizedSettings;
         try {
           localStorage.setItem(SETTINGS_KEY, JSON.stringify(normalizedSettings));
@@ -136,10 +145,7 @@ export const updateTitle = (companyName) => {
  */
 export const setCachedSettings = (settings) => {
   if (settings) {
-    const normalizedSettings = {
-      ...settings,
-      companyName: normalizeCompanyName(settings.companyName),
-    };
+    const normalizedSettings = shapeSettings(settings);
     cachedSettings = normalizedSettings;
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(normalizedSettings));
