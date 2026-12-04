@@ -13,7 +13,7 @@ export default function ReactSite() {
   const handleSave = (e) => {
     e.preventDefault()
     debugLog("Saving React Site:", { reactLicenseCode, reactDomain })
-    alert("React Site settings saved successfully!")
+    alert("React Site settings saved")
   }
 
   return (

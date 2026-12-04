@@ -178,7 +178,7 @@ export default function OutletsPage() {
               </div>
             ) : (
               <table className={`w-full text-left text-sm ${loading ? "opacity-60" : ""}`}>
-                <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-600">
                   <tr>
                     <th className="px-4 py-3">Code</th><th className="px-4 py-3">Outlet</th><th className="px-4 py-3">Restaurant</th><th className="px-4 py-3">Zone</th>
                     <th className="px-4 py-3">Owner</th><th className="px-4 py-3">Approval</th><th className="px-4 py-3">Active</th><th className="px-4 py-3">Online</th><th className="px-4 py-3" />

@@ -438,14 +438,14 @@ export default function Customers() {
             <table className="w-full min-w-[980px]">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Sl</th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Name</th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Contact Information</th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Total Order</th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Total Order Amount</th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Joining Date</th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Active/Inactive</th>
-                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Actions</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Sl</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Name</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Contact Information</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Total Order</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Total Order Amount</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Joining Date</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Active/Inactive</th>
+                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Actions</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">

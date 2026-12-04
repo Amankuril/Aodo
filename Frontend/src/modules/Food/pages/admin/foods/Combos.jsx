@@ -171,7 +171,7 @@ export default function Combos() {
       ) : (
         <Card className="overflow-x-auto border border-slate-200">
           <table className="min-w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
               <tr>
                 <th className="w-8 px-2 py-2" /><th className="px-4 py-2">Combo</th><th className="px-4 py-2">Restaurant</th><th className="px-4 py-2">Includes</th>
                 <th className="px-4 py-2">Price</th><th className="px-4 py-2">Status</th><th className="px-4 py-2">Created</th><th className="px-4 py-2 text-right">Actions</th>

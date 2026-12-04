@@ -2,29 +2,29 @@ import { useEffect, useState } from "react"
 import { ChevronLeft, ChevronRight, Search, Star } from "lucide-react"
 
 /**
- * Design kit for the six Master > Help & Support screens, so they read as one premium product:
- * a gradient hero with the page's numbers floating over its edge, soft layered shadows, rounded
- * panels, gradient icon tiles and buttons. Class names are written out in full for Tailwind.
+ * Design kit for the six Master > Help & Support screens: a plain page header, a row of numbers,
+ * then raised white panels. Colour only carries meaning (a status, the selection); icons take the
+ * muted text colour. Class names are written out in full for Tailwind.
  */
 
 /* ------------------------------------------------------------------ tokens */
 
 const TONES = {
-  indigo: { hero: "from-indigo-600 via-indigo-600 to-violet-600", tile: "from-indigo-500 to-violet-500", glow: "shadow-indigo-500/30", soft: "bg-indigo-50 text-indigo-600", ring: "ring-indigo-500", dot: "bg-indigo-500", text: "text-indigo-600" },
-  red: { hero: "from-rose-600 via-red-600 to-orange-500", tile: "from-rose-500 to-red-500", glow: "shadow-red-500/30", soft: "bg-red-50 text-red-600", ring: "ring-red-500", dot: "bg-red-500", text: "text-red-600" },
-  amber: { hero: "from-amber-500 via-orange-500 to-rose-500", tile: "from-amber-400 to-orange-500", glow: "shadow-amber-500/30", soft: "bg-amber-50 text-amber-600", ring: "ring-amber-500", dot: "bg-amber-500", text: "text-amber-600" },
-  sky: { hero: "from-sky-600 via-blue-600 to-indigo-600", tile: "from-sky-500 to-blue-500", glow: "shadow-sky-500/30", soft: "bg-sky-50 text-sky-600", ring: "ring-sky-500", dot: "bg-sky-500", text: "text-sky-600" },
-  emerald: { hero: "from-emerald-600 via-emerald-600 to-teal-600", tile: "from-emerald-500 to-teal-500", glow: "shadow-emerald-500/30", soft: "bg-emerald-50 text-emerald-600", ring: "ring-emerald-500", dot: "bg-emerald-500", text: "text-emerald-600" },
-  slate: { hero: "from-slate-700 via-slate-700 to-slate-900", tile: "from-slate-500 to-slate-700", glow: "shadow-slate-500/30", soft: "bg-slate-100 text-slate-600", ring: "ring-slate-400", dot: "bg-slate-400", text: "text-slate-600" },
+  indigo: { tile: "bg-slate-100 text-slate-600", soft: "bg-indigo-50 text-indigo-700", ring: "ring-indigo-600", dot: "bg-indigo-600", text: "text-indigo-700" },
+  red: { tile: "bg-red-50 text-red-700", soft: "bg-red-50 text-red-700", ring: "ring-red-600", dot: "bg-red-600", text: "text-red-700" },
+  amber: { tile: "bg-amber-50 text-amber-700", soft: "bg-amber-50 text-amber-700", ring: "ring-amber-500", dot: "bg-amber-500", text: "text-amber-700" },
+  sky: { tile: "bg-slate-100 text-slate-600", soft: "bg-sky-50 text-sky-700", ring: "ring-sky-600", dot: "bg-sky-600", text: "text-sky-700" },
+  emerald: { tile: "bg-emerald-50 text-emerald-700", soft: "bg-emerald-50 text-emerald-700", ring: "ring-emerald-600", dot: "bg-emerald-600", text: "text-emerald-700" },
+  slate: { tile: "bg-slate-100 text-slate-600", soft: "bg-slate-100 text-slate-600", ring: "ring-slate-400", dot: "bg-slate-400", text: "text-slate-600" },
 }
 export const tone = (name) => TONES[name] || TONES.indigo
 
 /** The raised white surface everything sits on. */
-export const panelCls = "rounded-3xl bg-white ring-1 ring-slate-900/5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-20px_rgba(15,23,42,0.22)]"
+export const panelCls = "rounded-xl bg-white ring-1 ring-slate-900/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
 
 /** Inputs and selects: a soft filled well that turns white and ringed on focus. */
 export const fieldCls =
-  "rounded-xl border border-transparent bg-slate-100/80 px-3 py-2 text-sm text-slate-700 placeholder:text-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 disabled:opacity-60"
+  "h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 placeholder:text-slate-500 transition-colors duration-150 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 disabled:opacity-60"
 
 export const timeAgo = (value) => {
   const t = new Date(value).getTime()
@@ -51,67 +51,60 @@ export function useDebounced(value, ms = 300) {
 /* ------------------------------------------------------------------ page frame */
 
 /**
- * The frame of every screen: a gradient hero (icon, title, actions, optional `hero` content) with
- * the `stats` row floating over its bottom edge, then the page's own content.
+ * The frame of every screen: the page title with its actions on the right, optional `hero` content
+ * under it, then the `stats` row and the page's own content.
  */
-export function PageShell({ icon: Icon, accent = "indigo", eyebrow = "Help & Support", title, subtitle, actions, hero, stats, children }) {
-  const t = tone(accent)
+export function PageShell({ icon: Icon, eyebrow = "Help & Support", title, subtitle, actions, hero, stats, children }) {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-100/70 via-slate-50 to-white">
-      <div className="mx-auto max-w-7xl space-y-6 p-4 lg:p-6">
-        <div>
-          <header className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${t.hero} px-6 pt-6 text-white shadow-xl shadow-slate-900/10 ${stats ? "pb-16" : "pb-6"}`}>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.6)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom_left,black,transparent_70%)]"
-            />
-            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-white/20 blur-3xl" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/3 h-60 w-60 rounded-full bg-black/10 blur-3xl" />
-            <div className="relative flex flex-wrap items-start justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 shadow-inner ring-1 ring-white/30 backdrop-blur-sm">
-                  <Icon className="h-7 w-7" aria-hidden="true" />
+    <div className="min-h-screen bg-slate-50">
+      <div className="mx-auto max-w-7xl space-y-6 p-4 lg:p-8">
+        <header className="space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex items-start gap-3">
+              {Icon ? (
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-slate-600 ring-1 ring-slate-900/[0.08]">
+                  <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">{eyebrow}</p>
-                  <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-                  <p className="mt-1 max-w-xl text-sm text-white/80">{subtitle}</p>
+              ) : null}
+        <div>
+                <p className="text-xs text-slate-500">{eyebrow}</p>
+                <h1 className="text-2xl font-medium text-slate-900">{title}</h1>
+                {subtitle ? <p className="mt-1 max-w-xl text-sm text-slate-600">{subtitle}</p> : null}
                 </div>
               </div>
               {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
             </div>
-            {hero ? <div className="relative mt-5">{hero}</div> : null}
+          {hero ? <div>{hero}</div> : null}
           </header>
-          {stats ? <div className="relative z-10 -mt-10 px-3 sm:px-5">{stats}</div> : null}
-        </div>
+        {stats ? <div>{stats}</div> : null}
         {children}
       </div>
     </div>
   )
 }
 
-const BTN_BASE = "inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50"
+const BTN_BASE = "inline-flex h-9 items-center justify-center gap-2 rounded-lg text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50"
 
-/** Buttons that sit on the hero: frosted glass, or solid white for the main action. */
+/** Buttons in the page header: the main action in the accent, the others quiet. */
 export function HeroButton({ variant = "glass", className = "", ...props }) {
   const v =
     variant === "solid"
-      ? "bg-white text-slate-900 shadow-lg shadow-black/10 hover:bg-white/90 focus-visible:ring-white/40"
-      : "bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-sm hover:bg-white/25 focus-visible:ring-white/30"
-  return <button type="button" className={`${BTN_BASE} px-3.5 py-2 ${v} ${className}`} {...props} />
+      ? "bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-600/30"
+      : "bg-white text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100 focus-visible:ring-slate-300/50"
+  return <button type="button" className={`${BTN_BASE} px-3.5 ${v} ${className}`} {...props} />
 }
 
 /** Buttons on white surfaces. */
 export function Btn({ variant = "soft", size = "md", className = "", ...props }) {
   const v = {
-    primary: "bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/25 hover:brightness-110 focus-visible:ring-indigo-500/30",
-    success: "bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-md shadow-emerald-600/25 hover:brightness-110 focus-visible:ring-emerald-500/30",
-    danger: "bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-md shadow-red-600/25 hover:brightness-110 focus-visible:ring-red-500/30",
-    soft: "bg-white text-slate-700 ring-1 ring-slate-200 shadow-sm hover:bg-slate-50 focus-visible:ring-slate-300/50",
+    primary: "bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-600/30",
+    success: "bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-600/30",
+    danger: "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600/30",
+    soft: "bg-white text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100 focus-visible:ring-slate-300/50",
     ghost: "text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:ring-slate-300/50",
     ghostDanger: "text-slate-500 hover:bg-red-50 hover:text-red-600 focus-visible:ring-red-300/50",
   }[variant]
-  const s = size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2"
+  const s = size === "sm" ? "h-8 px-3 text-[13px]" : "px-4"
   return <button type="button" className={`${BTN_BASE} ${s} ${v} ${className}`} {...props} />
 }
 
@@ -126,21 +119,22 @@ export function StatCard({ label, value, hint, accent = "slate", icon: Icon, act
       type={onClick ? "button" : undefined}
       onClick={onClick}
       aria-pressed={onClick ? Boolean(active) : undefined}
-      className={`group relative overflow-hidden rounded-2xl bg-white p-4 text-left shadow-lg shadow-slate-900/5 transition-all duration-200 ${
-        onClick ? "hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-900/10" : ""
-      } ${active ? `ring-2 ${t.ring}` : "ring-1 ring-slate-900/5"}`}
+      className={`relative rounded-xl bg-white p-5 text-left transition-colors duration-150 ${
+        onClick ? "hover:bg-slate-50" : ""
+      } ${active ? `ring-2 ${t.ring}` : "ring-1 ring-slate-900/[0.08]"}`}
     >
-      <span aria-hidden="true" className={`pointer-events-none absolute -right-7 -top-7 h-24 w-24 rounded-full bg-gradient-to-br opacity-[0.13] transition-opacity group-hover:opacity-20 ${t.tile}`} />
-      <div className="relative flex items-center gap-3.5">
-        <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md ${t.tile} ${t.glow}`}>
-          <Icon className="h-5 w-5" aria-hidden="true" />
-          {pulse ? <span className={`absolute -right-1 -top-1 h-3 w-3 animate-pulse rounded-full ring-2 ring-white ${t.dot}`} /> : null}
-        </span>
+      <div className="flex items-start justify-between gap-3">
         <span className="min-w-0">
-          {value === undefined ? <Bar className="h-7 w-12" /> : <span className="block text-[28px] font-bold leading-none tracking-tight tabular-nums text-slate-900">{value ?? "–"}</span>}
-          <span className="mt-1.5 block truncate text-xs font-medium text-slate-500">{label}</span>
-          {hint ? <span className="block truncate text-[11px] text-slate-400">{hint}</span> : null}
+          <span className="block truncate text-[13px] text-slate-600">{label}</span>
+          {value === undefined ? <Bar className="mt-2 h-7 w-12" /> : <span className="mt-2 block text-[28px] font-medium leading-none tabular-nums text-slate-900">{value ?? "–"}</span>}
+          {hint ? <span className="mt-1.5 block truncate text-xs text-slate-500">{hint}</span> : null}
         </span>
+        {Icon ? (
+          <span className="relative mt-0.5 text-slate-500">
+            <Icon className="h-4 w-4" aria-hidden="true" />
+            {pulse ? <span className={`absolute -right-1 -top-1 h-2 w-2 rounded-full ring-2 ring-white ${t.dot}`} /> : null}
+        </span>
+        ) : null}
       </div>
     </Tag>
   )
@@ -164,10 +158,10 @@ export function Panel({ className = "", children, ...rest }) {
 /** The strip at the top of a panel: what it shows, and its count. */
 export function PanelHeader({ title, count, right }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
+    <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3">
       <div className="flex items-center gap-2.5">
         <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
-        {count !== undefined ? <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-600">{count}</span> : null}
+        {count !== undefined ? <span className="font-mono text-xs tabular-nums text-slate-500">{count}</span> : null}
       </div>
       {right}
     </div>
@@ -176,7 +170,7 @@ export function PanelHeader({ title, count, right }) {
 
 /** Search and filters, on one raised bar. */
 export function Toolbar({ children }) {
-  return <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-white p-2 shadow-sm ring-1 ring-slate-900/5">{children}</div>
+  return <div className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-2 ring-1 ring-slate-900/[0.08]">{children}</div>
 }
 
 export function SearchField({ value, onChange, placeholder }) {
@@ -192,7 +186,7 @@ export function SearchField({ value, onChange, placeholder }) {
 export function Tabs({ tabs, value, onChange, accent = "indigo" }) {
   const t = tone(accent)
   return (
-    <div role="tablist" className="inline-flex gap-1 rounded-2xl bg-white p-1 shadow-sm ring-1 ring-slate-900/5">
+    <div role="tablist" className="inline-flex gap-1 rounded-xl bg-white p-1 ring-1 ring-slate-900/[0.08]">
       {tabs.map((x) => {
         const active = x.key === value
         const Icon = x.icon
@@ -203,13 +197,13 @@ export function Tabs({ tabs, value, onChange, accent = "indigo" }) {
             type="button"
             aria-selected={active}
             onClick={() => onChange(x.key)}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200 ${
-              active ? `bg-gradient-to-br text-white shadow-md ${t.tile} ${t.glow}` : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            className={`inline-flex h-8 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ${
+ active ? "bg-slate-100 text-slate-900" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
             }`}
           >
             {Icon ? <Icon className="h-4 w-4" aria-hidden="true" /> : null}
             {x.label}
-            {x.badge > 0 ? <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${active ? "bg-white/25 text-white" : "bg-red-600 text-white"}`}>{x.badge > 99 ? "99+" : x.badge}</span> : null}
+            {x.badge > 0 ? <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-white">{x.badge > 99 ? "99+" : x.badge}</span> : null}
           </button>
         )
       })}
@@ -219,19 +213,17 @@ export function Tabs({ tabs, value, onChange, accent = "indigo" }) {
 
 /** A small coloured label. Pass the colour classes in `className`. */
 export function Pill({ className = "", children }) {
-  return <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${className}`}>{children}</span>
+  return <span className={`inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium ring-1 ${className}`}>{children}</span>
 }
 
 export function EmptyState({ icon: Icon, title, text, accent = "indigo" }) {
   const t = tone(accent)
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-      <span className="relative flex h-20 w-20 items-center justify-center">
-        <span aria-hidden="true" className={`absolute inset-0 rounded-3xl bg-gradient-to-br opacity-10 ${t.tile}`} />
-        <span aria-hidden="true" className="absolute inset-2 rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5" />
-        <Icon className={`relative h-8 w-8 ${t.text}`} aria-hidden="true" />
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+        <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
       </span>
-      <p className="text-base font-semibold text-slate-800">{title}</p>
+      <p className="text-sm font-medium text-slate-800">{title}</p>
       {text ? <p className="max-w-xs text-sm leading-relaxed text-slate-500">{text}</p> : null}
     </div>
   )
@@ -239,11 +231,11 @@ export function EmptyState({ icon: Icon, title, text, accent = "indigo" }) {
 
 export function Pager({ page, pages, total, noun = "items", onPage }) {
   if (pages <= 1) return null
-  const btn = "rounded-xl bg-white p-2 text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50 disabled:opacity-40"
+  const btn = "rounded-lg bg-white p-2 text-slate-600 ring-1 ring-slate-200 transition-colors duration-150 hover:bg-slate-100 disabled:opacity-40"
   return (
     <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-sm text-slate-500">
       <span>
-        Page <b className="font-semibold text-slate-700">{page}</b> of {pages} · {total} {noun}
+        Page <b className="font-medium text-slate-800">{page}</b> of {pages} · {total} {noun}
       </span>
       <div className="flex gap-1.5">
         <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} className={btn} aria-label="Previous page">
@@ -257,20 +249,11 @@ export function Pager({ page, pages, total, noun = "items", onPage }) {
   )
 }
 
-/** Initials in a gradient disc, tinted by the name so one person keeps one colour. */
-const AVATARS = [
-  "from-indigo-500 to-violet-500",
-  "from-emerald-500 to-teal-500",
-  "from-amber-500 to-orange-500",
-  "from-sky-500 to-blue-500",
-  "from-pink-500 to-rose-500",
-  "from-slate-500 to-slate-700",
-]
+/** Initials in a quiet disc. */
 export function Avatar({ name = "", size = "h-10 w-10" }) {
   const initials = String(name).trim().split(/\s+/).map((w) => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase() || "?"
-  const hash = [...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0)
   return (
-    <span className={`flex ${size} shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white shadow-sm ring-2 ring-white ${AVATARS[hash % AVATARS.length]}`}>
+    <span className={`flex ${size} shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-medium text-slate-700`}>
       {initials}
     </span>
   )

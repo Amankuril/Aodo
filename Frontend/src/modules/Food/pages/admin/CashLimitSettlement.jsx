@@ -250,13 +250,13 @@ export default function CashLimitSettlement() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">#</th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Date</th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Delivery</th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">ID</th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Amount</th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Razorpay</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">#</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Date</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Delivery</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">ID</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Amount</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Status</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Razorpay</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">

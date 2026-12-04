@@ -338,7 +338,7 @@ export default function BrandDetail() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         {[["Outlets", t.outlets], ["Open now", t.open], ["Orders (all time)", t.orders], ["Revenue (30 days)", inr(t.revenue30)], ["Revenue (all time)", inr(t.revenue)]].map(([label, value]) => (
           <div key={label} className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+            <p className="text-xs font-medium text-slate-500">{label}</p>
             <p className="mt-1 text-xl font-semibold text-slate-900">{value ?? 0}</p>
           </div>
         ))}
@@ -364,7 +364,7 @@ export default function BrandDetail() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
                 <tr>
                   <th className="px-4 py-3"><input type="checkbox" checked={allChecked} onChange={(e) => setSelected(e.target.checked ? outlets.map((o) => o.id) : [])} aria-label="Select all outlets" /></th>
                   <th className="px-4 py-3">Outlet</th>
@@ -420,7 +420,7 @@ export default function BrandDetail() {
           <p className="py-10 text-center text-sm text-slate-500">No outlets to compare.</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
               <tr><th className="px-4 py-3">Outlet</th><th className="px-4 py-3 text-right">Orders</th><th className="px-4 py-3 text-right">Delivered</th><th className="px-4 py-3 text-right">Cancelled</th><th className="px-4 py-3 text-right">Revenue</th><th className="px-4 py-3 text-right">Avg order</th><th className="px-4 py-3 text-right">Rating</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

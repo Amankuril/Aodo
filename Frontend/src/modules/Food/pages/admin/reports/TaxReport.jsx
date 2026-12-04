@@ -316,19 +316,19 @@ export default function TaxReport() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       SI
                     </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       Income Source
                     </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       Total Income
                     </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       Total Tax
                     </th>
-                    <th className="px-4 py-3 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-center text-xs font-medium text-slate-700">
                       Action
                     </th>
                   </tr>
@@ -413,10 +413,10 @@ export default function TaxReport() {
                 <table className="w-full">
                   <thead className="bg-slate-50 border-b border-slate-200">
                     <tr>
-                      <th className="px-4 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Order ID</th>
-                      <th className="px-4 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Date</th>
-                      <th className="px-4 py-2 text-right text-[10px] font-bold text-slate-700 uppercase tracking-wider">Amount</th>
-                      <th className="px-4 py-2 text-right text-[10px] font-bold text-slate-700 uppercase tracking-wider">Tax</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-slate-700">Order ID</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-slate-700">Date</th>
+                      <th className="px-4 py-2 text-right text-xs font-medium text-slate-700">Amount</th>
+                      <th className="px-4 py-2 text-right text-xs font-medium text-slate-700">Tax</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">

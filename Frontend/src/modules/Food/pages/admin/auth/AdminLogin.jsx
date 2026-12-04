@@ -142,9 +142,9 @@ export default function AdminLogin() {
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl shadow-slate-200/60">
           <div className="mb-8 flex items-center gap-3">
             <img src={resolvedLogo || quickSpicyLogo} alt={companyName || "Super App"} className="h-12 w-12 object-contain" />
-            <span className="text-xl font-extrabold text-slate-900">{companyName || "Super App"}</span>
+            <span className="text-xl font-semibold text-slate-900">{companyName || "Super App"}</span>
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">Welcome back</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-900">Welcome back</h2>
           <p className="mt-2 text-slate-600">Sign in to the admin dashboard.</p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
@@ -202,7 +202,7 @@ export default function AdminLogin() {
 
             <Button
               type="submit"
-              className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+              className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
               disabled={isLoading}
             >
               {isLoading ? "Signing in..." : "Sign in"}

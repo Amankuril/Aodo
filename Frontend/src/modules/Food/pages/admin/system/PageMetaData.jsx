@@ -114,7 +114,7 @@ export default function PageMetaData() {
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
           <table className="w-full">
             <thead className="bg-slate-50 border-b border-slate-200">
-              <tr>{["SI", "Pages", "Meta title", "Saved", "Actions"].map((h) => <th key={h} className="px-4 py-2.5 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">{h}</th>)}</tr>
+              <tr>{["SI", "Pages", "Meta title", "Saved", "Actions"].map((h) => <th key={h} className="px-4 py-2.5 text-left text-xs font-medium text-slate-700">{h}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading ? (

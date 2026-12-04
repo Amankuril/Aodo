@@ -421,14 +421,14 @@ export default function FeedbackExperienceReport() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">User</th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Rating</th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Experience</th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Module</th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Category</th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Date</th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">SI</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">User</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">Rating</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">Experience</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">Module</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">Category</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">Date</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">

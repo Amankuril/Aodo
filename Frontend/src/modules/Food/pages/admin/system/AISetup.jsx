@@ -37,7 +37,7 @@ export default function AISetup() {
   const handleAIConfigSave = (e) => {
     e.preventDefault()
     debugLog("Saving AI Configuration:", { apiKey, organization, isEnabled })
-    alert("AI Configuration saved successfully!")
+    alert("AI Configuration saved")
   }
 
   const handleAISettingsReset = () => {
@@ -48,7 +48,7 @@ export default function AISetup() {
   const handleAISettingsSave = (e) => {
     e.preventDefault()
     debugLog("Saving AI Settings:", { sectionWiseLimit, imageUploadLimit })
-    alert("AI Settings saved successfully!")
+    alert("AI Settings saved")
   }
 
   return (

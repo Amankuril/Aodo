@@ -19,7 +19,7 @@ import { getCurrentUser } from '@food/utils/auth';
 
 const inputClass =
   'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-4 focus:ring-blue-100';
-const labelClass = 'mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-500';
+const labelClass = 'mb-2 block text-xs font-medium text-slate-500';
 
 const initialForm = {
   name: '',
@@ -308,7 +308,7 @@ export default function FoodSubadminCreate() {
       <div className="flex min-h-[60vh] items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-3">
           <Loader2 size={30} className="animate-spin text-blue-600" />
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-400">Preparing setup form</p>
+          <p className="text-xs font-medium text-slate-400">Preparing setup form</p>
         </div>
       </div>
     );
@@ -320,12 +320,12 @@ export default function FoodSubadminCreate() {
         {/* Header Section */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-slate-400">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-400">
               <span>Administration</span>
               <ChevronRight size={12} />
               <span className="text-slate-700">{isEdit ? 'Edit Admin' : 'Create Subadmin'}</span>
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-950">
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-950">
               {isEdit ? 'Update Scoped Access' : isSuperLevel(form.adminLevel) ? 'Create Superadmin' : 'Create Scoped Subadmin'}
             </h1>
             <p className="mt-2 max-w-2xl text-sm font-semibold text-slate-500">
@@ -336,7 +336,7 @@ export default function FoodSubadminCreate() {
           <button
             type="button"
             onClick={() => navigate('/admin/food/management/admins')}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-black text-slate-700 transition-all hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-all hover:bg-slate-50"
           >
             <ArrowLeft size={16} />
             Back to Admins
@@ -347,12 +347,12 @@ export default function FoodSubadminCreate() {
         <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
             {/* Primary Details Card */}
-            <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
               <div className="mb-6 flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <UserRound size={18} />
                 </div>
-                <h2 className="text-lg font-black tracking-tight text-slate-900">Administrator Details</h2>
+                <h2 className="text-lg font-semibold tracking-tight text-slate-900">Administrator Details</h2>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -409,13 +409,13 @@ export default function FoodSubadminCreate() {
 
             {/* Permissions Allocation (Only for Subadmins) */}
             {form.adminLevel === 'subadmin' && (
-              <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-6 flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                     <Shield size={18} />
                   </div>
                   <div>
-                    <h2 className="text-lg font-black tracking-tight text-slate-900">Food Access Permissions</h2>
+                    <h2 className="text-lg font-semibold tracking-tight text-slate-900">Food Access Permissions</h2>
                     <p className="text-xs font-semibold text-slate-400">
                       Enable Food sections this subadmin is allowed to view and modify.
                     </p>
@@ -437,14 +437,14 @@ export default function FoodSubadminCreate() {
           {/* Taxi sections (a View / Manage level each) */}
           {showTaxiGroup && (
             <div>
-              <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
                       <Car size={18} />
                     </div>
                     <div>
-                      <h2 className="text-lg font-black tracking-tight text-slate-900">Taxi Access Permissions</h2>
+                      <h2 className="text-lg font-semibold tracking-tight text-slate-900">Taxi Access Permissions</h2>
                       <p className="text-xs font-semibold text-slate-400">
                         Pick View or Manage for each Taxi section. Taxi access is not limited by zone.
                       </p>
@@ -481,7 +481,7 @@ export default function FoodSubadminCreate() {
           {/* Sidebar / Configuration Controls */}
           <div className="space-y-6">
             {/* Account Settings & Level */}
-            <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
               <label className={labelClass}>Security Level</label>
               <select
                 value={form.adminLevel}
@@ -497,10 +497,10 @@ export default function FoodSubadminCreate() {
               </select>
 
               <div className="mb-6 rounded-2xl bg-slate-50 px-4 py-3">
-                <div className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-400">Panels this account gets</div>
+                <div className="text-xs font-medium text-slate-400">Panels this account gets</div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {services.map((service) => (
-                    <span key={service} className={`rounded-full px-2.5 py-1 text-[11px] font-black uppercase tracking-wide ${service === 'taxi' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'}`}>
+                    <span key={service} className={`rounded-full px-2.5 py-1 text-xs font-medium ${service === 'taxi' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'}`}>
                       {SERVICE_LABELS[service] || service}
                     </span>
                   ))}
@@ -515,7 +515,7 @@ export default function FoodSubadminCreate() {
                 <button
                   type="button"
                   onClick={() => setField('active', true)}
-                  className={`flex-1 rounded-2xl border py-3 text-center text-xs font-black uppercase tracking-wider transition-all ${
+                  className={`flex-1 rounded-2xl border py-3 text-center text-xs font-medium transition-all ${
                     form.active
                       ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
                       : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -526,7 +526,7 @@ export default function FoodSubadminCreate() {
                 <button
                   type="button"
                   onClick={() => setField('active', false)}
-                  className={`flex-1 rounded-2xl border py-3 text-center text-xs font-black uppercase tracking-wider transition-all ${
+                  className={`flex-1 rounded-2xl border py-3 text-center text-xs font-medium transition-all ${
                     !form.active
                       ? 'border-red-200 bg-red-50 text-red-700'
                       : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -539,10 +539,10 @@ export default function FoodSubadminCreate() {
 
             {/* Zone Scoping (Only for Subadmins) */}
             {form.adminLevel === 'subadmin' && !taxiOnly && (
-              <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-4 flex items-center gap-2">
                   <MapPinned size={18} className="text-slate-400" />
-                  <h3 className="text-sm font-black text-slate-900">Food Zones Scope</h3>
+                  <h3 className="text-sm font-semibold text-slate-900">Food Zones Scope</h3>
                 </div>
 
                 <div className="max-h-60 space-y-2 overflow-y-auto pr-1">
@@ -581,10 +581,10 @@ export default function FoodSubadminCreate() {
             )}
 
             {/* Authentication Credentials Card */}
-            <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-2">
                 <LockKeyhole size={18} className="text-slate-400" />
-                <h3 className="text-sm font-black text-slate-900">
+                <h3 className="text-sm font-semibold text-slate-900">
                   {isEdit ? 'Update Password (Optional)' : 'Security Password'}
                 </h3>
               </div>
@@ -618,7 +618,7 @@ export default function FoodSubadminCreate() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-4 text-sm font-black text-white shadow-lg shadow-blue-200 transition-all hover:bg-blue-700 hover:shadow-blue-300 disabled:opacity-55"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-4 text-sm font-semibold text-white shadow-lg transition-all hover:bg-blue-700 disabled:opacity-55"
               >
                 {saving && <Loader2 size={16} className="animate-spin" />}
                 {isEdit ? 'Save Administration Context' : 'Create Scoped Subadmin'}
@@ -627,7 +627,7 @@ export default function FoodSubadminCreate() {
               <button
                 type="button"
                 onClick={() => navigate('/admin/food/management/admins')}
-                className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 text-center text-sm font-black text-slate-500 transition-all hover:bg-slate-50"
+                className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 text-center text-sm font-semibold text-slate-500 transition-all hover:bg-slate-50"
               >
                 Cancel Changes
               </button>

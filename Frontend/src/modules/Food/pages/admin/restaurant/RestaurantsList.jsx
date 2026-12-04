@@ -1322,7 +1322,7 @@ export default function RestaurantsList() {
         setDeleteConfirmDialog(null)
 
         // Show success message
-        alert(`Restaurant "${restaurant.name}" deleted successfully!`)
+        alert(`Restaurant "${restaurant.name}" deleted`)
       } catch (apiErr) {
         debugError("API Error:", apiErr)
         alert(apiErr.response?.data?.message || "Failed to delete restaurant. Please try again.")
@@ -1493,7 +1493,7 @@ export default function RestaurantsList() {
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
                     <th
-                      className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider cursor-pointer hover:bg-slate-100 transition-colors"
+                      className="px-6 py-4 text-left text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors"
                       onClick={() => handleSort('sl')}
                     >
                       <div className="flex items-center gap-1">
@@ -1502,7 +1502,7 @@ export default function RestaurantsList() {
                       </div>
                     </th>
                     <th
-                      className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider cursor-pointer hover:bg-slate-100 transition-colors"
+                      className="px-6 py-4 text-left text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors"
                       onClick={() => handleSort('name')}
                     >
                       <div className="flex items-center gap-1">
@@ -1511,7 +1511,7 @@ export default function RestaurantsList() {
                       </div>
                     </th>
                     <th
-                      className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider cursor-pointer hover:bg-slate-100 transition-colors"
+                      className="px-6 py-4 text-left text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors"
                       onClick={() => handleSort('owner')}
                     >
                       <div className="flex items-center gap-1">
@@ -1520,7 +1520,7 @@ export default function RestaurantsList() {
                       </div>
                     </th>
                     <th
-                      className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider cursor-pointer hover:bg-slate-100 transition-colors"
+                      className="px-6 py-4 text-left text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors"
                       onClick={() => handleSort('zone')}
                     >
                       <div className="flex items-center gap-1">
@@ -1529,7 +1529,7 @@ export default function RestaurantsList() {
                       </div>
                     </th>
                     <th
-                      className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider cursor-pointer hover:bg-slate-100 transition-colors"
+                      className="px-6 py-4 text-left text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors"
                       onClick={() => handleSort('rating')}
                     >
                       <div className="flex items-center gap-1">
@@ -1538,7 +1538,7 @@ export default function RestaurantsList() {
                       </div>
                     </th>
                     <th
-                      className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider cursor-pointer hover:bg-slate-100 transition-colors"
+                      className="px-6 py-4 text-left text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors"
                       onClick={() => handleSort('status')}
                     >
                       <div className="flex items-center gap-1">
@@ -1546,7 +1546,7 @@ export default function RestaurantsList() {
                         <ArrowUpDown className={`w-3 h-3 ${sortConfig.key === 'status' ? 'text-blue-600' : 'text-slate-400'}`} />
                       </div>
                     </th>
-                    <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
+                    <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">
@@ -1720,11 +1720,11 @@ export default function RestaurantsList() {
           onClick={closeDetailsModal}
         >
           <div
-            className="bg-white rounded-3xl shadow-[0_32px_64px_-12px_rgba(0,0,0,0.14)] border border-slate-200/60 max-w-4xl w-full max-h-[92vh] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-400"
+            className="bg-white rounded-2xl shadow-[0_32px_64px_-12px_rgba(0,0,0,0.14)] border border-slate-200/60 max-w-4xl w-full max-h-[92vh] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-400"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-10">
+            <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10">
               <div>
                 <h2 className="text-2xl font-bold text-slate-900">Restaurant Details</h2>
                 <p className="text-sm text-slate-500 mt-1">Detailed overview and information</p>
@@ -1958,11 +1958,11 @@ export default function RestaurantsList() {
                 <div className="space-y-10">
                   {/* Restaurant Basic Info */}
                   <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-                    <div className="w-32 h-32 rounded-3xl overflow-hidden bg-slate-50 shrink-0 shadow-inner group">
+                    <div className="w-32 h-32 rounded-2xl overflow-hidden bg-slate-50 shrink-0 shadow-inner group">
                       <img
                         src={profileImgUrl || PLACEHOLDER_128}
                         alt={r?.restaurantName || r?.name || "Restaurant"}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-500"
                         onError={(e) => {
                           e.target.src = PLACEHOLDER_128
                         }}
@@ -1970,11 +1970,11 @@ export default function RestaurantsList() {
                     </div>
                     <div className="flex-1 text-center md:text-left pt-2">
                       <div className="flex flex-col md:flex-row md:items-center gap-3 mb-4">
-                        <h3 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+                        <h3 className="text-3xl font-semibold text-slate-900 tracking-tight">
                           {r?.restaurantName || r?.name || "N/A"}
                         </h3>
                         <div className="flex items-center justify-center md:justify-start gap-2">
-                          <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${r?.isAcceptingOrders !== false ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${r?.isAcceptingOrders !== false ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
                             {r?.isAcceptingOrders !== false ? 'Active' : 'Inactive'}
                           </span>
                         </div>
@@ -2004,7 +2004,7 @@ export default function RestaurantsList() {
                     <div className="space-y-6">
                       <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
                         <User className="w-4 h-4 text-blue-600" />
-                        <h4 className="text-sm font-bold text-slate-900 uppercase tracking-widest">Owner Information</h4>
+                        <h4 className="text-sm font-medium text-slate-900">Owner Information</h4>
                       </div>
                       <div className="space-y-4">
                         <div className="flex items-start gap-4 p-4 rounded-2xl bg-blue-50/30 border border-blue-100/30">
@@ -2012,7 +2012,7 @@ export default function RestaurantsList() {
                             <User className="w-5 h-5 text-blue-600" />
                           </div>
                           <div>
-                            <p className="text-[10px] text-blue-600 font-bold uppercase tracking-wider mb-0.5">Full Name</p>
+                            <p className="text-xs text-blue-600 font-medium mb-0.5">Full Name</p>
                             <p className="text-base font-bold text-slate-800">
                               {r?.ownerName || "N/A"}
                             </p>
@@ -2023,7 +2023,7 @@ export default function RestaurantsList() {
                             <Phone className="w-5 h-5 text-emerald-600" />
                           </div>
                           <div>
-                            <p className="text-[10px] text-emerald-600 font-bold uppercase tracking-wider mb-0.5">Contact Number</p>
+                            <p className="text-xs text-emerald-600 font-medium mb-0.5">Contact Number</p>
                             <p className="text-base font-bold text-slate-800">
                               {r?.ownerPhone || r?.phone || "N/A"}
                             </p>
@@ -2035,7 +2035,7 @@ export default function RestaurantsList() {
                               <Mail className="w-5 h-5 text-indigo-600" />
                             </div>
                             <div>
-                              <p className="text-[10px] text-indigo-600 font-bold uppercase tracking-wider mb-0.5">Email Address</p>
+                              <p className="text-xs text-indigo-600 font-medium mb-0.5">Email Address</p>
                               <p className="text-base font-bold text-slate-800">{r.ownerEmail || r.email}</p>
                             </div>
                           </div>

@@ -281,7 +281,7 @@ export default function SubscriberList() {
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 {visibleColumns.si && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>SI</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -289,7 +289,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.restaurantInfo && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>Restaurant Info</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -297,7 +297,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.packageName && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>Current Package Name</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -305,7 +305,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.price && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>Package Price</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -313,7 +313,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.expDate && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>Exp Date</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -321,7 +321,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.subscriptionUsed && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>Total Subscription Used</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -329,7 +329,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.isTrial && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>Is Trial</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -337,7 +337,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.isCancel && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>Is Cancel</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -345,7 +345,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.status && (
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>Status</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -353,7 +353,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.actions && (
-                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
+                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
                 )}
               </tr>
             </thead>

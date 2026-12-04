@@ -182,14 +182,14 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-4">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
                   <Package className="w-4 h-4" />
                   Order ID
                 </p>
                 <p className="text-sm font-medium text-slate-900">{order.orderId || order.id || order.subscriptionId}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
                   Order Date
                 </p>
@@ -197,7 +197,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               </div>
               {order.orderOtp && (
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-accent-orange uppercase tracking-wider flex items-center gap-2 font-bold">
+                  <p className="text-xs font-medium text-accent-orange flex items-center gap-2 font-medium">
                     <CheckCircle2 className="w-4 h-4" />
                     Handover Code (OTP)
                   </p>
@@ -206,7 +206,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               )}
               {order.estimatedDeliveryTime && (
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                  <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
                     <Clock className="w-4 h-4" />
                     Estimated Delivery Time
                   </p>
@@ -215,7 +215,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               )}
               {order.deliveredAt && (
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                  <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
                     <Clock className="w-4 h-4" />
                     Delivered At
                   </p>
@@ -235,7 +235,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
             <div className="space-y-4">
               {order.orderStatus && (
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Order Status</p>
+                  <p className="text-xs font-medium text-slate-500">Order Status</p>
                   <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(order.orderStatus)}`}>
                     {order.orderStatus}
                   </span>
@@ -263,7 +263,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               )}
               {(order.paymentStatus || order.paymentCollectionStatus != null) && (
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                  <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
                     <CreditCard className="w-4 h-4" />
                     Payment Status
                   </p>
@@ -280,7 +280,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               )}
               {order.deliveryType && (
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                  <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
                     <Truck className="w-4 h-4" />
                     Delivery Type
                   </p>
@@ -298,12 +298,12 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Customer Name</p>
+                <p className="text-xs font-medium text-slate-500">Customer Name</p>
                 <p className="text-sm font-medium text-slate-900">{order.customerName || "N/A"}</p>
               </div>
               {order.customerPhone && (
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                  <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
                     <Phone className="w-4 h-4" />
                     Phone
                   </p>
@@ -312,7 +312,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               )}
               {order.customerEmail && (
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                  <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
                     <Mail className="w-4 h-4" />
                     Email
                   </p>
@@ -327,7 +327,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
             <div className="border-t border-slate-200 pt-4">
               <h3 className="text-sm font-semibold text-slate-700 mb-4">Restaurant Information</h3>
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Restaurant Name</p>
+                <p className="text-xs font-medium text-slate-500">Restaurant Name</p>
                 <p className="text-sm font-medium text-slate-900">{order.restaurant}</p>
               </div>
             </div>
@@ -458,13 +458,13 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {order.deliveryPartnerName && (
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Name</p>
+                    <p className="text-xs font-medium text-slate-500">Name</p>
                     <p className="text-sm font-medium text-slate-900">{order.deliveryPartnerName}</p>
                   </div>
                 )}
                 {order.deliveryPartnerPhone && (
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Phone</p>
+                    <p className="text-xs font-medium text-slate-500">Phone</p>
                     <p className="text-sm font-medium text-slate-900">{order.deliveryPartnerPhone}</p>
                   </div>
                 )}
@@ -486,7 +486,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <p className="text-xs font-medium text-slate-500">
                     Pharmacist verification
                   </p>
                   <p className="text-sm font-medium text-slate-900">
@@ -497,7 +497,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
                   )}
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <p className="text-xs font-medium text-slate-500">
                     Customer&apos;s answer to the bill
                   </p>
                   <p className="text-sm font-medium text-slate-900">
@@ -509,7 +509,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
                 </div>
                 {Number(order.prescription.bill?.amount) > 0 && (
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    <p className="text-xs font-medium text-slate-500">
                       Medicines, per the pharmacy bill
                     </p>
                     <p className="text-sm font-medium text-slate-900">
@@ -532,7 +532,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
                   </div>
                 )}
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <p className="text-xs font-medium text-slate-500">
                     Documents
                   </p>
                   <div className="flex flex-wrap gap-3">
@@ -578,7 +578,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(order.cancelledBy || order.cancellationReason) && (
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Cancelled</p>
+                    <p className="text-xs font-medium text-slate-500">Cancelled</p>
                     <p className="text-sm font-medium text-slate-900">
                       {cancelledByLabel(order.cancelledBy)
                         ? `By ${cancelledByLabel(order.cancelledBy)}`
@@ -591,7 +591,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
                 )}
                 {refundStateLabel(order.payment?.refund, order.payment?.status) && (
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Refund</p>
+                    <p className="text-xs font-medium text-slate-500">Refund</p>
                     <span
                       className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
                         refundStateLabel(order.payment?.refund, order.payment?.status).className

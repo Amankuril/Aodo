@@ -269,15 +269,15 @@ export default function AdsList() {
           <table className="w-full">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
-                {visibleColumns.si && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>}
-                {visibleColumns.adsId && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Ads ID</th>}
-                {visibleColumns.adsTitle && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Ads Title</th>}
-                {visibleColumns.restaurantInfo && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Restaurant Info</th>}
-                {visibleColumns.adsType && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Ads Type</th>}
-                {visibleColumns.duration && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Duration</th>}
-                {visibleColumns.status && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Status</th>}
-                {visibleColumns.priority && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Priority</th>}
-                {visibleColumns.actions && <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>}
+                {visibleColumns.si && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>}
+                {visibleColumns.adsId && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Ads ID</th>}
+                {visibleColumns.adsTitle && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Ads Title</th>}
+                {visibleColumns.restaurantInfo && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Restaurant Info</th>}
+                {visibleColumns.adsType && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Ads Type</th>}
+                {visibleColumns.duration && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Duration</th>}
+                {visibleColumns.status && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Status</th>}
+                {visibleColumns.priority && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Priority</th>}
+                {visibleColumns.actions && <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>}
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-slate-100">

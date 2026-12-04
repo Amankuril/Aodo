@@ -459,37 +459,37 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
             <table className="w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-1">
                       <span>SL</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-1">
                       <span>Restaurant Info</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-1">
                       <span>Owner Info</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-1">
                       <span>Zone</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-1">
                       <span>Status</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
+                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">
@@ -1058,7 +1058,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                         {r?.pureVegRestaurant != null && (
                           <div className="flex items-center gap-3">
                             <span className={`px-3 py-1 rounded-full text-xs font-semibold ${r.pureVegRestaurant ? "bg-green-100 text-green-700" : "bg-primary-orange/10 text-accent-orange/90"}`}>
-                              {r.pureVegRestaurant ? "🟢 Pure Veg" : "🟠 Mixed Menu"}
+                              <span className="inline-flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${r.pureVegRestaurant ? "bg-green-600" : "bg-amber-500"}`} />{r.pureVegRestaurant ? "Pure veg" : "Mixed menu"}</span>
                             </span>
                           </div>
                         )}

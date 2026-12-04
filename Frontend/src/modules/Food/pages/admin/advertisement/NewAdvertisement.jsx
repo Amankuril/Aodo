@@ -537,7 +537,7 @@ export default function NewAdvertisement() {
                       </button>
                     </div>
                     
-                    <div className="bg-white/90 backdrop-blur-sm rounded-lg p-3">
+                    <div className="bg-white rounded-lg p-3">
                       <h3 className="text-sm font-semibold text-slate-900 mb-1">
                         {formData.title || "Title"}
                       </h3>
@@ -565,8 +565,7 @@ export default function NewAdvertisement() {
           <div className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <div className="relative">
-                <div className="absolute inset-0 bg-emerald-100 rounded-full animate-ping opacity-75"></div>
-                <div className="relative bg-emerald-500 rounded-full p-4">
+                                <div className="relative bg-emerald-500 rounded-full p-4">
                   <CheckCircle2 className="w-12 h-12 text-white" />
                 </div>
               </div>

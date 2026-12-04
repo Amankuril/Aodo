@@ -311,7 +311,7 @@ export default function RestaurantWithdraws() {
                   <Wallet className="w-4 h-4 text-blue-600" />
                 </div>
                 <div className="min-w-[165px]">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-blue-900">
+                  <p className="text-xs font-medium text-blue-900">
                     Restaurant Withdraw Min
                   </p>
                   <div className="mt-1.5 flex items-center gap-2">
@@ -419,18 +419,18 @@ export default function RestaurantWithdraws() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    {visibleColumns.si && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    {visibleColumns.si && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>SI</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                       </div>
                     </th>}
-                    {visibleColumns.amount && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Amount</th>}
-                    {visibleColumns.restaurant && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Restaurant Name</th>}
-                    {visibleColumns.restaurantId && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Restaurant ID</th>}
-                    {visibleColumns.requestTime && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Request Time</th>}
-                    {visibleColumns.status && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Status</th>}
-                    {visibleColumns.actions && <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>}
+                    {visibleColumns.amount && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Amount</th>}
+                    {visibleColumns.restaurant && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Restaurant Name</th>}
+                    {visibleColumns.restaurantId && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Restaurant ID</th>}
+                    {visibleColumns.requestTime && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Request Time</th>}
+                    {visibleColumns.status && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Status</th>}
+                    {visibleColumns.actions && <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>}
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">

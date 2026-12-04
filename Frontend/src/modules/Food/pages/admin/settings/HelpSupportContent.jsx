@@ -523,7 +523,7 @@ export default function HelpSupportContent() {
               {/* Add FAQ form */}
               {isAddingFaq && activeCategory && (
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3 animate-fadeIn">
-                  <h4 className="text-xs font-bold text-slate-600 uppercase tracking-wider">New FAQ details</h4>
+                  <h4 className="text-xs font-medium text-slate-600">New FAQ details</h4>
                   <div className="space-y-1">
                     <Label htmlFor="faqQuestion" className="text-xs">Question Text</Label>
                     <Input

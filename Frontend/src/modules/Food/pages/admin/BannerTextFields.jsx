@@ -61,7 +61,7 @@ export function BannerPreview({ image, title, value }) {
           {(value.badge || value.showCountdown) && (
             <div className="flex flex-wrap items-center gap-1.5" style={{ justifyContent: ALIGN[col] }}>
               {value.badge && (
-                <span className="rounded px-2 py-0.5 text-[10px] font-extrabold tracking-widest text-white" style={{ background: value.accentColor }}>
+                <span className="rounded px-2 py-0.5 text-[10px] font-semibold tracking-widest text-white" style={{ background: value.accentColor }}>
                   {value.badge}
                 </span>
               )}
@@ -73,7 +73,7 @@ export function BannerPreview({ image, title, value }) {
             </div>
           )}
           {title && (
-            <div className="text-lg font-extrabold leading-snug" style={{ color: value.textColor, textShadow: light ? "none" : "0 1px 6px rgba(0,0,0,0.4)" }}>
+            <div className="text-lg font-semibold leading-snug" style={{ color: value.textColor, textShadow: light ? "none" : "0 1px 6px rgba(0,0,0,0.4)" }}>
               {title}
             </div>
           )}
@@ -83,7 +83,7 @@ export function BannerPreview({ image, title, value }) {
             </div>
           )}
           {value.ctaText && (
-            <span className="mt-0.5 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-extrabold text-white" style={{ background: value.accentColor }}>
+            <span className="mt-0.5 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-white" style={{ background: value.accentColor }}>
               {value.ctaText} →
             </span>
           )}

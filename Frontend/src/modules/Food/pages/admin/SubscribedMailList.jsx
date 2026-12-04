@@ -131,9 +131,9 @@ export default function SubscribedMailList() {
             <table className="w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Email</th>
-                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Created At</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Email</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Created At</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">

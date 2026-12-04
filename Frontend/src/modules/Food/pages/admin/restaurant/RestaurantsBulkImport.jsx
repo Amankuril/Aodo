@@ -197,7 +197,7 @@ export default function RestaurantsBulkImport() {
             {failures.length > 0 && (
               <div className="max-h-72 overflow-auto">
                 <table className="min-w-full text-sm">
-                  <thead className="bg-white text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <thead className="bg-white text-left text-xs font-medium text-slate-500">
                     <tr><th className="px-4 py-2">Sheet row</th><th className="px-4 py-2">Restaurant</th><th className="px-4 py-2">Problem</th></tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">

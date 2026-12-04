@@ -164,7 +164,7 @@ function ZonePicker({ title, zones, value, onChange, note }) {
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">{title}</h3>
+        <h3 className="text-xs font-medium text-neutral-500">{title}</h3>
         {!all && (
           <button type="button" className="text-xs font-medium text-neutral-600 underline" onClick={() => onChange([])}>
             All zones
@@ -347,7 +347,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
 
         <div className="flex-1 space-y-7 overflow-y-auto px-6 py-5">
           <section className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Details</h3>
+            <h3 className="text-xs font-medium text-neutral-500">Details</h3>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="space-y-1 text-sm">
                 <span className="font-medium text-neutral-800">Name</span>
@@ -385,7 +385,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
           </section>
 
           <section className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Access level</h3>
+            <h3 className="text-xs font-medium text-neutral-500">Access level</h3>
             <div className={`grid gap-2 ${meta.roles.length === 3 ? "sm:grid-cols-3" : meta.roles.length === 2 ? "sm:grid-cols-2" : ""}`}>
               {meta.roles.map((r) => {
                 const RoleIcon = (ROLE_META[r.key] || ROLE_META.custom).Icon
@@ -411,7 +411,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
 
           {form.role !== "owner" && (
             <section className="space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Panels</h3>
+              <h3 className="text-xs font-medium text-neutral-500">Panels</h3>
               <div className="flex flex-wrap gap-2">
                 {shownServices.map((s) => {
                   const on = form.servicesAccess.includes(s.key)
@@ -435,7 +435,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
           {needsLocations && (
             <section className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Taxi service locations</h3>
+                <h3 className="text-xs font-medium text-neutral-500">Taxi service locations</h3>
                 {meta.serviceLocations.length > 1 && (
                   <button
                     type="button"
@@ -509,7 +509,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
             <section className="space-y-3">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">What they can do</h3>
+                  <h3 className="text-xs font-medium text-neutral-500">What they can do</h3>
                   <p className="mt-0.5 text-xs text-neutral-500">
                     {chosen.length
                       ? `${chosen.length} section${chosen.length === 1 ? "" : "s"}: ${manageCount} to manage, ${chosen.length - manageCount} view only.`
@@ -795,7 +795,7 @@ export default function AdminAccounts() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-sm">
                 <thead>
-                  <tr className="border-b border-neutral-200 text-left text-xs uppercase tracking-wider text-neutral-500">
+                  <tr className="border-b border-neutral-200 text-left text-xs text-neutral-500">
                     <th className="px-4 py-3 font-medium">Admin</th>
                     <th className="px-4 py-3 font-medium">Access</th>
                     <th className="px-4 py-3 font-medium">Panels</th>

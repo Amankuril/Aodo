@@ -233,7 +233,7 @@ export default function AdminForgotPassword() {
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3">
             <img src={logoSrc} alt={companyName || "Super App"} className="h-12 w-12 object-contain" />
-            <span className="text-xl font-extrabold text-slate-900">{companyName || "Super App"}</span>
+            <span className="text-xl font-semibold text-slate-900">{companyName || "Super App"}</span>
           </div>
 
           {/* Step indicator */}
@@ -253,7 +253,7 @@ export default function AdminForgotPassword() {
             ))}
           </ol>
 
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">{titles[step - 1]}</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-900">{titles[step - 1]}</h2>
           <p className="mt-2 text-slate-600">{subtitles[step - 1]}</p>
 
           {step === 1 && (
@@ -277,7 +277,7 @@ export default function AdminForgotPassword() {
                   />
                 </div>
               </div>
-              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
+              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
                 {isLoading ? "Sending..." : "Send verification code"}
               </Button>
             </form>
@@ -335,7 +335,7 @@ export default function AdminForgotPassword() {
                 </button>
               </div>
 
-              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
+              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
                 {isLoading ? "Verifying..." : "Verify code"}
               </Button>
             </form>
@@ -401,7 +401,7 @@ export default function AdminForgotPassword() {
                 </div>
               </div>
 
-              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
+              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
                 {isLoading ? "Resetting..." : "Reset password"}
               </Button>
             </form>

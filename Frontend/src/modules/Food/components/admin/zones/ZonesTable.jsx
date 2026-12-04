@@ -47,47 +47,47 @@ export default function ZonesTable({
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
               {visibleColumns.si && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   SI
                 </th>
               )}
               {visibleColumns.zoneId && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   Zone Id
                 </th>
               )}
               {visibleColumns.name && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   Name
                 </th>
               )}
               {visibleColumns.displayName && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   Zone Display Name
                 </th>
               )}
               {visibleColumns.restaurants && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   Restaurants
                 </th>
               )}
               {visibleColumns.deliverymen && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   Deliverymen
                 </th>
               )}
               {visibleColumns.defaultStatus && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   Default Status
                 </th>
               )}
               {visibleColumns.status && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   Status
                 </th>
               )}
               {visibleColumns.actions && (
-                <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
                   Action
                 </th>
               )}

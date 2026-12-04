@@ -219,7 +219,7 @@ export default function JoinRequest() {
       setIsApproveOpen(false)
       setSelectedRequest(null)
       
-      toast.success(`Successfully approved ${selectedRequest.name}'s join request!`)
+      toast.success(`Approved ${selectedRequest.name}'s join request`)
     } catch (err) {
       debugError("Error approving request:", err)
       const msg = err.response?.data?.message ?? err.response?.data?.error ?? err?.message
@@ -429,49 +429,49 @@ export default function JoinRequest() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>SI</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                       </div>
                     </th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Name</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                       </div>
                     </th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Contact</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                       </div>
                     </th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Zone</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                       </div>
                     </th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Job Type</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                       </div>
                     </th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Vehicle Type</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                       </div>
                     </th>
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Availability Status</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                       </div>
                     </th>
-                    <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
+                    <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">

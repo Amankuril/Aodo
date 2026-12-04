@@ -548,19 +548,19 @@ export default function Coupons() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">SI</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Restaurant</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Dish</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Coupon Code</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Customer Scope</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Discount</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Price</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Min Order</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Usage</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Status</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Show In Cart</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Valid Until</th>
-                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">Actions</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">SI</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Restaurant</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Dish</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Coupon Code</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Customer Scope</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Discount</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Price</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Min Order</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Usage</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Status</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Show In Cart</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Valid Until</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700 whitespace-nowrap">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">

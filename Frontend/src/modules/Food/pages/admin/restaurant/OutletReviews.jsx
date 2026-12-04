@@ -210,7 +210,7 @@ export default function OutletReviews() {
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-sm">
-                      <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
                         <tr>
                           <th className="px-4 py-2">Detail</th>
                           <th className="px-4 py-2">Live now</th>

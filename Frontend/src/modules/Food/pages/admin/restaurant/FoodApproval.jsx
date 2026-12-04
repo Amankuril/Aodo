@@ -383,7 +383,7 @@ export default function FoodApproval() {
                   }
                 }}
                 disabled={processing}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-bold rounded-xl hover:bg-green-700 transition-all shadow-lg shadow-green-100 disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-bold rounded-xl hover:bg-green-700 transition-all shadow-lg disabled:opacity-50"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 {selectedRestaurant ? `Approve all from ${selectedRestaurant.name}` : "Bulk Approve All"}
@@ -476,34 +476,34 @@ export default function FoodApproval() {
                 <table className="min-w-full divide-y divide-gray-200 text-sm">
                   <thead style={{ backgroundColor: "rgba(0, 111, 189, 0.1)" }}>
                     <tr>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         S.No
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         Restaurant
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         Category
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         Item Name
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         Type
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         Status
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         Price
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         Packaging
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-700">
                         Requested Date
                       </th>
-                      <th className="px-3 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-3 py-3 text-right text-xs font-medium text-gray-700">
                         Action
                       </th>
                     </tr>
@@ -632,7 +632,7 @@ export default function FoodApproval() {
               {/* Restaurant Info */}
               <div className="p-4 bg-blue-50/50 rounded-xl border border-blue-100/50 flex items-center justify-between">
                 <div>
-                   <h3 className="font-bold text-xs text-blue-700 uppercase tracking-wider mb-1">Restaurant</h3>
+                   <h3 className="font-medium text-xs text-blue-700 mb-1">Restaurant</h3>
                    <p className="text-sm font-semibold text-gray-900">{selectedRequest.restaurantName || '-'}</p>
                    <p className="text-xs text-gray-500">ID: {selectedRequest.restaurantId || '-'}</p>
                 </div>
@@ -653,19 +653,19 @@ export default function FoodApproval() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                     <div>
-                        <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Item Name</label>
+                        <label className="block text-xs font-medium text-gray-400 mb-1">Item Name</label>
                         <p className="text-sm font-semibold text-gray-900">{selectedRequest.itemName || '-'}</p>
                     </div>
                     <div>
-                        <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Category</label>
+                        <label className="block text-xs font-medium text-gray-400 mb-1">Category</label>
                         <p className="text-sm text-gray-700">{selectedRequest.category || '-'}</p>
                     </div>
                     <div>
-                        <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Price</label>
+                        <label className="block text-xs font-medium text-gray-400 mb-1">Price</label>
                         <p className="text-sm font-bold text-green-600">{selectedRequest.price !== null && selectedRequest.price !== undefined ? `₹${selectedRequest.price}` : '-'}</p>
                     </div>
                     <div>
-                        <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Status</label>
+                        <label className="block text-xs font-medium text-gray-400 mb-1">Status</label>
                         <p className="text-sm text-gray-700 capitalize font-medium">{selectedRequest.approvalStatus || 'pending'}</p>
                     </div>
                 </div>
@@ -673,7 +673,7 @@ export default function FoodApproval() {
                 <div className="space-y-4">
                     {selectedRequest.entityType !== 'addon' && selectedRequest.packagingCharge && (
                         <div className="rounded-xl border border-orange-200 bg-orange-50 p-3">
-                            <label className="block text-[10px] font-bold text-orange-700 uppercase tracking-wider mb-1">Packaging Charge</label>
+                            <label className="block text-xs font-medium text-orange-700 mb-1">Packaging Charge</label>
                             {describePackaging(selectedRequest.packagingCharge) ? (
                                 <>
                                     <p className="text-base font-bold text-orange-700">{describePackaging(selectedRequest.packagingCharge)}</p>
@@ -702,13 +702,13 @@ export default function FoodApproval() {
                     )}
                     {selectedRequest.foodType && (
                         <div>
-                            <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Food Type</label>
+                            <label className="block text-xs font-medium text-gray-400 mb-1">Food Type</label>
                             <p className="text-sm text-gray-700">{selectedRequest.foodType}</p>
                         </div>
                     )}
                     {selectedRequest.requestedAt && (
                         <div>
-                            <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Requested On</label>
+                            <label className="block text-xs font-medium text-gray-400 mb-1">Requested On</label>
                             <p className="text-sm text-gray-700">{new Date(selectedRequest.requestedAt).toLocaleString()}</p>
                         </div>
                     )}
@@ -716,7 +716,7 @@ export default function FoodApproval() {
 
                 {selectedRequest.description && (
                   <div className="col-span-full">
-                    <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Description</label>
+                    <label className="block text-xs font-medium text-gray-400 mb-1">Description</label>
                     <p className="text-sm text-gray-700 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100">{selectedRequest.description}</p>
                   </div>
                 )}
@@ -726,7 +726,7 @@ export default function FoodApproval() {
                   const allImages = [...new Set([selectedRequest.image, ...(selectedRequest.images || [])].filter(img => img && typeof img === 'string'))];
                   return allImages.length > 0 ? (
                     <div className="col-span-full">
-                      <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-medium text-gray-400 mb-2">
                         Photos ({allImages.length})
                       </label>
                       <ItemGallery urls={allImages} alt={selectedRequest.name || 'Item photo'} onError={(e) => { e.target.style.display = 'none'; }} />
@@ -763,7 +763,7 @@ export default function FoodApproval() {
                 <button
                   type="button"
                   onClick={() => handleRejectClick(selectedRequest)}
-                  className="px-6 py-2 text-sm font-semibold text-white bg-red-500 rounded-xl hover:bg-red-600 shadow-lg shadow-red-200 transition-all active:scale-95"
+                  className="px-6 py-2 text-sm font-semibold text-white bg-red-500 rounded-xl hover:bg-red-600 shadow-lg transition-all active:scale-95"
                 >
                   Reject
                 </button>
@@ -771,7 +771,7 @@ export default function FoodApproval() {
                   type="button"
                   onClick={() => handleApprove(selectedRequest)}
                   disabled={processing}
-                  className="px-6 py-2 text-sm font-semibold text-white bg-green-500 rounded-xl hover:bg-green-600 shadow-lg shadow-green-200 transition-all active:scale-95 disabled:opacity-50"
+                  className="px-6 py-2 text-sm font-semibold text-white bg-green-500 rounded-xl hover:bg-green-600 shadow-lg transition-all active:scale-95 disabled:opacity-50"
                 >
                   {processing ? "Processing..." : selectedRequest?.isEdit ? "Approve changes" : "Approve Item"}
                 </button>
@@ -796,7 +796,7 @@ export default function FoodApproval() {
           <div className="p-6">
             <div className="space-y-4">
               <div>
-                <label htmlFor="rejectReason" className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+                <label htmlFor="rejectReason" className="block text-xs font-medium text-gray-400 mb-2">
                   Rejection Reason <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -822,7 +822,7 @@ export default function FoodApproval() {
                 type="button"
                 onClick={handleReject}
                 disabled={processing || !rejectReason.trim()}
-                className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-red-600 rounded-xl hover:bg-red-700 shadow-lg shadow-red-100 transition-all active:scale-95 disabled:opacity-50"
+                className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-red-600 rounded-xl hover:bg-red-700 shadow-lg transition-all active:scale-95 disabled:opacity-50"
               >
                 {processing ? "Processing..." : "Confirm Rejection"}
               </button>

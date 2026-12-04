@@ -175,7 +175,7 @@ export default function BrandsPage() {
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
               <tr>
                 <th className="px-5 py-3">Brand</th>
                 <th className="px-5 py-3">Owner</th>

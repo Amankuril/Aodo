@@ -236,7 +236,7 @@ export default function Store99() {
       ) : (
         <Card className="overflow-x-auto border border-slate-200">
           <table className="min-w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
               <tr>
                 <th className="px-4 py-2">Photo</th><th className="px-4 py-2">Dish</th><th className="px-4 py-2">Restaurant</th>
                 <th className="px-4 py-2">Normal price</th><th className="px-4 py-2">Special price</th><th className="px-4 py-2">Shelf price</th>

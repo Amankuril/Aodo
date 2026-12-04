@@ -434,13 +434,13 @@ export default function DeliverymanBonus() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    {visibleColumns.si && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>}
-                    {visibleColumns.transactionId && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Transaction Id</th>}
-                    {visibleColumns.deliveryBoyId && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Delivery Boy ID</th>}
-                    {visibleColumns.deliveryman && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">DeliveryMan</th>}
-                    {visibleColumns.bonus && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Bonus</th>}
-                    {visibleColumns.reference && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Reference</th>}
-                    {visibleColumns.createdAt && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Created At</th>}
+                    {visibleColumns.si && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>}
+                    {visibleColumns.transactionId && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Transaction Id</th>}
+                    {visibleColumns.deliveryBoyId && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Delivery Boy ID</th>}
+                    {visibleColumns.deliveryman && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">DeliveryMan</th>}
+                    {visibleColumns.bonus && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Bonus</th>}
+                    {visibleColumns.reference && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Reference</th>}
+                    {visibleColumns.createdAt && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Created At</th>}
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">
@@ -489,7 +489,7 @@ export default function DeliverymanBonus() {
       <Dialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog}>
         <DialogContent aria-describedby={undefined} className="max-w-md bg-white p-0 opacity-0 data-[state=open]:opacity-100 data-[state=closed]:opacity-0 transition-opacity duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:scale-100 data-[state=closed]:scale-100">
           <DialogHeader className="px-6 pt-6 pb-4">
-            <DialogTitle className="text-green-600">Success!</DialogTitle>
+            <DialogTitle className="text-green-700">Done</DialogTitle>
           </DialogHeader>
           <div className="px-6 pb-6">
             <p className="text-sm text-slate-700">

@@ -542,37 +542,37 @@ export default function RegularOrderReport() {
             <table className="w-full" style={{ tableLayout: "fixed", width: "100%" }}>
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "3%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "3%" }}>
                     SI
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "8%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "8%" }}>
                     Order Id
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "12%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "12%" }}>
                     Restaurant
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "12%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "12%" }}>
                     Customer Name
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "8%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "8%" }}>
                     Total Item Amount
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "7%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "7%" }}>
                     Coupon Discount
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "6%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "6%" }}>
                     Vat/Tax
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "7%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "7%" }}>
                     Delivery Charge
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "7%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "7%" }}>
                     Platform Fee
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "8%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "8%" }}>
                     Order Amount
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: "5%" }}>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "5%" }}>
                     Status
                   </th>
                 </tr>

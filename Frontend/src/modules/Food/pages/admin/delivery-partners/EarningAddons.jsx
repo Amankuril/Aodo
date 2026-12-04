@@ -36,7 +36,7 @@ const Stat = ({ icon: Icon, label, value, tone }) => (
   <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex items-center gap-4">
     <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${tone}`}><Icon className="w-5 h-5" /></div>
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
       <p className="text-2xl font-bold text-slate-900">{value}</p>
     </div>
   </div>
@@ -262,7 +262,7 @@ export default function EarningAddons() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {["Title", "Target", "Reward", "Runs", "Taken", "Status", "Actions"].map((h) => (
-                    <th key={h} className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">{h}</th>
+                    <th key={h} className="px-6 py-4 text-left text-xs font-medium text-slate-700">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -327,7 +327,7 @@ export default function EarningAddons() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {["SI", "Rider", "Offer", "Orders", "Reward", "Reached", "Status", "Actions"].map((h) => (
-                    <th key={h} className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">{h}</th>
+                    <th key={h} className="px-6 py-4 text-left text-xs font-medium text-slate-700">{h}</th>
                   ))}
                 </tr>
               </thead>

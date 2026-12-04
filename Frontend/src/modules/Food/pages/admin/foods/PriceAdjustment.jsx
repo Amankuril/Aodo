@@ -188,7 +188,7 @@ export default function PriceAdjustment() {
           {preview.samples?.length ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="text-xs uppercase tracking-wide text-slate-500"><tr><th className="py-2 pr-4 font-semibold">Dish</th><th className="py-2 pr-4 font-semibold">Restaurant</th><th className="py-2 font-semibold">Customers pay</th></tr></thead>
+                <thead className="text-xs text-slate-500"><tr><th className="py-2 pr-4 font-semibold">Dish</th><th className="py-2 pr-4 font-semibold">Restaurant</th><th className="py-2 font-semibold">Customers pay</th></tr></thead>
                 <tbody className="divide-y divide-slate-100">
                   {preview.samples.map((s, i) => (
                     <tr key={`${s.name}-${i}`}>
@@ -236,7 +236,7 @@ export default function PriceAdjustment() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-slate-50 text-xs text-slate-500">
                 <tr><th className="px-4 py-3 font-semibold">When</th><th className="px-4 py-3 font-semibold">Change</th><th className="px-4 py-3 font-semibold">Covered</th><th className="px-4 py-3 font-semibold">Dishes</th><th className="px-4 py-3 font-semibold">By</th><th className="px-4 py-3 font-semibold">Status</th><th className="px-4 py-3" /></tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

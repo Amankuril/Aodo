@@ -47,7 +47,7 @@ function Card({ label, value, hint, to, tone = "slate" }) {
   }
   const body = (
     <div className={`rounded-xl border p-4 transition-shadow ${tones[tone]} ${to ? "hover:shadow-md" : ""}`}>
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
       <p className="mt-1 text-2xl font-bold text-slate-900">{value}</p>
       {hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
     </div>

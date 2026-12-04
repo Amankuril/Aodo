@@ -434,7 +434,7 @@ export default function FeeSettings() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-green-400">
             <DollarSign className="w-6 h-6 text-white" />
           </div>
           <h1 className="text-2xl font-bold text-slate-900">Delivery & Platform Fee</h1>
@@ -660,7 +660,7 @@ export default function FeeSettings() {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-sm">
+              <div className="mt-6 rounded-2xl border border-emerald-200 p-5 shadow-sm bg-emerald-50">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
                     <h3 className="text-lg font-semibold text-slate-900">Delivery Partner Incentive</h3>

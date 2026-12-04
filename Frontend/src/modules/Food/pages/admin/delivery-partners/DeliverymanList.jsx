@@ -477,7 +477,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
                     {visibleColumns.si && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>SI</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -485,7 +485,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.name && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>Name</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -493,7 +493,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.contact && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>Contact</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -501,7 +501,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.zone && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>Zone</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -509,7 +509,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.totalOrders && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>Total Orders</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -517,7 +517,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.pocketBalance && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>Pocket Balance</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -525,7 +525,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.cashInHand && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>Cash In Hand</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -533,7 +533,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.remainingCashLimit && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>Remaining Cash Limit</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -541,7 +541,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.availabilityStatus && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                         <div className="flex items-center gap-2">
                           <span>Availability Status</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -549,7 +549,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.actions && (
-                      <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
+                      <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
                     )}
                   </tr>
                 </thead>

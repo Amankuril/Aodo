@@ -44,7 +44,7 @@ function PhonePreview({ form, errors }) {
     <div className="mx-auto w-[17rem] rounded-[2.75rem] bg-slate-900 p-3 shadow-2xl shadow-slate-900/30 ring-1 ring-slate-700">
       <div className="relative overflow-hidden rounded-[2.1rem] bg-slate-50">
         <div aria-hidden="true" className="absolute left-1/2 top-2.5 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-slate-900" />
-        <div className="bg-gradient-to-br from-rose-600 via-red-600 to-orange-500 px-5 pb-5 pt-11 text-white">
+        <div className="px-5 pb-5 pt-11 text-white bg-rose-600">
           <div className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/30">
               <Siren className="h-4 w-4" />
@@ -65,14 +65,14 @@ function PhonePreview({ form, errors }) {
               const t = tone(f.accent)
               return (
                 <div key={f.key} className="flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-sm ring-1 ring-slate-900/5">
-                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md ${t.tile} ${t.glow}`}>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${t.tile}`}>
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold text-slate-800">{f.label}</span>
                     <span className="block truncate text-sm font-bold tabular-nums text-slate-900">{form[f.key].trim()}</span>
                   </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-md shadow-emerald-600/30">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-md bg-emerald-400">
                     <PhoneCall className="h-4 w-4" />
                   </span>
                 </div>
@@ -192,7 +192,7 @@ export default function MasterEmergency() {
               return (
                 <div key={f.key} className={`${panelCls} p-5 transition-all ${f.kind === "note" ? "sm:col-span-2" : ""} ${err ? "!ring-2 !ring-red-400" : changed ? "!ring-2 !ring-indigo-400" : ""}`}>
                   <div className="flex items-start gap-3.5">
-                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${t.tile} ${t.glow}`}>
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${t.tile}`}>
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -202,7 +202,7 @@ export default function MasterEmergency() {
                       <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{f.hint}</p>
                     </div>
                     {changed ? (
-                      <span className="shrink-0 rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-indigo-600">Edited</span>
+                      <span className="shrink-0 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-600">Edited</span>
                     ) : isSet ? (
                       <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-emerald-600">
                         <CheckCircle2 className="h-3.5 w-3.5" /> Set
@@ -249,7 +249,7 @@ export default function MasterEmergency() {
           <aside className={`${panelCls} p-6 lg:sticky lg:top-24`}>
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-900">Rider app preview</h2>
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-600">Live as you type</span>
+              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-600">Live as you type</span>
             </div>
             <PhonePreview form={form} errors={errors} />
             <p className="mt-5 text-center text-xs leading-relaxed text-slate-400">An illustration of how the numbers will read. The app's real layout may differ a little.</p>

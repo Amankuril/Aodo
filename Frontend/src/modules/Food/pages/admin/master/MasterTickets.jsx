@@ -268,7 +268,7 @@ export default function MasterTickets() {
                       type="button"
                       onClick={() => setSelectedId(id)}
                       aria-current={active ? "true" : undefined}
-                      className={`flex min-w-0 flex-1 items-start gap-3.5 px-5 py-4 text-left transition-colors ${active ? "bg-gradient-to-r from-indigo-50 to-white" : "hover:bg-slate-50"}`}
+                      className={`flex min-w-0 flex-1 items-start gap-3.5 px-5 py-4 text-left transition-colors ${active ? "bg-slate-100" : "hover:bg-slate-50"}`}
                     >
                       <Avatar name={whoOf(t)} size="h-11 w-11" />
                       <span className="min-w-0 flex-1">
@@ -307,7 +307,7 @@ export default function MasterTickets() {
             <EmptyState icon={Inbox} title="Select a ticket" text="Open one from the list to read it, reply, and change its status." />
           ) : (
             <div>
-              <div className="border-b border-slate-100 bg-gradient-to-br from-indigo-50 via-white to-white p-5">
+              <div className="border-b border-slate-100 p-5 bg-indigo-50">
                 <div className="flex items-start gap-3.5">
                   <Avatar name={whoOf(selected)} size="h-12 w-12" />
                   <div className="min-w-0 flex-1">
@@ -329,7 +329,7 @@ export default function MasterTickets() {
                     { k: "Order", v: selected.orderRef, icon: ShoppingBag },
                   ].map((x) => (
                     <div key={x.k} className="rounded-2xl bg-white/80 p-3 ring-1 ring-slate-900/5">
-                      <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-400">{x.k}</dt>
+                      <dt className="text-xs font-medium text-slate-400">{x.k}</dt>
                       <dd className={`mt-0.5 flex items-center gap-1.5 truncate font-semibold text-slate-800 ${x.cap ? "capitalize" : ""}`}>
                         {x.icon ? <x.icon className="h-3.5 w-3.5 shrink-0 text-slate-400" /> : null}
                         {x.href ? (
@@ -358,7 +358,7 @@ export default function MasterTickets() {
                   </div>
                   {selected.adminResponse && (
                     <div className="ml-auto max-w-[92%]">
-                      <div className="rounded-2xl rounded-tr-md bg-gradient-to-br from-indigo-600 to-violet-600 px-4 py-3 text-sm leading-relaxed text-white shadow-md shadow-indigo-600/20">
+                      <div className="rounded-2xl rounded-tr-md px-4 py-3 text-sm leading-relaxed text-white shadow-md bg-indigo-600">
                         <p className="whitespace-pre-wrap">{selected.adminResponse}</p>
                       </div>
                       <p className="mt-1 pr-1 text-right text-[11px] text-slate-400">You{selected.respondedAt ? ` · ${timeAgo(selected.respondedAt)}` : ""}</p>

@@ -208,25 +208,25 @@ export default function RestaurantReviews() {
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
                     {visibleColumns.si && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>
                     )}
                     {visibleColumns.orderId && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Order ID</th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Order ID</th>
                     )}
                     {visibleColumns.restaurant && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Restaurant</th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Restaurant</th>
                     )}
                     {visibleColumns.customer && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Customer</th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Customer</th>
                     )}
                     {visibleColumns.review && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Review</th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Review</th>
                     )}
                     {visibleColumns.rating && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Rating</th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Rating</th>
                     )}
                     {visibleColumns.date && (
-                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Date & Time</th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Date & Time</th>
                     )}
                   </tr>
                 </thead>

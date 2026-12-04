@@ -489,25 +489,25 @@ export default function DeliveryBoyCommission() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {visibleColumns.si && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>
                   )}
                   {visibleColumns.name && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Name</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Name</th>
                   )}
                   {visibleColumns.distanceSlab && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Distance Slab (km)</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Distance Slab (km)</th>
                   )}
                   {visibleColumns.commissionPerKm && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Amount Per/Km (₹)</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Amount Per/Km (₹)</th>
                   )}
                   {visibleColumns.basePayout && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Base Payout (₹)</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Base Payout (₹)</th>
                   )}
                   {visibleColumns.status && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Status</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Status</th>
                   )}
                   {visibleColumns.actions && (
-                    <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
+                    <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
                   )}
                 </tr>
               </thead>

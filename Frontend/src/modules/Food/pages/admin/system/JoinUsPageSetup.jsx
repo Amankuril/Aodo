@@ -82,7 +82,7 @@ export default function JoinUsPageSetup() {
   const handleSubmit = (e) => {
     e.preventDefault()
     debugLog("Form submitted:", { activeTab, customFields })
-    alert("Join Request Form Setup saved successfully!")
+    alert("Join Request Form Setup saved")
   }
 
   const handleReset = () => {

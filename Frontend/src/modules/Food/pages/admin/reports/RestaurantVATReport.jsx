@@ -311,22 +311,22 @@ export default function RestaurantVATReport() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       SI
                     </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       Restaurant Info
                     </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       Total Order
                     </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       Total Order Amount
                     </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                       Tax Amount
                     </th>
-                    <th className="px-4 py-3 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-center text-xs font-medium text-slate-700">
                       Action
                     </th>
                   </tr>

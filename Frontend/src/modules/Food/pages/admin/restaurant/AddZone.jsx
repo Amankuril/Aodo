@@ -842,12 +842,12 @@ export default function AddZone() {
         // Update existing zone
         const response = await adminAPI.updateZone(id, zoneData)
         debugLog("Zone updated successfully:", response)
-        alert("Zone updated successfully!")
+        alert("Zone updated")
       } else {
         // Create new zone
         const response = await adminAPI.createZone(zoneData)
         debugLog("Zone created successfully:", response)
-        alert("Zone created successfully!")
+        alert("Zone created")
       }
       navigate(`${zoneSetupBase()}`)
     } catch (error) {
@@ -919,7 +919,7 @@ export default function AddZone() {
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/25">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg bg-indigo-500">
             <MapPin className="h-6 w-6 text-white" />
           </div>
           <div>
@@ -1190,7 +1190,7 @@ export default function AddZone() {
                 <button
                   type="submit"
                   disabled={!canSave}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
                 >
                   {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Saving…</> : <><Save className="h-4 w-4" /> {isEditMode ? "Update zone" : "Save zone"}</>}
                 </button>

@@ -222,7 +222,7 @@ export default function Report() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl shadow-sm border border-green-200 p-6">
+          <div className="rounded-xl shadow-sm border border-green-200 p-6 bg-green-50">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-green-800">Debit</h3>
               <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center">
@@ -232,7 +232,7 @@ export default function Report() {
             <p className="text-2xl font-bold text-green-900">{totalDebit.toFixed(3)}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl shadow-sm border border-red-200 p-6">
+          <div className="rounded-xl shadow-sm border border-red-200 p-6 bg-red-50">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-red-800">Credit</h3>
               <div className="w-10 h-10 rounded-lg bg-red-200 flex items-center justify-center">
@@ -242,7 +242,7 @@ export default function Report() {
             <p className="text-2xl font-bold text-red-900">{totalCredit.toFixed(3)}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl shadow-sm border border-blue-200 p-6">
+          <div className="rounded-xl shadow-sm border border-blue-200 p-6 bg-blue-50">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-blue-800">Balance</h3>
               <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center">
@@ -317,31 +317,31 @@ export default function Report() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {visibleColumns.si && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>
                   )}
                   {visibleColumns.transactionId && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Transaction Id</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Transaction Id</th>
                   )}
                   {visibleColumns.customer && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Customer</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Customer</th>
                   )}
                   {visibleColumns.credit && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Credit</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Credit</th>
                   )}
                   {visibleColumns.debit && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Debit</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Debit</th>
                   )}
                   {visibleColumns.balance && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Balance</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Balance</th>
                   )}
                   {visibleColumns.transactionType && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Transaction Type</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Transaction Type</th>
                   )}
                   {visibleColumns.reference && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Reference</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Reference</th>
                   )}
                   {visibleColumns.createdAt && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Created At</th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Created At</th>
                   )}
                 </tr>
               </thead>

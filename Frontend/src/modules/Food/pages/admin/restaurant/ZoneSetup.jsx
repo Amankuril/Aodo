@@ -203,7 +203,7 @@ export default function ZoneSetup() {
         {/* Header */}
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex min-w-0 items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/25">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-lg bg-indigo-500">
               <MapPin className="h-6 w-6 text-white" />
             </div>
             <div className="min-w-0">
@@ -226,7 +226,7 @@ export default function ZoneSetup() {
             </button>
             <button
               onClick={() => navigate(`${zoneSetupBase()}/add`)}
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-700"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-indigo-700"
             >
               <Plus className="h-4 w-4" /> Add zone
             </button>
@@ -327,7 +327,7 @@ export default function ZoneSetup() {
             {!hasAnyZone && (
               <button
                 onClick={() => navigate(`${zoneSetupBase()}/add`)}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-indigo-700"
               >
                 <Plus className="h-4 w-4" /> Add your first zone
               </button>
@@ -342,7 +342,7 @@ export default function ZoneSetup() {
               return (
                 <div
                   key={id}
-                  className={`group rounded-2xl border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+                  className={`group rounded-2xl border bg-white p-5 shadow-sm transition hover:shadow-md ${
                     zone.isActive ? "border-slate-200" : "border-slate-200 opacity-75"
                   }`}
                 >

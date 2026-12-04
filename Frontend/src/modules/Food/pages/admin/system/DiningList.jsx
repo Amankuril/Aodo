@@ -311,14 +311,14 @@ export default function DiningList() {
                                 <table className="w-full">
                                     <thead className="bg-slate-50 border-b border-slate-200">
                                         <tr>
-                                            <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Restaurant</th>
-                                            <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Owner</th>
-                                            <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Zone</th>
-                                            <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Dining</th>
-                                            <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Guests</th>
-                                            <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Rating</th>
-                                            <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Status</th>
-                                            <th className="px-6 py-4 text-right text-[10px] font-bold text-slate-700 uppercase tracking-wider">Actions</th>
+                                            <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Restaurant</th>
+                                            <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Owner</th>
+                                            <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Zone</th>
+                                            <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Dining</th>
+                                            <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Guests</th>
+                                            <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Rating</th>
+                                            <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Status</th>
+                                            <th className="px-6 py-4 text-right text-xs font-medium text-slate-700">Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody className="bg-white divide-y divide-slate-100">

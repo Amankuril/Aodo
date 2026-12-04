@@ -52,7 +52,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
               {visibleColumns.si && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>SI</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -60,7 +60,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.orderId && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Order ID</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -68,7 +68,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.userInfo && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>User Name & Number</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -76,7 +76,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.restaurantName && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Restaurant Name</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -84,7 +84,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.deliveryBoy && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Delivery Boy Name & Number</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -92,7 +92,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.status && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Status</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -100,7 +100,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.actions && (
-                <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">
                   Actions
                 </th>
               )}

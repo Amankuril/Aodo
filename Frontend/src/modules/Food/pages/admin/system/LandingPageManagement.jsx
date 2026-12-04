@@ -162,7 +162,7 @@ export default function LandingPageManagement() {
 
     if (!adminToken || adminToken.trim() === '' || adminToken === 'null' || adminToken === 'undefined') {
       // Token not found, return config without auth header (will be handled by error)
-      debugWarn('[LandingPageManagement] Admin token not found!')
+      debugWarn('[LandingPageManagement] Admin token not found')
       return additionalConfig
     }
 
@@ -290,7 +290,7 @@ export default function LandingPageManagement() {
         if (bannersFileInputRef.current) bannersFileInputRef.current.value = ''
 
         if (failCount === 0) {
-          setSuccess(`${successCount} hero banner${successCount > 1 ? 's' : ''} uploaded successfully!`)
+          setSuccess(`${successCount} hero banner${successCount > 1 ? 's' : ''} uploaded`)
           setTimeout(() => setSuccess(null), 5000)
         } else if (successCount > 0) {
           setSuccess(`${successCount} banner${successCount > 1 ? 's' : ''} uploaded, ${failCount} failed.`)
@@ -331,7 +331,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Hero banner deleted successfully!')
+        setSuccess('Hero banner deleted')
         await fetchBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -348,7 +348,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
+        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully`)
         await fetchBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -391,7 +391,7 @@ export default function LandingPageManagement() {
       )
 
       if (response.data.success) {
-        setSuccess('Restaurants linked to banner successfully!')
+        setSuccess('Restaurants linked to banner')
         setShowRestaurantModal(false)
         setSelectedBannerId(null)
         setSelectedRestaurantIds([])
@@ -586,7 +586,7 @@ export default function LandingPageManagement() {
 
       if (successCount > 0 && failCount === 0) {
         setSuccess(
-          `${successCount} categor${successCount > 1 ? 'ies' : 'y'} created successfully!`
+          `${successCount} categor${successCount > 1 ? 'ies' : 'y'} created`
         )
         setTimeout(() => setSuccess(null), 4000)
       } else if (successCount > 0 && failCount > 0) {
@@ -614,7 +614,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/landing/categories/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Category deleted successfully!')
+        setSuccess('Category deleted')
         await fetchCategories()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -631,7 +631,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/landing/categories/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Category ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
+        setSuccess(`Category ${currentStatus ? 'deactivated' : 'activated'} successfully`)
         await fetchCategories()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -710,7 +710,7 @@ export default function LandingPageManagement() {
         headers: { 'Content-Type': 'multipart/form-data' },
       }))
       if (response.data.success) {
-        setSuccess('Explore more item created successfully!')
+        setSuccess('Explore more item created')
         setExploreMoreLabel("")
         setExploreMoreLink("")
         if (exploreMoreFileInputRef.current) exploreMoreFileInputRef.current.value = ''
@@ -732,7 +732,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/landing/explore-more/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Explore more item deleted successfully!')
+        setSuccess('Explore more item deleted')
         await fetchExploreMore()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -749,7 +749,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/landing/explore-more/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Explore more item ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
+        setSuccess(`Explore more item ${currentStatus ? 'deactivated' : 'activated'} successfully`)
         await fetchExploreMore()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -789,7 +789,7 @@ export default function LandingPageManagement() {
       }
 
       if (res.data?.success) {
-        setSuccess(`${label} icon updated successfully!`)
+        setSuccess(`${label} icon updated`)
         setTimeout(() => setSuccess(null), 3000)
         await fetchExploreMore()
       }
@@ -880,7 +880,7 @@ export default function LandingPageManagement() {
       }))
 
       if (response.data.success) {
-        setSuccess(`${response.data.data.banners?.length || files.length} under 250 banner(s) uploaded successfully!`)
+        setSuccess(`${response.data.data.banners?.length || files.length} under 250 banner(s) uploaded`)
         await fetchUnder250Banners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -902,7 +902,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/under-250/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Under 250 banner deleted successfully!')
+        setSuccess('Under 250 banner deleted')
         await fetchUnder250Banners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -919,7 +919,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/under-250/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
+        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully`)
         await fetchUnder250Banners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1004,7 +1004,7 @@ export default function LandingPageManagement() {
       }))
 
       if (response.data.success) {
-        setSuccess(`${response.data.data.banners?.length || files.length} dining banner(s) uploaded successfully!`)
+        setSuccess(`${response.data.data.banners?.length || files.length} dining banner(s) uploaded`)
         await fetchDiningBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1025,7 +1025,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/dining/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Dining banner deleted successfully!')
+        setSuccess('Dining banner deleted')
         await fetchDiningBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1042,7 +1042,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/dining/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
+        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully`)
         await fetchDiningBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1115,7 +1115,7 @@ export default function LandingPageManagement() {
             ? savedSettings.recommendedRestaurantIds
             : prev.recommendedRestaurantIds
         }))
-        setSuccess('Settings saved successfully!')
+        setSuccess('Settings saved')
         setTimeout(() => setSuccess(null), 3000)
       }
     } catch (err) {
@@ -1187,7 +1187,7 @@ export default function LandingPageManagement() {
         restaurantId: selectedRestaurantGourmet
       }, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Restaurant added to Gourmet successfully!')
+        setSuccess('Restaurant added to Gourmet')
         setSelectedRestaurantGourmet("")
         await fetchGourmetRestaurants()
         setTimeout(() => setSuccess(null), 3000)
@@ -1204,7 +1204,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/gourmet/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Restaurant removed from Gourmet successfully!')
+        setSuccess('Restaurant removed from Gourmet')
         await fetchGourmetRestaurants()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1239,7 +1239,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/gourmet/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Restaurant ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
+        setSuccess(`Restaurant ${currentStatus ? 'deactivated' : 'activated'} successfully`)
         await fetchGourmetRestaurants()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1320,7 +1320,7 @@ export default function LandingPageManagement() {
             {/* App Section picker. The header artwork is per-screen, so this
                 decides both what an upload becomes and what the list shows. */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-6">
-              <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">App Section</h2>
+              <h2 className="text-sm font-medium text-slate-700 mb-3">App Section</h2>
               <div className="flex flex-wrap items-center gap-2">
                 {HERO_BANNER_MODULES.map((m) => {
                   const isActive = bannerModule === m.value
@@ -2127,7 +2127,7 @@ export default function LandingPageManagement() {
                                 />
                               ) : null}
                               <div
-                                className={`w-16 h-16 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg ${profileImageUrl ? 'hidden' : 'flex'
+                                className={`w-16 h-16 rounded-xl flex items-center justify-center text-white font-bold text-lg bg-blue-400 ${profileImageUrl ? 'hidden' : 'flex'
                                   }`}
                               >
                                 {restaurant.name?.charAt(0)?.toUpperCase() || 'R'}

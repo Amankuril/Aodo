@@ -142,7 +142,7 @@ export default function ExpenseReport() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
-                <tr>{["SI", "Order ID", "Date & Time", "Expense type", "Customer", "Amount"].map((h) => <th key={h} className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">{h}</th>)}</tr>
+                <tr>{["SI", "Order ID", "Date & Time", "Expense type", "Customer", "Amount"].map((h) => <th key={h} className="px-4 py-3 text-left text-xs font-medium text-slate-700">{h}</th>)}</tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {loading ? (

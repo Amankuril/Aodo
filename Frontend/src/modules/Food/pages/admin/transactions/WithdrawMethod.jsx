@@ -109,7 +109,7 @@ export default function WithdrawMethod() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {visibleColumns.si && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>SI</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -117,7 +117,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.paymentMethodName && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Payment Method Name</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -125,7 +125,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.methodFields && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Method Fields</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -133,7 +133,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.activeStatus && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Active Status</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -141,7 +141,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.defaultMethod && (
-                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2">
                         <span>Default Method</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -149,7 +149,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.actions && (
-                    <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
+                    <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
                   )}
                 </tr>
               </thead>

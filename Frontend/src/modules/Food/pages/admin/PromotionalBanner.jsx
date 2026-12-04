@@ -229,7 +229,7 @@ export default function PromotionalBanner() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-blue-600 rounded-xl shadow-lg shadow-blue-200">
+            <div className="p-3 bg-blue-600 rounded-xl shadow-lg">
               <Plus className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -270,17 +270,17 @@ export default function PromotionalBanner() {
             {banners.map((banner) => (
               <div key={banner._id} className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
                 <div className="relative aspect-[2/1] bg-slate-100 overflow-hidden">
-                  <img src={banner.imageUrl} alt={banner.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  <img src={banner.imageUrl} alt={banner.title} className="w-full h-full object-cover transition-transform duration-500" />
                   <div className="absolute top-2 right-2 flex gap-2">
                     <button 
                       onClick={() => openEdit(banner)}
-                      className="p-2 bg-white/90 backdrop-blur-md rounded-lg shadow-sm hover:bg-white text-slate-700 transition-colors"
+                      className="p-2 bg-white rounded-lg shadow-sm hover:bg-white text-slate-700 transition-colors"
                     >
                       <Edit className="w-4 h-4" />
                     </button>
                     <button 
                       onClick={() => handleDelete(banner._id)}
-                      className="p-2 bg-red-500/90 backdrop-blur-md rounded-lg shadow-sm hover:bg-red-500 text-white transition-colors"
+                      className="p-2 bg-red-500/90 rounded-lg shadow-sm hover:bg-red-500 text-white transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -288,7 +288,7 @@ export default function PromotionalBanner() {
                   <div className="absolute bottom-2 left-2">
                     <button
                       onClick={() => handleToggleStatus(banner._id, banner.isActive)}
-                      className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md transition-all ${
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
                         banner.isActive 
                           ? "bg-green-500/90 text-white" 
                           : "bg-slate-500/90 text-white"
@@ -324,7 +324,7 @@ export default function PromotionalBanner() {
 
         {showAddModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-            <div className="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="bg-white rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
               <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                 <h3 className="text-xl font-bold text-slate-900">{editingBanner ? 'Edit Banner' : 'New Promotional Banner'}</h3>
                 <button onClick={() => setShowAddModal(false)} className="p-2 hover:bg-slate-100 rounded-full text-slate-400">
@@ -347,7 +347,7 @@ export default function PromotionalBanner() {
                       ) : (
                         <div className="text-center p-4">
                           <ImageIcon className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                          <p className="text-[10px] text-slate-400 font-medium uppercase tracking-widest">Upload 5:1 Image</p>
+                          <p className="text-xs text-slate-400 font-medium">Upload 5:1 Image</p>
                         </div>
                       )}
                       <input type="file" accept="image/*" onChange={handleFileChange} className="absolute inset-0 opacity-0 cursor-pointer" />
@@ -439,7 +439,7 @@ export default function PromotionalBanner() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto px-10 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg shadow-blue-200 font-bold transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-10 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg font-bold transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {submitting ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

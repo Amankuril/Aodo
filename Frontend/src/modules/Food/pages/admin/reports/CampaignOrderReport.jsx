@@ -356,28 +356,28 @@ export default function CampaignOrderReport() {
             <table className="w-full" style={{ minWidth: "1000px" }}>
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-3 py-2 text-left text-xs font-medium text-slate-700 whitespace-nowrap">
                     SI
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-3 py-2 text-left text-xs font-medium text-slate-700 whitespace-nowrap">
                     Order Id
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-3 py-2 text-left text-xs font-medium text-slate-700 whitespace-nowrap">
                     Restaurant
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-3 py-2 text-left text-xs font-medium text-slate-700 whitespace-nowrap">
                     Customer Name
                   </th>
-                  <th className="px-3 py-2 text-right text-[10px] font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-3 py-2 text-right text-xs font-medium text-slate-700 whitespace-nowrap">
                     Order Amount
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-3 py-2 text-left text-xs font-medium text-slate-700 whitespace-nowrap">
                     Payment Method
                   </th>
-                  <th className="px-3 py-2 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-3 py-2 text-center text-xs font-medium text-slate-700 whitespace-nowrap">
                     Order Status
                   </th>
-                  <th className="px-3 py-2 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-3 py-2 text-center text-xs font-medium text-slate-700 whitespace-nowrap">
                     Action
                   </th>
                 </tr>

@@ -111,7 +111,7 @@ export default function MonetizationMode() {
 
   return (
     <div className="p-6 max-w-4xl">
-      <h1 className="text-2xl font-black text-slate-900 tracking-tight">Monetization Mode</h1>
+      <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Monetization Mode</h1>
       <p className="mt-1 text-sm text-slate-600">
         How the platform earns from restaurants. This applies to every restaurant at once.
       </p>

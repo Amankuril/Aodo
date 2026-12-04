@@ -303,18 +303,18 @@ export default function DeliveryManPayments() {
             <table className="w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  {visibleColumns.si && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                  {visibleColumns.si && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
                     <div className="flex items-center gap-2">
                       <span>SI</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                     </div>
                   </th>}
-                  {visibleColumns.name && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Name</th>}
-                  {visibleColumns.receivedAt && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Received At</th>}
-                  {visibleColumns.amount && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Amount</th>}
-                  {visibleColumns.method && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Method</th>}
-                  {visibleColumns.reference && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Reference</th>}
-                  {visibleColumns.actions && <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>}
+                  {visibleColumns.name && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Name</th>}
+                  {visibleColumns.receivedAt && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Received At</th>}
+                  {visibleColumns.amount && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Amount</th>}
+                  {visibleColumns.method && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Method</th>}
+                  {visibleColumns.reference && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Reference</th>}
+                  {visibleColumns.actions && <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>}
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">
@@ -382,7 +382,7 @@ export default function DeliveryManPayments() {
               </DialogTitle>
             </DialogHeader>
             <div className="px-6 pb-6">
-              <p className="text-sm text-slate-700">Earning provided successfully!</p>
+              <p className="text-sm text-slate-700">Earning provided</p>
             </div>
             <DialogFooter className="px-6 pb-6">
               <button

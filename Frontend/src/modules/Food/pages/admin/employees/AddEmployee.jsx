@@ -34,7 +34,7 @@ export default function AddEmployee() {
   const handleSubmit = (e) => {
     e.preventDefault()
     debugLog("Form submitted:", formData)
-    alert("Employee added successfully!")
+    alert("Employee added")
   }
 
   const handleReset = () => {

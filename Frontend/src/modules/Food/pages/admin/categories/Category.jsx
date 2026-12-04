@@ -325,7 +325,7 @@ export default function Category() {
       })
 
       doc.save(`Categories_${new Date().toISOString().split("T")[0]}.pdf`)
-      toast.success("PDF exported successfully!")
+      toast.success("PDF exported")
     } catch {
       toast.error("Failed to export PDF")
     }
@@ -447,13 +447,13 @@ export default function Category() {
           <table className="min-w-full table-fixed">
             <thead className="border-b border-slate-200 bg-slate-50">
               <tr>
-                <th className="w-[25%] px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Category</th>
-                <th className="w-[17%] px-4 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Owner</th>
-                <th className="w-[15%] px-4 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Zone</th>
-                {!isQc && <th className="w-[10%] px-4 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-slate-600">Diet</th>}
-                <th className="w-[10%] px-4 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-slate-600">Status</th>
-                <th className="w-[13%] px-4 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Approval</th>
-                <th className="w-[20%] px-5 py-4 text-right text-[11px] font-bold uppercase tracking-wider text-slate-600">Actions</th>
+                <th className="w-[25%] px-5 py-4 text-left text-xs font-medium text-slate-600">Category</th>
+                <th className="w-[17%] px-4 py-4 text-left text-xs font-medium text-slate-600">Owner</th>
+                <th className="w-[15%] px-4 py-4 text-left text-xs font-medium text-slate-600">Zone</th>
+                {!isQc && <th className="w-[10%] px-4 py-4 text-center text-xs font-medium text-slate-600">Diet</th>}
+                <th className="w-[10%] px-4 py-4 text-center text-xs font-medium text-slate-600">Status</th>
+                <th className="w-[13%] px-4 py-4 text-left text-xs font-medium text-slate-600">Approval</th>
+                <th className="w-[20%] px-5 py-4 text-right text-xs font-medium text-slate-600">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

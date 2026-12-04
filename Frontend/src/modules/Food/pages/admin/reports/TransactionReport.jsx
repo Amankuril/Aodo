@@ -434,17 +434,17 @@ export default function TransactionReport() {
             <table className="w-full" style={{ tableLayout: 'fixed', width: '100%' }}>
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '3%' }}>SI</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '7%' }}>Order Id</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '10%' }}>Restaurant</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '10%' }}>Customer Name</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '11%' }}>Total Item Amount</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '9%' }}>Coupon Discount</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '9%' }}>Vat/Tax</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '10%' }}>Delivery Charge</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '9%' }}>Platform Fee</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '9%' }}>Order Amount</th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '8%' }}>Status</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '3%' }}>SI</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '7%' }}>Order Id</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '10%' }}>Restaurant</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '10%' }}>Customer Name</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '11%' }}>Total Item Amount</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '9%' }}>Coupon Discount</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '9%' }}>Vat/Tax</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '10%' }}>Delivery Charge</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '9%' }}>Platform Fee</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '9%' }}>Order Amount</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: '8%' }}>Status</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">
@@ -500,7 +500,7 @@ export default function TransactionReport() {
                         <span className="text-[10px] font-medium text-slate-900">{formatFullCurrency(transaction.orderAmount)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${getStatusBadgeClasses(transaction.status || transaction.orderStatus)}`}>
+                        <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${getStatusBadgeClasses(transaction.status || transaction.orderStatus)}`}>
                           {transaction.status || transaction.orderStatus || 'N/A'}
                         </span>
                       </td>

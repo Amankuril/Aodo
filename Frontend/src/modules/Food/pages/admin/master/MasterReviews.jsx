@@ -21,13 +21,6 @@ const TABS = [
 const PAGE_SIZE = 10
 const STAR_LEVELS = [5, 4, 3, 2, 1]
 // Full class names, so Tailwind can see them.
-const FILL = {
-  5: "from-emerald-400 to-emerald-500",
-  4: "from-lime-400 to-lime-500",
-  3: "from-amber-300 to-amber-400",
-  2: "from-orange-400 to-orange-500",
-  1: "from-red-400 to-red-500",
-}
 const EDGE = { 5: "bg-emerald-500", 4: "bg-lime-500", 3: "bg-amber-400", 2: "bg-orange-500", 1: "bg-red-500" }
 const MOOD = {
   5: { label: "Loved it", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
@@ -155,7 +148,7 @@ export default function MasterReviews() {
           ) : (
             <Panel className="p-6 lg:sticky lg:top-24">
               <div className="flex items-end gap-4">
-                <span className="bg-gradient-to-br from-amber-500 to-orange-600 bg-clip-text text-6xl font-extrabold leading-none tracking-tight text-transparent tabular-nums">{all ? avg.toFixed(1) : "–"}</span>
+                <span className="text-6xl font-semibold leading-none tracking-tight tabular-nums text-slate-900">{all ? avg.toFixed(1) : "–"}</span>
                 <span className="pb-1.5">
                   <Stars value={Math.round(avg)} size="h-4 w-4" />
                   <span className="mt-1 block text-xs text-slate-500">
@@ -188,7 +181,7 @@ export default function MasterReviews() {
                         <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                       </span>
                       <span className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100">
-                        <span className={`block h-full rounded-full bg-gradient-to-r transition-all duration-700 ${FILL[n]}`} style={{ width: `${pct}%` }} />
+                        <span className={`block h-full rounded-full bg-slate-400 transition-[width] duration-500`} style={{ width: `${pct}%` }} />
                       </span>
                       <span className="w-14 shrink-0 text-right text-xs tabular-nums">
                         <b className="font-bold text-slate-800">{dist[n]}</b> <span className="text-slate-400">{pct}%</span>

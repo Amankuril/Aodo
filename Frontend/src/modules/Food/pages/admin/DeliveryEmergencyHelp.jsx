@@ -101,7 +101,7 @@ export default function DeliveryEmergencyHelp() {
       })
 
       if (response?.data?.success) {
-        toast.success("Emergency help numbers saved successfully!")
+        toast.success("Emergency help numbers saved")
         // Refresh data
         await fetchEmergencyHelp()
       } else {
