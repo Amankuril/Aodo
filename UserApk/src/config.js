@@ -2,5 +2,5 @@
 // (A Wi-Fi IP such as http://192.168.1.15:5000 also works when the PC's firewall allows port 5000 and both are on one network.)
 // Release build: the deployed server.
 const DEV_API = 'http://localhost:5000/api/v1';
-const DEPLOYED_API = 'http://187.127.165.150:5200/api/v1';
+const DEPLOYED_API = 'https://aodo.in/api/v1';
 export const API_URL = __DEV__ ? DEV_API : DEPLOYED_API;

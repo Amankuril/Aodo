@@ -4,7 +4,7 @@
 //     e.g. http://192.168.1.20:5000/api/v1 (Windows Firewall must allow inbound port 5000).
 //   Release build: the deployed server http://187.127.165.150:5200/api/v1
 const LOCAL_API = 'http://10.58.254.229:5000/api/v1';
-const DEPLOYED_API = 'http://187.127.165.150:5200/api/v1';
+const DEPLOYED_API = 'https://aodo.in/api/v1';
 export const API_URL = __DEV__ ? LOCAL_API : DEPLOYED_API;
 
 /** The two businesses one rider can deliver for. `path` is the API prefix of each. */
