@@ -1,36 +1,66 @@
 {
   "project_info": {
-    "project_number": "552696754658",
-    "project_id": "master-project-ce5ec",
-    "storage_bucket": "master-project-ce5ec.firebasestorage.app"
+    "project_number": "456937872211",
+    "project_id": "aodo-0011",
+    "storage_bucket": "aodo-0011.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:552696754658:android:5e8f1b88405dc5c35409bb",
-        "android_client_info": { "package_name": "com.driver.superapp" }
+        "mobilesdk_app_id": "1:456937872211:android:d0fb6adebacda23504dfa6",
+        "android_client_info": {
+          "package_name": "in.aodo.driver"
+        }
       },
       "oauth_client": [],
-      "api_key": [ { "current_key": "AIzaSyBdimjBl_Ct22Y1Ib2wQ8NhaK0a3Ru1qSk" } ],
-      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+      "api_key": [
+        {
+          "current_key": "AIzaSyAU-EgrIORYN1prepqnhxA9KLhaXorIzTA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:552696754658:android:75697d5bd38ca8705409bb",
-        "android_client_info": { "package_name": "com.partner.superapp" }
+        "mobilesdk_app_id": "1:456937872211:android:d142b39ed0fe652b04dfa6",
+        "android_client_info": {
+          "package_name": "in.aodo.partner"
+        }
       },
       "oauth_client": [],
-      "api_key": [ { "current_key": "AIzaSyBdimjBl_Ct22Y1Ib2wQ8NhaK0a3Ru1qSk" } ],
-      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+      "api_key": [
+        {
+          "current_key": "AIzaSyAU-EgrIORYN1prepqnhxA9KLhaXorIzTA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:552696754658:android:48d3a606ed0ef21d5409bb",
-        "android_client_info": { "package_name": "com.user.superapp" }
+        "mobilesdk_app_id": "1:456937872211:android:944ebdf632584a7204dfa6",
+        "android_client_info": {
+          "package_name": "in.aodo.user"
+        }
       },
       "oauth_client": [],
-      "api_key": [ { "current_key": "AIzaSyBdimjBl_Ct22Y1Ib2wQ8NhaK0a3Ru1qSk" } ],
-      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+      "api_key": [
+        {
+          "current_key": "AIzaSyAU-EgrIORYN1prepqnhxA9KLhaXorIzTA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     }
   ],
   "configuration_version": "1"

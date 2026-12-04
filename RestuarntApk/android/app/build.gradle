@@ -84,7 +84,7 @@ android {
     namespace "com.superapp.restaurant"
     defaultConfig {
         // Must match the Android app registered in Firebase (google-services.json).
-        applicationId "com.partner.superapp"
+        applicationId "in.aodo.partner"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
