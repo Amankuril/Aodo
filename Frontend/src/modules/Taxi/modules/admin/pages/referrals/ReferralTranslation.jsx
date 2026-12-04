@@ -277,7 +277,7 @@ const HtmlEditor = ({ label, value, onChange, plainText = false, appName = 'App'
             className="min-h-[180px] px-8 py-3 text-xs text-gray-700 outline-none prose prose-xs max-w-none leading-relaxed overflow-y-auto bg-white custom-html-editor font-medium"
           />
           <div className="px-3 py-1 border-t border-gray-50 flex justify-end">
-            <span className="text-[9px] text-gray-300 font-semibold tracking-tighter">Powered by {appName}</span>
+            <span className="text-[11px] text-gray-300 font-semibold tracking-tighter">Powered by {appName}</span>
           </div>
         </div>
       )}
@@ -288,7 +288,7 @@ const HtmlEditor = ({ label, value, onChange, plainText = false, appName = 'App'
 const PreviewCard = ({ title, code, bannerText, blocks }) => (
   <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
     <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-100">
-      <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+      <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
         <Smartphone size={18} />
       </div>
       <div>
@@ -309,7 +309,7 @@ const PreviewCard = ({ title, code, bannerText, blocks }) => (
       <div className="bg-indigo-600 text-white px-5 py-6 flex items-center justify-between">
         <div className="space-y-1">
           <p className="text-[18px] font-semibold leading-tight capitalize tracking-tight">{bannerText || 'Refer and Earn'}</p>
-          <p className="text-[10px] text-indigo-100 font-medium">Share your code & get rewards</p>
+          <p className="text-[11px] text-indigo-100 font-medium">Share your code & get rewards</p>
         </div>
         <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
           <Type size={18} />
@@ -319,8 +319,8 @@ const PreviewCard = ({ title, code, bannerText, blocks }) => (
       <div className="px-4 py-5 border-b border-gray-100 bg-gray-50/30">
         <div className="grid grid-cols-[1fr_auto] gap-2">
           <div className="rounded-xl border border-dashed border-indigo-200 bg-white px-3 py-3 text-center">
-            <p className="text-[14px] font-semibold text-gray-900 tracking-wider">{code}</p>
-            <p className="text-[9px] font-semibold text-gray-400 tracking-tighter mt-0.5">Your code</p>
+            <p className="text-[14px] font-semibold text-gray-900">{code}</p>
+            <p className="text-[11px] font-semibold text-gray-400 tracking-tighter mt-0.5">Your code</p>
           </div>
           <button
             type="button"
@@ -575,7 +575,7 @@ const ReferralTranslation = () => {
             {/* USER REFERRAL SECTION */}
             <div className="space-y-6">
               <div className="flex items-center gap-3 pb-2 border-b border-gray-50">
-                <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
                   <Smartphone size={20} />
                 </div>
                 <div>
@@ -601,7 +601,7 @@ const ReferralTranslation = () => {
             {/* DRIVER REFERRAL SECTION */}
             <div className="space-y-6">
               <div className="flex items-center gap-3 pb-2 border-b border-gray-50">
-                <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
                   <Type size={20} />
                 </div>
                 <div>

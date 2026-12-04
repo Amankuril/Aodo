@@ -383,13 +383,13 @@ const PendingDrivers = () => {
                     <td className="px-4 py-4 text-center">
                       <button
                         onClick={() => navigate(`${driverPaths.drivers}/${driver.id}?tab=Documents`, { state: { from: `${driverPaths.drivers}/pending` } })}
-                        className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-gray-200 text-indigo-600 hover:bg-indigo-50 transition-colors"
+                        className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-gray-200 text-slate-500 hover:bg-slate-100 transition-colors"
                       >
                         <FileText size={16} />
                       </button>
                     </td>
                     <td className="px-4 py-4 text-center">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-600">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-rose-100 text-rose-600">
                         {driver.status || 'PENDING'}
                       </span>
                     </td>
@@ -400,7 +400,7 @@ const PendingDrivers = () => {
                           <Star
                             key={i}
                             size={14}
-                            className={i <= Math.round(driver.rating || 0) ? 'text-yellow-400' : 'text-gray-300'}
+                            className={i <= Math.round(driver.rating || 0) ? 'text-amber-400' : 'text-gray-300'}
                           />
                         ))}
                       </div>

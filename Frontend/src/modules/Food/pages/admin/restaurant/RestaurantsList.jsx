@@ -525,7 +525,7 @@ export default function RestaurantsList() {
         {[...Array(5)].map((_, i) => (
           <Star 
             key={i} 
-            className={`w-3.5 h-3.5 ${i < fullStars ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`} 
+            className={`w-3.5 h-3.5 ${i < fullStars ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}`} 
           />
         ))}
         <span className="ml-1 text-slate-600">({rating || 0})</span>
@@ -1369,7 +1369,7 @@ export default function RestaurantsList() {
                 <p className="text-sm font-medium text-slate-600 mb-1">Total restaurants</p>
                 <p className="text-2xl font-semibold text-slate-900">{totalRestaurants}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <img src={locationIcon} alt="Location" className="w-8 h-8" />
               </div>
             </div>
@@ -1382,7 +1382,7 @@ export default function RestaurantsList() {
                 <p className="text-sm font-medium text-slate-600 mb-1">Active restaurants</p>
                 <p className="text-2xl font-semibold text-slate-900">{activeRestaurants}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <img src={restaurantIcon} alt="Restaurant" className="w-8 h-8" />
               </div>
             </div>
@@ -1395,7 +1395,7 @@ export default function RestaurantsList() {
                 <p className="text-sm font-medium text-slate-600 mb-1">Inactive restaurants</p>
                 <p className="text-2xl font-semibold text-slate-900">{inactiveRestaurants}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <img src={inactiveIcon} alt="Inactive" className="w-8 h-8" />
               </div>
             </div>
@@ -1593,7 +1593,7 @@ export default function RestaurantsList() {
                               <span className="text-xs text-slate-500">ID #{formatRestaurantId(restaurant.originalData?.restaurantId || restaurant.originalData?._id || restaurant._id || restaurant.id)}</span>
                               {/* Set on Edit Restaurant; shown here so it can be checked at a glance. */}
                               <span
-                                className={`mt-0.5 inline-flex w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                className={`mt-0.5 inline-flex w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                                   restaurant.originalData?.priceIncludesGst === true
                                     ? "bg-emerald-50 text-emerald-700"
                                     : "bg-amber-50 text-amber-700"
@@ -1624,7 +1624,7 @@ export default function RestaurantsList() {
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex flex-col gap-1">
-                            <span className={`inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-semibold ${approvalStatusBadgeClass(restaurant.approvalStatus)}`}>
+                            <span className={`inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-medium ${approvalStatusBadgeClass(restaurant.approvalStatus)}`}>
                               {approvalStatusLabel(restaurant.approvalStatus)}
                             </span>
                             {/* The outlet switch. Flipping it off stops new
@@ -1981,19 +1981,19 @@ export default function RestaurantsList() {
                       </div>
                       <div className="flex items-center justify-center md:justify-start gap-6 flex-wrap">
                         {(r?.ratings?.average != null) && (
-                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-50 rounded-xl">
-                            <Star className="w-4 h-4 fill-yellow-400 text-yellow-500" />
-                            <span className="text-sm font-semibold text-yellow-700">
+                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 rounded-xl">
+                            <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+                            <span className="text-sm font-semibold text-amber-700">
                               {(r.ratings?.average ?? 0).toFixed(1)}
                             </span>
-                            <span className="text-xs text-yellow-600/70 ml-1 font-medium">
+                            <span className="text-xs text-amber-600/70 ml-1 font-medium">
                               ({(r.ratings?.count ?? 0)} reviews)
                             </span>
                           </div>
                         )}
                         <div className="flex items-center gap-2 text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
                           <Building2 className="w-4 h-4" />
-                          <span className="text-xs font-semibold tracking-wider">{formatRestaurantId(r?.restaurantId || r?._id)}</span>
+                          <span className="text-xs font-semibold">{formatRestaurantId(r?.restaurantId || r?._id)}</span>
                         </div>
                       </div>
                     </div>
@@ -2008,7 +2008,7 @@ export default function RestaurantsList() {
                       </div>
                       <div className="space-y-4">
                         <div className="flex items-start gap-4 p-4 rounded-2xl bg-blue-50/30 border border-blue-100/30">
-                          <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                             <User className="w-5 h-5 text-blue-600" />
                           </div>
                           <div>
@@ -2019,7 +2019,7 @@ export default function RestaurantsList() {
                           </div>
                         </div>
                         <div className="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/30 border border-emerald-100/30">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                             <Phone className="w-5 h-5 text-emerald-600" />
                           </div>
                           <div>
@@ -2031,7 +2031,7 @@ export default function RestaurantsList() {
                         </div>
                         {(r?.ownerEmail || r?.email) && (
                           <div className="flex items-start gap-4 p-4 rounded-2xl bg-indigo-50/30 border border-indigo-100/30">
-                            <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                               <Mail className="w-5 h-5 text-indigo-600" />
                             </div>
                             <div>
@@ -2844,7 +2844,7 @@ export default function RestaurantsList() {
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <div className="p-6">
               <div className="flex items-center gap-4 mb-4">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${banConfirmDialog.action === 'ban' ? 'bg-red-100' : 'bg-green-100'
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${banConfirmDialog.action === 'ban' ? 'bg-slate-100' : 'bg-slate-100'
                   }`}>
                   <AlertTriangle className={`w-6 h-6 ${banConfirmDialog.action === 'ban' ? 'text-red-600' : 'text-green-600'
                     }`} />

@@ -70,7 +70,7 @@ const SOSCard = ({ alert, isActive, onClick }) => (
       <span className="text-xs font-medium text-red-600 bg-red-100 px-2 py-0.5 rounded">
         Live SOS
       </span>
-      <div className="flex items-center gap-1 text-[10px] font-semibold text-gray-400">
+      <div className="flex items-center gap-1 text-[11px] font-semibold text-gray-400">
         <Clock size={12} /> {formatRelativeTime(alert?.createdAt)}
       </div>
     </div>
@@ -84,10 +84,10 @@ const SOSCard = ({ alert, isActive, onClick }) => (
 
     <div className="space-y-1 border-t border-gray-50 pt-3">
       <p className="text-[12px] font-semibold text-gray-700">{getDriverLabel(alert)}</p>
-      <p className="text-[10px] font-medium text-gray-400 capitalize">
+      <p className="text-[11px] font-medium text-gray-400 capitalize">
         {alert?.vehicleLabel || alert?.serviceType || 'Unknown vehicle'}
       </p>
-      <p className="text-[10px] font-semibold text-gray-400 truncate">
+      <p className="text-[11px] font-semibold text-gray-400 truncate">
         {alert?.locationLabel || alert?.pickupAddress || 'Location unavailable'}
       </p>
     </div>
@@ -201,7 +201,7 @@ const SafetyCenter = () => {
             <span className="text-xs font-medium text-gray-400 flex items-center gap-2">
               <Radio size={14} className="text-red-500" /> Active Alerts ({alerts.length})
             </span>
-            <button onClick={loadAlerts} className="text-[10px] font-semibold text-primary capitalize">
+            <button onClick={loadAlerts} className="text-[11px] font-semibold text-primary capitalize">
               Refresh
             </button>
           </div>
@@ -233,7 +233,7 @@ const SafetyCenter = () => {
             <LifeBuoy size={18} className="text-primary" />
             <h5 className="text-[12px] font-medium">SOP Support</h5>
           </div>
-          <p className="text-[10px] font-semibold text-gray-400 leading-relaxed capitalize">
+          <p className="text-[11px] font-semibold text-gray-400 leading-relaxed capitalize">
             Response time must be below <span className="text-white">60 Seconds</span>. Verify the rider and driver first, then escalate to local authorities if contact is lost.
           </p>
         </div>
@@ -244,9 +244,9 @@ const SafetyCenter = () => {
           <>
             <div className="bg-white border-2 border-red-100 rounded-2xl p-6 flex items-center justify-between gap-6 shadow-xl">
               <div className="flex items-center gap-6">
-                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 border-4 border-red-50 relative">
+                <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 border-4 border-red-50 relative">
                   <ShieldAlert size={32} />
-                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-[10px] font-semibold tracking-tighter">
+                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-[11px] font-semibold tracking-tighter">
                     RED
                   </div>
                 </div>

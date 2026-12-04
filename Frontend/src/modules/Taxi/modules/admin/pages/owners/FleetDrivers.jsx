@@ -102,7 +102,7 @@ const FleetDrivers = () => {
         <div className="relative rounded border border-gray-200 bg-white shadow-sm">
           <div className="flex flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
-              <button className="flex h-11 w-14 items-center justify-center rounded bg-teal-500 text-white transition-colors hover:bg-teal-600">
+              <button className="flex h-11 w-14 items-center justify-center rounded bg-emerald-500 text-white transition-colors hover:bg-emerald-600">
                 <List size={17} />
               </button>
               <button className="flex h-11 w-14 items-center justify-center rounded bg-gray-200 text-indigo-950 transition-colors hover:bg-gray-300">
@@ -173,7 +173,7 @@ const FleetDrivers = () => {
                     <tr>
                       <td colSpan="9" className="px-3 py-24 text-center">
                         <div className="flex flex-col items-center gap-4 text-slate-400">
-                          <Loader2 size={34} className="animate-spin text-teal-500" />
+                          <Loader2 size={34} className="animate-spin text-emerald-500" />
                           <p className="text-sm font-semibold">Loading approved drivers...</p>
                         </div>
                       </td>
@@ -201,7 +201,7 @@ const FleetDrivers = () => {
                           </button>
                         </td>
                         <td className="px-3 py-5">
-                          <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                          <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
                             Approved
                           </span>
                         </td>
@@ -215,7 +215,7 @@ const FleetDrivers = () => {
                           <button
                             type="button"
                             onClick={() => navigate(`/taxi/admin/drivers/${driver._id}`)}
-                            className="inline-flex h-9 w-10 items-center justify-center rounded bg-teal-50 text-teal-500 transition-colors hover:bg-teal-100"
+                            className="inline-flex h-9 w-10 items-center justify-center rounded bg-emerald-50 text-emerald-500 transition-colors hover:bg-emerald-100"
                             title="View driver"
                           >
                             <Eye size={17} />
@@ -231,7 +231,7 @@ const FleetDrivers = () => {
 
           <button
             type="button"
-            className="absolute -right-1 top-[66%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-teal-500 text-white shadow-xl transition-colors hover:bg-teal-600"
+            className="absolute -right-1 top-[66%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-slate-900"
           >
             <Menu size={24} />
           </button>

@@ -104,7 +104,7 @@ const HeaderFooter = () => {
         {/* Colors Selection Card */}
         <div className={cardClass}>
            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-              <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+              <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
                  <Layout size={18} />
               </div>
               <div>
@@ -144,7 +144,7 @@ const HeaderFooter = () => {
         {/* Live preview of the saved-so-far colors */}
         <div className={cardClass}>
            <div className="flex items-center gap-3 mb-6">
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+              <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
                  <Globe size={18} />
               </div>
               <div>

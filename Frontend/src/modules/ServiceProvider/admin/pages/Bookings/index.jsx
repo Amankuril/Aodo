@@ -129,7 +129,7 @@ const Bookings = () => {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <BookingStatsCard title="Awaiting" count={stats.pending} icon={FiClock} bgClass="bg-yellow-50" colorClass="text-yellow-600" />
+        <BookingStatsCard title="Awaiting" count={stats.pending} icon={FiClock} bgClass="bg-amber-50" colorClass="text-amber-600" />
         <BookingStatsCard title="Confirmed" count={stats.pending} icon={FiCheckCircle} bgClass="bg-blue-50" colorClass="text-blue-600" />
         <BookingStatsCard title="In Progress" count={stats.inProgress} icon={FiBox} bgClass="bg-purple-50" colorClass="text-purple-600" />
         <BookingStatsCard title="Completed" count={stats.completed} icon={FiTruck} bgClass="bg-green-50" colorClass="text-green-600" />
@@ -174,7 +174,7 @@ const Bookings = () => {
               onChange={(e) => setStartDate(e.target.value)}
               className="bg-transparent text-[11px] text-gray-600 focus:outline-none w-28"
             />
-            <span className="text-gray-400 text-[10px]">to</span>
+            <span className="text-gray-400 text-[11px]">to</span>
             <input
               type="date"
               value={endDate}
@@ -225,7 +225,7 @@ const Bookings = () => {
                     <td className="px-4 py-3">
                       <div>
                         <p className="font-semibold text-gray-900 text-xs">{booking.userId?.name || 'Guest'}</p>
-                        <p className="text-[10px] text-gray-400">{booking.userId?.phone || booking.customerPhone}</p>
+                        <p className="text-[11px] text-gray-400">{booking.userId?.phone || booking.customerPhone}</p>
                       </div>
                     </td>
                     <td className="px-4 py-3">
@@ -240,7 +240,7 @@ const Bookings = () => {
                       <span className={`px-2 py-0.5 rounded-full text-xs font-medium                              ${booking.status === 'completed' ? 'bg-green-100 text-green-700' :
                           booking.status === 'cancelled' ? 'bg-red-100 text-red-700' :
                             booking.status === 'in_progress' ? 'bg-purple-100 text-purple-700' :
-                              'bg-yellow-100 text-yellow-700'}`}>
+                              'bg-amber-100 text-amber-700'}`}>
                         {booking.status === 'no_vendors' ? 'no worker' : booking.status?.replace('_', ' ')}
                       </span>
                     </td>
@@ -248,7 +248,7 @@ const Bookings = () => {
                       <span className="text-[11px] text-gray-600 capitalize font-medium">{booking.paymentMethod?.replace('_', ' ')}</span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-[10px] text-gray-600 font-medium">
+                      <span className="text-[11px] text-gray-600 font-medium">
                         {new Date(booking.createdAt).toLocaleDateString('en-US', {
                           year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
                         })}
@@ -264,7 +264,7 @@ const Bookings = () => {
         {/* Pagination Footer */}
         {!loading && bookings.length > 0 && (
           <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 bg-gray-50/30">
-            <p className="text-[10px] text-gray-500 font-semibold tracking-tight">Showing {bookings.length} of {stats.total} entries</p>
+            <p className="text-[11px] text-gray-500 font-semibold tracking-tight">Showing {bookings.length} of {stats.total} entries</p>
             <div className="flex gap-1.5 items-center">
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}

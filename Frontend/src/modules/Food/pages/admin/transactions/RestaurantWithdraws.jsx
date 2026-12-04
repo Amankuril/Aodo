@@ -465,7 +465,7 @@ export default function RestaurantWithdraws() {
                           <span className="text-sm font-medium text-slate-700">{formatDate(withdraw.requestedAt || withdraw.createdAt)}</span>
                         </td>}
                         {visibleColumns.status && <td className="px-6 py-4 whitespace-nowrap">
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadge(withdraw.status)}`}>
+                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(withdraw.status)}`}>
                             {withdraw.status}
                           </span>
                         </td>}
@@ -557,7 +557,7 @@ export default function RestaurantWithdraws() {
                 <div>
                   <label className="text-xs font-semibold text-slate-500">Status</label>
                   <p className="mt-1">
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadge(selectedWithdraw.status)}`}>
+                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(selectedWithdraw.status)}`}>
                       {selectedWithdraw.status}
                     </span>
                   </p>

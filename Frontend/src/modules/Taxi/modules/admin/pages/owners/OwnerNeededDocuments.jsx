@@ -129,7 +129,7 @@ const OwnerNeededDocuments = () => {
                     <tr>
                       <td colSpan="5" className="px-3 py-24 text-center">
                         <div className="flex flex-col items-center gap-4 text-slate-400">
-                          <Loader2 size={34} className="animate-spin text-teal-500" />
+                          <Loader2 size={34} className="animate-spin text-emerald-500" />
                           <p className="text-sm font-semibold">Loading documents...</p>
                         </div>
                       </td>
@@ -151,7 +151,7 @@ const OwnerNeededDocuments = () => {
                         <td className="px-3 py-5 text-sm text-gray-950">{doc?.has_expiry_date ? 'Yes' : 'No'}</td>
                         <td className="px-3 py-5">
                           <span
-                            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                            className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
                               doc?.active === false ? 'bg-gray-100 text-gray-700' : 'bg-emerald-50 text-emerald-700'
                             }`}
                           >

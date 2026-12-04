@@ -252,10 +252,10 @@ const ManageOwners = () => {
             <div className="bg-white rounded-xl border border-gray-200 overflow-visible">
               <div className="p-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <button className="w-10 h-10 bg-teal-500 text-white rounded-lg flex items-center justify-center shadow-sm">
+                  <button className="w-10 h-10 bg-slate-900 text-white rounded-lg flex items-center justify-center shadow-sm">
                     <List size={18} />
                   </button>
-                  <button className="w-10 h-10 bg-gray-100 text-gray-400 rounded-lg flex items-center justify-center hover:bg-indigo-50 transition-all">
+                  <button className="w-10 h-10 bg-gray-100 text-gray-400 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-all">
                     <LayoutGrid size={18} />
                   </button>
                   <div className="flex items-center gap-2 text-xs text-gray-500 ml-4">

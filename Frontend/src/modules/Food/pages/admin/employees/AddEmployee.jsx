@@ -58,7 +58,7 @@ export default function AddEmployee() {
         {/* Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
               <UserPlus className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-semibold text-slate-900">Add New Employee</h1>

@@ -188,13 +188,13 @@ const AllWorkers = () => {
 
   const getStatusBadge = (status) => {
     const styles = {
-      pending: 'bg-yellow-100 text-yellow-800 border-yellow-300',
+      pending: 'bg-amber-100 text-amber-800 border-amber-300',
       approved: 'bg-green-100 text-green-800 border-green-300',
       rejected: 'bg-red-100 text-red-800 border-red-300'
     };
 
     return (
-      <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${styles[status] || styles.pending}`}>
+      <span className={`px-3 py-1 rounded-full text-xs font-medium border ${styles[status] || styles.pending}`}>
         {status.charAt(0).toUpperCase() + status.slice(1)}
       </span>
     );
@@ -213,9 +213,9 @@ const AllWorkers = () => {
       >
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-3">
-            <div className="text-xs font-medium text-yellow-700 mb-1">Pending</div>
-            <div className="text-xl font-semibold text-yellow-900">{pendingCount}</div>
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <div className="text-xs font-medium text-amber-700 mb-1">Pending</div>
+            <div className="text-xl font-semibold text-amber-900">{pendingCount}</div>
           </div>
           <div className="bg-green-50 border border-green-200 rounded-xl p-3">
             <div className="text-xs font-medium text-green-700 mb-1">Approved</div>
@@ -283,8 +283,8 @@ const AllWorkers = () => {
                       <td className="px-4 py-3">
                         <div>
                           <p className="font-semibold text-gray-900 text-xs">{worker.name}</p>
-                          <p className="text-[10px] text-gray-500">{worker.phone}</p>
-                          <p className="text-[10px] text-gray-400">{worker.email}</p>
+                          <p className="text-[11px] text-gray-500">{worker.phone}</p>
+                          <p className="text-[11px] text-gray-400">{worker.email}</p>
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -305,7 +305,7 @@ const AllWorkers = () => {
                       <td className="px-4 py-3">
                         <span className={`px-2 py-0.5 rounded-full text-xs font-medium border ${worker.approvalStatus === 'approved' ? 'bg-green-50 text-green-700 border-green-100' :
                           worker.approvalStatus === 'rejected' ? 'bg-red-50 text-red-700 border-red-100' :
-                            'bg-yellow-50 text-yellow-700 border-yellow-100'
+                            'bg-amber-50 text-amber-700 border-amber-100'
                           }`}>
                           {worker.approvalStatus}
                         </span>
@@ -313,8 +313,8 @@ const AllWorkers = () => {
                       <td className="px-4 py-3">
                         {worker.subscription?.isActive ? (
                           <div className="flex flex-col">
-                            <span className="text-[10px] font-semibold text-purple-700">{worker.subscription.planName}</span>
-                            <span className="text-[9px] text-gray-500">Exp: {new Date(worker.subscription.expiryDate).toLocaleDateString()}</span>
+                            <span className="text-[11px] font-semibold text-purple-700">{worker.subscription.planName}</span>
+                            <span className="text-[11px] text-gray-500">Exp: {new Date(worker.subscription.expiryDate).toLocaleDateString()}</span>
                           </div>
                         ) : (
                           <span className="text-xs font-medium text-gray-400 bg-gray-50 px-2 py-0.5 rounded-full border border-gray-100">
@@ -447,23 +447,23 @@ const AllWorkers = () => {
               {selectedWorker.subscription?.isActive ? (
                 <div className="grid grid-cols-2 gap-y-3 gap-x-6">
                   <div>
-                    <label className="block text-[10px] font-semibold text-purple-600 mb-0.5">Active Plan</label>
+                    <label className="block text-[11px] font-semibold text-purple-600 mb-0.5">Active Plan</label>
                     <div className="text-sm font-semibold text-gray-900">{selectedWorker.subscription.planName}</div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-semibold text-purple-600 mb-0.5">Expiry Date</label>
+                    <label className="block text-[11px] font-semibold text-purple-600 mb-0.5">Expiry Date</label>
                     <div className="text-sm font-semibold text-red-600">
                       {new Date(selectedWorker.subscription.expiryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-semibold text-purple-600 mb-0.5">Started On</label>
+                    <label className="block text-[11px] font-semibold text-purple-600 mb-0.5">Started On</label>
                     <div className="text-sm text-gray-700">
                       {new Date(selectedWorker.subscription.startDate).toLocaleDateString()}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-semibold text-purple-600 mb-0.5">Duration</label>
+                    <label className="block text-[11px] font-semibold text-purple-600 mb-0.5">Duration</label>
                     <div className="text-sm text-gray-700">{selectedWorker.subscription.durationDays} Days</div>
                   </div>
                 </div>

@@ -15,9 +15,9 @@ import { getUnifiedAdminToken } from '../../services/adminSession';
 
 import { describeApiError } from '../../../../shared/utils/apiError';
 const FormSection = ({ title, subTitle, icon: Icon, children }) => (
-  <div className="bg-white rounded-[40px] border border-gray-100 shadow-sm overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-700">
+  <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-700">
     <div className="px-10 py-8 border-b border-gray-50 flex items-center gap-6 bg-gray-50/30">
-      <div className="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg">
+      <div className="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center">
         <Icon size={28} />
       </div>
       <div>
@@ -41,7 +41,7 @@ const InputWrapper = ({ label, description, children, required }) => (
     {description && (
       <div className="flex items-start gap-2 px-1">
         <Info size={14} className="text-indigo-400 mt-0.5 shrink-0" />
-        <p className="text-[10px] font-semibold text-gray-400 capitalize tracking-tight leading-relaxed">{description}</p>
+        <p className="text-[11px] font-semibold text-gray-400 capitalize tracking-tight leading-relaxed">{description}</p>
       </div>
     )}
   </div>
@@ -185,7 +185,7 @@ const ReferralSettings = () => {
                     type="number" 
                     value={userSettings.referral_commission_amount_for_user}
                     onChange={(e) => setUserSettings({...userSettings, referral_commission_amount_for_user: e.target.value})}
-                    className="w-full pl-12 pr-6 py-5 bg-gray-50 border-none rounded-2xl text-[15px] font-semibold text-gray-950 focus:bg-white focus:ring-4 focus:ring-indigo-50 outline-none transition-all shadow-inner"
+                    className="w-full pl-12 pr-6 py-5 bg-gray-50 border-none rounded-2xl text-[15px] font-semibold text-gray-950 focus:bg-white focus:ring-2 focus:ring-indigo-50 outline-none transition-all shadow-inner"
                   />
                 </div>
               </InputWrapper>
@@ -193,7 +193,7 @@ const ReferralSettings = () => {
                 <select 
                   value={userSettings.referral_type}
                   onChange={(e) => setUserSettings({...userSettings, referral_type: e.target.value})}
-                  className="w-full px-6 py-5 bg-gray-50 border-none rounded-2xl text-[13px] font-semibold text-gray-950 focus:bg-white focus:ring-4 focus:ring-indigo-50 outline-none transition-all shadow-inner appearance-none capitalize"
+                  className="w-full px-6 py-5 bg-gray-50 border-none rounded-2xl text-[13px] font-semibold text-gray-950 focus:bg-white focus:ring-2 focus:ring-indigo-50 outline-none transition-all shadow-inner appearance-none capitalize"
                 >
                   <option value="instant">Instant Activation</option>
                   <option value="milestone">Milestone Based</option>
@@ -204,7 +204,7 @@ const ReferralSettings = () => {
                     <ShieldCheck className="text-indigo-600" size={20} />
                     <span className="text-[12px] font-medium text-indigo-950">Global Constraints</span>
                  </div>
-                 <p className="text-[10px] font-semibold text-indigo-400 capitalize tracking-tight leading-relaxed">
+                 <p className="text-[11px] font-semibold text-indigo-400 capitalize tracking-tight leading-relaxed">
                    User referral policies are subject to regional fraud detection algorithms. Max referral limit per user is currently set to 50 active nodes.
                  </p>
               </div>
@@ -235,7 +235,7 @@ const ReferralSettings = () => {
                     type="number" 
                     value={driverSettings.referral_commission_amount_for_user}
                     onChange={(e) => setDriverSettings({...driverSettings, referral_commission_amount_for_user: e.target.value})}
-                    className="w-full px-6 py-5 bg-gray-50 border-none rounded-2xl text-[15px] font-semibold text-gray-950 focus:bg-white focus:ring-4 focus:ring-indigo-50 outline-none transition-all shadow-inner"
+                    className="w-full px-6 py-5 bg-gray-50 border-none rounded-2xl text-[15px] font-semibold text-gray-950 focus:bg-white focus:ring-2 focus:ring-indigo-50 outline-none transition-all shadow-inner"
                   />
                 </InputWrapper>
              </div>

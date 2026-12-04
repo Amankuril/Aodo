@@ -37,7 +37,7 @@ import moversImg from '@/assets/images/delivery/movers.png';
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 
 const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all focus:border-primary-orange/40 focus:ring-2 focus:ring-primary-orange/10';
-const labelClass = 'mb-2 block text-[12px] font-bold text-slate-700';
+const labelClass = 'mb-2 block text-[12px] font-semibold text-slate-700';
 
 const iconMap = {
   car: CarIcon,
@@ -563,7 +563,7 @@ const VehicleType = ({ mode: propMode }) => {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-500">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
                 <Activity size={20} />
               </div>
               <div>
@@ -574,7 +574,7 @@ const VehicleType = ({ mode: propMode }) => {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-500">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
                 <Package size={20} />
               </div>
               <div>
@@ -626,7 +626,7 @@ const VehicleType = ({ mode: propMode }) => {
                       </div>
                     </td>
                     <td className="px-6 py-5">
-                      <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                      <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
                         String(vehicle.transport_type || '').toLowerCase() === 'delivery'
                           ? 'bg-primary-orange/5 text-accent-orange'
                           : String(vehicle.transport_type || '').toLowerCase() === 'both'
@@ -923,7 +923,7 @@ const VehicleType = ({ mode: propMode }) => {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="truncate text-sm font-semibold text-slate-900">{formData.name || 'Taxi'}</p>
-                    <span className="rounded bg-primary-orange/50 px-1.5 py-0.5 text-[7px] font-semibold text-white">Fastest</span>
+                    <span className="rounded bg-primary-orange/50 px-1.5 py-0.5 text-[11px] font-semibold text-white">Fastest</span>
                   </div>
                   <p className="truncate text-[11px] font-semibold text-slate-500">{formData.short_description || formData.description || 'Closest driver 940 m away'}</p>
                 </div>

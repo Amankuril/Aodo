@@ -488,8 +488,8 @@ export default function PointOfSale() {
               {/* Average Rating */}
               <div className="bg-white rounded-lg shadow-sm border border-[#e3e6ef] p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <div className="p-3 bg-yellow-100 rounded-lg">
-                    <Star className="w-6 h-6 text-yellow-600 fill-yellow-600" />
+                  <div className="p-3 bg-amber-100 rounded-lg">
+                    <Star className="w-6 h-6 text-amber-600 fill-amber-600" />
                   </div>
                   <span className="text-sm font-semibold text-green-600">+{analyticsData.averageRating}</span>
                 </div>
@@ -758,8 +758,8 @@ export default function PointOfSale() {
                   <p className="text-2xl font-semibold text-red-600">{formatNumber(analyticsData.cancelledOrders)}</p>
                   <p className="text-xs text-[#8a94aa] mt-1">Cancelled</p>
                 </div>
-                <div className="text-center p-4 bg-yellow-50 rounded-lg">
-                  <p className="text-2xl font-semibold text-yellow-600">{analyticsData.completionRate.toFixed(1)}%</p>
+                <div className="text-center p-4 bg-amber-50 rounded-lg">
+                  <p className="text-2xl font-semibold text-amber-600">{analyticsData.completionRate.toFixed(1)}%</p>
                   <p className="text-xs text-[#8a94aa] mt-1">Success Rate</p>
                 </div>
               </div>

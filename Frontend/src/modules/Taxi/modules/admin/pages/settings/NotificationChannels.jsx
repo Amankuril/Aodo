@@ -110,7 +110,7 @@ const NotificationChannels = () => {
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden min-h-[500px] flex flex-col">
            {/* Section Info */}
            <div className="p-6 border-b border-gray-100 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
                  <Bell size={20} />
               </div>
               <div>
@@ -171,13 +171,13 @@ const NotificationChannels = () => {
                             <div className="flex justify-center gap-2">
                                <button 
                                   onClick={() => toast.success('Viewing Email Template')}
-                                  className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-gray-100 rounded-lg text-[10px] font-semibold text-gray-500 hover:bg-white hover:border-amber-200 hover:text-amber-600 transition-all capitalize tracking-tighter"
+                                  className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-gray-100 rounded-lg text-[11px] font-semibold text-gray-500 hover:bg-white hover:border-amber-200 hover:text-amber-600 transition-all capitalize tracking-tighter"
                                >
                                   <Edit size={12} /> Email
                                </button>
                                <button 
                                   onClick={() => toast.success('Viewing Push Template')}
-                                  className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-gray-100 rounded-lg text-[10px] font-semibold text-gray-500 hover:bg-white hover:border-amber-200 hover:text-amber-600 transition-all capitalize tracking-tighter"
+                                  className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-gray-100 rounded-lg text-[11px] font-semibold text-gray-500 hover:bg-white hover:border-amber-200 hover:text-amber-600 transition-all capitalize tracking-tighter"
                                >
                                   <Edit size={12} /> Push
                                </button>
@@ -195,7 +195,7 @@ const NotificationChannels = () => {
                  <ShieldCheck size={12} className="text-gray-300" />
                  Ready State
               </div>
-              <p className="text-[10px] font-semibold text-gray-400">Total of {filteredChannels.length} active event triggers</p>
+              <p className="text-[11px] font-semibold text-gray-400">Total of {filteredChannels.length} active event triggers</p>
            </div>
         </div>
       </div>

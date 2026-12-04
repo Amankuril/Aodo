@@ -280,7 +280,7 @@ const FirebaseSettings = () => {
                                {stored.project_id} · {stored.client_email}
                              </span>
                            </div>
-                           <span className="text-[10px] font-semibold text-green-500 tracking-tighter">Stored</span>
+                           <span className="text-[11px] font-semibold text-green-500 tracking-tighter">Stored</span>
                          </div>
                        );
                      }
@@ -296,7 +296,7 @@ const FirebaseSettings = () => {
                                  : 'No service account stored — the server is falling back to its environment'}
                            </span>
                          </div>
-                         <span className="text-[10px] font-semibold text-amber-500 tracking-tighter">Upload to fix</span>
+                         <span className="text-[11px] font-semibold text-amber-500 tracking-tighter">Upload to fix</span>
                        </div>
                      );
                    })()}

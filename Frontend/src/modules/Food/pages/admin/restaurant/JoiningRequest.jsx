@@ -389,7 +389,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           {!embedded && (<>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
               <UtensilsCrossed className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-semibold text-slate-900">New Restaurant Join Request</h1>
@@ -618,7 +618,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
                     <Filter className="w-5 h-5 text-blue-600" />
                   </div>
                   <div>
@@ -742,7 +742,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <div className="p-6">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
                   <Check className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
@@ -792,7 +792,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <div className="p-6">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
                   <X className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
@@ -862,7 +862,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
             {/* Panel Header */}
             <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-5 flex items-center justify-between z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center">
                   <UtensilsCrossed className="w-5 h-5 text-blue-600" />
                 </div>
                 <h2 className="text-xl font-semibold text-slate-900">Restaurant Details - {selectedRequest.restaurantName || "N/A"}</h2>
@@ -930,7 +930,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                       <div className="flex items-center gap-4 flex-wrap">
                         {r?.rating != null && (
                           <div className="flex items-center gap-1">
-                            <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                            <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
                             <span className="text-sm font-medium text-slate-700">
                               {Number(r.rating).toFixed(1)} ({(r.totalRatings || 0)} reviews)
                             </span>
@@ -1057,7 +1057,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                         })()}
                         {r?.pureVegRestaurant != null && (
                           <div className="flex items-center gap-3">
-                            <span className={`px-3 py-1 rounded-full text-xs font-semibold ${r.pureVegRestaurant ? "bg-green-100 text-green-700" : "bg-primary-orange/10 text-accent-orange/90"}`}>
+                            <span className={`px-3 py-1 rounded-full text-xs font-medium ${r.pureVegRestaurant ? "bg-green-100 text-green-700" : "bg-primary-orange/10 text-accent-orange/90"}`}>
                               <span className="inline-flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${r.pureVegRestaurant ? "bg-green-600" : "bg-amber-500"}`} />{r.pureVegRestaurant ? "Pure veg" : "Mixed menu"}</span>
                             </span>
                           </div>

@@ -224,7 +224,7 @@ const UserDetails = () => {
   if (error || !user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[600px] gap-4">
-         <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center text-rose-500">
+         <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-500">
             <AlertCircle size={32} />
          </div>
          <p className="text-lg font-semibold text-gray-900 capitalize">{error || 'User not found'}</p>
@@ -312,9 +312,9 @@ const UserDetails = () => {
                     <p className="text-3xl font-semibold text-gray-900 leading-none">{s.val}</p>
                   </div>
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    s.color === 'emerald' ? 'bg-emerald-50 text-emerald-500' : 
-                    s.color === 'rose' ? 'bg-rose-50 text-rose-500' : 
-                    'bg-indigo-50 text-indigo-500'
+                    s.color === 'emerald' ? 'bg-slate-100 text-slate-500' : 
+                    s.color === 'rose' ? 'bg-slate-100 text-slate-500' : 
+                    'bg-slate-100 text-slate-500'
                   }`}>
                     <s.icon size={20} />
                   </div>
@@ -438,12 +438,12 @@ const UserDetails = () => {
                   walletHistory.map((tr, i) => (
                     <div key={i} className="bg-gray-50/30 rounded-2xl border border-gray-100 p-4 flex items-center justify-between hover:bg-white transition-all shadow-sm">
                       <div className="flex items-center gap-4">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tr.type === 'credit' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}`}>
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tr.type === 'credit' ? 'bg-slate-100 text-slate-500' : 'bg-slate-100 text-slate-500'}`}>
                           {tr.type === 'credit' ? <ArrowUpRight size={18} /> : <ArrowDownRight size={18} />}
                         </div>
                         <div>
                           <p className="text-[13px] font-semibold text-gray-900 leading-none capitalize">{tr.remarks}</p>
-                          <p className="text-[10px] font-semibold text-gray-400 mt-1 capitalize">{tr.date}</p>
+                          <p className="text-[11px] font-semibold text-gray-400 mt-1 capitalize">{tr.date}</p>
                         </div>
                       </div>
                       <p className={`text-[15px] font-semibold tracking-tight ${tr.type === 'credit' ? 'text-emerald-600' : 'text-rose-600'}`}>
@@ -477,7 +477,7 @@ const UserDetails = () => {
                 {reviews.length > 0 ? (
                   reviews.map((rev, i) => (
                     <div key={rev._id || i} className="bg-white rounded-2xl border border-gray-100 p-6 flex items-start gap-5 hover:border-gray-200 transition-all shadow-sm group">
-                       <div className="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600 border border-amber-100 flex-shrink-0 transition-transform">
+                       <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-500 border border-amber-100 flex-shrink-0 transition-transform">
                           <Star size={24} className="fill-amber-500" />
                        </div>
                        <div className="flex-1">
@@ -495,7 +495,7 @@ const UserDetails = () => {
                           </div>
                           <p className="text-[14px] font-semibold text-gray-900 mb-2">"{rev.comment || 'No comment provided'}"</p>
                           <div className="flex items-center gap-2">
-                             <div className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center text-[8px] font-semibold">{rev.driver_id?.name?.charAt(0) || 'C'}</div>
+                             <div className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center text-[11px] font-semibold">{rev.driver_id?.name?.charAt(0) || 'C'}</div>
                              <p className="text-xs font-medium text-gray-400">Captain {rev.driver_id?.name || 'Unknown'}</p>
                           </div>
                        </div>

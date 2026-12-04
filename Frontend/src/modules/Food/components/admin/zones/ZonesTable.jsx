@@ -143,7 +143,7 @@ export default function ZonesTable({
                           <button
                             type="button"
                             onClick={() => onMakeDefault(zone.id)}
-                            className="px-2 py-1 text-[10px] font-medium bg-slate-200 text-slate-700 rounded hover:bg-slate-300 transition-colors"
+                            className="px-2 py-1 text-[11px] font-medium bg-slate-200 text-slate-700 rounded hover:bg-slate-300 transition-colors"
                           >
                             Make default
                           </button>

@@ -118,26 +118,26 @@ const AdminScrapPage = () => {
                         )}
                         <div>
                           <p className="text-xs font-semibold text-gray-900">{item.title}</p>
-                          <p className="text-[10px] text-gray-500">{item.category} • {item.quantity} • ₹{item.expectedPrice || 0}</p>
+                          <p className="text-[11px] text-gray-500">{item.category} • {item.quantity} • ₹{item.expectedPrice || 0}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-3">
                       <p className="text-xs font-semibold text-gray-900">{item.userId?.name}</p>
-                      <p className="text-[10px] text-gray-500">{item.userId?.phone}</p>
+                      <p className="text-[11px] text-gray-500">{item.userId?.phone}</p>
                     </td>
                     <td className="px-4 py-3">
                       {item.vendorId ? (
                         <div>
                           <p className="text-xs font-semibold text-gray-900">{item.vendorId?.name}</p>
-                          <p className="text-[10px] text-gray-500">{item.vendorId?.phone}</p>
+                          <p className="text-[11px] text-gray-500">{item.vendorId?.phone}</p>
                         </div>
                       ) : (
-                        <span className="text-[10px] font-semibold text-gray-400 tracking-tight">Unassigned</span>
+                        <span className="text-[11px] font-semibold text-gray-400 tracking-tight">Unassigned</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex px-2 py-0.5 text-xs font-medium rounded-full                          ${item.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : ''}
+                      <span className={`inline-flex px-2 py-0.5 text-xs font-medium rounded-full                          ${item.status === 'pending' ? 'bg-amber-100 text-amber-700' : ''}
                         ${item.status === 'accepted' ? 'bg-green-100 text-green-700' : ''}
                         ${item.status === 'completed' ? 'bg-gray-100 text-gray-700' : ''}
                       `}>
@@ -145,11 +145,11 @@ const AdminScrapPage = () => {
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-[10px] text-gray-500 font-medium max-w-[150px] line-clamp-2">
+                      <p className="text-[11px] text-gray-500 font-medium max-w-[150px] line-clamp-2">
                         {item.address?.addressLine1}, {item.address?.city}
                       </p>
                     </td>
-                    <td className="px-4 py-3 text-[10px] text-gray-500 font-medium">
+                    <td className="px-4 py-3 text-[11px] text-gray-500 font-medium">
                       {new Date(item.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </td>
                     <td className="px-4 py-3">

@@ -75,7 +75,7 @@ export default function PageMetaData() {
       {area
         ? <Textarea rows={3} maxLength={LIMITS[key]} value={form[key] || ""} onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))} />
         : <Input maxLength={LIMITS[key]} value={form[key] || ""} onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))} />}
-      <div className="text-[10px] text-slate-400 text-right">{(form[key] || "").length}/{LIMITS[key]}</div>
+      <div className="text-[11px] text-slate-400 text-right">{(form[key] || "").length}/{LIMITS[key]}</div>
     </div>
   )
 

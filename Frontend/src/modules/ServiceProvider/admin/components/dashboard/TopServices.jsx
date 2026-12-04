@@ -49,7 +49,7 @@ const TopServices = ({ bookings = [], periodLabel = 'Top Services' }) => {
                   <h4 className="font-semibold text-gray-800 truncate">{svc.name}</h4>
                   <div className="flex items-center gap-4 mt-1">
                     <span className="text-sm text-gray-600">{svc.bookings} bookings</span>
-                    <span className="text-xs font-semibold px-2 py-1 rounded-full bg-green-100 text-green-700">
+                    <span className="text-xs font-medium px-2 py-1 rounded-full bg-green-100 text-green-700">
                       {svc.completed} completed
                     </span>
                   </div>

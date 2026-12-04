@@ -12,7 +12,7 @@ const badgeClass = (value) =>
 
 const statusClass = (active) =>
   Number(active) === 1
-    ? 'bg-sky-50 text-sky-700 border-sky-100'
+    ? 'bg-slate-50 text-slate-700 border-slate-100'
     : 'bg-slate-100 text-slate-500 border-slate-200';
 
 const SetPackagePrices = () => {
@@ -88,7 +88,7 @@ const SetPackagePrices = () => {
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="Search package or destination"
-              className="w-full lg:w-80 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-slate-700 outline-none focus:border-teal-500"
+              className="w-full lg:w-80 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-500"
             />
           </div>
           <button
@@ -117,7 +117,7 @@ const SetPackagePrices = () => {
               {loading ? (
                 <tr>
                   <td colSpan="7" className="px-6 py-20 text-center">
-                    <Loader2 className="mx-auto h-8 w-8 animate-spin text-teal-600" />
+                    <Loader2 className="mx-auto h-8 w-8 animate-spin text-emerald-600" />
                     <p className="mt-3 text-sm font-medium text-slate-400">Loading package pricing...</p>
                   </td>
                 </tr>
@@ -136,7 +136,7 @@ const SetPackagePrices = () => {
                     </td>
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-2 text-sm text-slate-700">
-                        <MapPin size={14} className="text-teal-600" />
+                        <MapPin size={14} className="text-emerald-600" />
                         <span>{item.package_destination || 'No destination'}</span>
                       </div>
                     </td>
@@ -146,12 +146,12 @@ const SetPackagePrices = () => {
                       {(item.package_vehicle_prices || []).length > 2 ? ` +${item.package_vehicle_prices.length - 2} more` : ''}
                     </td>
                     <td className="px-6 py-5">
-                      <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold capitalize ${badgeClass(item.package_availability)}`}>
+                      <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium capitalize ${badgeClass(item.package_availability)}`}>
                         {item.package_availability || 'available'}
                       </span>
                     </td>
                     <td className="px-6 py-5">
-                      <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold capitalize ${statusClass(item.active)}`}>
+                      <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium capitalize ${statusClass(item.active)}`}>
                         {Number(item.active) === 1 ? 'active' : 'inactive'}
                       </span>
                     </td>
@@ -159,13 +159,13 @@ const SetPackagePrices = () => {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => navigate(`/taxi/admin/pricing/package-pricing/edit/${item.id}`)}
-                          className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600 transition hover:bg-amber-100"
+                          className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition hover:bg-slate-100"
                         >
                           <Edit2 size={14} />
                         </button>
                         <button
                           onClick={() => handleDelete(item.id)}
-                          className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-50 text-rose-600 transition hover:bg-rose-100"
+                          className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition hover:bg-slate-100"
                         >
                           <Trash2 size={14} />
                         </button>

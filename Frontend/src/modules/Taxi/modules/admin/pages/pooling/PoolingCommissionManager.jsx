@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import { adminService } from '../../services/adminService';
 
 const inputClass =
-  'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5';
+  'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5';
 
 const clampPercentage = (value) => Math.min(100, Math.max(0, Number(value || 0)));
 

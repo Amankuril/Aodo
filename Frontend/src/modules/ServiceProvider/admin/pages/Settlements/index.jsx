@@ -428,9 +428,9 @@ const SettlementManagement = () => {
           title: 'Approved Requests',
           value: approvedCount,
           icon: FiCheck,
-          color: 'text-teal-600',
-          bg: 'bg-teal-50',
-          border: 'border-teal-100'
+          color: 'text-emerald-600',
+          bg: 'bg-emerald-50',
+          border: 'border-emerald-100'
         },
         {
           title: 'Rejected Requests',
@@ -531,7 +531,7 @@ const SettlementManagement = () => {
 
                 <div className="flex items-center gap-2 mb-2">
                   <p className="text-2xl font-semibold text-blue-600">₹{settlement.amount?.toLocaleString()}</p>
-                  <span className="px-2 py-0.5 bg-blue-50 text-blue-600 text-[10px] font-semibold capitalize rounded">{settlement.paymentMethod}</span>
+                  <span className="px-2 py-0.5 bg-blue-50 text-blue-600 text-[11px] font-semibold capitalize rounded">{settlement.paymentMethod}</span>
                 </div>
 
                 {settlement.paymentReference && (
@@ -599,7 +599,7 @@ const SettlementManagement = () => {
               <tr key={vendor._id} className="hover:bg-gray-50/50 transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${vendor.isBlocked ? 'bg-red-500' : 'bg-blue-600'}`}>
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${vendor.isBlocked ? 'bg-slate-900' : 'bg-slate-900'}`}>
                       {vendor.name.charAt(0)}
                     </div>
                     <div>
@@ -688,9 +688,9 @@ const SettlementManagement = () => {
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${settlement.status === 'approved' ? 'bg-green-100 text-green-600' :
-                  settlement.status === 'rejected' ? 'bg-red-100 text-red-600' :
-                    'bg-orange-100 text-orange-600'
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${settlement.status === 'approved' ? 'bg-slate-100 text-slate-500' :
+                  settlement.status === 'rejected' ? 'bg-slate-100 text-slate-500' :
+                    'bg-slate-100 text-slate-500'
                   }`}>
                   {settlement.status === 'approved' ? <FiCheck /> : settlement.status === 'rejected' ? <FiX /> : <FiClock />}
                 </div>
@@ -737,7 +737,7 @@ const SettlementManagement = () => {
           <div key={request._id} className="bg-white rounded-xl p-5 shadow-sm border border-gray-200 hover:border-green-200 transition-all group">
             <div className="flex justify-between items-start mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-green-50 text-green-600 flex items-center justify-center font-semibold text-lg">
+                <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center font-semibold text-lg">
                   {providerObj.name?.charAt(0)}
                 </div>
                 <div>
@@ -995,7 +995,7 @@ const SettlementManagement = () => {
       >
         <div className="space-y-5">
           <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100">
-            <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm bg-green-500">
+            <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm bg-slate-900">
               {selectedItem?.[providerIdField]?.name?.charAt(0) || providerLabel.charAt(0)}
             </div>
             <div>

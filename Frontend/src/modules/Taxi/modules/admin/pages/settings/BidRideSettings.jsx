@@ -54,7 +54,7 @@ const PreviewBox = ({ label }) => (
         <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
         <span className="text-xs font-medium text-slate-600">{label} Preview</span>
      </div>
-     <div className="w-[280px] bg-white rounded-[40px] shadow-2xl p-6 border-8 border-slate-900 aspect-[9/16] relative transition-transform duration-500">
+     <div className="w-[280px] bg-white rounded-2xl shadow-2xl p-6 border-8 border-slate-900 aspect-[9/16] relative transition-transform duration-500">
         <div className="w-20 h-1.5 bg-slate-100 rounded-full mx-auto mb-10"></div>
         
         <div className="mb-6">
@@ -71,11 +71,11 @@ const PreviewBox = ({ label }) => (
 
         <div className="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100 mb-6">
            <h4 className="text-xs font-medium text-slate-800 mb-1">Offer Your Fare</h4>
-           <p className="text-[9px] text-slate-400 mb-4">Recommended fare: $ 150.00</p>
+           <p className="text-[11px] text-slate-400 mb-4">Recommended fare: $ 150.00</p>
            <div className="flex items-center justify-between gap-1 mb-8">
-              <button className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-semibold">-10</button>
+              <button className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-semibold">-10</button>
               <div className="flex-1 bg-white border border-slate-200 rounded-xl flex items-center justify-center font-semibold text-slate-800 py-2.5">150</div>
-              <button className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-semibold">+10</button>
+              <button className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-semibold">+10</button>
            </div>
            <button className="w-full bg-emerald-500 text-white py-3 rounded-xl font-semibold text-[12px] shadow-lg">Create Request</button>
         </div>
@@ -262,7 +262,7 @@ const BidRideSettings = () => {
 
       <button
          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-         className="fixed bottom-10 right-10 bg-[#2563EB] text-white w-12 h-12 rounded-xl flex items-center justify-center shadow-2xl hover:bg-blue-600 transition-all z-50"
+         className="fixed bottom-10 right-10 bg-[#2563EB] text-white w-12 h-12 rounded-xl flex items-center justify-center shadow-2xl hover:bg-slate-900 transition-all z-50"
       >
          <ChevronUp size={24} />
       </button>

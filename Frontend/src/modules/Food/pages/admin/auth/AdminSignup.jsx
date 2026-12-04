@@ -249,7 +249,7 @@ export default function AdminSignup() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-neutral-50 via-gray-100 to-white relative">
+    <div className="min-h-screen relative" bg-neutral-50>
       <div className="absolute inset-0 -z-10 overflow-hidden">
       </div>
 

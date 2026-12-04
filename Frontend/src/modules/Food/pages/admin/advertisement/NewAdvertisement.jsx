@@ -490,7 +490,7 @@ export default function NewAdvertisement() {
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sticky top-6">
               <h2 className="text-lg font-semibold text-slate-900 mb-4">Advertisement Preview</h2>
               <div className="border-2 border-slate-200 rounded-lg overflow-hidden">
-                <div className="relative bg-gradient-to-br from-slate-50 to-slate-100" style={{ aspectRatio: "2/1" }}>
+                <div className="relative " bg-slate-50 style={{ aspectRatio: "2/1" }}>
                   {/* Cover Image Area */}
                   <div className="absolute inset-0">
                     {coverPreview ? (
@@ -546,7 +546,7 @@ export default function NewAdvertisement() {
                       </p>
                       {formData.showRatings && (
                         <div className="flex items-center gap-1">
-                          <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                          <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                           <span className="text-xs font-medium text-slate-900">4.7 (25+)</span>
                         </div>
                       )}

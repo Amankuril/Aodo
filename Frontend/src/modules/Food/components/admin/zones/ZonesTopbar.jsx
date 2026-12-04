@@ -25,7 +25,7 @@ export default function ZonesTopbar({
         <div className="flex items-center gap-2">
           <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
             {title}
-            <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+            <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
               {count}
             </span>
           </h2>
@@ -81,7 +81,7 @@ export default function ZonesTopbar({
             <Filter className="w-3 h-3" />
             <span>Filters</span>
             {activeFiltersCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[9px] flex items-center justify-center font-semibold">
+              <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                 {activeFiltersCount}
               </span>
             )}

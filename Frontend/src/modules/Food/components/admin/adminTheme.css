@@ -182,10 +182,13 @@ body.aodo-admin .no-scrollbar::-webkit-scrollbar {
 }
 
 /*
- * Heavy shadows (shadow-xl, shadow-2xl: ~140 places, cards as well as popovers) become one soft, small neutral
+ * Heavy shadows (shadow-lg, shadow-xl, shadow-2xl: ~300 places, cards as well as popovers) become one soft, small neutral
  * shadow. Hover variants are untouched, they are rare and short-lived.
  */
 body.aodo-admin .shadow-xl,
 body.aodo-admin .shadow-2xl {
   --tw-shadow: 0 8px 24px var(--tw-shadow-color, rgb(0 0 0 / 0.08));
+}
+body.aodo-admin .shadow-lg {
+  --tw-shadow: 0 4px 12px var(--tw-shadow-color, rgb(0 0 0 / 0.06));
 }

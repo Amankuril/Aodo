@@ -137,7 +137,7 @@ export default function CreateTaxes() {
           <h2 className="text-sm font-semibold text-slate-900">
             List of Taxes
           </h2>
-          <span className="inline-flex items-center justify-center min-w-[24px] h-6 text-xs font-semibold rounded-full bg-slate-100 text-slate-700">
+          <span className="inline-flex items-center justify-center min-w-[24px] h-6 text-xs font-medium rounded-full bg-slate-100 text-slate-700">
             {filtered.length}
           </span>
         </div>

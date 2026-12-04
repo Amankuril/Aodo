@@ -24,7 +24,7 @@ import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 
 const inputClass =
   'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100/60';
-const labelClass = 'mb-2 block text-[12px] font-bold text-slate-700';
+const labelClass = 'mb-2 block text-[12px] font-semibold text-slate-700';
 const DAY_OPTIONS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const errorInputClass = 'border-rose-300 bg-rose-50/60 focus:border-rose-300 focus:ring-rose-100';
 const getInputClasses = (hasError = false) => `${inputClass} ${hasError ? errorInputClass : ''}`;
@@ -146,7 +146,7 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
         <div key={item.id} className="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 transition-all hover:bg-slate-50 hover:shadow-md">
           <div className="mb-5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-[10px] font-semibold text-white">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-[11px] font-semibold text-white">
                 {index + 1}
               </span>
               <p className="text-[13px] font-medium text-slate-900">
@@ -204,7 +204,7 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
                     placeholder="0"
                   />
                   <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
-                    <span className="text-[10px] font-semibold text-slate-400">Min</span>
+                    <span className="text-[11px] font-semibold text-slate-400">Min</span>
                   </div>
                 </div>
               </div>
@@ -633,7 +633,7 @@ const PoolingManager = ({ mode: propMode }) => {
         <div className="mb-6 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
                 <Route size={20} />
               </div>
               <div>
@@ -644,7 +644,7 @@ const PoolingManager = ({ mode: propMode }) => {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
                 <CheckCircle2 size={20} />
               </div>
               <div>
@@ -655,7 +655,7 @@ const PoolingManager = ({ mode: propMode }) => {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-sky-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
                 <Car size={20} />
               </div>
               <div>
@@ -738,7 +738,7 @@ const PoolingManager = ({ mode: propMode }) => {
                     {(item.assignedVehicles || []).map((vehicle) => (
                       <span
                         key={vehicle.id}
-                        className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-semibold text-sky-700"
+                        className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700"
                       >
                         {vehicle.name} · {vehicle.capacity || countBlueprintSeats(vehicle.blueprint)} seats
                       </span>
@@ -961,7 +961,7 @@ const PoolingManager = ({ mode: propMode }) => {
                       onClick={() => toggleVehicle(vehicleId)}
                       className={`rounded-2xl border p-4 text-left transition-all ${
                         selected
-                          ? 'border-sky-300 bg-sky-50 shadow-[0_12px_35px_rgba(14,165,233,0.12)]'
+                          ? 'border-slate-300 bg-slate-50 shadow-[0_12px_35px_rgba(14,165,233,0.12)]'
                           : 'border-slate-200 bg-white hover:border-slate-300'
                       }`}
                     >
@@ -981,7 +981,7 @@ const PoolingManager = ({ mode: propMode }) => {
                         </div>
                         <span
                           className={`rounded-full px-2.5 py-1 text-xs font-medium   ${
-                            selected ? 'bg-sky-500 text-white' : 'bg-slate-100 text-slate-500'
+                            selected ? 'bg-slate-500 text-white' : 'bg-slate-100 text-slate-500'
                           }`}
                         >
                           {selected ? 'Selected' : 'Available'}

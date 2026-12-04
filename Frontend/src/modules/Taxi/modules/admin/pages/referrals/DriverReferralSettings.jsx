@@ -295,7 +295,7 @@ const DriverReferralSettings = () => {
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
           <div className="p-6 border-b border-gray-100 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
                 <Gift size={20} />
               </div>
               <div>
@@ -392,7 +392,7 @@ const DriverReferralSettings = () => {
             <div className="rounded-2xl border border-gray-200 overflow-hidden">
               <div className="px-6 py-5 bg-slate-50 border-b border-gray-200 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center">
                     <Trophy size={18} />
                   </div>
                   <div>
@@ -413,7 +413,7 @@ const DriverReferralSettings = () => {
                   <div key={item.id} className="rounded-2xl border border-gray-200 p-5 bg-white space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center">
                           <Clock3 size={18} />
                         </div>
                         <div>
@@ -432,7 +432,7 @@ const DriverReferralSettings = () => {
                         <button
                           type="button"
                           onClick={() => removeMilestone(index)}
-                          className="h-10 w-10 rounded-xl border border-rose-100 bg-rose-50 text-rose-500 flex items-center justify-center hover:bg-rose-100 transition-colors"
+                          className="h-10 w-10 rounded-xl border border-rose-100 bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-100 transition-colors"
                         >
                           <Trash2 size={16} />
                         </button>
@@ -516,7 +516,7 @@ const DriverReferralSettings = () => {
 
             <div className="rounded-2xl border border-gray-200 overflow-hidden">
               <div className="px-6 py-5 bg-slate-50 border-b border-gray-200 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center">
                   <Sparkles size={18} />
                 </div>
                 <div>

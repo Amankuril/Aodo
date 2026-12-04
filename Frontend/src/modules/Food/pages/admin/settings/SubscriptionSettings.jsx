@@ -73,7 +73,7 @@ export default function SubscriptionSettings() {
                   <option>Day</option>
                   <option>Month</option>
                 </select>
-                <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none">
+                <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none">
                   ▾
                 </span>
               </div>

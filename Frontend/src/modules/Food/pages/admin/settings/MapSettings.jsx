@@ -89,7 +89,7 @@ export default function MapSettings() {
       if (data.status === "OK" || data.status === "ZERO_RESULTS") {
         setTestResult({
           success: true,
-          message: "API Key is valid and active! Geocoding & Places APIs are responsive."
+          message: "The key works. Geocoding and Places answered."
         })
         toast.success("The key works")
       } else if (data.status === "REQUEST_DENIED") {

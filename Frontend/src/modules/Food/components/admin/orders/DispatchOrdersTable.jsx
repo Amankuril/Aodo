@@ -20,7 +20,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
     return (
       <div className="bg-white rounded-xl shadow-sm border border-slate-200">
         <div className="flex flex-col items-center justify-center py-20">
-          <div className="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-6 shadow-inner">
+          <div className="w-32 h-32 rounded-2xl flex items-center justify-center mb-6 shadow-inner" bg-slate-100>
             <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-md">
               <span className="text-5xl text-primary-orange/50 font-semibold">!</span>
             </div>

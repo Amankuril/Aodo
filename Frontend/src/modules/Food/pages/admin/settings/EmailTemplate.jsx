@@ -370,12 +370,12 @@ export default function EmailTemplate() {
                 formData.socialMediaLinks.pinterest) && (
                 <div className="flex gap-3 mb-4">
                   {formData.socialMediaLinks.facebook && (
-                    <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center">
                       <Facebook className="w-4 h-4 text-white" />
                     </div>
                   )}
                   {formData.socialMediaLinks.instagram && (
-                    <div className="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center">
                       <Instagram className="w-4 h-4 text-white" />
                     </div>
                   )}
@@ -390,7 +390,7 @@ export default function EmailTemplate() {
                     </div>
                   )}
                   {formData.socialMediaLinks.pinterest && (
-                    <div className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center">
                       <span className="text-white text-xs font-semibold">P</span>
                     </div>
                   )}

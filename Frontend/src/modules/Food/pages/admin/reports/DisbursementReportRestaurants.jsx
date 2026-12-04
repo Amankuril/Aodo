@@ -164,7 +164,7 @@ export default function DisbursementReportRestaurants() {
               </div>
             </div>
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center mb-4 relative">
+              <div className="w-16 h-16 rounded-full bg-slate-900 flex items-center justify-center mb-4 relative">
                 <img src={pendingIcon} alt="Pending" className="w-10 h-10" />
               </div>
               <p className="text-2xl font-semibold text-green-600 mb-1">{stats.pending}</p>
@@ -196,7 +196,7 @@ export default function DisbursementReportRestaurants() {
               </div>
             </div>
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center mb-4 relative">
+              <div className="w-16 h-16 rounded-full bg-slate-900 flex items-center justify-center mb-4 relative">
                 <img src={canceledIcon} alt="Canceled" className="w-10 h-10" />
               </div>
               <p className="text-2xl font-semibold text-red-600 mb-1">{stats.canceled}</p>
@@ -296,7 +296,7 @@ export default function DisbursementReportRestaurants() {
                   <Filter className="w-4 h-4" />
                   Filter
                   {activeFiltersCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                       {activeFiltersCount}
                     </span>
                   )}

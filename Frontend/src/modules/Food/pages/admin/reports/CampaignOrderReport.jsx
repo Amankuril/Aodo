@@ -104,7 +104,7 @@ export default function CampaignOrderReport() {
       Delivered: "bg-green-100 text-green-800",
       Pending: "bg-blue-100 text-blue-800",
       Canceled: "bg-red-100 text-red-800",
-      "In Progress": "bg-yellow-100 text-yellow-800",
+      "In Progress": "bg-amber-100 text-amber-800",
       Failed: "bg-primary-orange/10 text-accent-orange/70",
     }
     return statusColors[status] || "bg-gray-100 text-gray-800"
@@ -205,7 +205,7 @@ export default function CampaignOrderReport() {
                 <Filter className="w-3.5 h-3.5" />
                 Filter
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[8px] flex items-center justify-center font-semibold">
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -219,8 +219,8 @@ export default function CampaignOrderReport() {
           {/* Total orders */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 px-3 py-3">
             <div className="flex flex-col items-center text-center">
-              <div className="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center mb-2">
-                <ShoppingBag className="w-6 h-6 text-yellow-600" />
+              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center mb-2">
+                <ShoppingBag className="w-6 h-6 text-amber-600" />
               </div>
               <p className="text-lg font-semibold text-slate-900 mb-0.5">{emptyCampaignOrderStats.totalOrders}</p>
               <p className="text-[11px] text-slate-600">Total orders</p>
@@ -230,7 +230,7 @@ export default function CampaignOrderReport() {
           {/* In progress orders */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 px-3 py-3">
             <div className="flex flex-col items-center text-center">
-              <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center mb-2">
+              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center mb-2">
                 <RefreshCw className="w-6 h-6 text-blue-600" />
               </div>
               <p className="text-lg font-semibold text-slate-900 mb-0.5">{emptyCampaignOrderStats.inProgressOrders}</p>
@@ -241,7 +241,7 @@ export default function CampaignOrderReport() {
           {/* On the way */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 px-3 py-3">
             <div className="flex flex-col items-center text-center">
-              <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center mb-2">
+              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center mb-2">
                 <Truck className="w-6 h-6 text-blue-600" />
               </div>
               <p className="text-lg font-semibold text-slate-900 mb-0.5">{emptyCampaignOrderStats.onTheWay}</p>
@@ -252,7 +252,7 @@ export default function CampaignOrderReport() {
           {/* Delivered Orders */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 px-3 py-3">
             <div className="flex flex-col items-center text-center">
-              <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center mb-2">
+              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center mb-2">
                 <ShoppingBag className="w-6 h-6 text-green-600" />
               </div>
               <p className="text-lg font-semibold text-slate-900 mb-0.5">{emptyCampaignOrderStats.deliveredOrders}</p>
@@ -263,8 +263,8 @@ export default function CampaignOrderReport() {
           {/* Failed orders */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 px-3 py-3">
             <div className="flex flex-col items-center text-center">
-              <div className="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center mb-2">
-                <AlertTriangle className="w-6 h-6 text-yellow-600" />
+              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center mb-2">
+                <AlertTriangle className="w-6 h-6 text-amber-600" />
               </div>
               <p className="text-lg font-semibold text-slate-900 mb-0.5">{emptyCampaignOrderStats.failedOrders}</p>
               <p className="text-[11px] text-slate-600">Failed orders</p>
@@ -285,7 +285,7 @@ export default function CampaignOrderReport() {
           {/* Canceled orders */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 px-3 py-3">
             <div className="flex flex-col items-center text-center">
-              <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center mb-2">
+              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center mb-2">
                 <X className="w-6 h-6 text-red-600" />
               </div>
               <p className="text-lg font-semibold text-slate-900 mb-0.5">{emptyCampaignOrderStats.canceledOrders}</p>
@@ -402,7 +402,7 @@ export default function CampaignOrderReport() {
                     <td className="px-3 py-2 whitespace-nowrap text-right">
                       <div className="flex flex-col items-end">
                         <span className="text-xs font-medium text-slate-900">{order.orderAmount}</span>
-                        <span className={`text-[10px] ${order.orderAmountStatus === "Paid" ? "text-green-600" : "text-red-600"}`}>
+                        <span className={`text-[11px] ${order.orderAmountStatus === "Paid" ? "text-green-600" : "text-red-600"}`}>
                           ({order.orderAmountStatus})
                         </span>
                       </div>
@@ -411,7 +411,7 @@ export default function CampaignOrderReport() {
                       <span className="text-xs text-slate-700">{order.paymentMethod}</span>
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap text-center">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusBadge(order.orderStatus)}`}>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${getStatusBadge(order.orderStatus)}`}>
                         {order.orderStatus}
                       </span>
                     </td>

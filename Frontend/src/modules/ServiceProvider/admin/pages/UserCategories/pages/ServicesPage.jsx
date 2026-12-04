@@ -492,11 +492,11 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
                         <div className="flex justify-between items-start mb-2">
                           <div>
                             <h4 className="font-semibold text-gray-900 pr-6">{service.title}</h4>
-                            <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded mr-2 mt-1 inline-block">
+                            <span className="text-[11px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded mr-2 mt-1 inline-block">
                               {catTitle}
                             </span>
                           </div>
-                          <span className="bg-green-50 text-green-700 text-[10px] px-2 py-0.5 rounded font-semibold border border-green-100 whitespace-nowrap">
+                          <span className="bg-green-50 text-green-700 text-[11px] px-2 py-0.5 rounded font-semibold border border-green-100 whitespace-nowrap">
                             {service.gstPercentage}% GST
                           </span>
                         </div>

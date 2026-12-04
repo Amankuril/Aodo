@@ -393,7 +393,7 @@ export default function DeliverySupportTickets() {
                   <div className="grid grid-cols-3 gap-4">
                     <div>
                       <p className="text-xs font-medium text-gray-500 mb-2">Status</p>
-                      <span className={`inline-block px-4 py-2 rounded-full text-xs font-semibold ${getStatusColor(selectedTicket.status)}`}>
+                      <span className={`inline-block px-4 py-2 rounded-full text-xs font-medium ${getStatusColor(selectedTicket.status)}`}>
                         {selectedTicket.status.charAt(0).toUpperCase() + selectedTicket.status.slice(1).replace('_', ' ')}
                       </span>
                     </div>

@@ -62,7 +62,7 @@ const DriverWallet = () => {
 
       {/* WALLET SUMMARY */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-         <div className="bg-gray-950 p-8 rounded-[40px] text-white shadow-2xl relative overflow-hidden group">
+         <div className="bg-gray-950 p-8 rounded-2xl text-white shadow-2xl relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-6 opacity-20 scale-[2.5] -rotate-12 translate-x-4"><Wallet size={80} strokeWidth={1} /></div>
             <p className="text-xs font-medium text-gray-500 mb-6 relative z-10">Total Balance Pool</p>
             <div className="relative z-10 mb-8">
@@ -73,7 +73,7 @@ const DriverWallet = () => {
             </div>
          </div>
 
-         <div className="bg-white p-8 rounded-[40px] border border-gray-50 shadow-sm relative overflow-hidden group">
+         <div className="bg-white p-8 rounded-2xl border border-gray-50 shadow-sm relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-6 opacity-5 scale-[2] -rotate-12 translate-x-4"><Clock size={80} strokeWidth={1} /></div>
             <p className="text-xs font-medium text-gray-400 mb-6 relative z-10">Pending Payouts</p>
             <div className="relative z-10">
@@ -84,7 +84,7 @@ const DriverWallet = () => {
             </div>
          </div>
 
-         <div className="bg-white p-8 rounded-[40px] border border-gray-50 shadow-sm relative overflow-hidden group">
+         <div className="bg-white p-8 rounded-2xl border border-gray-50 shadow-sm relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-6 opacity-5 scale-[2] -rotate-12 translate-x-4 transition-transform duration-1000"><CheckCircle2 size={80} strokeWidth={1} /></div>
             <p className="text-xs font-medium text-gray-400 mb-6 relative z-10">Processed Today</p>
             <div className="relative z-10">
@@ -95,7 +95,7 @@ const DriverWallet = () => {
             </div>
          </div>
 
-         <div className="bg-white p-8 rounded-[40px] border border-rose-50 shadow-sm relative overflow-hidden group">
+         <div className="bg-white p-8 rounded-2xl border border-rose-50 shadow-sm relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-6 opacity-10 text-rose-500 scale-[2] -rotate-12 translate-x-4"><AlertCircle size={80} strokeWidth={1} /></div>
             <p className="text-xs font-medium text-gray-400 mb-6 relative z-10">Verification Failures</p>
             <div className="relative z-10">
@@ -120,7 +120,7 @@ const DriverWallet = () => {
             </div>
          </div>
 
-         <div className="bg-white rounded-[40px] border border-gray-50 shadow-sm overflow-hidden">
+         <div className="bg-white rounded-2xl border border-gray-50 shadow-sm overflow-hidden">
             <div className="overflow-x-auto no-scrollbar">
                <table className="w-full text-left">
                   <thead>
@@ -138,7 +138,7 @@ const DriverWallet = () => {
                         <tr key={i} className="hover:bg-gray-50/20 transition-all cursor-pointer group">
                            <td className="px-8 py-6">
                               <p className="text-xs font-medium text-gray-400">{txn.id}</p>
-                              <p className="text-[10px] font-semibold text-gray-300 mt-1 capitalize">{txn.date}</p>
+                              <p className="text-[11px] font-semibold text-gray-300 mt-1 capitalize">{txn.date}</p>
                            </td>
                            <td className="px-6 py-6">
                               <div className="flex items-center gap-3">
@@ -177,7 +177,7 @@ const DriverWallet = () => {
       </div>
 
       {/* FOOTER STATS */}
-      <div className="p-8 bg-white border border-gray-50 rounded-[40px] shadow-sm flex items-center justify-between">
+      <div className="p-8 bg-white border border-gray-50 rounded-2xl shadow-sm flex items-center justify-between">
          <div className="flex items-center gap-8">
             <div className="flex items-center gap-3">
                <div className="p-3 bg-emerald-50 text-emerald-500 rounded-2xl border border-emerald-100"><TrendingUp size={24} /></div>

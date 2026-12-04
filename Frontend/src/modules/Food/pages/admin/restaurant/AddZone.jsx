@@ -907,7 +907,7 @@ export default function AddZone() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100/60 pb-28">
+    <div className="min-h-screen pb-28" bg-slate-50>
       <div className="mx-auto max-w-7xl p-4 lg:p-8">
         {/* Header */}
         <div className="mb-6 flex items-center gap-4">
@@ -919,7 +919,7 @@ export default function AddZone() {
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg bg-indigo-500">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900">
             <MapPin className="h-6 w-6 text-white" />
           </div>
           <div>
@@ -937,7 +937,7 @@ export default function AddZone() {
               {/* Step 1 */}
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">1</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-medium text-white">1</span>
                   <h2 className="text-base font-semibold text-slate-900">Basic details</h2>
                 </div>
                 <div className="space-y-5">
@@ -978,7 +978,7 @@ export default function AddZone() {
               {/* Step 2 */}
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">2</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-medium text-white">2</span>
                   <h2 className="text-base font-semibold text-slate-900">Boundary shape</h2>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -994,7 +994,7 @@ export default function AddZone() {
                           active ? "border-indigo-600 bg-indigo-50/60 ring-4 ring-indigo-600/10" : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
                         }`}
                       >
-                        {tag && <span className="absolute right-2 top-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">{tag}</span>}
+                        {tag && <span className="absolute right-2 top-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">{tag}</span>}
                         <Icon className={`mb-2 h-6 w-6 ${active ? "text-indigo-600" : "text-slate-400"}`} />
                         <div className={`text-sm font-semibold ${active ? "text-indigo-700" : "text-slate-800"}`}>{title}</div>
                         <p className="mt-1 text-xs leading-snug text-slate-500">{desc}</p>
@@ -1068,7 +1068,7 @@ export default function AddZone() {
             <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-8">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">3</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-medium text-white">3</span>
                   <h2 className="text-base font-semibold text-slate-900">Draw the zone on the map</h2>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1162,7 +1162,7 @@ export default function AddZone() {
               <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-500">
                 <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-blue-500/60" /> Existing zones</span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-violet-600" /> Polygon being drawn</span>
-                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-teal-700" /> Circle being drawn</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-emerald-700" /> Circle being drawn</span>
               </div>
             </section>
           </div>

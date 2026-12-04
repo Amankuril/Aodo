@@ -280,7 +280,7 @@ const ServiceConfig = () => {
             </div>
             <p className="text-2xl font-semibold text-gray-950 tracking-tight leading-none">{s.value}</p>
             <p className="text-xs font-medium text-gray-400 mt-1.5">{s.label}</p>
-            <p className={`text-[10px] font-semibold ${s.accent} mt-1`}>{s.sub}</p>
+            <p className={`text-[11px] font-semibold ${s.accent} mt-1`}>{s.sub}</p>
           </div>
         ))}
       </div>
@@ -324,7 +324,7 @@ const ServiceConfig = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
             {/* Fixed "Both" card */}
-            <div className="bg-gradient-to-br from-gray-950 to-gray-800 rounded-2xl p-5 text-white shadow-xl">
+            <div className="rounded-2xl p-5 text-white shadow-xl" bg-gray-950>
               <div className="flex items-start justify-between mb-4">
                 <span className="text-3xl text-primary"><Rocket size={32} /></span>
                 <Pill label="Always On" variant="green" />
@@ -414,7 +414,7 @@ const ServiceConfig = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className={`text-[13px] font-semibold leading-tight truncate ${selLocId === loc.id ? 'text-white' : 'text-gray-950'}`}>{loc.city}</p>
-                    <p className={`text-[10px] font-semibold ${selLocId === loc.id ? 'text-gray-400' : 'text-gray-400'}`}>{loc.state} · {loc.vehicles.length}v</p>
+                    <p className={`text-[11px] font-semibold ${selLocId === loc.id ? 'text-gray-400' : 'text-gray-400'}`}>{loc.state} · {loc.vehicles.length}v</p>
                   </div>
                   <div className={`w-2 h-2 rounded-full shrink-0 ${loc.active ? 'bg-emerald-400' : 'bg-gray-300'}`} />
                 </button>
@@ -499,7 +499,7 @@ const ServiceConfig = () => {
                           ) : null;
                         })}
                         {v.services.length === 0 && (
-                          <span className="text-[9px] font-semibold text-gray-300">No service</span>
+                          <span className="text-[11px] font-semibold text-gray-300">No service</span>
                         )}
                       </div>
 

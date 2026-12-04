@@ -211,7 +211,7 @@ export default function CleanDatabase() {
                     className="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500 cursor-pointer"
                   />
                   <span className="text-xs text-slate-700 flex-1">{table.name}</span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium bg-slate-200 text-slate-700 rounded-full">
+                  <span className="px-2 py-0.5 text-[11px] font-medium bg-slate-200 text-slate-700 rounded-full">
                     {table.count}
                   </span>
                 </div>
@@ -234,7 +234,7 @@ export default function CleanDatabase() {
                     className="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500 cursor-pointer"
                   />
                   <span className="text-xs text-slate-700 flex-1">{table.name}</span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium bg-slate-200 text-slate-700 rounded-full">
+                  <span className="px-2 py-0.5 text-[11px] font-medium bg-slate-200 text-slate-700 rounded-full">
                     {table.count}
                   </span>
                 </div>
@@ -257,7 +257,7 @@ export default function CleanDatabase() {
                     className="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500 cursor-pointer"
                   />
                   <span className="text-xs text-slate-700 flex-1">{table.name}</span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium bg-slate-200 text-slate-700 rounded-full">
+                  <span className="px-2 py-0.5 text-[11px] font-medium bg-slate-200 text-slate-700 rounded-full">
                     {table.count}
                   </span>
                 </div>

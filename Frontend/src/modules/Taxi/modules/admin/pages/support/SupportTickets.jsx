@@ -224,7 +224,7 @@ const SupportTickets = () => {
                         <p className="text-xs text-gray-500">{ticket.userType}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${statusBadgeClass(ticket.status)}`}>
+                        <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusBadgeClass(ticket.status)}`}>
                           {ticket.status}
                         </span>
                       </td>

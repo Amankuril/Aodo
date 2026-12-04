@@ -102,7 +102,7 @@ export default function Bonus() {
       <div className="max-w-7xl mx-auto">
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center"><Wallet className="w-5 h-5 text-white" /></div>
+            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center"><Wallet className="w-5 h-5 text-white" /></div>
             <h1 className="text-2xl font-semibold text-slate-900">{editingId ? "Edit Wallet Bonus" : "Wallet Bonus Setup"}</h1>
           </div>
           <p className="text-sm text-slate-500 mb-6">Added to the customer's wallet when they add money. If more than one bonus applies, the customer gets the bigger one.</p>

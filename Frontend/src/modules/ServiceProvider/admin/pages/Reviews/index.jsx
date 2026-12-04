@@ -86,7 +86,7 @@ const ReviewsPage = () => {
         {[1, 2, 3, 4, 5].map((star) => (
           <FiStar
             key={star}
-            className={`w-4 h-4 ${star <= rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
+            className={`w-4 h-4 ${star <= rating ? 'text-amber-400 fill-amber-400' : 'text-gray-300'
               }`}
           />
         ))}
@@ -103,7 +103,7 @@ const ReviewsPage = () => {
             <p className="text-xs text-gray-500 font-medium">Avg Rating</p>
             <div className="flex items-center gap-2 mt-0.5">
               <span className="text-xl font-semibold text-gray-900">{stats.averageRating?.toFixed(1)}</span>
-              <FiStar className="text-yellow-400 fill-yellow-400 w-4 h-4" />
+              <FiStar className="text-amber-400 fill-amber-400 w-4 h-4" />
             </div>
           </div>
           <div className="bg-white p-3 rounded-xl shadow-sm border border-gray-200 min-w-[120px]">
@@ -180,12 +180,12 @@ const ReviewsPage = () => {
                   <tr key={review._id} className="hover:bg-gray-50/50 transition-colors">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-primary-50 flex items-center justify-center text-primary-600 text-xs font-semibold border border-primary-100">
+                        <div className="w-8 h-8 rounded-full bg-primary-50 flex items-center justify-center text-primary-600 text-xs font-medium border border-primary-100">
                           {review.userId?.name?.charAt(0) || <FiUser />}
                         </div>
                         <div>
                           <p className="font-semibold text-gray-900 text-sm">{review.userId?.name || 'Deleted User'}</p>
-                          <p className="text-[10px] text-gray-500 font-medium">{review.userId?.phone}</p>
+                          <p className="text-[11px] text-gray-500 font-medium">{review.userId?.phone}</p>
                         </div>
                       </div>
                     </td>
@@ -193,7 +193,7 @@ const ReviewsPage = () => {
                       <div className="space-y-1">
                         {renderStars(review.rating)}
                         <p className="text-slate-700 text-xs leading-snug line-clamp-2">{review.review}</p>
-                        <p className="text-[9px] font-semibold text-slate-400 capitalize tracking-tight">
+                        <p className="text-[11px] font-semibold text-slate-400 capitalize tracking-tight">
                           {new Date(review.createdAt).toLocaleDateString(undefined, {
                             year: 'numeric',
                             month: 'short',
@@ -205,22 +205,22 @@ const ReviewsPage = () => {
                     <td className="px-4 py-3">
                       <div className="space-y-1">
                         {review.vendorId ? (
-                          <div className="flex items-center gap-1.5 text-[10px]">
+                          <div className="flex items-center gap-1.5 text-[11px]">
                             <FiBriefcase className="text-slate-400 w-3 h-3" />
                             <span className="font-semibold text-slate-700">{review.vendorId.businessName}</span>
                           </div>
                         ) : review.workerId ? (
-                          <div className="flex items-center gap-1.5 text-[10px]">
+                          <div className="flex items-center gap-1.5 text-[11px]">
                             <FiUser className="text-slate-400 w-3 h-3" />
                             <span className="font-semibold text-slate-700">{review.workerId.name} (Worker)</span>
                           </div>
                         ) : (
-                          <div className="flex items-center gap-1.5 text-[10px]">
+                          <div className="flex items-center gap-1.5 text-[11px]">
                             <FiBriefcase className="text-slate-400 w-3 h-3" />
                             <span className="font-semibold text-slate-700">N/A</span>
                           </div>
                         )}
-                        <div className="flex items-center gap-1.5 text-[10px]">
+                        <div className="flex items-center gap-1.5 text-[11px]">
                           <FiBox className="text-slate-400 w-3 h-3" />
                           <span className="text-slate-600">{review.serviceId?.title || 'N/A'}</span>
                         </div>
@@ -276,7 +276,7 @@ const ReviewsPage = () => {
         {/* Pagination */}
         {!loading && pagination.pages > 1 && (
           <div className="px-4 py-3 bg-slate-50/50 border-t border-slate-200 flex items-center justify-between">
-            <p className="text-[10px] font-semibold text-slate-500 capitalize tracking-tight">
+            <p className="text-[11px] font-semibold text-slate-500 capitalize tracking-tight">
               Page {pagination.page} of {pagination.pages}
             </p>
             <div className="flex gap-1.5">

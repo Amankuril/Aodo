@@ -138,7 +138,7 @@ const DriverDeleteRequests = () => {
         </div>
       </div>
 
-      <div className="bg-white rounded-[40px] border border-gray-100 shadow-sm overflow-hidden min-h-[420px]">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden min-h-[420px]">
         <div className="overflow-x-auto no-scrollbar">
           <table className="w-full text-left">
             <thead>
@@ -214,7 +214,7 @@ const DriverDeleteRequests = () => {
         </div>
       </div>
 
-      <div className="bg-rose-950 rounded-[40px] p-8 text-white relative overflow-hidden shadow-2xl">
+      <div className="bg-rose-950 rounded-2xl p-8 text-white relative overflow-hidden shadow-2xl">
         <div className="absolute top-0 right-0 p-8 opacity-10 -rotate-12 translate-x-4">
           <AlertCircle size={100} strokeWidth={1} />
         </div>

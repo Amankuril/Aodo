@@ -52,7 +52,7 @@ const InputField = ({ label, name, value, onChange, placeholder, type = "text", 
       placeholder={placeholder}
       className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-2 px-3 text-[13px] text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none"
     />
-    {helpText && <p className="text-[10px] text-slate-400 mt-1">{helpText}</p>}
+    {helpText && <p className="text-[11px] text-slate-400 mt-1">{helpText}</p>}
   </div>
 );
 
@@ -250,7 +250,7 @@ const CustomizationSettings = () => {
                    Dark Mode
                  </button>
                </div>
-               <p className="text-[10px] text-slate-400 mt-4 leading-relaxed">
+               <p className="text-[11px] text-slate-400 mt-4 leading-relaxed">
                  *Colors will update layout indicators, active tags, and hover triggers dynamically via CSS root parameters.
                </p>
              </div>

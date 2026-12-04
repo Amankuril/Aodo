@@ -182,7 +182,7 @@ export default function RestaurantVATReport() {
                 <Filter className="w-4 h-4" />
                 Filter
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -202,7 +202,7 @@ export default function RestaurantVATReport() {
                 <p className="text-3xl font-semibold text-blue-600">{stats.totalOrders}</p>
                 <p className="text-lg font-semibold text-blue-600 mt-1">{stats.totalOrders}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
                 <ClipboardList className="w-7 h-7 text-blue-600" />
               </div>
             </div>
@@ -217,8 +217,8 @@ export default function RestaurantVATReport() {
                 <p className="text-3xl font-semibold text-green-600">{stats.totalOrderAmount}</p>
                 <p className="text-lg font-semibold text-green-600 mt-1">{stats.totalOrderAmount}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center flex-shrink-0">
-                <DollarSign className="w-7 h-7 text-yellow-600" />
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
+                <DollarSign className="w-7 h-7 text-amber-600" />
               </div>
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function RestaurantVATReport() {
                 <p className="text-3xl font-semibold text-red-600">{stats.totalTaxAmount}</p>
                 <p className="text-lg font-semibold text-red-600 mt-1">{stats.totalTaxAmount}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
                 <FileText className="w-7 h-7 text-purple-600" />
               </div>
             </div>

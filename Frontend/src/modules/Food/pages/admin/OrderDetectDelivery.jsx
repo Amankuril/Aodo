@@ -384,7 +384,7 @@ export default function OrderDetectDelivery() {
     return (
       <div className="p-4 lg:p-6 bg-slate-50 min-h-screen flex items-center justify-center">
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 max-w-md text-center">
-          <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <XCircle className="w-8 h-8 text-red-600" />
           </div>
           <h3 className="text-lg font-semibold text-slate-900 mb-2">Error Loading Orders</h3>

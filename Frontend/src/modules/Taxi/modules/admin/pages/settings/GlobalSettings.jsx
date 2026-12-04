@@ -79,7 +79,7 @@ const GlobalSettings = () => {
                         <h3 className="text-xl font-semibold text-gray-900 tracking-tight">Fintech Integrations</h3>
                         <p className="text-xs font-medium text-gray-400 mt-1">Configure Razorpay and Stripe endpoints</p>
                      </div>
-                     <span className="bg-green-50 text-green-600 px-3 py-1 rounded-lg text-[10px] font-semibold capitalize flex items-center gap-1.5"><Server size={14} /> Live mode active</span>
+                     <span className="bg-green-50 text-green-600 px-3 py-1 rounded-lg text-[11px] font-semibold capitalize flex items-center gap-1.5"><Server size={14} /> Live mode active</span>
                   </div>
 
                   {/* Razorpay Setup */}

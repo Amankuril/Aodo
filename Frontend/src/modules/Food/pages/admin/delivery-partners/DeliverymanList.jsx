@@ -596,7 +596,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                                 </span>
                                 {dm.rating > 0 && (
                                   <div className="flex items-center gap-1">
-                                    <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                                     <span className="text-xs text-slate-600">{dm.rating.toFixed(1)}</span>
                                   </div>
                                 )}

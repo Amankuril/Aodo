@@ -224,7 +224,7 @@ const DriverAudit = () => {
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
             <div className="p-6 border-b border-gray-50 flex items-center justify-between">
               <h3 className="text-[14px] font-medium text-gray-900">Document Audit Checklist</h3>
-              <div className="flex items-center gap-2 px-3 py-1 bg-gray-50 border border-gray-100 rounded-lg text-[10px] font-semibold capitalize text-gray-400">
+              <div className="flex items-center gap-2 px-3 py-1 bg-gray-50 border border-gray-100 rounded-lg text-[11px] font-semibold capitalize text-gray-400">
                 Total Items: {mappedDocs.length}
               </div>
             </div>
@@ -246,7 +246,7 @@ const DriverAudit = () => {
                     <tr key={doc.id} className="group hover:bg-gray-50/30 transition-all">
                       <td className="px-6 py-5">
                         <div className="flex items-center gap-3">
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center border ${doc.image ? 'bg-emerald-50 text-emerald-500 border-emerald-100' : 'bg-gray-50 text-gray-500 border-gray-100'}`}>
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center border ${doc.image ? 'bg-slate-100 text-slate-500 border-emerald-100' : 'bg-gray-50 text-gray-500 border-gray-100'}`}>
                             <FileText size={14} />
                           </div>
                           <span className="text-[13px] font-semibold text-gray-950 tracking-tight">{doc.name}</span>

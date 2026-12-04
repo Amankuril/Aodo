@@ -3,7 +3,7 @@ import React from "react";
 const CardShell = ({ icon: Icon, title, subtitle, className = '', children }) => {
   const hasBg = className.includes('bg-');
   const hasBorder = className.includes('border-');
-  const defaultClasses = `${hasBg ? '' : 'bg-gradient-to-br from-white to-gray-50'} ${hasBorder ? '' : 'border border-gray-200'} rounded-xl p-4 shadow-sm`;
+  const defaultClasses = `${hasBg ? '' : 'bg-white'} ${hasBorder ? '' : 'border border-gray-200'} rounded-xl p-4 shadow-sm`;
 
   return (
     <div className={`${defaultClasses} ${className}`}>

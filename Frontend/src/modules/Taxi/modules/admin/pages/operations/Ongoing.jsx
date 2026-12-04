@@ -13,7 +13,7 @@ const STATUS_STYLES = {
 const PAYMENT_STYLES = {
   CASH: 'bg-[#F97316] text-white', // Orange from image
   CARD: 'bg-red-500 text-white',
-  WALLET: 'bg-teal-500 text-white',
+  WALLET: 'bg-emerald-500 text-white',
 };
 
 const TAB_SET = ['All', 'Accepted', 'Upcoming', 'Ongoing'];
@@ -156,12 +156,12 @@ const Ongoing = () => {
                       <td className="px-6 py-5 text-[14px] text-slate-600 font-medium">{row.driverName || '----'}</td>
                       <td className="px-6 py-5 text-[14px] text-slate-600 font-medium">{row.transportType}</td>
                       <td className="px-6 py-5">
-                        <span className={`inline-block px-3 py-1 text-[10px] font-semibold rounded capitalize ${STATUS_STYLES[row.tripStatus] || 'bg-slate-200 text-slate-700'}`}>
+                        <span className={`inline-block px-3 py-1 text-[11px] font-semibold rounded capitalize ${STATUS_STYLES[row.tripStatus] || 'bg-slate-200 text-slate-700'}`}>
                           {row.tripStatus}
                         </span>
                       </td>
                       <td className="px-6 py-5">
-                        <span className={`inline-block px-3 py-1 text-[10px] font-semibold rounded capitalize ${PAYMENT_STYLES[row.paymentOption] || 'bg-primary-orange/50 text-white'}`}>
+                        <span className={`inline-block px-3 py-1 text-[11px] font-semibold rounded capitalize ${PAYMENT_STYLES[row.paymentOption] || 'bg-primary-orange/50 text-white'}`}>
                           {row.paymentOption || 'CASH'}
                         </span>
                       </td>

@@ -169,7 +169,7 @@ export default function DiningList() {
                 {[...Array(5)].map((_, i) => (
                     <Star 
                         key={i} 
-                        className={`w-3.5 h-3.5 ${i < fullStars ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`} 
+                        className={`w-3.5 h-3.5 ${i < fullStars ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}`} 
                     />
                 ))}
                 <span className="ml-1 text-slate-600">({rating || 0})</span>
@@ -390,7 +390,7 @@ export default function DiningList() {
                                                         </div>
                                                     </td>
                                                     <td className="px-6 py-4 whitespace-nowrap">
-                                                        <span className="text-sm text-yellow-500 font-medium">{renderStars(restaurant.rating)}</span>
+                                                        <span className="text-sm text-amber-500 font-medium">{renderStars(restaurant.rating)}</span>
                                                     </td>
                                                     <td className="px-6 py-4 whitespace-nowrap">
                                                         <span className={`px-2 py-1 rounded-full text-xs font-medium ${restaurant.status ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>

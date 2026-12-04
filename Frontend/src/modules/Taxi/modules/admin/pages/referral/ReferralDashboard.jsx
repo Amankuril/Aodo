@@ -33,7 +33,7 @@ const StatCard = ({ title, value, change, icon: Icon, color }) => (
 );
 
 const ChartSection = ({ title, children }) => (
-  <div className="bg-white rounded-[40px] border border-gray-100 shadow-sm overflow-hidden flex flex-col h-full">
+  <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col h-full">
     <div className="px-8 py-6 border-b border-gray-50 flex items-center justify-between bg-gray-50/30">
       <h3 className="text-[13px] font-medium text-gray-950 flex items-center gap-3">
         <div className="w-2 h-2 bg-indigo-600 rounded-full" />

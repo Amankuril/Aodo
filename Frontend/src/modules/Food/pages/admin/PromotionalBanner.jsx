@@ -352,7 +352,7 @@ export default function PromotionalBanner() {
                       )}
                       <input type="file" accept="image/*" onChange={handleFileChange} className="absolute inset-0 opacity-0 cursor-pointer" />
                     </div>
-                    <p className="text-[10px] text-slate-400">JPEG, PNG or WebP. Max 2MB.</p>
+                    <p className="text-[11px] text-slate-400">JPEG, PNG or WebP. Max 2MB.</p>
                   </div>
 
                   <div className="space-y-4">

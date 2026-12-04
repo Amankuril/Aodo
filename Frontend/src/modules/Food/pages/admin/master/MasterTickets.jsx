@@ -51,12 +51,12 @@ const PRIORITIES = [
 // Full class names, so Tailwind can see them.
 const STATUS_STYLE = {
   open: "bg-amber-50 text-amber-700 ring-amber-200",
-  in_progress: "bg-sky-50 text-sky-700 ring-sky-200",
+  in_progress: "bg-slate-50 text-slate-700 ring-slate-200",
   resolved: "bg-emerald-50 text-emerald-700 ring-emerald-200",
   closed: "bg-slate-100 text-slate-600 ring-slate-200",
 }
-const PRIORITY_BAR = { low: "bg-slate-300", medium: "bg-sky-400", high: "bg-orange-500", urgent: "bg-red-600" }
-const PRIORITY_TEXT = { low: "text-slate-500", medium: "text-sky-600", high: "text-orange-600", urgent: "text-red-600" }
+const PRIORITY_BAR = { low: "bg-slate-300", medium: "bg-slate-400", high: "bg-orange-500", urgent: "bg-red-600" }
+const PRIORITY_TEXT = { low: "text-slate-500", medium: "text-slate-600", high: "text-orange-600", urgent: "text-red-600" }
 
 const PAGE_SIZE = 20
 const REFRESH_MS = 30000
@@ -274,7 +274,7 @@ export default function MasterTickets() {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
                           <span className="truncate text-sm font-semibold text-slate-900">{t.subject || t.issueType || "No subject"}</span>
-                          <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-slate-500">{t.ticketId || `#${id.slice(-6)}`}</span>
+                          <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-slate-500">{t.ticketId || `#${id.slice(-6)}`}</span>
                         </span>
                         <span className="mt-1 block truncate text-sm text-slate-500">{t.description}</span>
                         <span className="mt-1.5 flex items-center gap-2 text-xs text-slate-400">

@@ -1254,7 +1254,7 @@ const AdminLayout = () => {
 
     socketService.on('new_sos', (data) => {
       console.log('SOS ALERT RECEIVED:', data);
-      alert(`SOS ALERT: Driver ${data.driver_name} is in trouble!`);
+      alert(`SOS: driver ${data.driver_name} needs help`);
     });
 
     socketService.on('new_driver_registration', (data) => {
@@ -1306,7 +1306,7 @@ const AdminLayout = () => {
         setChatUnreadCount((current) => current + 1);
         toast(nextItem.body, {
           duration: 4500,
-          className: 'font-medium text-[13px] rounded-2xl shadow-xl border border-sky-50 bg-white dark:bg-slate-900',
+          className: 'font-medium text-[13px] rounded-2xl shadow-xl border border-slate-50 bg-white dark:bg-slate-900',
         });
       }
     };
@@ -1789,7 +1789,7 @@ const AdminLayout = () => {
                                 <p className="truncate text-sm font-medium text-slate-900">{item.title}</p>
                                 <p className="mt-1 truncate text-xs text-slate-500">{item.body}</p>
                               </div>
-                              <span className="shrink-0 rounded-full bg-sky-50 px-2 py-1 text-xs font-medium text-sky-700">
+                              <span className="shrink-0 rounded-full bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700">
                                 {item.senderRole}
                               </span>
                             </div>

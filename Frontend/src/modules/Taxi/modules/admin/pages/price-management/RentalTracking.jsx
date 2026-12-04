@@ -14,7 +14,7 @@ const statusTone = {
 };
 
 const zoneTone = {
-  inside: 'bg-sky-50 text-sky-700 border-sky-100',
+  inside: 'bg-slate-50 text-slate-700 border-slate-100',
   outside: 'bg-rose-50 text-rose-700 border-rose-100',
   unknown: 'bg-slate-100 text-slate-600 border-slate-200',
 };

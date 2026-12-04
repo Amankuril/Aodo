@@ -417,7 +417,7 @@ export default function DeliverymanBonus() {
             </div>
           ) : filteredTransactions.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20">
-              <div className="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-6 shadow-inner relative">
+              <div className="w-32 h-32 rounded-2xl flex items-center justify-center mb-6 shadow-inner relative" bg-slate-100>
                 <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-md">
                   <div className="relative">
                     <Folder className="w-12 h-12 text-slate-400" />

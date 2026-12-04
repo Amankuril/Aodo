@@ -83,7 +83,7 @@ const TaxiLevelControl = ({ value, onChange, grant, label }) => {
               ? o.v === 'none'
                 ? 'bg-white text-slate-700 shadow-sm'
                 : o.v === 'read'
-                  ? 'bg-white text-sky-700 shadow-sm'
+                  ? 'bg-white text-slate-700 shadow-sm'
                   : 'bg-white text-emerald-700 shadow-sm'
               : 'text-slate-500 hover:text-slate-800'
           }`}
@@ -349,7 +349,7 @@ export default function FoodSubadminCreate() {
             {/* Primary Details Card */}
             <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
               <div className="mb-6 flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
                   <UserRound size={18} />
                 </div>
                 <h2 className="text-lg font-semibold tracking-tight text-slate-900">Administrator Details</h2>
@@ -411,7 +411,7 @@ export default function FoodSubadminCreate() {
             {form.adminLevel === 'subadmin' && (
               <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-6 flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
                     <Shield size={18} />
                   </div>
                   <div>
@@ -440,7 +440,7 @@ export default function FoodSubadminCreate() {
               <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
                       <Car size={18} />
                     </div>
                     <div>
@@ -487,7 +487,7 @@ export default function FoodSubadminCreate() {
                 value={form.adminLevel}
                 onChange={(e) => setField('adminLevel', e.target.value)}
                 disabled={isEdit}
-                className="mb-6 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none focus:border-[#1D4ED8] focus:ring-4 focus:ring-blue-100 disabled:bg-slate-50"
+                className="mb-6 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
               >
                 {creatableTypes.map((type) => (
                   <option key={type.value} value={type.value}>

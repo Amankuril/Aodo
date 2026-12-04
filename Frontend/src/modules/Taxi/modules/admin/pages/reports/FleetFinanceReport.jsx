@@ -100,7 +100,7 @@ const FleetFinanceReport = () => {
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-[40px] border border-gray-100 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.05)] overflow-hidden"
+        className="bg-white rounded-2xl border border-gray-100 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.05)] overflow-hidden"
       >
         <div className="p-8 md:p-14">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
@@ -245,9 +245,9 @@ const FleetFinanceReport = () => {
 
       {/* Fleet Stats Overview */}
       <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="bg-white p-8 rounded-[40px] border border-gray-100 shadow-sm flex flex-col justify-between group">
+        <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between group">
            <div>
-              <div className="w-12 h-12 bg-indigo-50 text-indigo-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+              <div className="w-12 h-12 bg-slate-100 text-slate-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 group-hover:text-white transition-all">
                  <MapPin size={24} />
               </div>
               <p className="text-xs font-medium text-gray-400 mb-1">Fleet Deployment</p>
@@ -259,7 +259,7 @@ const FleetFinanceReport = () => {
            </div>
         </div>
 
-        <div className="bg-gray-950 p-8 rounded-[40px] shadow-2xl flex flex-col justify-between group relative overflow-hidden">
+        <div className="bg-gray-950 p-8 rounded-2xl shadow-2xl flex flex-col justify-between group relative overflow-hidden">
            <div className="absolute top-0 right-0 p-6 opacity-10 transition-transform duration-700">
               <TrendingUp size={120} className="text-white" />
            </div>
@@ -271,14 +271,14 @@ const FleetFinanceReport = () => {
               <p className="text-3xl font-semibold text-white">₹{loading ? '...' : stats.totalFleetRevenue.toLocaleString()}</p>
            </div>
            <div className="mt-6 flex items-center gap-2">
-              <span className="px-2 py-0.5 bg-emerald-500 text-white text-[10px] font-semibold rounded capitalize tracking-tighter shadow-lg">+12%</span>
+              <span className="px-2 py-0.5 bg-emerald-500 text-white text-[11px] font-semibold rounded capitalize tracking-tighter shadow-lg">+12%</span>
               <span className="text-[11px] font-semibold text-gray-500 whitespace-nowrap">vs Previous Quarter</span>
            </div>
         </div>
 
-        <div className="bg-white p-8 rounded-[40px] border border-gray-100 shadow-sm flex flex-col justify-between group">
+        <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between group">
            <div>
-              <div className="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-white transition-all">
+              <div className="w-12 h-12 bg-slate-100 text-slate-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-white transition-all">
                  <Clock size={24} />
               </div>
               <p className="text-xs font-medium text-gray-400 mb-1">Performance Index</p>

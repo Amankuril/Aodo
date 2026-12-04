@@ -547,7 +547,7 @@ const AppModules = ({ mode: propMode }) => {
               ) : (
                 <div className="text-center">
                    <div className="text-gray-400 mb-3 font-semibold group-hover:text-indigo-500 transition-colors">Upload Image</div>
-                   <div className="w-10 h-10 border border-gray-200 rounded-lg flex items-center justify-center mx-auto text-gray-300 group-hover:bg-indigo-50 group-hover:text-indigo-600 group-hover:border-indigo-100 transition-all">
+                   <div className="w-10 h-10 border border-gray-200 rounded-lg flex items-center justify-center mx-auto text-gray-300 group-hover:bg-slate-100 group-hover:text-slate-500 group-hover:border-indigo-100 transition-all">
                       <ImageIcon size={20} />
                    </div>
                 </div>

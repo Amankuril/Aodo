@@ -292,7 +292,7 @@ const AdminLogin = () => {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-[390px] md:max-w-[420px] bg-white rounded-2xl md:rounded-[48px] shadow-[0_40px_100px_rgba(0,0,0,0.08)] border border-gray-100 px-4 py-3 sm:px-5 sm:py-4 md:px-14 md:py-8 relative z-10 overflow-hidden"
+        className="w-full max-w-[390px] md:max-w-[420px] bg-white rounded-2xl md:rounded-2xl shadow-[0_40px_100px_rgba(0,0,0,0.08)] border border-gray-100 px-4 py-3 sm:px-5 sm:py-4 md:px-14 md:py-8 relative z-10 overflow-hidden"
       >
         {isLoading && (
           <motion.div

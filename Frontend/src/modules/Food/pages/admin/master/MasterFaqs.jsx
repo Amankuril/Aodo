@@ -202,7 +202,7 @@ export default function MasterFaqs() {
     >
       {denied ? (
         <div className={`${panelCls} flex items-center gap-4 p-6`}>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
             <Lock className="h-6 w-6" />
           </span>
           <p className="text-sm text-slate-600">You do not have access to edit Help content.</p>
@@ -303,7 +303,7 @@ export default function MasterFaqs() {
                     return (
                       <Panel key={j} className="overflow-hidden">
                         <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-3 bg-amber-50/70">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-white shadow-sm bg-amber-400">{j + 1}</span>
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-medium text-white shadow-sm bg-amber-400">{j + 1}</span>
                           <span className="text-xs font-medium text-slate-500">FAQ</span>
                           <span className="ml-auto flex items-center gap-1">
                             <Btn variant="ghost" size="sm" disabled={j === 0} onClick={() => moveFaq(j, -1)} aria-label="Move up">

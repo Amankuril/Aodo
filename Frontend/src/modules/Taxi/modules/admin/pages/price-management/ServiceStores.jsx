@@ -536,7 +536,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                         >
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
                                 <Building2 size={18} />
                               </div>
                               <div>
@@ -660,7 +660,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
 
                 <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                   <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
                       <Building2 size={18} />
                     </div>
                     <div>
@@ -881,7 +881,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                   <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                     <div className="mb-5 flex items-start justify-between gap-3 border-b border-gray-100 pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
                           <Users size={18} />
                         </div>
                         <div>
@@ -940,7 +940,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                   <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                     <div className="mb-5 flex items-start justify-between gap-3 border-b border-gray-100 pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
                           <Car size={18} />
                         </div>
                         <div>

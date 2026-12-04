@@ -85,7 +85,7 @@ const getOptionValue = (item) => String(item?._id || item?.id || getOptionLabel(
 const StatCard = ({ icon: Icon, label, value, helper, tone = 'emerald' }) => {
   const toneClasses = {
     emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    cyan: 'bg-cyan-50 text-cyan-700 border-cyan-100',
+    cyan: 'bg-slate-50 text-slate-700 border-slate-100',
     rose: 'bg-rose-50 text-rose-700 border-rose-100',
     amber: 'bg-amber-50 text-amber-700 border-amber-100',
   };
@@ -428,7 +428,7 @@ const AdminEarnings = () => {
                     <td className="px-5 py-4">{row.zoneName}</td>
                     <td className="px-5 py-4">{row.vehicleName}</td>
                     <td className="px-5 py-4">
-                      <span className="rounded bg-cyan-50 px-2 py-1 text-xs font-semibold capitalize text-cyan-700">{row.riderType}</span>
+                      <span className="rounded bg-slate-50 px-2 py-1 text-xs font-semibold capitalize text-slate-700">{row.riderType}</span>
                     </td>
                     <td className="px-5 py-4">
                       <span className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold capitalize text-slate-700">{row.paymentMethod}</span>

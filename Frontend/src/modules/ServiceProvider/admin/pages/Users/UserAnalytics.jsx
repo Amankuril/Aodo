@@ -93,7 +93,7 @@ const UserAnalytics = () => {
         </div>
         <div className="bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-yellow-50 rounded-lg text-yellow-600">
+            <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
               <FiTrendingUp className="w-4 h-4" />
             </div>
             <div>

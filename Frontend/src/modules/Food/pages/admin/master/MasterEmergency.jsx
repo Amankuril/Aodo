@@ -173,7 +173,7 @@ export default function MasterEmergency() {
     >
       {denied ? (
         <div className={`${panelCls} flex items-center gap-4 p-6`}>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
             <Lock className="h-6 w-6" />
           </span>
           <p className="text-sm text-slate-600">You do not have access to rider settings, so these numbers cannot be shown.</p>

@@ -186,7 +186,7 @@ export default function DeliveryEarnings() {
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-4 mb-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-green-600 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
                 <DollarSign className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -205,7 +205,7 @@ export default function DeliveryEarnings() {
                 <p className="text-sm text-slate-600 mb-1">Total Delivery Boys</p>
                 <p className="text-2xl font-semibold text-slate-900">{summary.totalDeliveryPartners || 0}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <DollarSign className="w-6 h-6 text-blue-600" />
               </div>
             </div>
@@ -216,7 +216,7 @@ export default function DeliveryEarnings() {
                 <p className="text-sm text-slate-600 mb-1">Total Earnings</p>
                 <p className="text-2xl font-semibold text-green-600">{formatCurrency(summary.totalEarnings || 0)}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <DollarSign className="w-6 h-6 text-green-600" />
               </div>
             </div>
@@ -227,7 +227,7 @@ export default function DeliveryEarnings() {
                 <p className="text-sm text-slate-600 mb-1">Total Orders</p>
                 <p className="text-2xl font-semibold text-slate-900">{summary.totalOrders || 0}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <FileText className="w-6 h-6 text-purple-600" />
               </div>
             </div>
@@ -385,7 +385,7 @@ export default function DeliveryEarnings() {
                         <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
                           earning.orderStatus === 'delivered' 
                             ? 'bg-green-100 text-green-800' 
-                            : 'bg-yellow-100 text-yellow-800'
+                            : 'bg-amber-100 text-amber-800'
                         }`}>
                           {earning.orderStatus || 'N/A'}
                         </span>

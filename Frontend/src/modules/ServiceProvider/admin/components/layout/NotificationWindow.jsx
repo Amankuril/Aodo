@@ -88,7 +88,7 @@ const NotificationWindow = ({
               <div className="flex items-center gap-2">
                 <h3 className="text-lg font-semibold text-gray-800">Notifications</h3>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 bg-red-500 text-white text-xs font-semibold rounded-full">
+                  <span className="px-2 py-0.5 bg-red-500 text-white text-xs font-medium rounded-full">
                     {unreadCount}
                   </span>
                 )}

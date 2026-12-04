@@ -588,7 +588,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                           <img src={b.imageUrl} alt="Banner" className="h-14 w-14 object-cover rounded-lg border border-gray-200" />
                         ) : (
                           <div className="h-14 w-14 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center">
-                            <span className="text-[10px] text-gray-400">No img</span>
+                            <span className="text-[11px] text-gray-400">No img</span>
                           </div>
                         )}
                       </td>
@@ -700,7 +700,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                           <img src={p.imageUrl} alt="Promo" className="h-14 w-14 object-cover rounded-lg border border-gray-200" />
                         ) : (
                           <div className="h-14 w-14 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center">
-                            <span className="text-[10px] text-gray-400">No img</span>
+                            <span className="text-[11px] text-gray-400">No img</span>
                           </div>
                         )}
                       </td>
@@ -1173,12 +1173,12 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                                 {c.imageUrl ? (
                                   <img src={c.imageUrl} alt="" className="w-full h-full rounded-full object-cover" />
                                 ) : (
-                                  <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400 font-semibold">?</div>
+                                  <div className="w-full h-full flex items-center justify-center text-[11px] text-gray-400 font-semibold">?</div>
                                 )}
                               </div>
                             ))}
                             {(sec.cards || []).length > 5 && (
-                              <div className="w-10 h-10 rounded-full border-2 border-white bg-gray-50 flex items-center justify-center text-xs font-semibold text-gray-500 z-10">
+                              <div className="w-10 h-10 rounded-full border-2 border-white bg-gray-50 flex items-center justify-center text-xs font-medium text-gray-500 z-10">
                                 +{(sec.cards || []).length - 5}
                               </div>
                             )}

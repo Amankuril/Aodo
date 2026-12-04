@@ -189,7 +189,7 @@ const OnboardingScreens = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {['user', 'driver', 'owner'].map((role) => (
             <div key={role} className="bg-white rounded-xl border border-gray-200 p-5 flex items-center gap-4">
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${role === 'user' ? 'bg-indigo-50 text-indigo-600' : role === 'driver' ? 'bg-amber-50 text-amber-600' : 'bg-green-50 text-green-600'}`}>
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${role === 'user' ? 'bg-slate-100 text-slate-500' : role === 'driver' ? 'bg-slate-100 text-slate-500' : 'bg-slate-100 text-slate-500'}`}>
                 <Users size={20} />
               </div>
               <div>
@@ -271,11 +271,11 @@ const OnboardingScreens = () => {
                         </td>
                         <td className="px-6 py-5 text-center">
                           {screen?.active ? (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-semibold capitalize">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-semibold capitalize">
                               <CheckCircle2 size={10} /> Live
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-50 text-gray-400 text-[10px] font-semibold capitalize">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-50 text-gray-400 text-[11px] font-semibold capitalize">
                               Hidden
                             </span>
                           )}

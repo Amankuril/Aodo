@@ -125,7 +125,7 @@ function ServiceDialog({ open, service, categories, zones, defaultCategoryId, on
                 <div key={url} className="relative h-16 w-16 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden group">
                   <img src={url} alt={`Picture ${i + 1}`} className="h-full w-full object-cover" />
                   {i === 0 ? (
-                    <span className="absolute bottom-0 left-0 right-0 bg-black/60 text-[10px] font-semibold text-white text-center py-0.5">Cover</span>
+                    <span className="absolute bottom-0 left-0 right-0 bg-black/60 text-[11px] font-semibold text-white text-center py-0.5">Cover</span>
                   ) : (
                     <button type="button" onClick={() => makeCover(url)} title="Make cover" aria-label={`Make picture ${i + 1} the cover`} className="absolute bottom-0.5 left-0.5 rounded bg-white/90 p-0.5 text-slate-600 hover:text-amber-500">
                       <Star className="h-3 w-3" />

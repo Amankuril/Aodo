@@ -164,7 +164,7 @@ export default function SubscriptionReport() {
                 <Filter className="w-4 h-4" />
                 Filter
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -327,7 +327,7 @@ export default function SubscriptionReport() {
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-medium text-green-600">{subscription.pricing}</span>
-                          <span className="px-2 py-1 rounded-full text-[10px] font-medium bg-green-100 text-green-700">
+                          <span className="px-2 py-1 rounded-full text-[11px] font-medium bg-green-100 text-green-700">
                             {subscription.paymentStatus}
                           </span>
                         </div>

@@ -24,7 +24,7 @@ const VEHICLE_TYPES = [
   { id: 'luxury', label: 'Luxury', capacity: 4, grid: [3, 2] },
 ];
 
-const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50';
+const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50';
 const labelClass = 'mb-2 block text-xs font-medium text-slate-400';
 
 const PoolingVehicleForm = ({ mode: propMode }) => {
@@ -246,7 +246,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                             : 'border-slate-100 bg-slate-50 text-slate-400 hover:border-slate-200'
                         } ${isViewMode ? 'cursor-default opacity-80' : ''}`}
                       >
-                        <p className="text-[10px] font-semibold capitalize tracking-tight">{type.label}</p>
+                        <p className="text-[11px] font-semibold capitalize tracking-tight">{type.label}</p>
                       </button>
                     ))}
                   </div>
@@ -428,22 +428,22 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                 <div className="flex gap-2">
                   <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2 py-1">
                     <div className="h-2 w-2 rounded-full bg-indigo-500" />
-                    <span className="text-[10px] font-semibold text-slate-500">Seat</span>
+                    <span className="text-[11px] font-semibold text-slate-500">Seat</span>
                   </div>
                   <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2 py-1">
                     <div className="h-2 w-2 rounded-full bg-slate-900" />
-                    <span className="text-[10px] font-semibold text-slate-500">Driver</span>
+                    <span className="text-[11px] font-semibold text-slate-500">Driver</span>
                   </div>
                 </div>
               </div>
 
               {/* Top View Container */}
-              <div className="flex flex-col items-center justify-center py-12 bg-slate-50/50 rounded-[40px] border border-dashed border-slate-200">
+              <div className="flex flex-col items-center justify-center py-12 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200">
                 {/* Windshield */}
                 <div className="mb-8 h-12 w-48 rounded-t-[60px] border-x-8 border-t-8 border-slate-300 bg-slate-200/50" />
                 
                 {/* Grid */}
-                <div className="relative p-6 rounded-[48px] bg-white shadow-2xl border-x-12 border-slate-300">
+                <div className="relative p-6 rounded-2xl bg-white shadow-2xl border-x-12 border-slate-300">
                   <div 
                     className="grid gap-6"
                     style={{ 
@@ -459,7 +459,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                         disabled={isViewMode}
                         className={`group relative h-16 w-16 flex items-center justify-center rounded-2xl transition-all ${
                           item.type === 'seat' 
-                            ? 'bg-indigo-50 text-indigo-600 border-2 border-indigo-200 hover:bg-indigo-600 hover:text-white' 
+                            ? 'bg-slate-100 text-slate-500 border-2 border-indigo-200 hover:bg-indigo-600 hover:text-white' 
                             : item.type === 'driver'
                             ? 'bg-slate-900 text-white border-2 border-slate-900 cursor-default'
                             : 'bg-slate-100 text-slate-300 border-2 border-dashed border-slate-200 hover:bg-slate-200'
@@ -470,7 +470,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                         {item.type === 'empty' && <div className="h-2 w-2 rounded-full bg-slate-300" />}
                         
                         {/* Tooltip */}
-                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-[9px] font-semibold px-2 py-1 rounded capitalize tracking-tighter">
+                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-[11px] font-semibold px-2 py-1 rounded capitalize tracking-tighter">
                           {item.type}
                         </span>
                       </button>

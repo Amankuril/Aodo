@@ -13,7 +13,7 @@ const TONES = {
   indigo: { tile: "bg-slate-100 text-slate-600", soft: "bg-indigo-50 text-indigo-700", ring: "ring-indigo-600", dot: "bg-indigo-600", text: "text-indigo-700" },
   red: { tile: "bg-red-50 text-red-700", soft: "bg-red-50 text-red-700", ring: "ring-red-600", dot: "bg-red-600", text: "text-red-700" },
   amber: { tile: "bg-amber-50 text-amber-700", soft: "bg-amber-50 text-amber-700", ring: "ring-amber-500", dot: "bg-amber-500", text: "text-amber-700" },
-  sky: { tile: "bg-slate-100 text-slate-600", soft: "bg-sky-50 text-sky-700", ring: "ring-sky-600", dot: "bg-sky-600", text: "text-sky-700" },
+  sky: { tile: "bg-slate-100 text-slate-600", soft: "bg-slate-50 text-slate-700", ring: "ring-slate-600", dot: "bg-slate-600", text: "text-slate-700" },
   emerald: { tile: "bg-emerald-50 text-emerald-700", soft: "bg-emerald-50 text-emerald-700", ring: "ring-emerald-600", dot: "bg-emerald-600", text: "text-emerald-700" },
   slate: { tile: "bg-slate-100 text-slate-600", soft: "bg-slate-100 text-slate-600", ring: "ring-slate-400", dot: "bg-slate-400", text: "text-slate-600" },
 }

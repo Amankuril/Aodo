@@ -236,7 +236,7 @@ const FleetNeededDocuments = () => {
                         <tr>
                           <td colSpan="5" className="px-3 py-24 text-center">
                             <div className="flex flex-col items-center gap-4 text-slate-400">
-                              <Loader2 size={34} className="animate-spin text-teal-500" />
+                              <Loader2 size={34} className="animate-spin text-emerald-500" />
                               <p className="text-sm font-semibold">Loading fleet needed documents...</p>
                             </div>
                           </td>
@@ -259,7 +259,7 @@ const FleetNeededDocuments = () => {
                             </td>
                             <td className="px-3 py-5 text-sm text-gray-950">{doc.has_expiry_date ? 'Yes' : 'No'}</td>
                             <td className="px-3 py-5">
-                              <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${doc.active ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+                              <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${doc.active ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
                                 {doc.active ? 'Active' : 'Inactive'}
                               </span>
                             </td>
@@ -293,7 +293,7 @@ const FleetNeededDocuments = () => {
 
               <button
                 type="button"
-                className="absolute -right-1 top-[72%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-teal-500 text-white shadow-xl transition-colors hover:bg-teal-600"
+                className="absolute -right-1 top-[72%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-slate-900"
               >
                 <Menu size={24} />
               </button>
@@ -334,7 +334,7 @@ const FleetNeededDocuments = () => {
             exit={{ opacity: 0, scale: 0.98 }}
             className="flex justify-center py-4"
           >
-            <div className="w-full max-w-5xl bg-white rounded-[48px] border border-gray-100 shadow-2xl relative overflow-hidden group">
+            <div className="w-full max-w-5xl bg-white rounded-2xl border border-gray-100 shadow-2xl relative overflow-hidden group">
                <div className="absolute top-0 left-0 w-full h-3 bg-indigo-500" />
                
                <div className="p-12">
@@ -343,7 +343,7 @@ const FleetNeededDocuments = () => {
                         <h3 className="text-3xl font-semibold text-gray-950 tracking-tight leading-none mb-3">Create record</h3>
                         <p className="text-xs font-medium text-gray-400">Configure Document Compliance Protocol</p>
                      </div>
-                     <div className="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center text-[#2D3A6E] group-hover:rotate-12 transition-transform">
+                     <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center text-[#2D3A6E] group-hover:rotate-12 transition-transform">
                         <Shield size={32} strokeWidth={2.5} />
                      </div>
                   </div>

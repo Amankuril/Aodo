@@ -540,7 +540,7 @@ export default function FoodApproval() {
                             )}
                           </td>
                           <td className="px-3 py-3 whitespace-nowrap text-sm text-gray-700 capitalize text-center">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${request.entityType === 'addon' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}`}>
+                            <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${request.entityType === 'addon' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}`}>
                                 {request.entityType || 'food'}
                             </span>
                           </td>
@@ -562,7 +562,7 @@ export default function FoodApproval() {
                             {request.entityType === 'addon' || !request.packagingCharge ? (
                               <span className="text-gray-400">—</span>
                             ) : describePackaging(request.packagingCharge) ? (
-                              <span className="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-1 text-xs font-semibold text-orange-700">
+                              <span className="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-1 text-xs font-medium text-orange-700">
                                 {describePackaging(request.packagingCharge)}
                               </span>
                             ) : (
@@ -636,7 +636,7 @@ export default function FoodApproval() {
                    <p className="text-sm font-semibold text-gray-900">{selectedRequest.restaurantName || '-'}</p>
                    <p className="text-xs text-gray-500">ID: {selectedRequest.restaurantId || '-'}</p>
                 </div>
-                <div className="px-3 py-1 bg-white rounded-full border border-blue-100 text-[10px] font-semibold text-blue-600">
+                <div className="px-3 py-1 bg-white rounded-full border border-blue-100 text-[11px] font-semibold text-blue-600">
                     {selectedRequest.entityType?.toUpperCase()}
                 </div>
               </div>

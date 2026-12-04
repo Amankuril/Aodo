@@ -398,14 +398,14 @@ export default function Category() {
               <button
                 type="button"
                 onClick={() => setShowPendingOnly(false)}
-                className={`rounded-full px-3 py-2 text-xs font-semibold ${!showPendingOnly ? "bg-slate-900 text-white" : "text-slate-600"}`}
+                className={`rounded-full px-3 py-2 text-xs font-medium ${!showPendingOnly ? "bg-slate-900 text-white" : "text-slate-600"}`}
               >
                 All
               </button>
               <button
                 type="button"
                 onClick={() => setShowPendingOnly(true)}
-                className={`rounded-full px-3 py-2 text-xs font-semibold ${showPendingOnly ? "bg-amber-600 text-white" : "text-slate-600"}`}
+                className={`rounded-full px-3 py-2 text-xs font-medium ${showPendingOnly ? "bg-amber-600 text-white" : "text-slate-600"}`}
               >
                 Pending
               </button>
@@ -510,7 +510,7 @@ export default function Category() {
                             {category?.isGlobal ? "Global category" : "Private to creator"}
                           </p>
                           {category?.isGlobal && isRestaurantCategory && (
-                            <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2 py-1 text-[11px] font-semibold text-sky-700">
+                            <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-700">
                               <Globe className="mr-1 h-3.5 w-3.5" />
                               Shared
                             </span>
@@ -579,7 +579,7 @@ export default function Category() {
                             {isRestaurantCategory && !category?.isGlobal && approvalStatus === "approved" && (
                               <button
                                 onClick={() => handleMakeGlobal(category)}
-                                className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
+                                className="rounded-lg bg-slate-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
                               >
                                 Make Global
                               </button>

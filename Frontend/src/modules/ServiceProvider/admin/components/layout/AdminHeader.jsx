@@ -183,7 +183,7 @@ const AdminHeader = ({ onMenuClick }) => {
               icon={FiBell}
             />
             {unreadCount > 0 && (
-              <span className="absolute top-1 right-1 min-w-4 h-4 px-1 bg-[#c2410c] rounded-full font-mono text-[10px] text-white flex items-center justify-center">
+              <span className="absolute top-1 right-1 min-w-4 h-4 px-1 bg-[#c2410c] rounded-full font-mono text-[11px] text-white flex items-center justify-center">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}

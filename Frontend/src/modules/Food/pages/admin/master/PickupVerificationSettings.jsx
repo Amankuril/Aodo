@@ -328,7 +328,7 @@ export default function PickupVerificationSettings() {
                   <div className="min-w-0">
                     <p className="flex items-center gap-1.5 text-sm font-medium text-neutral-900">
                       <Store className="h-3.5 w-3.5 text-neutral-400" /> {r.restaurantName || `Restaurant ${r.scopeId.slice(-6)}`}
-                      {r.module && <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] text-neutral-600">{MODULE_LABEL[r.module] || r.module}</span>}
+                      {r.module && <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-600">{MODULE_LABEL[r.module] || r.module}</span>}
                     </p>
                     <p className="text-sm text-neutral-600">{summary(r.value)}</p>
                     <Meta row={r} />

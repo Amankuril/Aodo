@@ -136,7 +136,7 @@ const GlobalDocuments = () => {
     <button
       type="button"
       onClick={() => handleToggleStatus(item)}
-      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors ${
         item.active
           ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
           : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -320,7 +320,7 @@ const GlobalDocuments = () => {
                       <td className="px-6 py-4 text-sm text-gray-700">{typeLabel(item.account_type)}</td>
                       <td className="px-6 py-4 text-sm text-gray-700">{index + 1}</td>
                       <td className="px-6 py-4">
-                        <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                        <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
                           item.is_required ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-600'
                         }`}>
                           {item.is_required ? 'Required' : 'Optional'}

@@ -73,7 +73,7 @@ export default function RestaurantsBulkExport() {
 
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-semibold text-lg">1</div>
+          <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-lg">1</div>
           <h2 className="text-xl font-semibold text-slate-900">Choose what to export</h2>
         </div>
         <div className="ml-14 grid grid-cols-1 gap-4 md:grid-cols-3">

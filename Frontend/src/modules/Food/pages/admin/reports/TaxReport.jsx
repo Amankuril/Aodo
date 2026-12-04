@@ -234,8 +234,8 @@ export default function TaxReport() {
                 <p className="text-sm font-medium text-slate-600 mb-1">Total Income</p>
                 <p className="text-2xl font-semibold text-blue-600">{stats.totalIncome}</p>
               </div>
-              <div className="w-14 h-14 rounded-lg bg-yellow-100 flex items-center justify-center">
-                <DollarSign className="w-8 h-8 text-yellow-600" />
+              <div className="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center">
+                <DollarSign className="w-8 h-8 text-amber-600" />
               </div>
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function TaxReport() {
                 <p className="text-sm font-medium text-slate-600 mb-1">Total Tax</p>
                 <p className="text-2xl font-semibold text-red-600">{stats.totalTax}</p>
               </div>
-              <div className="w-14 h-14 rounded-lg bg-pink-100 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center">
                 <FileText className="w-8 h-8 text-purple-600" />
               </div>
             </div>

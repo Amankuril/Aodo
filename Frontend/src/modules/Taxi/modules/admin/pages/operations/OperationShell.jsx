@@ -6,10 +6,10 @@ const toneClasses = {
   emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
   amber: 'bg-amber-50 text-amber-700 ring-amber-100',
   rose: 'bg-rose-50 text-rose-700 ring-rose-100',
-  cyan: 'bg-cyan-50 text-cyan-700 ring-cyan-100',
+  cyan: 'bg-slate-50 text-slate-700 ring-slate-100',
   violet: 'bg-violet-50 text-violet-700 ring-violet-100',
   slate: 'bg-slate-100 text-slate-700 ring-slate-200',
-  teal: 'bg-teal-50 text-teal-700 ring-teal-100',
+  teal: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
 };
 
 const MetricCard = ({ stat }) => (

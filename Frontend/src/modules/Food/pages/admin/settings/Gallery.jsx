@@ -151,7 +151,7 @@ export default function Gallery() {
         {/* Page Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-yellow-400">
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-amber-400">
               <Folder className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-semibold text-slate-900">File Manager</h1>
@@ -247,7 +247,7 @@ export default function Gallery() {
                       key={index}
                       className="flex flex-col items-center cursor-pointer hover:opacity-80 transition-opacity group relative"
                     >
-                      <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-2">
+                      <div className="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center mb-2">
                         {file.type?.startsWith("image/") ? (
                           <Image className="w-8 h-8 text-blue-600" />
                         ) : (
@@ -281,8 +281,8 @@ export default function Gallery() {
                   className="flex flex-col items-center cursor-pointer hover:opacity-80 transition-opacity group relative"
                   onClick={() => handleFolderClick(folder)}
                 >
-                  <div className="w-16 h-16 bg-yellow-100 rounded-lg flex items-center justify-center mb-2">
-                    <Folder className="w-8 h-8 text-yellow-600" />
+                  <div className="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center mb-2">
+                    <Folder className="w-8 h-8 text-amber-600" />
                   </div>
                   <span className="text-xs text-slate-700 text-center max-w-full truncate">
                     {folder}

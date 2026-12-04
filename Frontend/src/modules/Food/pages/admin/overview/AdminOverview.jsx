@@ -43,7 +43,7 @@ function Card({ label, value, hint, to, tone = "slate" }) {
     green: "bg-emerald-50 border-emerald-200",
     amber: "bg-amber-50 border-amber-200",
     red: "bg-rose-50 border-rose-200",
-    blue: "bg-sky-50 border-sky-200",
+    blue: "bg-slate-50 border-slate-200",
   }
   const body = (
     <div className={`rounded-xl border p-4 transition-shadow ${tones[tone]} ${to ? "hover:shadow-md" : ""}`}>
@@ -245,7 +245,7 @@ export default function AdminOverview({ kind = "reports" }) {
               <div key={m.month} className="flex items-center gap-3 text-xs">
                 <span className="w-8 text-slate-500">{m.month}</span>
                 <div className="h-3 flex-1 rounded bg-slate-100">
-                  <div className="h-3 rounded bg-sky-500" style={{ width: `${((Number(m.revenue) || 0) / maxRevenue) * 100}%` }} />
+                  <div className="h-3 rounded bg-slate-500" style={{ width: `${((Number(m.revenue) || 0) / maxRevenue) * 100}%` }} />
                 </div>
                 <span className="w-20 text-right font-medium text-slate-700">{inr(m.revenue)}</span>
                 <span className="w-16 text-right text-slate-500">{num(m.orders)} orders</span>

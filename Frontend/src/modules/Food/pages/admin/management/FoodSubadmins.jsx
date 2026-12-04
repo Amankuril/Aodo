@@ -251,12 +251,12 @@ export default function FoodSubadmins() {
                         </td>
                         <td className="px-6 py-4">
                           {isSuper ? (
-                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${levelMeta.tone}`}>
+                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${levelMeta.tone}`}>
                               <Crown size={12} />
                               {levelMeta.label}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
                               <Shield size={12} />
                               Subadmin
                             </span>
@@ -321,7 +321,7 @@ export default function FoodSubadmins() {
                                 type="button"
                                 disabled={isDeleting}
                                 onClick={() => handleDelete(item)}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-100 bg-white text-red-600 transition-all hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-100 bg-white text-slate-500 transition-all hover:bg-slate-100 hover:text-slate-500 disabled:opacity-50"
                               >
                                 {isDeleting ? (
                                   <Loader2 size={15} className="animate-spin" />

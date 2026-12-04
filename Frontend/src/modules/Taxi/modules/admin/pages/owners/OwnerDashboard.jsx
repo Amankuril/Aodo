@@ -31,7 +31,7 @@ const StatCard = ({ icon: Icon, label, value, color, onViewAll }) => (
     </div>
     <button 
       onClick={onViewAll}
-      className="text-[10px] font-semibold text-indigo-600 hover:underline capitalize tracking-tighter"
+      className="text-[11px] font-semibold text-indigo-600 hover:underline capitalize tracking-tighter"
     >
       View All
     </button>
@@ -90,7 +90,7 @@ const OwnerDashboard = () => {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-4 p-6 text-center">
-        <div className="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center text-rose-500">
+        <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
           <AlertTriangle size={24} />
         </div>
         <h3 className="text-sm font-medium text-gray-900">Dashboard Error</h3>
@@ -118,7 +118,7 @@ const OwnerDashboard = () => {
   ];
 
   const finances = [
-    { icon: FileText, label: 'Today Earnings', value: data?.today_earnings || 0, color: { bg: 'bg-sky-50', text: 'text-sky-500' } },
+    { icon: FileText, label: 'Today Earnings', value: data?.today_earnings || 0, color: { bg: 'bg-slate-50', text: 'text-slate-500' } },
     { icon: Monitor, label: 'By Cash', value: data?.today_cash || 0, color: { bg: 'bg-emerald-50', text: 'text-emerald-500' } },
     { icon: Wallet, label: 'By Wallet', value: data?.today_wallet || 0, color: { bg: 'bg-amber-50', text: 'text-amber-500' } },
     { icon: CreditCard, label: 'By Card/Online', value: data?.today_online || 0, color: { bg: 'bg-red-50', text: 'text-red-500' } },
@@ -151,7 +151,7 @@ const OwnerDashboard = () => {
                <div className="flex-1 flex flex-col items-center justify-center relative min-h-[250px]">
                   <div className="w-48 h-48 border-[12px] border-gray-50 rounded-full flex flex-col items-center justify-center">
                      <p className="text-3xl font-semibold text-gray-200">0</p>
-                     <p className="text-[10px] font-semibold text-gray-400">Total Rides</p>
+                     <p className="text-[11px] font-semibold text-gray-400">Total Rides</p>
                   </div>
                   <div className="mt-8 w-full space-y-3">
                      <div className="flex items-center justify-between px-4">
@@ -163,7 +163,7 @@ const OwnerDashboard = () => {
                         <span className="text-[11px] font-semibold text-gray-900">0</span>
                      </div>
                      <div className="flex items-center justify-between px-4">
-                        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-sky-500"></div><span className="text-[11px] font-semibold text-gray-500">Scheduled Rides</span></div>
+                        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-slate-500"></div><span className="text-[11px] font-semibold text-gray-500">Scheduled Rides</span></div>
                         <span className="text-[11px] font-semibold text-gray-900">0</span>
                      </div>
                   </div>
@@ -185,7 +185,7 @@ const OwnerDashboard = () => {
                 <FinanceCard icon={TrendingUp} label="Overall Earnings" value={data?.overall_earnings || 0} color={{ bg: 'bg-red-50', text: 'text-red-500' }} />
                 <FinanceCard icon={Monitor} label="By Cash" value={data?.overall_cash || 0} color={{ bg: 'bg-amber-50', text: 'text-amber-500' }} />
                 <FinanceCard icon={Wallet} label="By Wallet" value={data?.overall_wallet || 0} color={{ bg: 'bg-emerald-50', text: 'text-emerald-500' }} />
-                <FinanceCard icon={CreditCard} label="By Card/Online" value={data?.overall_online || 0} color={{ bg: 'bg-sky-50', text: 'text-sky-500' }} />
+                <FinanceCard icon={CreditCard} label="By Card/Online" value={data?.overall_online || 0} color={{ bg: 'bg-slate-50', text: 'text-slate-500' }} />
                 <FinanceCard icon={FileText} label="Admin Commission" value={data?.overall_admin_comm || 0} color={{ bg: 'bg-gray-50', text: 'text-gray-500' }} />
                 <FinanceCard icon={FileText} label="Owner Earnings" value={data?.overall_owner_earnings || 0} color={{ bg: 'bg-slate-50', text: 'text-slate-500' }} />
              </div>
@@ -199,14 +199,14 @@ const OwnerDashboard = () => {
                    <div className="flex-1 bg-emerald-500/10 h-0.5 rounded-t-sx transition-all"></div>
                    
                    {/* Values axis */}
-                   <div className="absolute left-[-20px] top-0 bottom-0 flex flex-col justify-between text-[8px] font-semibold text-gray-300">
+                   <div className="absolute left-[-20px] top-0 bottom-0 flex flex-col justify-between text-[11px] font-semibold text-gray-300">
                       <span>2</span><span>1.6</span><span>1.2</span><span>0.8</span><span>0.4</span><span>0</span>
                    </div>
                 </div>
                 <div className="flex justify-between mt-4 px-2">
-                   <span className="text-[9px] font-semibold text-gray-400 tracking-tighter">January</span>
-                   <span className="text-[9px] font-semibold text-gray-400 tracking-tighter">February</span>
-                   <span className="text-[9px] font-semibold text-gray-400 tracking-tighter">March</span>
+                   <span className="text-[11px] font-semibold text-gray-400 tracking-tighter">January</span>
+                   <span className="text-[11px] font-semibold text-gray-400 tracking-tighter">February</span>
+                   <span className="text-[11px] font-semibold text-gray-400 tracking-tighter">March</span>
                 </div>
              </div>
           </div>

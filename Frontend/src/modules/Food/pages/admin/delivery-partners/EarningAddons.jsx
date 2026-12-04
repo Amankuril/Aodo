@@ -29,7 +29,7 @@ const STATUS_STYLE = {
   failed: "bg-rose-50 text-rose-700 border-rose-200",
 }
 const Pill = ({ status }) => (
-  <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border capitalize ${STATUS_STYLE[status] || STATUS_STYLE.inactive}`}>{status}</span>
+  <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border capitalize ${STATUS_STYLE[status] || STATUS_STYLE.inactive}`}>{status}</span>
 )
 
 const Stat = ({ icon: Icon, label, value, tone }) => (
@@ -44,7 +44,7 @@ const Stat = ({ icon: Icon, label, value, tone }) => (
 
 const Empty = ({ text }) => (
   <div className="flex flex-col items-center justify-center py-16">
-    <div className="w-24 h-24 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-4 shadow-inner">
+    <div className="w-24 h-24 rounded-2xl flex items-center justify-center mb-4 shadow-inner" bg-slate-100>
       <Folder className="w-10 h-10 text-slate-400" />
     </div>
     <p className="text-base font-semibold text-slate-700">{text}</p>
@@ -234,7 +234,7 @@ export default function EarningAddons() {
         {/* Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center"><Target className="w-5 h-5 text-blue-600" /></div>
+            <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center"><Target className="w-5 h-5 text-blue-600" /></div>
             <div>
               <h1 className="text-2xl font-semibold text-slate-900">Earning Add-ons</h1>
               <p className="text-sm text-slate-500">Reward riders for reaching an order target between two dates.</p>

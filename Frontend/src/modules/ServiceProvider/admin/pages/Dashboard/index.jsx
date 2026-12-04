@@ -224,8 +224,8 @@ const AdminDashboard = () => {
       change: 0,
       icon: FiBriefcase,
       color: 'text-white',
-      bgColor: ' bg-teal-500',
-      cardBg: ' bg-teal-50',
+      bgColor: ' bg-emerald-500',
+      cardBg: ' bg-emerald-50',
       iconBg: 'bg-white/20',
       link: '/admin/vendors/analytics'
     },
@@ -281,7 +281,7 @@ const AdminDashboard = () => {
                 </div>
                 {card.change !== 0 && (
                   <div
-                    className={`text-[10px] sm:text-xs font-semibold px-1.5 py-0.5 rounded-full ${isPositive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                    className={`text-[11px] sm:text-xs font-medium px-1.5 py-0.5 rounded-full ${isPositive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                       }`}
                   >
                     {isPositive ? '+' : ''}
@@ -291,7 +291,7 @@ const AdminDashboard = () => {
               </div>
 
               <div className="relative z-10">
-                <h3 className="text-gray-600 text-[10px] sm:text-xs font-medium mb-0.5">{card.title}</h3>
+                <h3 className="text-gray-600 text-[11px] sm:text-xs font-medium mb-0.5">{card.title}</h3>
                 <p className="text-gray-800 text-lg sm:text-xl font-semibold">{card.value}</p>
               </div>
             </motion.div>

@@ -139,7 +139,7 @@ export default function CustomerWalletReport() {
         {/* Page Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
               <Wallet className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-semibold text-slate-900">Customer Wallet Report</h1>
@@ -246,7 +246,7 @@ export default function CustomerWalletReport() {
                   <Filter className="w-4 h-4" />
                   Filter
                   {activeFiltersCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                       {activeFiltersCount}
                     </span>
                   )}
@@ -265,7 +265,7 @@ export default function CustomerWalletReport() {
                 <p className="text-sm font-medium text-slate-600 mb-1">Debit</p>
                 <p className="text-2xl font-semibold text-slate-900">{walletStats.debit}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <img src={debitIcon} alt="Debit" className="w-8 h-8" />
               </div>
             </div>
@@ -278,7 +278,7 @@ export default function CustomerWalletReport() {
                 <p className="text-sm font-medium text-slate-600 mb-1">Credit</p>
                 <p className="text-2xl font-semibold text-slate-900">{walletStats.credit}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-pink-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <img src={creditIcon} alt="Credit" className="w-8 h-8" />
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function CustomerWalletReport() {
                 <p className="text-sm font-medium text-slate-600 mb-1">Balance</p>
                 <p className="text-2xl font-semibold text-slate-900">{walletStats.balance}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                 <img src={balanceIcon} alt="Balance" className="w-8 h-8" />
               </div>
             </div>
@@ -411,7 +411,7 @@ export default function CustomerWalletReport() {
                         <span className="text-xs font-medium text-slate-900">{transaction.balance}</span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="px-2 py-1 rounded-full text-[10px] font-medium bg-green-100 text-green-700">
+                        <span className="px-2 py-1 rounded-full text-[11px] font-medium bg-green-100 text-green-700">
                           {transaction.transactionType}
                         </span>
                       </td>

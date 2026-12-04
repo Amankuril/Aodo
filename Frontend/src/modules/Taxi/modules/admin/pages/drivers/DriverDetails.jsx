@@ -542,8 +542,8 @@ const DriverDetails = () => {
         </div>
 
         <div className="mt-5 flex flex-wrap items-start gap-4">
-          <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ${profile.isOnline ? 'bg-sky-50 text-sky-700' : 'bg-gray-100 text-gray-500'}`}>
-            <span className={`h-2 w-2 rounded-full ${profile.isOnline ? 'bg-sky-500' : 'bg-gray-400'}`} />
+          <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${profile.isOnline ? 'bg-slate-50 text-slate-700' : 'bg-gray-100 text-gray-500'}`}>
+            <span className={`h-2 w-2 rounded-full ${profile.isOnline ? 'bg-slate-500' : 'bg-gray-400'}`} />
             {profile.isOnline ? 'Driver Online' : 'Driver Offline'}
           </span>
         </div>
@@ -875,7 +875,7 @@ const DriverDetails = () => {
                               </div>
                             ) : null}
                             {(doc.uploadedAt || doc.reviewedAt) ? (
-                              <div className="mt-1 space-y-0.5 text-[10px] text-gray-400">
+                              <div className="mt-1 space-y-0.5 text-[11px] text-gray-400">
                                 {doc.uploadedAt ? <div>Uploaded: {formatDateTime(doc.uploadedAt)}</div> : null}
                                 {doc.reviewedAt ? <div>Reviewed: {formatDateTime(doc.reviewedAt)}</div> : null}
                               </div>

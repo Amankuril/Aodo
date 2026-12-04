@@ -58,11 +58,11 @@ const ReportCard = ({ title, description, icon: Icon, color, status, onGenerate,
       btn: 'text-red-600 hover:text-red-800'
     },
     teal: {
-      bg: 'bg-teal-50',
-      text: 'text-teal-600',
-      hover: 'hover:border-teal-500',
-      hoverBg: 'group-hover:bg-teal-100',
-      btn: 'text-teal-600 hover:text-teal-800'
+      bg: 'bg-emerald-50',
+      text: 'text-emerald-600',
+      hover: 'hover:border-emerald-500',
+      hoverBg: 'group-hover:bg-emerald-100',
+      btn: 'text-emerald-600 hover:text-emerald-800'
     }
   };
 
@@ -74,7 +74,7 @@ const ReportCard = ({ title, description, icon: Icon, color, status, onGenerate,
         <div className={`p-3 ${classes.bg} ${classes.text} rounded-xl ${classes.hoverBg} transition-colors`}>
           <Icon className="w-6 h-6" />
         </div>
-        <span className={`${status === 'available' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'} text-xs px-2.5 py-1 rounded-full font-medium`}>
+        <span className={`${status === 'available' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'} text-xs px-2.5 py-1 rounded-full font-medium`}>
           {status === 'available' ? 'Ready' : 'Beta'}
         </span>
       </div>
@@ -370,7 +370,7 @@ const PaymentReports = () => {
             key: 'bookingStatus', header: 'Status', render: (val) => (
               <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${val === 'COMPLETED' ? 'bg-green-100 text-green-700' :
                 val === 'CANCELLED' ? 'bg-red-100 text-red-700' :
-                  'bg-yellow-100 text-yellow-700'
+                  'bg-amber-100 text-amber-700'
                 }`}>{val}</span>
             )
           }
@@ -403,7 +403,7 @@ const PaymentReports = () => {
           { key: 'totalCashCollected', header: 'Cash Collected', render: (val) => `₹${(val || 0).toLocaleString('en-IN')}` },
           {
             key: 'walletBalance', header: 'Wallet Balance', render: (val) => (
-              <span className={val < 0 ? 'text-red-500 font-bold' : 'text-green-600'}>
+              <span className={val < 0 ? 'text-red-500 font-semibold' : 'text-green-600'}>
                 {val < 0 ? '-' : ''}₹{Math.abs(val || 0).toLocaleString('en-IN')}
               </span>
             )
@@ -411,7 +411,7 @@ const PaymentReports = () => {
           { key: 'outstandingDues', header: 'Liability', render: (val) => `₹${(val || 0).toLocaleString('en-IN')}` },
           {
             key: 'riskLevel', header: 'Risk', render: (val) => (
-              <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${val === 'HIGH' ? 'bg-red-100 text-red-700' :
+              <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${val === 'HIGH' ? 'bg-red-100 text-red-700' :
                 val === 'MEDIUM' ? 'bg-orange-100 text-orange-700' :
                   'bg-green-100 text-green-700'
                 }`}>{val}</span>

@@ -42,7 +42,7 @@ const AMENITY_OPTIONS = [
 ];
 
 const fieldClassName =
-  'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5';
+  'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5';
 
 const labelClassName = 'mb-2 block text-xs font-medium text-slate-400';
 
@@ -136,11 +136,11 @@ const SeatCell = ({ cell, onToggle }) => {
     <button
       type="button"
       onClick={onToggle}
-      className={`relative flex items-center justify-center border text-[10px] font-semibold tracking-wider transition ${
+      className={`relative flex items-center justify-center border text-[11px] font-semibold transition ${
         isBlocked
           ? 'border-rose-200 bg-rose-50 text-rose-500'
           : isSleeper
-            ? 'border-sky-200 bg-sky-50 text-sky-700 hover:border-sky-300 hover:text-sky-800'
+            ? 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:text-slate-800'
             : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600'
       }`}
       title={isBlocked ? 'Seat blocked for sale' : 'Seat available for sale'}
@@ -151,7 +151,7 @@ const SeatCell = ({ cell, onToggle }) => {
     >
       {isSleeper ? (
         <>
-          <span className="absolute bottom-1 left-1 top-1 w-2 rounded-full bg-sky-200" />
+          <span className="absolute bottom-1 left-1 top-1 w-2 rounded-full bg-slate-200" />
           <span className="pl-3">{cell.label}</span>
         </>
       ) : (
@@ -172,7 +172,7 @@ const SeatDeckPreview = ({ title, deckRows, onToggleSeat }) => {
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
-          <p className="text-[10px] font-medium text-slate-500">Click any seat to block or reopen it.</p>
+          <p className="text-[11px] font-medium text-slate-500">Click any seat to block or reopen it.</p>
         </div>
         <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-400">
           Coach View
@@ -797,7 +797,7 @@ const BusServiceManager = ({
             <div className="relative">
               <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
-                className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm font-semibold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5 md:w-80"
+                className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm font-semibold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-2 focus:ring-slate-400/5 md:w-80"
                 placeholder="Search buses"
                 value={catalogSearch}
                 onChange={(event) => setCatalogSearch(event.target.value)}
@@ -951,7 +951,7 @@ const BusServiceManager = ({
                         className={`inline-flex h-11 items-center justify-center rounded-2xl px-4 text-sm font-semibold transition ${
                           active
                             ? 'bg-slate-900 text-white'
-                            : 'border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100'
+                            : 'border border-amber-200 bg-slate-100 text-slate-500 hover:bg-slate-100'
                         }`}
                       >
                         Edit
@@ -1327,15 +1327,15 @@ const BusServiceManager = ({
                   
                   <div className="mt-4 grid grid-cols-3 gap-2">
                     <div className={`rounded-xl px-2 py-2 ${selectedBusId === bus.id ? 'bg-white/10' : 'bg-slate-50'}`}>
-                      <p className={`text-[8px] font-medium ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Seats</p>
+                      <p className={`text-[11px] font-medium ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Seats</p>
                       <p className="mt-0.5 text-xs font-semibold">{countTotalSeats(bus.blueprint)}</p>
                     </div>
                     <div className={`rounded-xl px-2 py-2 ${selectedBusId === bus.id ? 'bg-white/10' : 'bg-slate-50'}`}>
-                      <p className={`text-[8px] font-medium ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Stops</p>
+                      <p className={`text-[11px] font-medium ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Stops</p>
                       <p className="mt-0.5 text-xs font-semibold">{bus.route.stops.length}</p>
                     </div>
                     <div className={`rounded-xl px-2 py-2 ${selectedBusId === bus.id ? 'bg-white/10' : 'bg-slate-50'}`}>
-                      <p className={`text-[8px] font-medium ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Fare</p>
+                      <p className={`text-[11px] font-medium ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Fare</p>
                       <p className="mt-0.5 text-xs font-semibold">₹{bus.seatPrice}</p>
                     </div>
                   </div>
@@ -1619,7 +1619,7 @@ const BusServiceManager = ({
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     {draft.galleryImages.map((image, index) => (
                       <div key={`bus-gallery-${index}`} className="rounded-2xl border border-slate-200 bg-slate-50 p-2">
-                        <div className="relative overflow-hidden rounded-[18px]">
+                        <div className="relative overflow-hidden rounded-2xl">
                           <img src={image} alt={`${draft.busName || 'Bus'} gallery ${index + 1}`} className="h-32 w-full object-cover" />
                           <button
                             type="button"

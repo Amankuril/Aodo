@@ -199,7 +199,7 @@ const SurgePricing = () => {
                   <td className="px-4 py-3 text-gray-600">{formatDays(slot.days)}</td>
                   <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
                     {formatTime(slot.start_time)} – {formatTime(slot.end_time)}
-                    {slot.end_time <= slot.start_time && <span className="ml-1 text-[10px] text-amber-600 font-semibold">(next day)</span>}
+                    {slot.end_time <= slot.start_time && <span className="ml-1 text-[11px] text-amber-600 font-semibold">(next day)</span>}
                   </td>
                   <td className="px-4 py-3 font-semibold text-indigo-600">+{slot.percent}%</td>
                   <td className="px-4 py-3 text-gray-600">

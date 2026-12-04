@@ -79,7 +79,7 @@ export function ItemImagesField({ value = [], onChange, max = MAX_ITEM_IMAGES, d
           <div key={e.id} className="relative h-24 w-24 overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
             <img src={e.preview} alt={`Photo ${i + 1}`} className="h-full w-full object-cover" />
             {i === 0 ? (
-              <span className="absolute left-1 top-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">Cover</span>
+              <span className="absolute left-1 top-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[11px] font-semibold text-white">Cover</span>
             ) : (
               <button
                 type="button"

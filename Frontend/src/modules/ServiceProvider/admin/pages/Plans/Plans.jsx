@@ -52,7 +52,7 @@ const Plans = () => {
     }
     // Silver / Default
     return {
-      container: 'bg-gradient-to-br from-gray-100 to-slate-200 border-gray-300 text-gray-800',
+      container: 'bg-gray-100 border-gray-300 text-gray-800',
       text: 'text-gray-900',
       subtext: 'text-gray-600',
       badge: 'bg-white/50 text-gray-700',
@@ -294,13 +294,13 @@ const Plans = () => {
                 <div className="p-4 flex-1">
                   <div className="flex justify-between items-start mb-3">
                     <h3 className={`text-lg font-semibold ${style.text}`}>{plan.name}</h3>
-                    <span className={`px-1.5 py-0.5 text-[10px] rounded-full font-medium ${plan.isActive ? 'bg-green-500 text-white' : 'bg-gray-500 text-white'}`}>
+                    <span className={`px-1.5 py-0.5 text-[11px] rounded-full font-medium ${plan.isActive ? 'bg-green-500 text-white' : 'bg-gray-500 text-white'}`}>
                       {plan.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </div>
                   <div className={`flex items-baseline gap-2 mb-4 ${style.price}`}>
                     <span className="text-2xl font-semibold">₹{plan.price}</span>
-                    <span className={`text-[10px] font-medium opacity-60`}>/ {plan.duration || plan.validityMonths || '1'} Months</span>
+                    <span className={`text-[11px] font-medium opacity-60`}>/ {plan.duration || plan.validityMonths || '1'} Months</span>
                   </div>
 
                   <div className="space-y-2 mb-4">
@@ -353,7 +353,7 @@ const Plans = () => {
 
                       {plan.bonusServices && plan.bonusServices.length > 0 && (
                         <div className={`flex flex-col gap-1 text-xs ${style.text} mt-2`}>
-                          <h5 className="text-[9px] font-semibold opacity-70 mb-0.5 whitespace-nowrap overflow-hidden text-ellipsis">Free Benefit from Prev. Plan</h5>
+                          <h5 className="text-[11px] font-semibold opacity-70 mb-0.5 whitespace-nowrap overflow-hidden text-ellipsis">Free Benefit from Prev. Plan</h5>
                           {(() => {
                             const groups = new Map();
                             plan.bonusServices.forEach(bs => {
@@ -373,7 +373,7 @@ const Plans = () => {
                                   <FiPlus className={`w-3 h-3 opacity-50`} />
                                   <span className="truncate max-w-[160px] font-medium">{group.svc.title}</span>
                                 </div>
-                                <span className="text-[10px] opacity-40 font-semibold">₹</span>
+                                <span className="text-[11px] opacity-40 font-semibold">₹</span>
                               </div>
                             ));
                           })()}
@@ -605,7 +605,7 @@ const Plans = () => {
                           <div key={`c-tag-${idx}`} className="flex items-center gap-2 pl-3 pr-2 py-1.5 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-full text-sm font-medium shadow-sm">
                             <FiPackage className="w-4 h-4" />
                             <span>{displayTitle}</span>
-                            <span className="bg-indigo-200 text-indigo-800 text-[10px] px-1.5 rounded-full">All Free</span>
+                            <span className="bg-indigo-200 text-indigo-800 text-[11px] px-1.5 rounded-full">All Free</span>
                             <button
                               type="button"
                               onClick={() => setFormData(p => ({ ...p, freeCategories: p.freeCategories.filter(id => String(id?._id || id) !== targetId) }))}
@@ -643,9 +643,9 @@ const Plans = () => {
                           return (
                             <div key={`svc-tag-${idx}`} className="flex items-center gap-2 pl-3 pr-2 py-1.5 bg-rose-50 text-rose-700 border border-rose-100 rounded-full text-sm font-medium shadow-sm">
                               <FiTool className="w-4 h-4" />
-                              <span className="text-[10px] bg-rose-200/50 px-1.5 rounded capitalize font-semibold mr-1">{catName}</span>
+                              <span className="text-[11px] bg-rose-200/50 px-1.5 rounded capitalize font-semibold mr-1">{catName}</span>
                               <span className="font-semibold">{displayTitle}</span>
-                              <span className="text-[9px] opacity-60 ml-1">All Brands</span>
+                              <span className="text-[11px] opacity-60 ml-1">All Brands</span>
                               <button
                                 type="button"
                                 onClick={() => {
@@ -814,7 +814,7 @@ const Plans = () => {
                               </div>
                               <div className="flex flex-col mt-1">
                                 <span className="font-semibold text-gray-800 leading-tight">
-                                  {displayTitle} <span className="text-[10px] font-normal opacity-50 ml-1">(All Brands)</span>
+                                  {displayTitle} <span className="text-[11px] font-normal opacity-50 ml-1">(All Brands)</span>
                                 </span>
                                 <div className="flex items-center mt-2 text-xs opacity-40">
                                   Tier Inheritance

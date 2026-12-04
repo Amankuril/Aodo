@@ -155,12 +155,12 @@ const HeatMap = () => {
         {/* 3. Visibility Controls (Section Pattern) */}
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm">
            <div className="px-8 py-6 border-b border-gray-100 flex items-center gap-4">
-              <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 shadow-sm">
+              <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 shadow-sm">
                  <Eye size={20} />
               </div>
               <div>
                  <h3 className="text-[13px] font-medium text-gray-900">Visibility Controls</h3>
-                 <p className="text-[10px] text-gray-400 font-semibold tracking-tight">Adjust overlay intensity & radius</p>
+                 <p className="text-[11px] text-gray-400 font-semibold tracking-tight">Adjust overlay intensity & radius</p>
               </div>
            </div>
            
@@ -181,7 +181,7 @@ const HeatMap = () => {
                  <div className="space-y-4">
                     <div className="flex items-center justify-between">
                        <label className={labelClass}>Layer Opacity</label>
-                       <span className="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-1 rounded">{Math.round(opacity * 100)}%</span>
+                       <span className="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-1 rounded">{Math.round(opacity * 100)}%</span>
                     </div>
                     <input 
                       type="range" min="0" max="1" step="0.01" value={opacity} 
@@ -193,7 +193,7 @@ const HeatMap = () => {
                  <div className="space-y-4">
                     <div className="flex items-center justify-between">
                        <label className={labelClass}>Gradient Radius</label>
-                       <span className="text-[10px] font-semibold text-[#c2410c] bg-emerald-50 px-2 py-1 rounded font-mono">{radius}px</span>
+                       <span className="text-[11px] font-semibold text-[#c2410c] bg-emerald-50 px-2 py-1 rounded font-mono">{radius}px</span>
                     </div>
                     <input 
                       type="range" min="1" max="100" step="1" value={radius} 
@@ -208,7 +208,7 @@ const HeatMap = () => {
         {/* 4. Secondary Features (Sidebar Style Cards in Grid) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
            <div className="bg-white rounded-2xl border border-gray-200 p-6 flex items-center gap-5 shadow-sm group hover:border-indigo-100 transition-colors">
-              <div className="w-12 h-12 bg-gray-50 flex items-center justify-center rounded-xl text-gray-400 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-all">
+              <div className="w-12 h-12 bg-gray-50 flex items-center justify-center rounded-xl text-gray-400 group-hover:bg-slate-100 group-hover:text-slate-500 transition-all">
                  <Navigation size={22} />
               </div>
               <div>
@@ -218,7 +218,7 @@ const HeatMap = () => {
            </div>
 
            <div className="bg-white rounded-2xl border border-gray-200 p-6 flex items-center gap-5 shadow-sm group hover:border-emerald-100 transition-colors">
-              <div className="w-12 h-12 bg-gray-50 flex items-center justify-center rounded-xl text-gray-400 group-hover:bg-emerald-50 group-hover:text-emerald-600 transition-all">
+              <div className="w-12 h-12 bg-gray-50 flex items-center justify-center rounded-xl text-gray-400 group-hover:bg-slate-100 group-hover:text-slate-500 transition-all">
                  <Activity size={22} />
               </div>
               <div>
@@ -228,7 +228,7 @@ const HeatMap = () => {
            </div>
 
            <div className="bg-white rounded-2xl border border-gray-200 p-6 flex items-center gap-5 shadow-sm group hover:border-amber-100 transition-colors">
-              <div className="w-12 h-12 bg-gray-50 flex items-center justify-center rounded-xl text-gray-400 group-hover:bg-amber-50 group-hover:text-amber-600 transition-all">
+              <div className="w-12 h-12 bg-gray-50 flex items-center justify-center rounded-xl text-gray-400 group-hover:bg-slate-100 group-hover:text-slate-500 transition-all">
                  <Zap size={22} />
               </div>
               <div>

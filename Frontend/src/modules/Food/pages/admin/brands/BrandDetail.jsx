@@ -321,7 +321,7 @@ export default function BrandDetail() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-semibold text-slate-900">{brand.name}</h1>
-              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${brand.status === "active" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{brand.status === "active" ? "Active" : "Inactive"}</span>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${brand.status === "active" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{brand.status === "active" ? "Active" : "Inactive"}</span>
             </div>
             <p className="text-sm text-slate-500">{[brand.ownerName, brand.ownerPhone, brand.ownerEmail].filter(Boolean).join(" · ") || "No owner details"}</p>
           </div>
@@ -386,9 +386,9 @@ export default function BrandDetail() {
                     </td>
                     <td className="px-4 py-3 text-slate-600">{[o.area, o.city].filter(Boolean).join(", ") || "—"}<div className="text-xs text-slate-400">{o.zone}</div></td>
                     <td className="px-4 py-3">
-                      {o.status !== "approved" ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 capitalize">{o.status}</span>
-                        : o.isAcceptingOrders ? <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">Open</span>
-                          : <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Closed</span>}
+                      {o.status !== "approved" ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 capitalize">{o.status}</span>
+                        : o.isAcceptingOrders ? <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">Open</span>
+                          : <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">Closed</span>}
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums">{o.orders}<div className="text-xs text-slate-400">{o.orders30} in 30d</div></td>
                     <td className="px-4 py-3 text-right tabular-nums">{inr(o.revenue30)}</td>

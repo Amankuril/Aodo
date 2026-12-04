@@ -169,7 +169,7 @@ const InputField = ({ label, name, value, onChange, placeholder, info, type = "t
       placeholder={placeholder}
       className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors shadow-sm"
     />
-    {info && <p className="text-[10px] text-gray-400 mt-1">{info}</p>}
+    {info && <p className="text-[11px] text-gray-400 mt-1">{info}</p>}
   </div>
 );
 

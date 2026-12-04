@@ -247,7 +247,7 @@ const HeaderBlock = ({ isCreateRoute, isEditRoute, onBack }) => {
 const SectionCard = ({ icon: Icon, title, description, children }) => (
   <div className="bg-white rounded-xl border border-gray-200 p-6">
     <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-      <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+      <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
         <Icon size={18} />
       </div>
       <div>
@@ -785,7 +785,7 @@ const PromoCodes = () => {
                             {(() => {
                               const status = getStatusInfo(promo);
                               return (
-                                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${status.color}`}>
+                                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${status.color}`}>
                                   {status.label}
                                 </span>
                               );
@@ -807,7 +807,7 @@ const PromoCodes = () => {
                               <button
                                 type="button"
                                 onClick={() => navigate(`/taxi/admin/promotions/promo-codes/edit/${promo._id}`)}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:bg-slate-100 hover:text-slate-500 transition-colors"
                               >
                                 <Pencil size={16} />
                               </button>

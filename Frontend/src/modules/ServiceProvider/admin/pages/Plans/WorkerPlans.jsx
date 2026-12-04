@@ -132,7 +132,7 @@ const WorkerPlans = () => {
                   <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
                     <FiTag className="w-6 h-6" />
                   </div>
-                  <span className={`px-2 py-1 text-xs font-semibold rounded-full ${plan.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
+                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${plan.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
                     {plan.isActive ? 'ACTIVE' : 'INACTIVE'}
                   </span>
                 </div>

@@ -71,7 +71,7 @@ const Tracking = () => {
       case 'assigned': return 'bg-indigo-500';
       case 'confirmed':
       case 'accepted':
-      case 'pending': return 'bg-yellow-500';
+      case 'pending': return 'bg-amber-500';
       case 'cancelled':
       case 'rejected': return 'bg-red-500';
       default: return 'bg-gray-500';
@@ -204,7 +204,7 @@ const Tracking = () => {
                     <div key={index} className="relative pl-6">
                       {/* Dot */}
                       <div className={`absolute -left-[23px] top-0 w-8 h-8 rounded-full flex items-center justify-center border-2 
-                        ${isCompleted ? 'bg-green-50 border-green-500 text-green-600' : 'bg-gray-50 border-gray-200 text-gray-300'}
+                        ${isCompleted ? 'bg-slate-100 border-green-500 text-slate-500' : 'bg-gray-50 border-gray-200 text-gray-300'}
                       `}>
                         <step.icon className="w-4 h-4" />
                       </div>

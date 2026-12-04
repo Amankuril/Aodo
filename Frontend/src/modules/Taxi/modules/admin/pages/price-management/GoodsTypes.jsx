@@ -20,7 +20,7 @@ import { adminService } from '../../services/adminService';
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 
 const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all focus:border-primary-orange/40 focus:ring-2 focus:ring-primary-orange/10';
-const labelClass = 'mb-2 block text-[12px] font-bold text-slate-700';
+const labelClass = 'mb-2 block text-[12px] font-semibold text-slate-700';
 
 const defaultFormData = {
   name: '',
@@ -439,7 +439,7 @@ const GoodsTypes = ({ mode }) => {
                       </div>
                     </td>
                     <td className="px-6 py-5">
-                      <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                      <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
                         {formatGoodsTypeForDisplay(item.goods_type_for)}
                       </span>
                     </td>
@@ -619,7 +619,7 @@ const GoodsTypes = ({ mode }) => {
                   <button
                     type="button"
                     onClick={() => removeSlot(index)}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-rose-500 transition hover:bg-rose-50"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100"
                     aria-label="Remove weight slot"
                   >
                     <Trash2 size={16} />

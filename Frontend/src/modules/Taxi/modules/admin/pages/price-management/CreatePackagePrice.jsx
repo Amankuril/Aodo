@@ -6,7 +6,7 @@ import { adminService } from '../../services/adminService';
 import { Autocomplete } from '@react-google-maps/api';
 import { useAppGoogleMapsLoader, HAS_VALID_GOOGLE_MAPS_KEY } from '../../utils/googleMaps';
 
-const inputClass = 'w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-teal-500';
+const inputClass = 'w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-emerald-500';
 const labelClass = 'mb-2 block text-[13px] font-semibold text-slate-800';
 const selectWrapClass = 'relative';
 
@@ -234,7 +234,7 @@ const CreatePackagePrice = ({ mode = 'create' }) => {
       <div className="relative rounded-2xl border border-gray-100 bg-white shadow-sm">
         {loading && (
           <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-white/80">
-            <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
+            <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
           </div>
         )}
 
@@ -248,7 +248,7 @@ const CreatePackagePrice = ({ mode = 'create' }) => {
               <ArrowLeft size={16} />
               Back to Package Pricing
             </button>
-            <button type="button" className="text-sm font-semibold text-teal-600 underline underline-offset-4">
+            <button type="button" className="text-sm font-semibold text-emerald-600 underline underline-offset-4">
               How It Works
             </button>
           </div>
@@ -372,7 +372,7 @@ const CreatePackagePrice = ({ mode = 'create' }) => {
               <button
                 type="button"
                 onClick={addRow}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2.5 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100"
               >
                 <Plus size={16} />
                 Add Vehicle Price
@@ -383,7 +383,7 @@ const CreatePackagePrice = ({ mode = 'create' }) => {
               <div key={row.id} className="rounded-2xl border border-gray-200 bg-[#FCFCFD] p-5 lg:p-7">
                 <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-xs font-medium text-teal-600">Vehicle Pricing {index + 1}</p>
+                    <p className="text-xs font-medium text-emerald-600">Vehicle Pricing {index + 1}</p>
                     <p className="mt-1 text-sm text-slate-500">{vehicleLabelMap[row.vehicle_type] || 'Choose vehicle and fill its package pricing'}</p>
                   </div>
                   {formData.package_vehicle_prices.length > 1 && (

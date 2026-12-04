@@ -153,13 +153,13 @@ const AllVendors = () => {
 
   const getStatusBadge = (status) => {
     const styles = {
-      pending: 'bg-yellow-100 text-yellow-800 border-yellow-300',
+      pending: 'bg-amber-100 text-amber-800 border-amber-300',
       approved: 'bg-green-100 text-green-800 border-green-300',
       rejected: 'bg-red-100 text-red-800 border-red-300'
     };
 
     return (
-      <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${styles[status] || styles.pending}`}>
+      <span className={`px-3 py-1 rounded-full text-xs font-medium border ${styles[status] || styles.pending}`}>
         {status.charAt(0).toUpperCase() + status.slice(1)}
       </span>
     );
@@ -178,9 +178,9 @@ const AllVendors = () => {
       >
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-3">
-            <div className="text-xs font-medium text-yellow-700 mb-1">Pending</div>
-            <div className="text-xl font-semibold text-yellow-900">{pendingCount}</div>
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <div className="text-xs font-medium text-amber-700 mb-1">Pending</div>
+            <div className="text-xl font-semibold text-amber-900">{pendingCount}</div>
           </div>
           <div className="bg-green-50 border border-green-200 rounded-xl p-3">
             <div className="text-xs font-medium text-green-700 mb-1">Approved</div>
@@ -247,14 +247,14 @@ const AllVendors = () => {
                       <td className="px-4 py-3">
                         <div>
                           <p className="font-semibold text-gray-900 text-xs">{vendor.name}</p>
-                          <p className="text-[10px] text-gray-500">{vendor.phone}</p>
-                          <p className="text-[10px] text-gray-400">{vendor.email}</p>
+                          <p className="text-[11px] text-gray-500">{vendor.phone}</p>
+                          <p className="text-[11px] text-gray-400">{vendor.email}</p>
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <div>
                           <p className="font-semibold text-gray-800 text-xs">{vendor.businessName || 'N/A'}</p>
-                          <p className="text-[10px] text-blue-600 font-medium">
+                          <p className="text-[11px] text-blue-600 font-medium">
                             {Array.isArray(vendor.service) ? vendor.service.join(', ') : (vendor.service || 'No service')}
                           </p>
                         </div>
@@ -262,7 +262,7 @@ const AllVendors = () => {
                       <td className="px-4 py-3">
                         <span className={`px-2 py-0.5 rounded-full text-xs font-medium border ${vendor.approvalStatus === 'approved' ? 'bg-green-50 text-green-700 border-green-100' :
                           vendor.approvalStatus === 'rejected' ? 'bg-red-50 text-red-700 border-red-100' :
-                            'bg-yellow-50 text-yellow-700 border-yellow-100'
+                            'bg-amber-50 text-amber-700 border-amber-100'
                           }`}>
                           {vendor.approvalStatus}
                         </span>

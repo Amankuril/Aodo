@@ -292,7 +292,7 @@ export default function StatusMonitor() {
                       <p className="text-xs font-medium text-gray-400">{activeTab === "restaurants" ? "ZONE" : "CONTACT"}</p>
                       <div className="flex items-end justify-between">
                          <span className="text-lg font-semibold text-gray-900 truncate">{activeTab === "restaurants" ? (selectedItem.zone || "—") : selectedPhone}</span>
-                         <div className="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center shrink-0">
+                         <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
                             <CheckCircle2 size={16} className="text-emerald-500" />
                          </div>
                       </div>

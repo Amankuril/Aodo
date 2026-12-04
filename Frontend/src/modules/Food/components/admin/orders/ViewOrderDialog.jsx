@@ -19,12 +19,12 @@ const getStatusColor = (orderStatus) => {
     "Scheduled": "bg-blue-100 text-blue-700",
     "Accepted": "bg-green-100 text-green-700",
     "Processing": "bg-primary-orange/10 text-accent-orange/90",
-    "Food On The Way": "bg-yellow-100 text-yellow-700",
+    "Food On The Way": "bg-amber-100 text-amber-700",
     "Canceled": "bg-rose-100 text-rose-700",
     "Cancelled by Restaurant": "bg-red-100 text-red-700",
     "Cancelled by User": "bg-primary-orange/10 text-accent-orange/90",
     "Payment Failed": "bg-red-100 text-red-700",
-    "Refunded": "bg-sky-100 text-sky-700",
+    "Refunded": "bg-slate-100 text-slate-700",
     "Dine In": "bg-indigo-100 text-indigo-700",
     "Offline Payments": "bg-slate-100 text-slate-700",
   }
@@ -73,11 +73,11 @@ const rxBillLabel = (bill) => {
  */
 const refundStateLabel = (refund, paymentStatus) => {
   const status = String(refund?.status || "").toLowerCase()
-  if (status === "processed") return { label: "Refunded", className: "bg-sky-100 text-sky-700" }
+  if (status === "processed") return { label: "Refunded", className: "bg-slate-100 text-slate-700" }
   if (status === "failed") return { label: "Refund FAILED", className: "bg-red-100 text-red-700" }
   if (status === "pending") return { label: "Refund pending", className: "bg-amber-100 text-amber-700" }
   if (String(paymentStatus || "").toLowerCase() === "refunded") {
-    return { label: "Refunded", className: "bg-sky-100 text-sky-700" }
+    return { label: "Refunded", className: "bg-slate-100 text-slate-700" }
   }
   return null
 }
@@ -593,7 +593,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
                   <div className="space-y-1">
                     <p className="text-xs font-medium text-slate-500">Refund</p>
                     <span
-                      className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
+                      className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${
                         refundStateLabel(order.payment?.refund, order.payment?.status).className
                       }`}
                     >

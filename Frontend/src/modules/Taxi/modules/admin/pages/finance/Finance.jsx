@@ -14,7 +14,7 @@ const RANGES = [
 
 const STATUS = {
   pending: { label: 'Pending', className: 'bg-amber-50 text-amber-600 border-amber-100' },
-  approved: { label: 'Approved', className: 'bg-sky-50 text-sky-600 border-sky-100' },
+  approved: { label: 'Approved', className: 'bg-slate-50 text-slate-600 border-slate-100' },
   paid: { label: 'Paid', className: 'bg-green-50 text-green-600 border-green-100' },
   rejected: { label: 'Rejected', className: 'bg-red-50 text-red-600 border-red-100' },
   cancelled: { label: 'Cancelled', className: 'bg-red-50 text-red-600 border-red-100' },
@@ -138,7 +138,7 @@ const Finance = () => {
                     style={{ height: `${peak ? Math.max(3, (day.grossFare / peak) * 100) : 0}%` }}
                     title={`${day.date}: ${money(day.grossFare)} from ${day.trips} trips, commission ${money(day.adminCommission)}`}
                   />
-                  {daily.length <= 14 ? <span className="text-[9px] font-semibold text-gray-400 tracking-tighter">{day.date.slice(5)}</span> : null}
+                  {daily.length <= 14 ? <span className="text-[11px] font-semibold text-gray-400 tracking-tighter">{day.date.slice(5)}</span> : null}
                 </div>
               ))}
             </div>
@@ -179,7 +179,7 @@ const Finance = () => {
             </div>
           </div>
           <div className="mt-8 p-4 bg-gray-50 rounded-xl border border-gray-100 border-dashed">
-            <p className="text-[10px] font-semibold text-gray-500 capitalize leading-relaxed">
+            <p className="text-[11px] font-semibold text-gray-500 capitalize leading-relaxed">
               Figures come from settled rides and the wallet ledger. Payouts are paid manually: mark each one as paid after you transfer the money.
             </p>
           </div>
@@ -193,7 +193,7 @@ const Finance = () => {
         </div>
         <table className="w-full text-left">
           <thead>
-            <tr className="bg-gray-50/50 text-[10px] font-semibold text-gray-400 capitalize border-b border-gray-50">
+            <tr className="bg-gray-50/50 text-[11px] font-semibold text-gray-400 capitalize border-b border-gray-50">
               <th className="px-6 py-4">Request</th>
               <th className="px-6 py-4">Driver</th>
               <th className="px-6 py-4">Amount</th>
@@ -215,7 +215,7 @@ const Finance = () => {
                   <td className="px-6 py-4 text-[13px] font-semibold text-gray-900">{money(row.amount)}</td>
                   <td className="px-6 py-4">
                     <div className="flex justify-center">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${status.className}`}>{status.label}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${status.className}`}>{status.label}</span>
                     </div>
                   </td>
                   <td className="px-6 py-4 text-right text-[11px] font-semibold text-gray-400">{row.createdAt ? new Date(row.createdAt).toLocaleDateString('en-IN') : 'N/A'}</td>

@@ -89,7 +89,7 @@ const UserSubscriptionCreate = () => {
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
           <div className="mb-6 flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
               <Ticket size={18} />
             </div>
             <div>

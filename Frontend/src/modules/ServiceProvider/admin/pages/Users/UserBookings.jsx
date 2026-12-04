@@ -41,7 +41,7 @@ const UserBookings = () => {
 
   const getStatusStyle = (status) => {
     const styles = {
-      pending: 'bg-yellow-100 text-yellow-800',
+      pending: 'bg-amber-100 text-amber-800',
       confirmed: 'bg-blue-100 text-blue-800',
       ongoing: 'bg-purple-100 text-purple-800',
       completed: 'bg-green-100 text-green-800',
@@ -109,7 +109,7 @@ const UserBookings = () => {
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <h4 className="font-semibold text-gray-900">{booking.serviceId?.title || 'General Service'}</h4>
-                          <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${getStatusStyle(booking.status)}`}>
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${getStatusStyle(booking.status)}`}>
                             {booking.status.toUpperCase()}
                           </span>
                         </div>

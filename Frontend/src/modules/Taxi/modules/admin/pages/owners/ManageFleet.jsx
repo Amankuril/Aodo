@@ -422,7 +422,7 @@ const ManageFleet = () => {
                     required
                     value={formData.owner_id}
                     onChange={(e) => setFormData({ ...formData, owner_id: e.target.value })}
-                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all font-semibold"
+                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 transition-all font-semibold"
                   >
                     <option value="">Select Owner</option>
                     {owners.length > 0 ? (
@@ -449,7 +449,7 @@ const ManageFleet = () => {
                     required
                     value={formData.service_location_id}
                     onChange={(e) => setFormData({ ...formData, service_location_id: e.target.value })}
-                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all"
+                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 transition-all"
                   >
                     <option value="">Select Area</option>
                     {areas.map(area => (
@@ -472,7 +472,7 @@ const ManageFleet = () => {
                     required
                     value={formData.transport_type}
                     onChange={(e) => setFormData({ ...formData, transport_type: e.target.value })}
-                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all"
+                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 transition-all"
                   >
                     {transportTypes.length > 0 ? (
                       transportTypes.map(tt => (
@@ -501,7 +501,7 @@ const ManageFleet = () => {
                     required
                     value={formData.vehicle_type_id}
                     onChange={(e) => setFormData({ ...formData, vehicle_type_id: e.target.value })}
-                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all font-semibold"
+                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 transition-all font-semibold"
                   >
                     <option value="">Select vehicle type</option>
                     {vehicleTypes.length > 0 ? (
@@ -534,7 +534,7 @@ const ManageFleet = () => {
                   value={formData.car_brand}
                   onChange={(e) => setFormData({ ...formData, car_brand: e.target.value })}
                   placeholder="Enter Car Make"
-                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
+                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
                 />
               </div>
 
@@ -549,7 +549,7 @@ const ManageFleet = () => {
                   value={formData.car_model}
                   onChange={(e) => setFormData({ ...formData, car_model: e.target.value })}
                   placeholder="Enter Car Model"
-                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
+                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
                 />
               </div>
 
@@ -564,7 +564,7 @@ const ManageFleet = () => {
                   value={formData.license_plate_number}
                   onChange={(e) => setFormData({ ...formData, license_plate_number: e.target.value })}
                   placeholder="Enter License Plate Number"
-                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
+                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
                 />
               </div>
 
@@ -579,7 +579,7 @@ const ManageFleet = () => {
                   value={formData.car_color}
                   onChange={(e) => setFormData({ ...formData, car_color: e.target.value })}
                   placeholder="Enter Car Color"
-                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
+                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
                 />
               </div>
             </div>
@@ -712,7 +712,7 @@ const ManageFleet = () => {
                     <tr>
                       <td colSpan="9" className="px-3 py-24 text-center">
                         <div className="flex flex-col items-center gap-4 text-slate-400">
-                          <Loader2 size={34} className="animate-spin text-teal-500" />
+                          <Loader2 size={34} className="animate-spin text-emerald-500" />
                           <p className="text-sm font-semibold">Loading fleet...</p>
                         </div>
                       </td>
@@ -851,7 +851,7 @@ const ManageFleet = () => {
 
             <button
               type="button"
-              className="absolute -right-1 top-[66%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-teal-500 text-white shadow-xl transition-colors hover:bg-teal-600"
+              className="absolute -right-1 top-[66%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-slate-900"
             >
               <Menu size={24} />
             </button>

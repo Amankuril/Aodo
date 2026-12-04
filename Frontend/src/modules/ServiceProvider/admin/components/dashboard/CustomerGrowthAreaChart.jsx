@@ -83,7 +83,7 @@ const CustomerGrowthAreaChart = ({ timelineData = [], bookings = [], period = 'm
           <p className="text-xs sm:text-sm text-gray-500 mt-1">Unique customers over time</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-pink-500"></div>
+          <div className="w-3 h-3 rounded-full bg-slate-500"></div>
           <span className="text-xs text-gray-600">Customers</span>
         </div>
       </div>

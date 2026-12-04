@@ -1644,7 +1644,7 @@ export default function FoodsList() {
                 <button
                   type="button"
                   onClick={handleAddVariant}
-                  className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-white px-3 py-1.5 text-xs font-semibold text-sky-700 hover:bg-sky-50"
+                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add variant
@@ -1855,7 +1855,7 @@ export default function FoodsList() {
                                     </button>
                                     {isChecked && (
                                       <span className="flex items-center gap-0.5 pr-1.5">
-                                        <span className="text-[10px] text-slate-300">{"₹"}</span>
+                                        <span className="text-[11px] text-slate-300">{"₹"}</span>
                                         <input
                                           type="text"
                                           inputMode="decimal"

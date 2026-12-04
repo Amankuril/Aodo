@@ -91,7 +91,7 @@ const SafetySettings = () => {
       <div className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
@@ -133,7 +133,7 @@ const SafetySettings = () => {
 
         <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
               <AlertTriangle className="h-5 w-5" />
             </div>
             <div>
@@ -175,7 +175,7 @@ const SafetySettings = () => {
 
         <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:col-span-2">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
               <Phone className="h-5 w-5" />
             </div>
             <div>

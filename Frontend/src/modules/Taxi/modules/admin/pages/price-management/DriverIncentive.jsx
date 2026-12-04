@@ -203,11 +203,11 @@ const DriverIncentive = () => {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <div className="bg-white border-2 border-dashed border-indigo-100 rounded-xl p-6 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] font-semibold text-indigo-100 bg-indigo-50/50 px-3 py-1 rounded-full mb-2">Zone</span>
+          <span className="text-[11px] font-semibold text-indigo-100 bg-indigo-50/50 px-3 py-1 rounded-full mb-2">Zone</span>
           <span className="text-sm font-semibold text-gray-700">{details.zone_name}</span>
         </div>
         <div className="bg-white border-2 border-dashed border-indigo-100 rounded-xl p-6 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] font-semibold text-indigo-100 bg-indigo-50/50 px-3 py-1 rounded-full mb-2">Vehicle Type</span>
+          <span className="text-[11px] font-semibold text-indigo-100 bg-indigo-50/50 px-3 py-1 rounded-full mb-2">Vehicle Type</span>
           <span className="text-sm font-semibold text-gray-700">{details.vehicle_type}</span>
         </div>
       </div>
@@ -242,7 +242,7 @@ const DriverIncentive = () => {
             {rows.map((row, idx) => (
               <div key={idx} className="flex flex-col md:flex-row items-end gap-6 animate-in slide-in-from-left-4 duration-300">
                 <div className="flex-1 space-y-2 w-full">
-                  <label className="text-[10px] font-semibold text-gray-400 capitalize">
+                  <label className="text-[11px] font-semibold text-gray-400 capitalize">
                     Minimum {activeTab === 'weekly' ? 'Rides This Week' : 'Ride'} Should Complete
                   </label>
                   <input
@@ -253,7 +253,7 @@ const DriverIncentive = () => {
                   />
                 </div>
                 <div className="flex-1 space-y-2 w-full">
-                  <label className="text-[10px] font-semibold text-gray-400">Incentive Amount</label>
+                  <label className="text-[11px] font-semibold text-gray-400">Incentive Amount</label>
                   <input
                     type="number"
                     value={row.amount}

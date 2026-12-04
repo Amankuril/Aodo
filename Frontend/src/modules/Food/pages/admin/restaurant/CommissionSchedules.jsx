@@ -20,7 +20,7 @@ const STATES = [
 ]
 const BADGE = {
   active: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  upcoming: "bg-sky-50 text-sky-700 ring-sky-200",
+  upcoming: "bg-slate-50 text-slate-700 ring-slate-200",
   expired: "bg-slate-100 text-slate-600 ring-slate-200",
   paused: "bg-amber-50 text-amber-700 ring-amber-200",
 }
@@ -180,7 +180,7 @@ export default function CommissionSchedules() {
                 key={s.id || "all"}
                 type="button"
                 onClick={() => setStateFilter(s.id)}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${stateFilter === s.id ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${stateFilter === s.id ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
               >
                 {s.label}{s.id && counts[s.id] ? ` (${counts[s.id]})` : ""}
               </button>
@@ -229,7 +229,7 @@ export default function CommissionSchedules() {
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-600">{fmt(s.startsAt)}<br />to {fmt(s.endsAt)}</td>
                     <td className="px-4 py-3">
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${BADGE[s.state] || BADGE.expired}`}>{s.state}</span>
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${BADGE[s.state] || BADGE.expired}`}>{s.state}</span>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-1">

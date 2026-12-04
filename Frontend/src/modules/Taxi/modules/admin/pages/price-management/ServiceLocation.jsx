@@ -45,7 +45,7 @@ const defaultFormData = {
 };
 
 const inputClass = "w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-800 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 outline-none transition-all placeholder:text-gray-300";
-const labelClass = "block text-xs font-bold text-gray-500 mb-2";
+const labelClass = "block text-xs font-semibold text-gray-500 mb-2";
 
 const ServiceLocation = ({ mode }) => {
   const navigate = useNavigate();
@@ -204,7 +204,7 @@ const ServiceLocation = ({ mode }) => {
               { label: 'Active Currencies', value: Array.isArray(locations) ? [...new Set(locations.map(l => l.currency_code))].filter(Boolean).length : 0, icon: DollarSign, color: 'blue' }
             ].map((stat, i) => (
               <div key={i} className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 group hover:border-indigo-100 transition-colors">
-                <div className={`w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 border border-indigo-100 shadow-sm transition-transform`}>
+                <div className={`w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 border border-indigo-100 shadow-sm transition-transform`}>
                   <stat.icon size={24} />
                 </div>
                 <div>
@@ -250,7 +250,7 @@ const ServiceLocation = ({ mode }) => {
                       <tr key={l._id || l.id} className="hover:bg-gray-50/20 transition-colors group">
                         <td className="px-6 py-4">
                            <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 border border-indigo-100 shadow-sm group-hover:rotate-6 transition-transform"><MapPin size={18} /></div>
+                              <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 border border-indigo-100 shadow-sm group-hover:rotate-6 transition-transform"><MapPin size={18} /></div>
                               <span className="text-sm font-semibold text-gray-900 leading-tight">{l.name || l.service_location_name}</span>
                            </div>
                         </td>
@@ -259,7 +259,7 @@ const ServiceLocation = ({ mode }) => {
                         </td>
                         <td className="px-6 py-4 text-center">
                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-50 border border-gray-100 rounded-lg">
-                              <span className="text-[10px] font-semibold text-indigo-600">{l.currency_code}</span>
+                              <span className="text-[11px] font-semibold text-indigo-600">{l.currency_code}</span>
                               <span className="text-xs font-semibold text-gray-400">{l.currency_symbol}</span>
                            </div>
                         </td>

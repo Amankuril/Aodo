@@ -115,7 +115,7 @@ const VendorPayments = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'completed': return 'bg-green-100 text-green-700 border-green-200';
-      case 'pending': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
+      case 'pending': return 'bg-amber-100 text-amber-700 border-amber-200';
       case 'failed': return 'bg-red-100 text-red-700 border-red-200';
       case 'refunded': return 'bg-purple-100 text-purple-700 border-purple-200';
       default: return 'bg-gray-100 text-gray-700 border-gray-200';
@@ -139,7 +139,7 @@ const VendorPayments = () => {
       case 'debit': return 'text-orange-600 bg-orange-50 border-orange-100';
       case 'withdrawal': return 'text-red-600 bg-red-50 border-red-100';
       case 'cash_collected': return 'text-amber-600 bg-amber-50 border-amber-100';
-      case 'tds_deduction': return 'text-pink-600 bg-pink-50 border-pink-100';
+      case 'tds_deduction': return 'text-slate-600 bg-slate-50 border-slate-100';
       case 'settlement': return 'text-blue-600 bg-blue-50 border-blue-100';
       case 'platform_fee': return 'text-rose-600 bg-rose-50 border-rose-100';
       default: return 'text-gray-600 bg-gray-50 border-gray-100';
@@ -322,7 +322,7 @@ const VendorPayments = () => {
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center">
-                        <div className="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mr-3">
+                        <div className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 mr-3">
                           <FiBriefcase className="w-4 h-4" />
                         </div>
                         <div>

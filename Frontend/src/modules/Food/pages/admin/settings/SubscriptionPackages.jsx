@@ -107,7 +107,7 @@ export default function SubscriptionPackages() {
                   key={label}
                   type="button"
                   onClick={() => setActiveFilter(label)}
-                  className={`px-3 py-1 rounded-full font-semibold border text-xs transition-all ${
+                  className={`px-3 py-1 rounded-full font-medium border text-xs transition-all ${
                     active
                       ? "bg-blue-600 text-white border-blue-600"
                       : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -125,7 +125,7 @@ export default function SubscriptionPackages() {
             title="Basic"
             amount="$ 399.00"
             previous="$ 399.00"
-            bgColor="bg-sky-50"
+            bgColor="bg-slate-50"
           />
           <OverviewCard
             title="Standard"
@@ -137,7 +137,7 @@ export default function SubscriptionPackages() {
             title="Pro"
             amount="$ 3,597.00"
             previous="$ 3,597.00"
-            bgColor="bg-sky-50"
+            bgColor="bg-slate-50"
           />
         </div>
       </div>
@@ -387,7 +387,7 @@ function OverviewCard({ title, amount, previous, bgColor }) {
         </span>
       </div>
       <p className="text-sm font-semibold text-slate-700 mb-1">{title}</p>
-      <p className="text-2xl font-semibold text-sky-700 mb-1">{amount}</p>
+      <p className="text-2xl font-semibold text-slate-700 mb-1">{amount}</p>
       <p className="text-sm font-semibold line-through text-slate-400">
         {previous}
       </p>

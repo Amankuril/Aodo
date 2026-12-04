@@ -410,7 +410,7 @@ const BrandsPage = ({ catalog, setCatalog, selectedCity }) => {
                         <div className="flex flex-wrap gap-1">
                           {(s.categoryTitles && s.categoryTitles.length > 0) ? (
                             s.categoryTitles.map((title, tIdx) => (
-                              <span key={`t-${tIdx}`} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-[10px] font-semibold border border-blue-100">
+                              <span key={`t-${tIdx}`} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-[11px] font-semibold border border-blue-100">
                                 {title}
                               </span>
                             ))
@@ -421,13 +421,13 @@ const BrandsPage = ({ catalog, setCatalog, selectedCity }) => {
                               const catKey = catId ? `cat-${catId}-${cIdx}` : `cat-${cIdx}`;
                               if (cat) {
                                 return (
-                                  <span key={catKey} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-[10px] font-semibold border border-blue-100">
+                                  <span key={catKey} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-[11px] font-semibold border border-blue-100">
                                     {cat.title}
                                   </span>
                                 );
                               }
                               return (
-                                <span key={catKey} className="px-2 py-0.5 bg-red-50 text-red-700 rounded text-[10px] font-semibold border border-red-100" title={`ID: ${cleanCatId}`}>
+                                <span key={catKey} className="px-2 py-0.5 bg-red-50 text-red-700 rounded text-[11px] font-semibold border border-red-100" title={`ID: ${cleanCatId}`}>
                                   Unknown ({cleanCatId.slice(-4)})
                                 </span>
                               );

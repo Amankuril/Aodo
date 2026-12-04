@@ -219,7 +219,7 @@ export default function Cashback() {
                 ) : filtered.map((o, i) => (
                   <tr key={o.id} className="hover:bg-slate-50">
                     <td className="px-4 py-3 text-sm text-slate-700">{i + 1}</td>
-                    <td className="px-4 py-3 text-sm font-medium text-slate-900">{o.title}{o.firstOrderOnly && <span className="ml-2 text-[10px] px-2 py-0.5 rounded bg-blue-50 text-blue-700">First order</span>}</td>
+                    <td className="px-4 py-3 text-sm font-medium text-slate-900">{o.title}{o.firstOrderOnly && <span className="ml-2 text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700">First order</span>}</td>
                     <td className="px-4 py-3 text-sm text-slate-700">{o.cashbackType === "percentage" ? `${o.cashbackValue}%${o.maxCashback ? ` (max ₹${o.maxCashback})` : ""}` : `₹${o.cashbackValue}`}</td>
                     <td className="px-4 py-3 text-sm text-slate-700">₹{o.minOrderValue || 0}</td>
                     <td className="px-4 py-3 text-sm text-slate-700">{o.perUserLimit ? `${o.perUserLimit} time(s)` : "No limit"}</td>

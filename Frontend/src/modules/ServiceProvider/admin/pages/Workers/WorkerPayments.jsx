@@ -96,7 +96,7 @@ const WorkerPayments = () => {
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-700">₹{(worker.wallet?.totalEarnings || 0).toLocaleString()}</td>
                       <td className="px-4 py-4">
-                        <span className={`px-2 py-1 rounded-full text-xs font-semibold ${worker.approvalStatus === 'approved' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${worker.approvalStatus === 'approved' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
                           }`}>
                           {worker.approvalStatus.toUpperCase()}
                         </span>

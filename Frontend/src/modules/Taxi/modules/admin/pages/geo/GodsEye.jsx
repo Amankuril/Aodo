@@ -178,7 +178,7 @@ const GodsEye = () => {
             <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden animate-in slide-in-from-top-4 duration-700">
                <div className="px-8 py-5 border-b border-gray-100 flex items-center justify-between bg-gray-50/30">
                   <div className="flex items-center gap-3">
-                     <div className="w-9 h-9 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shadow-sm">
+                     <div className="w-9 h-9 bg-slate-100 text-slate-500 rounded-xl flex items-center justify-center shadow-sm">
                         <Filter size={18} />
                      </div>
                      <h3 className="text-sm font-medium text-gray-900">Fleet Filtration</h3>
@@ -327,7 +327,7 @@ const GodsEye = () => {
                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col h-[416px]">
                   <div className="px-5 py-4 border-b border-gray-100 bg-gray-50/50">
                      <h4 className="text-xs font-medium text-gray-900">Rider Directory</h4>
-                     <p className="text-[10px] text-gray-500 mt-0.5">{filteredDriversList.length} matching riders{liveCounts.truncated ? " (first 500 online drivers shown)" : ""}</p>
+                     <p className="text-[11px] text-gray-500 mt-0.5">{filteredDriversList.length} matching riders{liveCounts.truncated ? " (first 500 online drivers shown)" : ""}</p>
                   </div>
                   <div className="flex-1 overflow-y-auto p-4 space-y-2 no-scrollbar" style={{ maxHeight: '350px' }}>
                      {filteredDriversList.length === 0 ? (
@@ -352,9 +352,9 @@ const GodsEye = () => {
                            >
                               <div>
                                  <p className="text-xs font-semibold text-gray-800">{driver.title}</p>
-                                 <p className="text-[9px] text-gray-500 mt-0.5">ID: {driver.riderId} | {driver.zoneName}</p>
+                                 <p className="text-[11px] text-gray-500 mt-0.5">ID: {driver.riderId} | {driver.zoneName}</p>
                               </div>
-                              <span className={`px-2 py-0.5 rounded-full text-[8px] font-semibold capitalize ${
+                              <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold capitalize ${
                                  driver.status === 'On Ride' 
                                     ? 'bg-amber-100 text-amber-700' 
                                     : 'bg-emerald-100 text-emerald-700'
@@ -371,19 +371,19 @@ const GodsEye = () => {
             {/* Status Deck */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pb-12">
                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4">
-                  <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><Activity size={22} /></div>
+                  <div className="w-12 h-12 bg-slate-100 text-slate-500 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><Activity size={22} /></div>
                   <div><p className="text-xs font-medium text-gray-400 mb-0.5">Fleet Connectivity</p><p className="text-xl font-semibold text-gray-900 tracking-tight leading-none">98.2% Active</p></div>
                </div>
                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4">
-                  <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><Navigation size={22} /></div>
+                  <div className="w-12 h-12 bg-slate-100 text-slate-500 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><Navigation size={22} /></div>
                   <div><p className="text-xs font-medium text-gray-400 mb-0.5">Active Pockets</p><p className="text-xl font-semibold text-gray-900 tracking-tight leading-none">{zones.length} Localities</p></div>
                </div>
                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4">
-                  <div className="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><MousePointer2 size={22} /></div>
+                  <div className="w-12 h-12 bg-slate-100 text-slate-500 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><MousePointer2 size={22} /></div>
                   <div><p className="text-xs font-medium text-gray-400 mb-0.5">Incoming Feed</p><p className="text-xl font-semibold text-amber-600 tracking-tight leading-none">Live Syncing</p></div>
                </div>
                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4 border-l-4 border-l-indigo-500">
-                  <div className="w-12 h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center shrink-0 shadow-lg"><Search size={22} /></div>
+                  <div className="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center shrink-0"><Search size={22} /></div>
                   <div><p className="text-xs font-medium text-gray-400 mb-0.5">Precision</p><p className="text-xl font-semibold text-gray-900 tracking-tight leading-none">0.8s Latency</p></div>
                </div>
             </div>

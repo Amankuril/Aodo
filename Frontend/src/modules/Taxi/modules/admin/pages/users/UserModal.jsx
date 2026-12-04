@@ -99,7 +99,7 @@ const UserModal = ({ isOpen, onClose, onSubmit, editingUser = null, isLoading = 
                     className={`w-full h-14 pl-12 pr-4 bg-gray-50 border ${errors.name ? 'border-rose-200 bg-rose-50/20' : 'border-gray-100'} rounded-2xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-200 transition-all`}
                   />
                 </div>
-                {errors.name && <p className="text-[10px] font-semibold text-rose-500 px-1">{errors.name}</p>}
+                {errors.name && <p className="text-[11px] font-semibold text-rose-500 px-1">{errors.name}</p>}
               </div>
 
               <div className="space-y-2">
@@ -115,7 +115,7 @@ const UserModal = ({ isOpen, onClose, onSubmit, editingUser = null, isLoading = 
                     className={`w-full h-14 pl-12 pr-4 bg-gray-50 border ${errors.email ? 'border-rose-200 bg-rose-50/20' : 'border-gray-100'} rounded-2xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-200 transition-all`}
                   />
                 </div>
-                {errors.email && <p className="text-[10px] font-semibold text-rose-500 px-1">{errors.email}</p>}
+                {errors.email && <p className="text-[11px] font-semibold text-rose-500 px-1">{errors.email}</p>}
               </div>
 
               <div className="space-y-2">
@@ -131,7 +131,7 @@ const UserModal = ({ isOpen, onClose, onSubmit, editingUser = null, isLoading = 
                     className={`w-full h-14 pl-12 pr-4 bg-gray-50 border ${errors.mobile ? 'border-rose-200 bg-rose-50/20' : 'border-gray-100'} rounded-2xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-200 transition-all`}
                   />
                 </div>
-                {errors.mobile && <p className="text-[10px] font-semibold text-rose-500 px-1">{errors.mobile}</p>}
+                {errors.mobile && <p className="text-[11px] font-semibold text-rose-500 px-1">{errors.mobile}</p>}
               </div>
 
               <div className="space-y-2">

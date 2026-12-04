@@ -154,7 +154,7 @@ export default function FeedbackExperienceReport() {
   const getRatingColor = (rating) => {
     if (rating <= 2) return 'bg-red-100 text-red-700'
     if (rating <= 4) return 'bg-primary-orange/10 text-accent-orange/90'
-    if (rating <= 6) return 'bg-yellow-100 text-yellow-700'
+    if (rating <= 6) return 'bg-amber-100 text-amber-700'
     if (rating <= 8) return 'bg-blue-100 text-blue-700'
     return 'bg-green-100 text-green-700'
   }
@@ -181,7 +181,7 @@ export default function FeedbackExperienceReport() {
         {/* Page Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
               <MessageSquare className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-semibold text-slate-900">Feedback Experience Report</h1>
@@ -308,7 +308,7 @@ export default function FeedbackExperienceReport() {
                   <Filter className="w-4 h-4" />
                   Filter
                   {activeFiltersCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                       {activeFiltersCount}
                     </span>
                   )}
@@ -327,7 +327,7 @@ export default function FeedbackExperienceReport() {
                   <p className="text-sm font-medium text-slate-600 mb-1">Total Feedback</p>
                   <p className="text-2xl font-semibold text-slate-900">{statistics.totalFeedback || 0}</p>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                   <MessageSquare className="w-6 h-6 text-purple-600" />
                 </div>
               </div>
@@ -341,8 +341,8 @@ export default function FeedbackExperienceReport() {
                     {statistics.averageRating ? statistics.averageRating.toFixed(1) : '0.0'}/10
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center">
-                  <Star className="w-6 h-6 text-yellow-600" />
+                <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
+                  <Star className="w-6 h-6 text-amber-600" />
                 </div>
               </div>
             </div>
@@ -353,7 +353,7 @@ export default function FeedbackExperienceReport() {
                   <p className="text-sm font-medium text-slate-600 mb-1">Min Rating</p>
                   <p className="text-2xl font-semibold text-slate-900">{statistics.minRating || 0}/10</p>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                   <Star className="w-6 h-6 text-red-600" />
                 </div>
               </div>
@@ -365,7 +365,7 @@ export default function FeedbackExperienceReport() {
                   <p className="text-sm font-medium text-slate-600 mb-1">Max Rating</p>
                   <p className="text-2xl font-semibold text-slate-900">{statistics.maxRating || 0}/10</p>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
                   <Star className="w-6 h-6 text-green-600" />
                 </div>
               </div>

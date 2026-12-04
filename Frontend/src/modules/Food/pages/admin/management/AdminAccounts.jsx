@@ -131,7 +131,7 @@ function LevelControl({ value, onChange, canWrite, label }) {
               ? o.v === "none"
                 ? "bg-white text-neutral-700 shadow-sm"
                 : o.v === "read"
-                  ? "bg-white text-sky-700 shadow-sm"
+                  ? "bg-white text-slate-700 shadow-sm"
                   : "bg-white text-emerald-700 shadow-sm"
               : "text-neutral-500 hover:text-neutral-800"
           }`}
@@ -534,7 +534,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
                     <span className="text-sm font-semibold text-neutral-800">{g.group}</span>
                     <div className="flex gap-3 text-xs">
                       <button type="button" className="text-neutral-500 hover:text-neutral-900" onClick={() => setGroup(g, "none")}>None</button>
-                      <button type="button" className="text-sky-700 hover:text-sky-900" onClick={() => setGroup(g, "read")}>View all</button>
+                      <button type="button" className="text-slate-700 hover:text-slate-900" onClick={() => setGroup(g, "read")}>View all</button>
                       <button type="button" className="text-emerald-700 hover:text-emerald-900" onClick={() => setGroup(g, "write")}>Manage all</button>
                     </div>
                   </div>
@@ -812,7 +812,7 @@ export default function AdminAccounts() {
                       <tr key={r.id} className={r.isActive ? "" : "bg-neutral-50 text-neutral-500"}>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-xs font-semibold text-neutral-700">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-xs font-medium text-neutral-700">
                               {initials(r.name, r.email)}
                             </span>
                             <div className="min-w-0">

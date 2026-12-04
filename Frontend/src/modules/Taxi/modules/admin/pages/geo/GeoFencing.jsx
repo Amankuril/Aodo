@@ -163,7 +163,7 @@ const ZoneCard = ({ zone, selected, onSelect }) => (
         />
         <span className="text-[13px] font-semibold text-gray-900 tracking-tight">{zone.name}</span>
       </div>
-      <span className="text-[10px] font-semibold px-2 py-1 rounded-full bg-white text-gray-500 border border-gray-100">
+      <span className="text-[11px] font-semibold px-2 py-1 rounded-full bg-white text-gray-500 border border-gray-100">
         {zone.type}
       </span>
     </div>
@@ -293,7 +293,7 @@ const GeoFencing = () => {
       return (
         <div className="h-full w-full flex items-center justify-center bg-gray-50 p-8">
           <div className="max-w-md rounded-2xl border border-rose-100 bg-white p-8 shadow-sm">
-            <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-4">
               <AlertTriangle size={24} />
             </div>
             <h3 className="text-xl font-semibold text-gray-900 tracking-tight">Google Maps failed to load</h3>
@@ -372,7 +372,7 @@ const GeoFencing = () => {
     return (
       <div className="h-full w-full bg-[radial-gradient(circle_at_top,#dbeafe,transparent_35%),linear-gradient(135deg,#eff6ff_0%,#f8fafc_55%,#eef2ff_100%)] flex items-center justify-center p-10">
         <div className="max-w-xl bg-white/95 border border-gray-100 rounded-2xl p-8 shadow-xl">
-          <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+          <div className="w-16 h-16 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-5">
             <MapIcon size={28} />
           </div>
           <h3 className="text-2xl font-semibold text-gray-900 tracking-tight">Google Maps is not configured</h3>
@@ -403,28 +403,28 @@ const GeoFencing = () => {
   if (currentView === 'gods-eye') {
     return (
       <div className="grid grid-cols-1 xl:grid-cols-[320px,minmax(0,1fr),300px] gap-6 min-h-[calc(100vh-120px)] animate-in fade-in slide-in-from-bottom-4 duration-500">
-        <aside className="rounded-2xl border border-cyan-100 bg-[linear-gradient(180deg,#ecfeff_0%,#ffffff_100%)] shadow-sm p-5 flex flex-col overflow-hidden">
+        <aside className="rounded-2xl border border-slate-100 bg-[linear-gradient(180deg,#ecfeff_0%,#ffffff_100%)] shadow-sm p-5 flex flex-col overflow-hidden">
           <div className="space-y-1 mb-5">
-            <p className="text-xs font-medium text-cyan-700">Geo Deck</p>
+            <p className="text-xs font-medium text-slate-700">Geo Deck</p>
             <h1 className="text-3xl font-semibold text-slate-950 tracking-tight">God&apos;s Eye</h1>
             <p className="text-[12px] font-semibold text-slate-500">Dedicated live map for zone intelligence and fleet spread.</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 mb-5">
-            <div className="bg-white rounded-2xl border border-cyan-100 p-4 shadow-sm">
+            <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm">
               <p className="text-xs font-medium text-gray-400 mb-2">Online Fleet</p>
               <div className="flex items-center gap-2">
                 <Users size={15} className="text-emerald-500" />
                 <span className="text-2xl font-semibold text-gray-900">{onlineCount}</span>
               </div>
             </div>
-            <div className="bg-white rounded-2xl border border-cyan-100 p-4 shadow-sm">
+            <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm">
               <p className="text-xs font-medium text-gray-400 mb-2">Active Zones</p>
               <span className="text-2xl font-semibold text-gray-900">{activeZoneCount}</span>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-cyan-100 p-4 shadow-sm flex items-center justify-between mb-5">
+          <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm flex items-center justify-between mb-5">
             <div>
               <p className="text-xs font-medium text-gray-400 mb-1">Avg Surge</p>
               <span className="text-[22px] font-semibold text-primary">{averageSurge}x</span>
@@ -432,14 +432,14 @@ const GeoFencing = () => {
             <button
               type="button"
               onClick={fetchZones}
-              className="h-11 w-11 rounded-xl bg-cyan-50 text-cyan-700 hover:bg-cyan-100 transition-all flex items-center justify-center"
+              className="h-11 w-11 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-100 transition-all flex items-center justify-center"
               aria-label="Refresh zones"
             >
               <RefreshCw size={18} />
             </button>
           </div>
 
-          <div className="bg-white p-2 rounded-2xl border border-cyan-100 flex items-center shadow-sm mb-5">
+          <div className="bg-white p-2 rounded-2xl border border-slate-100 flex items-center shadow-sm mb-5">
             <Search size={16} className="text-gray-300 ml-3" />
             <input
               type="text"
@@ -455,7 +455,7 @@ const GeoFencing = () => {
 
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-3 pr-1">
             {loading ? (
-              <div className="bg-white border border-cyan-100 rounded-2xl p-6 text-center text-[12px] font-medium text-gray-400">
+              <div className="bg-white border border-slate-100 rounded-2xl p-6 text-center text-[12px] font-medium text-gray-400">
                 Syncing map data...
               </div>
             ) : fetchError ? (
@@ -474,7 +474,7 @@ const GeoFencing = () => {
                 />
               ))
             ) : (
-              <div className="bg-white border border-cyan-100 rounded-2xl p-6 text-center">
+              <div className="bg-white border border-slate-100 rounded-2xl p-6 text-center">
                 <p className="text-[12px] font-medium text-gray-400">No zones available</p>
               </div>
             )}
@@ -486,12 +486,12 @@ const GeoFencing = () => {
 
           <div className="absolute top-0 left-0 right-0 z-10 p-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-cyan-100 border border-white/10">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-slate-100 border border-white/10">
                 <Crosshair size={14} />
                 <span className="text-xs font-medium">Live Operations Grid</span>
               </div>
               <h2 className="mt-4 text-4xl font-semibold text-white tracking-tight leading-none">City-wide zone intelligence</h2>
-              <p className="mt-3 text-sm leading-6 text-cyan-50/80 max-w-lg">
+              <p className="mt-3 text-sm leading-6 text-slate-50/80 max-w-lg">
                 Dedicated God&apos;s Eye map for monitoring zone boundaries, fleet spread and surge pockets from a single command screen.
               </p>
             </div>
@@ -504,7 +504,7 @@ const GeoFencing = () => {
                     <input
                       type="text"
                       placeholder="Search city or locality"
-                      className="w-full rounded-2xl border border-white/10 bg-white py-3.5 pl-11 pr-4 text-[13px] font-semibold text-gray-700 shadow-lg focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10 outline-none"
+                      className="w-full rounded-2xl border border-white/10 bg-white py-3.5 pl-11 pr-4 text-[13px] font-semibold text-gray-700 shadow-lg focus:border-slate-400 focus:ring-2 focus:ring-slate-400/10 outline-none"
                     />
                   </div>
                 </Autocomplete>
@@ -530,7 +530,7 @@ const GeoFencing = () => {
               Focus Zone
             </button>
             <div className="bg-white px-4 py-3 rounded-2xl border border-white shadow-lg text-[12px] font-medium text-gray-700 flex items-center gap-2">
-              <Layers size={15} className="text-cyan-600" />
+              <Layers size={15} className="text-slate-600" />
               Fleet + zone overlay
             </div>
           </div>
@@ -566,11 +566,11 @@ const GeoFencing = () => {
 
           <div className="rounded-2xl bg-[#0f172a] text-white p-5 mb-5">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-cyan-300">
+              <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-slate-300">
                 <ShieldAlert size={18} />
               </div>
               <div>
-                <p className="text-xs font-medium text-cyan-100/70">Ops Note</p>
+                <p className="text-xs font-medium text-slate-100/70">Ops Note</p>
                 <p className="text-sm font-semibold text-white">Monitor overlap before pricing changes</p>
               </div>
             </div>
@@ -699,7 +699,7 @@ const GeoFencing = () => {
         <div className="absolute top-5 left-5 right-5 z-10 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="bg-white rounded-2xl px-5 py-4 border border-white shadow-lg">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center">
                 {currentView === 'peak-zone' ? <TrendingUp size={20} /> : currentView === 'heatmap' ? <Layers size={20} /> : <Navigation size={20} />}
               </div>
               <div>
@@ -721,7 +721,7 @@ const GeoFencing = () => {
                   <input
                     type="text"
                     placeholder="Search city or locality"
-                    className="w-full rounded-2xl border border-gray-200 bg-white py-3.5 pl-11 pr-4 text-[13px] font-semibold text-gray-700 shadow-lg focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none"
+                    className="w-full rounded-2xl border border-gray-200 bg-white py-3.5 pl-11 pr-4 text-[13px] font-semibold text-gray-700 shadow-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none"
                   />
                 </div>
               </Autocomplete>

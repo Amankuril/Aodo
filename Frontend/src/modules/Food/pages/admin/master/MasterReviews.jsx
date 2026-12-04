@@ -21,10 +21,10 @@ const TABS = [
 const PAGE_SIZE = 10
 const STAR_LEVELS = [5, 4, 3, 2, 1]
 // Full class names, so Tailwind can see them.
-const EDGE = { 5: "bg-emerald-500", 4: "bg-lime-500", 3: "bg-amber-400", 2: "bg-orange-500", 1: "bg-red-500" }
+const EDGE = { 5: "bg-emerald-500", 4: "bg-emerald-500", 3: "bg-amber-400", 2: "bg-orange-500", 1: "bg-red-500" }
 const MOOD = {
   5: { label: "Loved it", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
-  4: { label: "Good", cls: "bg-lime-50 text-lime-700 ring-lime-200" },
+  4: { label: "Good", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
   3: { label: "Okay", cls: "bg-amber-50 text-amber-700 ring-amber-200" },
   2: { label: "Poor", cls: "bg-orange-50 text-orange-700 ring-orange-200" },
   1: { label: "Bad", cls: "bg-red-50 text-red-700 ring-red-200" },
@@ -33,7 +33,7 @@ const MOOD = {
 const dataOf = (res) => res?.data?.data || res?.data || {}
 const verdict = (avg) => {
   if (avg >= 4.5) return { label: "Excellent", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" }
-  if (avg >= 4) return { label: "Very good", cls: "bg-lime-50 text-lime-700 ring-lime-200" }
+  if (avg >= 4) return { label: "Very good", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" }
   if (avg >= 3) return { label: "Average", cls: "bg-amber-50 text-amber-700 ring-amber-200" }
   return { label: "Needs work", cls: "bg-red-50 text-red-700 ring-red-200" }
 }
@@ -135,7 +135,7 @@ export default function MasterReviews() {
 
       {isDenied ? (
         <div className={`${panelCls} flex items-center gap-4 p-6`}>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
             <Lock className="h-6 w-6" />
           </span>
           <p className="text-sm text-slate-600">You do not have access to {tab.noun} reviews.</p>
@@ -200,7 +200,7 @@ export default function MasterReviews() {
               count={total}
               right={
                 rating ? (
-                  <button type="button" onClick={() => setRating("")} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-200 hover:bg-amber-100">
+                  <button type="button" onClick={() => setRating("")} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-amber-200 hover:bg-amber-100">
                     {rating} star only <X className="h-3 w-3" />
                   </button>
                 ) : null

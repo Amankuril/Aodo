@@ -25,13 +25,13 @@ const debugError = (...args) => {}
 const statusMeta = {
   Scheduled: { label: "Scheduled Orders", color: "text-amber-600", bg: "bg-amber-50", icon: scheduledIcon },
   Pending: { label: "Pending Orders", color: "text-blue-600", bg: "bg-blue-50", icon: pendingIcon },
-  Accepted: { label: "Accepted Orders", color: "text-sky-600", bg: "bg-sky-50", icon: acceptedIcon },
+  Accepted: { label: "Accepted Orders", color: "text-slate-600", bg: "bg-slate-50", icon: acceptedIcon },
   Processing: { label: "Processing Orders", color: "text-indigo-600", bg: "bg-indigo-50", icon: processingIcon },
-  "Food On The Way": { label: "Food On The Way", color: "text-cyan-600", bg: "bg-cyan-50", icon: onTheWayIcon },
+  "Food On The Way": { label: "Food On The Way", color: "text-slate-600", bg: "bg-slate-50", icon: onTheWayIcon },
   Delivered: { label: "Delivered", color: "text-emerald-600", bg: "bg-emerald-50", icon: deliveredIcon },
   Canceled: { label: "Canceled", color: "text-red-600", bg: "bg-red-50", icon: canceledIcon },
   "Payment Failed": { label: "Payment Failed", color: "text-accent-orange", bg: "bg-primary-orange/5", icon: paymentFailedIcon },
-  Refunded: { label: "Refunded", color: "text-teal-600", bg: "bg-teal-50", icon: refundedIcon },
+  Refunded: { label: "Refunded", color: "text-emerald-600", bg: "bg-emerald-50", icon: refundedIcon },
 }
 
 const PAGE_SIZE = 25
@@ -456,7 +456,7 @@ export default function RegularOrderReport() {
             >
               Filter
               {activeFiltersCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[8px] flex items-center justify-center font-semibold">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -542,37 +542,37 @@ export default function RegularOrderReport() {
             <table className="w-full" style={{ tableLayout: "fixed", width: "100%" }}>
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "3%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "3%" }}>
                     SI
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "8%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "8%" }}>
                     Order Id
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "12%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "12%" }}>
                     Restaurant
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "12%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "12%" }}>
                     Customer Name
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "8%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "8%" }}>
                     Total Item Amount
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "7%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "7%" }}>
                     Coupon Discount
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "6%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "6%" }}>
                     Vat/Tax
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "7%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "7%" }}>
                     Delivery Charge
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "7%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "7%" }}>
                     Platform Fee
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "8%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "8%" }}>
                     Order Amount
                   </th>
-                  <th className="px-1.5 py-1 text-left text-[8px] font-medium text-slate-700" style={{ width: "5%" }}>
+                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: "5%" }}>
                     Status
                   </th>
                 </tr>
@@ -591,39 +591,39 @@ export default function RegularOrderReport() {
                   paginatedOrders.map((order, index) => (
                     <tr key={order.orderId} className="hover:bg-slate-50 transition-colors">
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] font-medium text-slate-700">
+                        <span className="text-[11px] font-medium text-slate-700">
                           {(currentPage - 1) * PAGE_SIZE + index + 1}
                         </span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] text-blue-600 hover:underline cursor-pointer">{order.orderId}</span>
+                        <span className="text-[11px] text-blue-600 hover:underline cursor-pointer">{order.orderId}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] text-slate-700 truncate block">{order.restaurant}</span>
+                        <span className="text-[11px] text-slate-700 truncate block">{order.restaurant}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] text-slate-700 truncate block">{order.customerName}</span>
+                        <span className="text-[11px] text-slate-700 truncate block">{order.customerName}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] text-slate-700">{formatAmount(order.totalAmount)}</span>
+                        <span className="text-[11px] text-slate-700">{formatAmount(order.totalAmount)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] text-slate-700">{formatAmount(order.couponDiscount)}</span>
+                        <span className="text-[11px] text-slate-700">{formatAmount(order.couponDiscount)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] text-slate-700">{formatAmount(order.vatTax)}</span>
+                        <span className="text-[11px] text-slate-700">{formatAmount(order.vatTax)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] text-slate-700">{formatAmount(order.deliveryCharge)}</span>
+                        <span className="text-[11px] text-slate-700">{formatAmount(order.deliveryCharge)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] text-slate-700">{formatAmount(order.platformFee)}</span>
+                        <span className="text-[11px] text-slate-700">{formatAmount(order.platformFee)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[10px] font-medium text-slate-900">{formatAmount(order.totalAmount || order.totalItemAmount)}</span>
+                        <span className="text-[11px] font-medium text-slate-900">{formatAmount(order.totalAmount || order.totalItemAmount)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-medium bg-slate-100 text-slate-700">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">
                           {order.orderStatus}
                         </span>
                       </td>
@@ -636,7 +636,7 @@ export default function RegularOrderReport() {
 
           {/* Pagination */}
           <div className="flex items-center justify-between mt-3">
-            <p className="text-[10px] text-slate-500">
+            <p className="text-[11px] text-slate-500">
               Showing{" "}
               <span className="font-semibold text-slate-700">
                 {paginatedOrders.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1} -{" "}
@@ -649,7 +649,7 @@ export default function RegularOrderReport() {
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-2 py-1 text-[10px] rounded border border-slate-300 text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
+                className="px-2 py-1 text-[11px] rounded border border-slate-300 text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
               >
                 Prev
               </button>
@@ -657,7 +657,7 @@ export default function RegularOrderReport() {
                 <button
                   key={idx + 1}
                   onClick={() => handlePageChange(idx + 1)}
-                  className={`w-6 h-6 text-[10px] rounded border ${
+                  className={`w-6 h-6 text-[11px] rounded border ${
                     currentPage === idx + 1
                       ? "bg-blue-600 border-blue-600 text-white"
                       : "border-slate-300 text-slate-700 hover:bg-slate-50"
@@ -669,7 +669,7 @@ export default function RegularOrderReport() {
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-2 py-1 text-[10px] rounded border border-slate-300 text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
+                className="px-2 py-1 text-[11px] rounded border border-slate-300 text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
               >
                 Next
               </button>

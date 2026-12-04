@@ -217,7 +217,7 @@ const FareConfiguration = () => {
                <div className="w-px bg-gray-50"></div>
                <div className="flex-1 flex items-center">
                   <div className="flex items-center gap-4 p-4 bg-green-50/50 border border-green-100 rounded-2xl w-full">
-                     <div className="w-10 h-10 bg-green-500/10 rounded-full flex items-center justify-center text-green-600"><ShieldCheck size={20} /></div>
+                     <div className="w-10 h-10 bg-slate-900/10 rounded-full flex items-center justify-center text-green-600"><ShieldCheck size={20} /></div>
                      <div className="leading-tight">
                         <p className="text-[13px] font-semibold text-green-800 tracking-tight">Active Strategy</p>
                         <p className="text-[11px] font-semibold text-green-600 mt-1">Growth-Optimized Pricing</p>

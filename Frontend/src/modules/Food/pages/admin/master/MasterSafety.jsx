@@ -40,7 +40,7 @@ const PRIORITY_CHIP = {
 }
 const STATUS_CHIP = {
   open: "bg-amber-50 text-amber-700 ring-amber-200",
-  in_progress: "bg-sky-50 text-sky-700 ring-sky-200",
+  in_progress: "bg-slate-50 text-slate-700 ring-slate-200",
   resolved: "bg-emerald-50 text-emerald-700 ring-emerald-200",
 }
 

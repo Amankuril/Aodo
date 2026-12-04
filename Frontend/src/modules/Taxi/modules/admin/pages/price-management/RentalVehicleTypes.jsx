@@ -23,7 +23,7 @@ import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 
 const inputClass =
   'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100/60';
-const labelClass = 'mb-2 block text-[12px] font-bold text-slate-700';
+const labelClass = 'mb-2 block text-[12px] font-semibold text-slate-700';
 
 const createSeatCell = (rowNumber, seatCode, variant = 'seat') => ({
   kind: 'seat',
@@ -249,8 +249,8 @@ const SeatCell = ({ cell, onToggle }) => {
       onClick={onToggle}
       className={`relative flex h-12 items-center justify-center rounded-2xl border text-[11px] font-semibold tracking-wide transition ${
         blocked
-          ? 'border-rose-200 bg-rose-50 text-rose-600'
-          : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600'
+          ? 'border-rose-200 bg-slate-100 text-slate-500'
+          : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-slate-500'
       }`}
     >
       <span className="absolute inset-x-2 top-1.5 h-1 rounded-full bg-slate-200" />
@@ -266,7 +266,7 @@ const SeatPreview = ({ blueprint, onToggleSeat }) => (
         <h3 className="text-sm font-semibold text-slate-900">Vehicle Blueprint</h3>
         <p className="text-[11px] font-medium text-slate-500">Tap seats to block them from the layout.</p>
       </div>
-      <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-semibold text-slate-500">
+      <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-500">
         {countSeats(blueprint)} seats
       </div>
     </div>
@@ -694,7 +694,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
         <div className="mb-6 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
                 <Car size={20} />
               </div>
               <div>
@@ -705,7 +705,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
                 <CheckCircle2 size={20} />
               </div>
               <div>
@@ -716,7 +716,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
                 <Clock3 size={20} />
               </div>
               <div>
@@ -909,7 +909,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                     <div className="mt-2 flex flex-wrap gap-2">
                       {(selectedItem.amenities || []).length ? (
                         selectedItem.amenities.map((amenity) => (
-                          <span key={amenity} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                          <span key={amenity} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
                             {amenity}
                           </span>
                         ))
@@ -1060,7 +1060,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                           key={storeId}
                           type="button"
                           onClick={() => toggleServiceStore(storeId)}
-                          className={`rounded-full border px-3 py-2 text-xs font-semibold transition-all ${
+                          className={`rounded-full border px-3 py-2 text-xs font-medium transition-all ${
                             selected
                               ? 'border-slate-900 bg-slate-900 text-white'
                               : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
@@ -1181,7 +1181,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                         type="text"
                         value={image}
                         onChange={(event) => updateGalleryImage(index, event.target.value)}
-                        className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 outline-none transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100/60"
+                        className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 outline-none transition-all focus:border-indigo-300 focus:ring-2 focus:ring-indigo-100/60"
                         placeholder="Gallery image URL"
                       />
                       <label className="mt-2 flex cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
@@ -1276,7 +1276,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 <button
                   type="button"
                   onClick={() => updateForm('poolingEnabled', !formData.poolingEnabled)}
-                  className={`relative h-7 w-14 rounded-full transition-all ${formData.poolingEnabled ? 'bg-sky-500' : 'bg-slate-300'}`}
+                  className={`relative h-7 w-14 rounded-full transition-all ${formData.poolingEnabled ? 'bg-slate-500' : 'bg-slate-300'}`}
                   aria-pressed={formData.poolingEnabled}
                 >
                   <span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-all ${formData.poolingEnabled ? 'left-8' : 'left-1'}`} />
@@ -1354,7 +1354,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 <h2 className="text-lg font-semibold text-slate-900">Layout Blueprint</h2>
                 <p className="text-xs font-medium text-slate-500">Choose the closest layout and customize blocked seats if needed.</p>
               </div>
-              <div className="rounded-full bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-600">
+              <div className="rounded-full bg-slate-50 px-4 py-2 text-xs font-medium text-slate-600">
                 Capacity auto-sync: {countSeats(formData.blueprint)} seats
               </div>
             </div>

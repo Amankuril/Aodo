@@ -349,7 +349,7 @@ export default function AddRestaurant() {
       <header className="bg-white border-b border-slate-200">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 pt-5 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl shadow-lg bg-indigo-500">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900">
               <Building2 className="h-5 w-5 text-white" />
             </div>
             <div>
@@ -367,8 +367,8 @@ export default function AddRestaurant() {
                 <li key={s.title} className="flex flex-1 items-center last:flex-none">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition ${
-                        done ? "bg-emerald-500 text-white" : active ? "bg-indigo-600 text-white ring-4 ring-indigo-600/15" : "bg-slate-200 text-slate-500"
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-medium transition ${
+                        done ? "bg-slate-900 text-white" : active ? "bg-slate-900 text-white ring-4 ring-indigo-600/15" : "bg-slate-200 text-slate-500"
                       }`}
                     >
                       {done ? <CheckCircle2 className="h-4 w-4" /> : n}

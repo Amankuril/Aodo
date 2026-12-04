@@ -102,7 +102,7 @@ export default function DisbursementPage({
       return "bg-blue-100 text-blue-700"
     }
     if (statusLower === "processing") {
-      return "bg-yellow-100 text-yellow-700"
+      return "bg-amber-100 text-amber-700"
     }
     if (statusLower === "completed") {
       return "bg-green-100 text-green-700"
@@ -199,7 +199,7 @@ export default function DisbursementPage({
               <Filter className="w-4 h-4" />
               <span className="text-black font-semibold">Filter</span>
               {activeFiltersCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -252,7 +252,7 @@ export default function DisbursementPage({
                         {disbursement.restaurantName || "Disbursement"} # {disbursement.id.slice(-6).toUpperCase()}
                       </h3>
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(
+                        className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(
                           disbursement.status
                         )}`}
                       >

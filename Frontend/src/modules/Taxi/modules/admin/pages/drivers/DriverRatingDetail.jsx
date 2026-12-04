@@ -126,7 +126,7 @@ const DriverRatingDetail = () => {
 
       <div className="bg-white rounded-xl border border-gray-200 p-6">
         <div className="flex items-center gap-4 mb-4">
-          <div className="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-semibold">
+          <div className="w-14 h-14 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-medium">
             DRIVER RATING
           </div>
           <div className="text-sm text-gray-600">Rating history</div>

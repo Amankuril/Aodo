@@ -52,7 +52,7 @@ const BookingNotifications = () => {
     switch (type) {
       case 'new_booking': return <FiBell className="text-blue-500 w-5 h-5" />;
       case 'cancelled': return <FiBell className="text-red-500 w-5 h-5" />; // Using generic bell for now, or X
-      case 'payment_failed': return <FiBell className="text-yellow-500 w-5 h-5" />;
+      case 'payment_failed': return <FiBell className="text-amber-500 w-5 h-5" />;
       default: return <FiInfo className="text-gray-500 w-5 h-5" />;
     }
   };
@@ -61,7 +61,7 @@ const BookingNotifications = () => {
     switch (type) {
       case 'new_booking': return 'bg-blue-50';
       case 'cancelled': return 'bg-red-50';
-      case 'payment_failed': return 'bg-yellow-50';
+      case 'payment_failed': return 'bg-amber-50';
       default: return 'bg-gray-50';
     }
   };

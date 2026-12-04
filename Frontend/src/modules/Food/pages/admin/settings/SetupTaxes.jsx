@@ -112,7 +112,7 @@ export default function SetupTaxes() {
                     <option value="gst-15">GST (15%)</option>
                     <option value="income-5">Income Tax (5%)</option>
                   </select>
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none">
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none">
                     ▾
                   </span>
                 </div>
@@ -149,7 +149,7 @@ export default function SetupTaxes() {
                   >
                     <option>GST (15%)</option>
                   </select>
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none">
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none">
                     ▾
                   </span>
                 </div>

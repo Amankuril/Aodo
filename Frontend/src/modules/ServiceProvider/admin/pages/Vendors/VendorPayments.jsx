@@ -107,7 +107,7 @@ const VendorPayments = () => {
                       <span className="text-sm text-gray-600">₹{vendor.wallet?.totalEarnings?.toLocaleString() || 0}</span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`px-2 py-1 rounded-full text-[10px] font-semibold capitalize ${vendor.approvalStatus === 'approved' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
+                      <span className={`px-2 py-1 rounded-full text-[11px] font-semibold capitalize ${vendor.approvalStatus === 'approved' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
                         }`}>
                         {vendor.approvalStatus}
                       </span>

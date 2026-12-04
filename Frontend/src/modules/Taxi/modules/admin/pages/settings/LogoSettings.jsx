@@ -29,7 +29,7 @@ const MODULE_METADATA = {
     label: 'Landing Website',
     description: 'Branding for the master home page and informational sections.',
     icon: Globe,
-    colorClass: 'text-sky-500 bg-sky-50 dark:bg-sky-950/30',
+    colorClass: 'text-slate-500 bg-slate-50 dark:bg-slate-950/30',
     logos: [
       { key: 'landing', label: 'Landing Page Logo', description: 'Main logo shown on the landing website header/footer.' },
       { key: 'landing_user', label: 'User Portal Logo', description: 'Logo for the main customer web portal and landing page users.' }
@@ -247,7 +247,7 @@ const LogoSettings = () => {
                                 <div className="flex items-center justify-between mb-2">
                                   <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-200">{logoMeta.label}</span>
                                 </div>
-                                <p className="text-[10px] text-slate-400 mb-3">{logoMeta.description}</p>
+                                <p className="text-[11px] text-slate-400 mb-3">{logoMeta.description}</p>
                               </div>
 
                               <div className="flex items-center gap-4">
@@ -258,7 +258,7 @@ const LogoSettings = () => {
                                   ) : (
                                     <div className="text-center">
                                       <ImageIcon className="w-5 h-5 mx-auto text-slate-300 dark:text-slate-600" />
-                                      <span className="text-[9px] text-slate-400 block mt-1">No Logo</span>
+                                      <span className="text-[11px] text-slate-400 block mt-1">No Logo</span>
                                     </div>
                                   )}
                                 </div>
@@ -302,7 +302,7 @@ const LogoSettings = () => {
                       <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-100 dark:border-slate-700">
                         <div className="flex items-center justify-between mb-3">
                           <span className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">Module Favicon</span>
-                          <span className="text-[10px] text-slate-400">SVG/ICO, equal dimensions (e.g. 64x64)</span>
+                          <span className="text-[11px] text-slate-400">SVG/ICO, equal dimensions (e.g. 64x64)</span>
                         </div>
 
                         <div className="flex items-center gap-4">
@@ -313,7 +313,7 @@ const LogoSettings = () => {
                             ) : (
                               <div className="text-center">
                                 <ImageIcon className="w-4 h-4 mx-auto text-slate-300 dark:text-slate-600" />
-                                <span className="text-[9px] text-slate-400 block mt-1">No Icon</span>
+                                <span className="text-[11px] text-slate-400 block mt-1">No Icon</span>
                               </div>
                             )}
                           </div>

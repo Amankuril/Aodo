@@ -18,7 +18,7 @@ const inputClass =
 
 const statusClasses = {
   pending: 'bg-amber-50 text-amber-700',
-  reviewing: 'bg-sky-50 text-sky-700',
+  reviewing: 'bg-slate-50 text-slate-700',
   quoted: 'bg-emerald-50 text-emerald-700',
   rejected: 'bg-rose-50 text-rose-700',
 };

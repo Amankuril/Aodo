@@ -143,12 +143,12 @@ const AllUsers = () => {
                   <tr key={user._id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                        <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
                           <FiUser className="w-4 h-4" />
                         </div>
                         <div>
                           <p className="font-semibold text-gray-900 text-xs">{user.name}</p>
-                          <p className="text-[10px] text-gray-400">ID: {user._id.slice(-6).toUpperCase()}</p>
+                          <p className="text-[11px] text-gray-400">ID: {user._id.slice(-6).toUpperCase()}</p>
                         </div>
                       </div>
                     </td>
@@ -173,7 +173,7 @@ const AllUsers = () => {
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-[10px] text-gray-600 font-medium">
+                      <span className="text-[11px] text-gray-600 font-medium">
                         {new Date(user.createdAt).toLocaleDateString('en-US', {
                           year: 'numeric', month: 'short', day: 'numeric'
                         })}
@@ -210,7 +210,7 @@ const AllUsers = () => {
         {/* Pagination */}
         {!loading && users.length > 0 && (
           <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 bg-gray-50/30">
-            <p className="text-[10px] text-gray-500 font-semibold capitalize tracking-tight">
+            <p className="text-[11px] text-gray-500 font-semibold capitalize tracking-tight">
               Showing {users.length} of {totalUsers} users
             </p>
             <div className="flex gap-1.5">

@@ -215,7 +215,7 @@ export default function OfflinePaymentSetup() {
           <div className="mb-4">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-slate-700">Payment Methods</span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
                 {filteredMethods.length}
               </span>
             </div>

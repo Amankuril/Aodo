@@ -113,7 +113,7 @@ const LineChartMock = ({ color, data }) => {
       </div>
       <div className="flex items-center justify-between mt-6 px-1">
          {months.map(m => (
-           <span key={m} className="text-[9px] font-semibold text-gray-400 capitalize">{m}</span>
+           <span key={m} className="text-[11px] font-semibold text-gray-400 capitalize">{m}</span>
          ))}
       </div>
     </div>
@@ -162,7 +162,7 @@ const ReferralDashboard = () => {
       {/* BREADCRUMB & TITLE */}
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-xs font-medium text-gray-950">Referral dashboard</h1>
-        <div className="flex items-center gap-2 text-[10px] font-semibold text-gray-400">
+        <div className="flex items-center gap-2 text-[11px] font-semibold text-gray-400">
            <span>Referral Dashboard</span>
            <ChevronRight size={12} />
            <span className="text-gray-950">Referral Dashboard</span>

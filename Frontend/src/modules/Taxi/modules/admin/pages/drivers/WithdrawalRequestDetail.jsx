@@ -42,7 +42,7 @@ const STATUS_LABEL = { pending: 'Pending', approved: 'Approved, to be paid', pai
 const getStatusClasses = (status) => {
   if (status === 'paid' || status === 'completed') return 'bg-emerald-50 text-emerald-600 border-emerald-200';
   if (status === 'rejected' || status === 'cancelled') return 'bg-rose-50 text-rose-600 border-rose-200';
-  if (status === 'approved') return 'bg-sky-50 text-sky-600 border-sky-200';
+  if (status === 'approved') return 'bg-slate-50 text-slate-600 border-slate-200';
   return 'bg-amber-50 text-amber-600 border-amber-200';
 };
 
@@ -230,7 +230,7 @@ const WithdrawalRequestDetail = () => {
 
       <div className="grid grid-cols-12 gap-8 items-start">
         <div className="col-span-12 lg:col-span-4 space-y-6">
-          <div className="bg-indigo-950 rounded-[40px] p-10 text-white shadow-2xl relative overflow-hidden">
+          <div className="bg-indigo-950 rounded-2xl p-10 text-white shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 p-10 opacity-10 scale-[2] -rotate-12 translate-x-4">
               <IndianRupee size={100} strokeWidth={1} />
             </div>
@@ -250,7 +250,7 @@ const WithdrawalRequestDetail = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-[40px] border border-gray-100 p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm space-y-6">
             <div className="flex items-center gap-3">
               <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl">
                 <User size={20} />
@@ -304,7 +304,7 @@ const WithdrawalRequestDetail = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-[40px] border border-gray-100 p-8 shadow-sm">
+          <div className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
             <div className="flex items-center gap-3 mb-6">
               <div className="p-3 bg-emerald-50 text-emerald-600 rounded-2xl">
                 <Building size={20} />
@@ -339,7 +339,7 @@ const WithdrawalRequestDetail = () => {
         </div>
 
         <div className="col-span-12 lg:col-span-8 space-y-6">
-          <div className="bg-white rounded-[40px] border border-gray-100 shadow-sm overflow-hidden min-h-[400px]">
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden min-h-[400px]">
             <div className="p-8 border-b border-gray-50 flex items-center justify-between">
               <h3 className="text-[14px] font-medium text-gray-900 leading-none">
                 Withdrawal Request History
@@ -370,7 +370,7 @@ const WithdrawalRequestDetail = () => {
                   value={searchTerm}
                   onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="Filter history..."
-                  className="pl-10 pr-4 py-2 bg-white border border-gray-100 rounded-xl text-[12px] font-semibold outline-none ring-offset-2 focus:ring-4 focus:ring-gray-100 transition-all w-64 shadow-sm"
+                  className="pl-10 pr-4 py-2 bg-white border border-gray-100 rounded-xl text-[12px] font-semibold outline-none ring-offset-2 focus:ring-2 focus:ring-gray-100 transition-all w-64 shadow-sm"
                 />
               </div>
             </div>
@@ -429,8 +429,8 @@ const WithdrawalRequestDetail = () => {
                           >
                             {STATUS_LABEL[request.status] || request.status}
                           </span>
-                          {request.reference ? <p className="mt-1 text-[10px] font-semibold text-gray-400">Ref: {request.reference}</p> : null}
-                          {request.reason ? <p className="mt-1 text-[10px] font-semibold text-gray-400">{request.reason}</p> : null}
+                          {request.reference ? <p className="mt-1 text-[11px] font-semibold text-gray-400">Ref: {request.reference}</p> : null}
+                          {request.reason ? <p className="mt-1 text-[11px] font-semibold text-gray-400">{request.reason}</p> : null}
                         </td>
                         <td className="px-8 py-6 text-right">
                           <div className="relative">

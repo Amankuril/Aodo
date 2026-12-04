@@ -58,7 +58,7 @@ const CMSBuilder = () => {
                      {tab.icon} {tab.id}
                   </div>
                   {tab.count !== null && (
-                     <div className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                     <div className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                         activeTab === tab.id ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
                      }`}>
                         {tab.count}
@@ -96,7 +96,7 @@ const CMSBuilder = () => {
                            <div className="absolute top-3 left-3 bg-green-500 text-white px-2 py-0.5 rounded text-xs font-medium shadow-lg">Active</div>
                            <div className="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 bg-black/40 transition-all">
                               <button className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-gray-900 transition-transform"><Edit2 size={16} /></button>
-                              <button className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white transition-transform"><Trash2 size={16} /></button>
+                              <button className="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center text-white transition-transform"><Trash2 size={16} /></button>
                            </div>
                         </div>
                         <div className="p-4">

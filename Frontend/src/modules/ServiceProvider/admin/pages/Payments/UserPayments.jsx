@@ -100,7 +100,7 @@ const UserPayments = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'completed': return 'bg-green-100 text-green-700 border-green-200';
-      case 'pending': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
+      case 'pending': return 'bg-amber-100 text-amber-700 border-amber-200';
       case 'failed': return 'bg-red-100 text-red-700 border-red-200';
       case 'cancelled': return 'bg-gray-100 text-gray-700 border-gray-200';
       default: return 'bg-blue-100 text-blue-700 border-blue-200';
@@ -301,9 +301,9 @@ const UserPayments = () => {
                           <span className="text-sm font-medium text-gray-900">
                             {tx.userId?.name || tx.bookingId?.userId?.name || tx.vendorId?.businessName || tx.vendorId?.name || tx.workerId?.name || 'Guest'}
                           </span>
-                          {(tx.userId || tx.bookingId?.userId) && <span className="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">User</span>}
-                          {tx.vendorId && <span className="text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">Vendor</span>}
-                          {tx.workerId && <span className="text-[10px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-medium">Worker</span>}
+                          {(tx.userId || tx.bookingId?.userId) && <span className="text-[11px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">User</span>}
+                          {tx.vendorId && <span className="text-[11px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">Vendor</span>}
+                          {tx.workerId && <span className="text-[11px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-medium">Worker</span>}
                         </div>
                         <span className="text-xs text-gray-500">
                           {tx.userId?.email || tx.vendorId?.email || tx.workerId?.email || ''}

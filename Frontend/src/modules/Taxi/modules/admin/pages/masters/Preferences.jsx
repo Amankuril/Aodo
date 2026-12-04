@@ -114,7 +114,7 @@ const Preferences = () => {
             <label className="block text-xs font-medium text-gray-500 mb-1.5">Icon</label>
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="w-16 h-16 border-2 border-dashed border-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:border-indigo-300 hover:bg-indigo-50/30 transition-colors overflow-hidden"
+              className="w-16 h-16 border-2 border-dashed border-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:border-indigo-300 hover:bg-slate-100 transition-colors overflow-hidden"
             >
               {iconPreview ? (
                 <img src={iconPreview} className="w-full h-full object-cover" alt="Preview" />

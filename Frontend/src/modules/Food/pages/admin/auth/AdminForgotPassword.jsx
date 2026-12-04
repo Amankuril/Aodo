@@ -243,7 +243,7 @@ export default function AdminForgotPassword() {
                 <span
                   aria-current={step === n ? "step" : undefined}
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
-                    step > n ? "bg-indigo-600 text-white" : step === n ? "bg-indigo-600 text-white ring-4 ring-indigo-100" : "bg-slate-200 text-slate-500"
+                    step > n ? "bg-slate-900 text-white" : step === n ? "bg-slate-900 text-white ring-4 ring-indigo-100" : "bg-slate-200 text-slate-500"
                   }`}
                 >
                   {step > n ? <Check className="h-4 w-4" /> : n}
