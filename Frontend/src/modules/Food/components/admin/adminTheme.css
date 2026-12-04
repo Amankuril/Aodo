@@ -143,3 +143,49 @@ body.aodo-admin :where(a, button, [role="button"], input, select, textarea):focu
     transition-duration: 0.01ms !important;
   }
 }
+
+/*
+ * Thin scrollbars everywhere in the panel: a graphite thumb on no track. :where() keeps this at zero specificity, so
+ * any element that hides its scrollbar (scrollbar-hide, hide-scrollbar, no-scrollbar) still wins. Browsers that
+ * support scrollbar-width (Chrome 121+, Firefox, Safari 18.2+) use it and ignore the ::-webkit-scrollbar rules below;
+ * those are the fallback for older WebKit.
+ */
+:where(body.aodo-admin, body.aodo-admin *) {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d8 transparent;
+}
+
+@supports not (scrollbar-width: thin) {
+  body.aodo-admin ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  body.aodo-admin ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  body.aodo-admin ::-webkit-scrollbar-thumb {
+    background: #d4d4d8;
+    border-radius: 999px;
+  }
+  body.aodo-admin ::-webkit-scrollbar-thumb:hover {
+    background: #a1a1aa;
+  }
+}
+
+/* Used across the admin pages but never defined for them: hides the bar, keeps the scroll. */
+body.aodo-admin .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+body.aodo-admin .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Heavy shadows (shadow-xl, shadow-2xl: ~140 places, cards as well as popovers) become one soft, small neutral
+ * shadow. Hover variants are untouched, they are rare and short-lived.
+ */
+body.aodo-admin .shadow-xl,
+body.aodo-admin .shadow-2xl {
+  --tw-shadow: 0 8px 24px var(--tw-shadow-color, rgb(0 0 0 / 0.08));
+}
