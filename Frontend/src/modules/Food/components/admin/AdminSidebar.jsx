@@ -66,6 +66,7 @@ import { Input } from "@food/components/ui/input"
 
 import { adminSidebarMenu } from "@food/utils/adminSidebarMenu"
 import { masterSidebarMenu, getMasterSidebarMenu } from "@food/utils/masterSidebarMenu"
+import { inMasterContext, rememberPanel } from "@food/utils/masterContext"
 import { taxiSidebarMenu } from "@food/utils/taxiSidebarMenu"
 import { qcSidebarMenu } from "@food/utils/qcSidebarMenu"
 import { spSidebarMenu } from "@food/utils/spSidebarMenu"
@@ -368,7 +369,9 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
    * Quick and Medical, so the same five screens appeared in four places. The
    * switcher tab is how you reach Master now, exactly as for every other panel.
    */
-  const inMaster = location.pathname.startsWith("/admin/master")
+  // Master also covers the module-hosted screens it links to, when they were opened from Master (utils/masterContext.js).
+  const inMaster = inMasterContext(location.pathname)
+  useEffect(() => { rememberPanel(location.pathname) }, [location.pathname])
   // Taxi has its own menu (utils/taxiSidebarMenu.js), never rebased: its paths are /taxi/admin/...
   const inTaxi = location.pathname.startsWith("/taxi/admin")
   // Quick Commerce has its dedicated menu (utils/qcSidebarMenu.js) tailored for grocery/dark-store operations

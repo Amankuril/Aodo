@@ -24,6 +24,7 @@ const MasterReviews = lazy(() => import("@food/pages/admin/master/MasterReviews"
 const MasterFaqs = lazy(() => import("@food/pages/admin/master/MasterFaqs"))
 const MasterDeliveryEarnings = lazy(() => import("@food/pages/admin/master/DeliveryEarnings"))
 const MasterPromotions = lazy(() => import("@food/pages/admin/master/PromoCeiling"))
+const MasterZones = lazy(() => import("@food/pages/admin/master/MasterZones"))
 const OrderBatching = lazy(() => import("@food/pages/admin/master/OrderBatching"))
 // Master's own Delivery Management pages: the same screens as the Food and Taxi
 // panels, opened inside Master (links between them stay in Master).
@@ -562,6 +563,7 @@ export default function AdminRouter() {
           <Route path="master/delivery-earnings" element={<MasterDeliveryEarnings />} />
           <Route path="master/promotions" element={<MasterPromotions />} />
           <Route path="master/order-batching" element={<OrderBatching />} />
+          <Route path="master/zones" element={<MasterZones />} />
           <Route path="master/delivery-partners" element={<DeliverymanList />} />
           <Route path="master/delivery-partners/join-requests" element={<JoinRequest />} />
           <Route element={<ModuleGate module="taxi" />}>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
+import { inMasterContext } from "@food/utils/masterContext"
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   Menu,
@@ -76,7 +77,7 @@ function getAdminRouteDetails(pathname) {
     iconColor: "text-slate-500",
   };
 
-  if (path.includes("/master")) {
+  if (path.includes("/master") || inMasterContext(path)) {
     module = {
       name: "Master Control",
       shortName: "Master",
@@ -165,6 +166,7 @@ function getAdminRouteDetails(pathname) {
     "/admin/master/delivery-earnings": "Delivery Fleet Earnings",
     "/admin/master/promotions": "Promotions & Ceilings",
     "/admin/master/order-batching": "Order Batching Rules",
+    "/admin/master/zones": "Zones",
     "/admin/master/enquiries": "Contact & Inquiries",
     "/admin/master/safety": "Safety & Compliance",
     "/admin/master/admins": "Sub-Admin Roles & Accounts",
@@ -868,7 +870,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                   <X className="w-4 h-4" />
                 </button>
               ) : (
-                <kbd className="absolute right-3.5 text-[10px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
+                <kbd className="absolute right-3.5 text-[11px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
                   ESC
                 </kbd>
               )}
@@ -1029,7 +1031,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                   Object.entries(filteredAndGroupedResults).map(([type, results]) => (
                     <div key={type} className="mb-4">
                       <div className="flex items-center gap-2 mb-2 px-1">
-                        <span className="text-[10px] font-medium text-slate-500">
+                        <span className="text-[11px] font-medium text-slate-500">
                           {type}s ({results.length})
                         </span>
                         <div className="h-px flex-1 bg-slate-100"></div>
@@ -1077,19 +1079,19 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
           <div className="px-5 py-3 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
             <div className="flex items-center gap-4">
               <span>
-                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] font-mono mr-1">
+                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[11px] font-mono mr-1">
                   ↑↓
                 </kbd>
                 Navigate
               </span>
               <span>
-                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] font-mono mr-1">
+                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[11px] font-mono mr-1">
                   ↵
                 </kbd>
                 Select
               </span>
               <span>
-                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] font-mono mr-1">
+                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[11px] font-mono mr-1">
                   ESC
                 </kbd>
                 Close
