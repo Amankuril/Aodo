@@ -279,7 +279,7 @@ const ManageOwners = () => {
                   >
                     <Search size={16} />
                   </button>
-                  <button className="bg-primary-orange/50 text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 shadow-sm uppercase tracking-wide">
+                  <button className="bg-primary-orange/50 text-white px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 shadow-sm">
                     <Filter size={14} /> Filters
                   </button>
                   <div className="relative">

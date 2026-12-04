@@ -17,7 +17,7 @@ import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { adminService } from '../../services/adminService';
 
-const labelClass = 'block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wider';
+const labelClass = 'block text-xs font-medium text-gray-500 mb-1.5  ';
 const inputClass = 'w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors';
 
 const defaultMilestone = (index = 1) => ({
@@ -281,7 +281,7 @@ const DriverReferralSettings = () => {
           <span className="text-gray-700">Driver Incentives & Milestones</span>
         </div>
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold text-gray-900 uppercase tracking-tight">Driver Incentives & Milestones</h1>
+          <h1 className="text-xl font-semibold text-gray-900 tracking-tight">Driver Incentives & Milestones</h1>
           <button
             onClick={() => navigate(-1)}
             className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
@@ -299,7 +299,7 @@ const DriverReferralSettings = () => {
                 <Gift size={20} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-gray-900 uppercase">Driver Referral Earnings Setup</h3>
+                <h3 className="text-sm font-semibold text-gray-900">Driver Referral Earnings Setup</h3>
                 <p className="text-xs text-gray-400 mt-0.5 font-medium">Configure referral rewards plus long-term milestone programs for drivers.</p>
               </div>
             </div>
@@ -362,13 +362,13 @@ const DriverReferralSettings = () => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-dashed border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-6">
+              <div className="rounded-2xl border border-dashed border-indigo-200 p-6 bg-indigo-50">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-white text-indigo-600 border border-indigo-100 flex items-center justify-center shadow-sm">
                     <Share2 size={22} />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-gray-900">Driver growth stack</h4>
+                    <h4 className="text-sm font-semibold text-gray-900">Driver growth stack</h4>
                     <p className="text-xs text-gray-500 mt-1 leading-relaxed">
                       Mix normal referral payout with Ola/Uber style milestone rewards like active-hour streaks,
                       weekly quests, peak bonuses, rating protection, and cancellation discipline.
@@ -378,12 +378,12 @@ const DriverReferralSettings = () => {
 
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   <div className="rounded-xl bg-white border border-indigo-100 p-4">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Milestones</p>
-                    <p className="mt-2 text-2xl font-black text-slate-900">{settings.milestone_programs.length}</p>
+                    <p className="text-xs font-medium text-slate-400">Milestones</p>
+                    <p className="mt-2 text-2xl font-semibold text-slate-900">{settings.milestone_programs.length}</p>
                   </div>
                   <div className="rounded-xl bg-white border border-indigo-100 p-4">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Active features</p>
-                    <p className="mt-2 text-2xl font-black text-slate-900">{enabledFeatureCount}</p>
+                    <p className="text-xs font-medium text-slate-400">Active features</p>
+                    <p className="mt-2 text-2xl font-semibold text-slate-900">{enabledFeatureCount}</p>
                   </div>
                 </div>
               </div>
@@ -396,7 +396,7 @@ const DriverReferralSettings = () => {
                     <Trophy size={18} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-900 uppercase">Driver Milestone Program</h3>
+                    <h3 className="text-sm font-semibold text-gray-900">Driver Milestone Program</h3>
                     <p className="text-xs text-gray-500">Create milestone payout slabs based on daily active time and sustained weekly performance.</p>
                   </div>
                 </div>
@@ -417,8 +417,8 @@ const DriverReferralSettings = () => {
                           <Clock3 size={18} />
                         </div>
                         <div>
-                          <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">Milestone {index + 1}</p>
-                          <p className="text-sm font-bold text-slate-900">{item.name || 'Untitled milestone'}</p>
+                          <p className="text-xs font-medium text-slate-400">Milestone {index + 1}</p>
+                          <p className="text-sm font-semibold text-slate-900">{item.name || 'Untitled milestone'}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
@@ -506,7 +506,7 @@ const DriverReferralSettings = () => {
                 <button
                   type="button"
                   onClick={addMilestone}
-                  className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-black uppercase tracking-widest text-indigo-700 hover:bg-indigo-100 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition-colors"
                 >
                   <Plus size={14} />
                   Add Milestone
@@ -520,7 +520,7 @@ const DriverReferralSettings = () => {
                   <Sparkles size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-gray-900 uppercase">Extra Driver Reward Features</h3>
+                  <h3 className="text-sm font-semibold text-gray-900">Extra Driver Reward Features</h3>
                   <p className="text-xs text-gray-500">Popular incentive mechanics inspired by Ola, Uber, and large fleet growth programs.</p>
                 </div>
               </div>
@@ -530,7 +530,7 @@ const DriverReferralSettings = () => {
                   <div key={feature.key} className="rounded-2xl border border-gray-200 p-5 bg-white space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h4 className="text-sm font-bold text-slate-900">{feature.label}</h4>
+                        <h4 className="text-sm font-semibold text-slate-900">{feature.label}</h4>
                         <p className="mt-1 text-xs text-slate-500 leading-relaxed">{feature.description}</p>
                       </div>
                       <button
@@ -582,7 +582,7 @@ const DriverReferralSettings = () => {
             <button
               onClick={handleUpdate}
               disabled={saving}
-              className="w-fit flex items-center gap-2 px-6 py-2.5 bg-indigo-900 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-indigo-800 transition-colors shadow-sm disabled:opacity-50"
+              className="w-fit flex items-center gap-2 px-6 py-2.5 bg-indigo-900 text-white text-xs font-medium rounded-lg hover:bg-indigo-800 transition-colors shadow-sm disabled:opacity-50"
             >
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
               Update Driver Incentive Settings
@@ -593,7 +593,7 @@ const DriverReferralSettings = () => {
                 <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
                   <ChevronRight size={12} className="rotate-45" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-tight">Driver incentive settings updated successfully</span>
+                <span className="text-xs font-semibold tracking-tight">Driver incentive settings updated successfully</span>
                 <button onClick={() => setShowSuccess(false)} className="ml-auto text-emerald-400 hover:text-emerald-600">
                   <span className="text-lg">x</span>
                 </button>

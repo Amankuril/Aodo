@@ -322,7 +322,7 @@ const PendingOwners = () => {
             <tbody className="divide-y divide-gray-100">
               {isLoading ? (
                 <tr>
-                  <td colSpan={8} className="px-6 py-20 text-center text-gray-400 text-sm italic">
+                  <td colSpan={8} className="px-6 py-20 text-center text-gray-400 text-sm">
                     Loading pending owners...
                   </td>
                 </tr>

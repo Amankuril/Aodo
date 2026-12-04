@@ -113,7 +113,7 @@ const MailSettings = () => {
                    <Server size={20} />
                 </div>
                 <div>
-                   <h3 className="text-sm font-bold text-gray-900">Outgoing Mail Server</h3>
+                   <h3 className="text-sm font-semibold text-gray-900">Outgoing Mail Server</h3>
                    <p className="text-xs text-gray-400">Configure your system SMTP details for sending transactional emails</p>
                 </div>
              </div>
@@ -121,7 +121,7 @@ const MailSettings = () => {
                 type="button"
                 onClick={handleTestMail}
                 disabled={testing}
-                className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-indigo-600 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors uppercase tracking-wider"
+                className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-indigo-600 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors"
              >
                 {testing ? <Loader2 size={12} className="animate-spin" /> : <><Send size={12} /> Send Test Mail</>}
              </button>
@@ -204,7 +204,7 @@ const MailSettings = () => {
                 </div>
 
                 <div className="md:col-span-2 pt-4 border-t border-gray-50">
-                   <h4 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">Sender Information</h4>
+                   <h4 className="text-xs font-medium text-gray-400 mb-4">Sender Information</h4>
                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                          <label className={labelClass}>"From" Email Address</label>
@@ -235,7 +235,7 @@ const MailSettings = () => {
 
           {/* Card Footer */}
           <div className="p-6 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[10px] text-gray-400 font-semibold uppercase tracking-widest px-2">
+            <div className="flex items-center gap-2 text-xs text-gray-400 font-medium px-2">
               <ShieldCheck size={12} className="text-gray-300" />
               Verified Connection
             </div>

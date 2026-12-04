@@ -112,7 +112,7 @@ const Trips = () => {
     <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
       <div className="p-4 space-y-4">
         <div className="flex items-center justify-between px-4 py-2 bg-white rounded-t-xl">
-          <h1 className="text-[20px] font-black tracking-tight text-slate-800 uppercase">RIDE REQUESTS</h1>
+          <h1 className="text-[20px] font-semibold tracking-tight text-slate-800">Ride requests</h1>
           <div className="flex items-center gap-2 text-[12px] font-medium text-slate-400">
             <span>Operations</span>
             <ChevronRight size={14} className="text-slate-300" />
@@ -141,7 +141,7 @@ const Trips = () => {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`relative py-1 text-[15px] font-bold transition-all ${activeTab === tab ? 'text-slate-900' : 'text-slate-400 hover:text-slate-600'
+                  className={`relative py-1 text-[15px] font-semibold transition-all ${activeTab === tab ? 'text-slate-900' : 'text-slate-400 hover:text-slate-600'
                     }`}
                 >
                   {tab}
@@ -162,7 +162,7 @@ const Trips = () => {
                   className="h-10 w-52 rounded-full border border-slate-200 bg-white pl-9 pr-4 text-[13px] outline-none focus:border-slate-300"
                 />
               </div>
-              <button className="flex items-center gap-2 px-5 py-2.5 bg-[#f46b45] text-white rounded-lg text-[13px] font-bold shadow-sm">
+              <button className="flex items-center gap-2 px-5 py-2.5 bg-[#f46b45] text-white rounded-lg text-[13px] font-semibold shadow-sm">
                 <Filter size={16} /> Filters
               </button>
             </div>
@@ -173,7 +173,7 @@ const Trips = () => {
               <thead>
                 <tr className="bg-slate-50">
                   {['Request Id', 'Date', 'User Name', 'Driver Name', 'Transport Type', 'Trip Status', 'Payment Option', 'Action'].map((heading) => (
-                    <th key={heading} className="px-6 py-4 text-[13px] font-bold text-slate-900 border-b border-slate-100">
+                    <th key={heading} className="px-6 py-4 text-[13px] font-semibold text-slate-900 border-b border-slate-100">
                       {heading}
                     </th>
                   ))}
@@ -213,12 +213,12 @@ const Trips = () => {
                         <td className="px-6 py-5 text-[14px] text-slate-600 font-medium">{row.driverName}</td>
                         <td className="px-6 py-5 text-[14px] text-slate-600 font-medium">{row.transportType}</td>
                         <td className="px-6 py-5">
-                          <span className={`inline-block px-3 py-1 text-[10px] font-bold rounded uppercase ${STATUS_STYLES[row.tripStatus] || 'bg-slate-200 text-slate-700'}`}>
+                          <span className={`inline-block px-3 py-1 text-[10px] font-semibold rounded capitalize ${STATUS_STYLES[row.tripStatus] || 'bg-slate-200 text-slate-700'}`}>
                             {row.tripStatus || 'UNKNOWN'}
                           </span>
                         </td>
                         <td className="px-6 py-5">
-                          <span className={`inline-block px-3 py-1 text-[10px] font-bold rounded uppercase ${PAYMENT_STYLES[row.paymentOption] || 'bg-primary-orange/50 text-white'}`}>
+                          <span className={`inline-block px-3 py-1 text-[10px] font-semibold rounded capitalize ${PAYMENT_STYLES[row.paymentOption] || 'bg-primary-orange/50 text-white'}`}>
                             {row.paymentOption}
                           </span>
                         </td>
@@ -249,50 +249,50 @@ const Trips = () => {
                             >
                               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                                 <div className="space-y-4">
-                                  <h3 className="text-[11px] font-black uppercase tracking-wider text-slate-400">Trip Locations</h3>
+                                  <h3 className="text-xs font-medium text-slate-400">Trip Locations</h3>
                                   <div className="space-y-3">
                                     <div className="flex items-start gap-3">
                                       <div className="mt-1 w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                                       <div>
-                                        <p className="text-[12px] font-bold text-slate-700">Pickup</p>
+                                        <p className="text-[12px] font-semibold text-slate-700">Pickup</p>
                                         <p className="text-[13px] text-slate-600">{row.raw?.pickupLabel || '--'}</p>
                                       </div>
                                     </div>
                                     <div className="flex items-start gap-3">
                                       <div className="mt-1 w-2 h-2 rounded-full bg-rose-500 shrink-0" />
                                       <div>
-                                        <p className="text-[12px] font-bold text-slate-700">Drop-off</p>
+                                        <p className="text-[12px] font-semibold text-slate-700">Drop-off</p>
                                         <p className="text-[13px] text-slate-600">{row.raw?.dropLabel || '--'}</p>
                                       </div>
                                     </div>
                                   </div>
                                 </div>
                                 <div className="space-y-4">
-                                  <h3 className="text-[11px] font-black uppercase tracking-wider text-slate-400">Fare Breakdown</h3>
+                                  <h3 className="text-xs font-medium text-slate-400">Fare Breakdown</h3>
                                   <div className="bg-white rounded-lg border border-slate-200 p-4 space-y-2">
                                     <div className="flex justify-between items-center text-[13px] text-slate-600">
                                       <span>Base Fare</span>
-                                      <span className="font-bold">₹{(row.raw?.baseFare || 0).toFixed(2)}</span>
+                                      <span className="font-semibold">₹{(row.raw?.baseFare || 0).toFixed(2)}</span>
                                     </div>
                                     <div className="flex justify-between items-center text-[13px] text-slate-600">
                                       <span>Wait Time Charge</span>
-                                      <span className="font-bold text-amber-500">₹{(row.raw?.waitingChargeAmount || 0).toFixed(2)}</span>
+                                      <span className="font-semibold text-amber-500">₹{(row.raw?.waitingChargeAmount || 0).toFixed(2)}</span>
                                     </div>
                                     <div className="flex justify-between items-center text-[13px] text-slate-600">
                                       <span>Time Charge</span>
-                                      <span className="font-bold">₹{(row.raw?.timeChargeAmount || 0).toFixed(2)}</span>
+                                      <span className="font-semibold">₹{(row.raw?.timeChargeAmount || 0).toFixed(2)}</span>
                                     </div>
                                     <div className="flex justify-between items-center text-[13px] text-slate-600">
                                       <span>Distance Charge</span>
-                                      <span className="font-bold">₹{(row.raw?.distanceChargeAmount || 0).toFixed(2)}</span>
+                                      <span className="font-semibold">₹{(row.raw?.distanceChargeAmount || 0).toFixed(2)}</span>
                                     </div>
                                     {row.raw?.recovered_cancellation_due > 0 && (
                                       <div className="flex justify-between items-center text-[13px] text-red-500">
                                         <span>Previous Cancellation Due</span>
-                                        <span className="font-bold">₹{Number(row.raw.recovered_cancellation_due).toFixed(2)}</span>
+                                        <span className="font-semibold">₹{Number(row.raw.recovered_cancellation_due).toFixed(2)}</span>
                                       </div>
                                     )}
-                                    <div className="pt-2 mt-2 border-t border-slate-100 flex justify-between items-center text-[15px] font-black text-slate-900">
+                                    <div className="pt-2 mt-2 border-t border-slate-100 flex justify-between items-center text-[15px] font-semibold text-slate-900">
                                       <span>Total Payable</span>
                                       <span>₹{(Number(row.raw?.fare || 0) + Number(row.raw?.recovered_cancellation_due || 0)).toFixed(2)}</span>
                                     </div>
@@ -300,35 +300,35 @@ const Trips = () => {
                                 </div>
                                 {row.tripStatus === 'CANCELLED' && (
                                   <div className="space-y-4">
-                                    <h3 className="text-[11px] font-black uppercase tracking-wider text-rose-500">Cancellation Details</h3>
+                                    <h3 className="text-xs font-medium text-rose-500">Cancellation Details</h3>
                                     <div className="bg-white rounded-lg border border-slate-200 p-4 space-y-2 text-[13px] text-slate-600">
                                       <div className="flex justify-between items-center">
                                         <span>Cancelled By</span>
-                                        <span className="font-bold text-slate-800 capitalize">{row.raw?.cancelled_by || 'User'}</span>
+                                        <span className="font-semibold text-slate-800 capitalize">{row.raw?.cancelled_by || 'User'}</span>
                                       </div>
                                       <div className="flex justify-between items-center">
                                         <span>Reason</span>
-                                        <span className="font-bold text-slate-800">{row.raw?.cancellation_reason || 'N/A'}</span>
+                                        <span className="font-semibold text-slate-800">{row.raw?.cancellation_reason || 'N/A'}</span>
                                       </div>
                                       <div className="flex justify-between items-center">
                                         <span>Cancellation Time</span>
-                                        <span className="font-bold text-slate-800">{formatDate(row.raw?.cancellation_time || row.date)}</span>
+                                        <span className="font-semibold text-slate-800">{formatDate(row.raw?.cancellation_time || row.date)}</span>
                                       </div>
                                       <div className="flex justify-between items-center">
                                         <span>Status at Cancellation</span>
-                                        <span className="font-bold text-slate-800">{row.raw?.liveStatus || row.raw?.rideStatus || 'N/A'}</span>
+                                        <span className="font-semibold text-slate-800">{row.raw?.liveStatus || row.raw?.rideStatus || 'N/A'}</span>
                                       </div>
                                       <div className="flex justify-between items-center">
                                         <span>Free Cancellation?</span>
-                                        <span className="font-bold text-slate-800">{Number(row.raw?.cancellation_charge || 0) === 0 ? 'Yes' : 'No'}</span>
+                                        <span className="font-semibold text-slate-800">{Number(row.raw?.cancellation_charge || 0) === 0 ? 'Yes' : 'No'}</span>
                                       </div>
                                       <div className="flex justify-between items-center">
                                         <span>Cancellation Fee</span>
-                                        <span className="font-bold text-red-500">₹{(row.raw?.cancellation_charge || 0).toFixed(2)}</span>
+                                        <span className="font-semibold text-red-500">₹{(row.raw?.cancellation_charge || 0).toFixed(2)}</span>
                                       </div>
                                       <div className="flex justify-between items-center">
                                         <span>Status</span>
-                                        <span className={`font-bold ${row.raw?.cancellation_status === 'recovered' ? 'text-emerald-600' : 'text-amber-600'}`}>
+                                        <span className={`font-semibold ${row.raw?.cancellation_status === 'recovered' ? 'text-emerald-600' : 'text-amber-600'}`}>
                                           {row.raw?.cancellation_status === 'recovered' ? 'Recovered' : 'Pending'}
                                         </span>
                                       </div>
@@ -336,11 +336,11 @@ const Trips = () => {
                                         <>
                                           <div className="flex justify-between items-center">
                                             <span>Recovery Ride ID</span>
-                                            <span className="font-bold text-indigo-600">{row.raw?.recovered_in_ride ? `REQ_${String(row.raw?.recovered_in_ride).slice(-12).toUpperCase()}` : 'N/A'}</span>
+                                            <span className="font-semibold text-indigo-600">{row.raw?.recovered_in_ride ? `REQ_${String(row.raw?.recovered_in_ride).slice(-12).toUpperCase()}` : 'N/A'}</span>
                                           </div>
                                           <div className="flex justify-between items-center">
                                             <span>Recovery Time</span>
-                                            <span className="font-bold text-slate-800">{formatDate(row.raw?.recovered_at)}</span>
+                                            <span className="font-semibold text-slate-800">{formatDate(row.raw?.recovered_at)}</span>
                                           </div>
                                         </>
                                       )}
@@ -365,7 +365,7 @@ const Trips = () => {
             </table>
           </div>
 
-          <button className="fixed bottom-10 right-10 w-14 h-14 bg-[#00BFA5] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-105 transition-transform z-50">
+          <button className="fixed bottom-10 right-10 w-14 h-14 bg-[#c2410c] text-white rounded-full flex items-center justify-center shadow-xl transition-transform z-50">
             <Menu size={24} />
           </button>
         </div>

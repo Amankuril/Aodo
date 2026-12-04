@@ -79,7 +79,7 @@ const RichTextEditor = ({ value, onChange }) => {
         <button
           type="button"
           onClick={() => executeCommand('formatBlock', '<h1>')}
-          className="p-1.5 rounded hover:bg-gray-200 text-gray-700 font-bold text-xs transition-colors flex items-center"
+          className="p-1.5 rounded hover:bg-gray-200 text-gray-700 font-semibold text-xs transition-colors flex items-center"
           title="Heading 1"
           disabled={isCodeView}
         >
@@ -88,7 +88,7 @@ const RichTextEditor = ({ value, onChange }) => {
         <button
           type="button"
           onClick={() => executeCommand('formatBlock', '<h2>')}
-          className="p-1.5 rounded hover:bg-gray-200 text-gray-700 font-bold text-xs transition-colors flex items-center"
+          className="p-1.5 rounded hover:bg-gray-200 text-gray-700 font-semibold text-xs transition-colors flex items-center"
           title="Heading 2"
           disabled={isCodeView}
         >
@@ -116,7 +116,7 @@ const RichTextEditor = ({ value, onChange }) => {
         <button
           type="button"
           onClick={() => setIsCodeView(!isCodeView)}
-          className={`p-1.5 rounded transition-colors flex items-center gap-1 text-xs font-bold ${isCodeView ? 'bg-indigo-50 text-indigo-600 border border-indigo-100' : 'hover:bg-gray-200 text-gray-700'}`}
+          className={`p-1.5 rounded transition-colors flex items-center gap-1 text-xs font-semibold ${isCodeView ? 'bg-indigo-50 text-indigo-600 border border-indigo-100' : 'hover:bg-gray-200 text-gray-700'}`}
           title="Toggle Code View"
         >
           <Code size={16} /> HTML Code
@@ -136,7 +136,7 @@ const RichTextEditor = ({ value, onChange }) => {
           ref={editorRef}
           contentEditable
           onInput={(e) => onChange(e.currentTarget.innerHTML)}
-          className="w-full min-h-[300px] p-6 text-sm text-slate-800 bg-white outline-none focus:ring-0 overflow-y-auto prose max-w-none prose-slate prose-headings:font-black prose-p:leading-relaxed"
+          className="w-full min-h-[300px] p-6 text-sm text-slate-800 bg-white outline-none focus:ring-0 overflow-y-auto prose max-w-none prose-slate prose-headings:font-semibold prose-p:leading-relaxed"
           style={{ minHeight: '300px' }}
         />
       )}
@@ -148,8 +148,8 @@ const SectionCard = ({ title, children, subtitle }) => (
   <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-8">
     {title && (
       <div className="px-8 py-5 border-b border-gray-100 bg-gray-50/30">
-        <h3 className="text-[13px] font-bold text-gray-700 uppercase tracking-tight">{title}</h3>
-        {subtitle && <p className="text-xs text-gray-400 mt-1 font-medium italic">{subtitle}</p>}
+        <h3 className="text-[13px] font-semibold text-gray-700 capitalize tracking-tight">{title}</h3>
+        {subtitle && <p className="text-xs text-gray-400 mt-1 font-medium">{subtitle}</p>}
       </div>
     )}
     <div className="p-8">
@@ -169,7 +169,7 @@ const InputField = ({ label, name, value, onChange, placeholder, info, type = "t
       placeholder={placeholder}
       className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors shadow-sm"
     />
-    {info && <p className="text-[10px] text-gray-400 italic mt-1">{info}</p>}
+    {info && <p className="text-[10px] text-gray-400 mt-1">{info}</p>}
   </div>
 );
 
@@ -418,8 +418,8 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
         </div>
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-gray-900">Landing Page Management</h1>
-            <p className="text-gray-400 font-bold text-[11px] mt-1 uppercase tracking-widest leading-none">Make the landing page and footer policies completely dynamic</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Landing Page Management</h1>
+            <p className="text-gray-400 font-medium text-xs mt-1 leading-none">Make the landing page and footer policies completely dynamic</p>
           </div>
           <button onClick={() => navigate('/taxi/admin/dashboard')} className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors shadow-sm">
             <ArrowLeft size={16} /> Back to Dashboard
@@ -446,18 +446,18 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
                   : 'bg-white text-gray-600 hover:bg-gray-50 border-gray-100 shadow-sm'
                 }`}
             >
-              <div className="flex items-center gap-3 font-bold text-[13px]">
+              <div className="flex items-center gap-3 font-semibold text-[13px]">
                 {tab.icon} {tab.label}
               </div>
             </button>
           ))}
 
           <div className="mt-8 p-4 bg-amber-50/50 border border-amber-200/50 rounded-xl space-y-3">
-            <div className="flex items-center gap-2 text-[#C5902A] font-bold text-[12px] uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-[#C5902A] font-medium text-[12px]">
               <Globe size={16} /> Live Sync
             </div>
             <p className="text-[11px] font-semibold text-amber-800 leading-relaxed">
-              Updates saved here will propagate instantly to the public landing page at <a href="/" target="_blank" className="underline font-bold text-amber-900">your website's home page (/)</a>.
+              Updates saved here will propagate instantly to the public landing page at <a href="/" target="_blank" className="underline font-semibold text-amber-900">your website's home page (/)</a>.
             </p>
           </div>
         </div>
@@ -513,12 +513,12 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
                         </div>
                       )}
                       <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
+                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm transition-transform cursor-pointer">
                           <Upload size={16} />
                           <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files[0] && handleImageSelect('logo_url', e.target.files[0])} />
                         </label>
                         {settings.logo_url && (
-                          <button onClick={() => handleChange('logo_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm hover:scale-105 transition-transform">
+                          <button onClick={() => handleChange('logo_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm transition-transform">
                             <X size={16} />
                           </button>
                         )}
@@ -539,12 +539,12 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
                         </div>
                       )}
                       <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
+                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm transition-transform cursor-pointer">
                           <Upload size={16} />
                           <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files[0] && handleImageSelect('hero_image_url', e.target.files[0])} />
                         </label>
                         {settings.hero_image_url && (
-                          <button onClick={() => handleChange('hero_image_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm hover:scale-105 transition-transform">
+                          <button onClick={() => handleChange('hero_image_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm transition-transform">
                             <X size={16} />
                           </button>
                         )}
@@ -565,12 +565,12 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
                         </div>
                       )}
                       <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
+                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm transition-transform cursor-pointer">
                           <Upload size={16} />
                           <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files[0] && handleImageSelect('why_us_image_url', e.target.files[0])} />
                         </label>
                         {settings.why_us_image_url && (
-                          <button onClick={() => handleChange('why_us_image_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm hover:scale-105 transition-transform">
+                          <button onClick={() => handleChange('why_us_image_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm transition-transform">
                             <X size={16} />
                           </button>
                         )}
@@ -663,7 +663,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
                     <button
                       type="button"
                       onClick={handleAddFaq}
-                      className="px-4 py-2 bg-black text-white rounded-lg text-xs font-bold hover:opacity-90 flex items-center gap-2"
+                      className="px-4 py-2 bg-black text-white rounded-lg text-xs font-semibold hover:opacity-90 flex items-center gap-2"
                     >
                       <Plus size={14} /> Add FAQ to List
                     </button>
@@ -673,13 +673,13 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
 
               <SectionCard title="Active FAQs Accordion List" subtitle="Order matches display arrangement on landing page">
                 {settings.faqs.length === 0 ? (
-                  <p className="text-gray-400 text-xs italic text-center py-6">No FAQs configured yet.</p>
+                  <p className="text-gray-400 text-xs text-center py-6">No FAQs configured yet.</p>
                 ) : (
                   <div className="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden shadow-sm">
                     {settings.faqs.map((faq, idx) => (
                       <div key={idx} className="p-4 bg-white hover:bg-gray-50/50 flex items-start justify-between gap-4 group">
                         <div className="space-y-1">
-                          <p className="text-sm font-bold text-gray-900 flex items-center gap-2">
+                          <p className="text-sm font-semibold text-gray-900 flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                             {faq.question}
                           </p>
@@ -719,8 +719,8 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
                       key={page.id}
                       type="button"
                       onClick={() => setActivePage(page.id)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${activePage === page.id
-                          ? 'bg-indigo-50 text-indigo-600 border-indigo-200 font-black'
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${activePage === page.id
+                          ? 'bg-indigo-50 text-indigo-600 border-indigo-200 font-semibold'
                           : 'bg-white text-gray-500 hover:text-gray-700 border-gray-200'
                         }`}
                     >
@@ -747,7 +747,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
             <button
               onClick={handleUpdate}
               disabled={saving}
-              className="bg-[#00BFA5] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-[0_15px_40px_rgba(0,191,165,0.4)] hover:bg-[#00AC95] active:scale-95 transition-all disabled:opacity-50"
+              className="bg-[#c2410c] text-white w-16 h-16 rounded-full flex items-center justify-center hover:bg-[#00AC95] active:scale-95 transition-all disabled:opacity-50"
               title="Save All Configuration Changes"
             >
               {saving ? <Loader2 size={24} className="animate-spin" /> : <Save size={24} />}

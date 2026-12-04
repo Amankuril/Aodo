@@ -119,11 +119,11 @@ const WithdrawalRequestOwners = () => {
               <table className="w-full text-left">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Date</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Name</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Requested Amount</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Status</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Action</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Date</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Name</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Requested Amount</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Status</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">

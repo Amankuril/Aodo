@@ -192,8 +192,8 @@ const DriverIncentive = () => {
 
       {/* Header Block */}
       <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-10">
-        <h1 className="text-[13px] font-black text-gray-800 uppercase tracking-widest">INCENTIVE</h1>
-        <div className="flex items-center gap-1.5 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+        <h1 className="text-[13px] font-medium text-gray-800">Incentive</h1>
+        <div className="flex items-center gap-1.5 text-xs font-medium text-gray-400">
           <span>Incentive</span>
           <ChevronRight size={12} strokeWidth={3} />
           <span className="text-gray-600">Incentive</span>
@@ -203,12 +203,12 @@ const DriverIncentive = () => {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <div className="bg-white border-2 border-dashed border-indigo-100 rounded-xl p-6 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] font-black text-indigo-100 bg-indigo-50/50 px-3 py-1 rounded-full uppercase mb-2">Zone</span>
-          <span className="text-sm font-bold text-gray-700">{details.zone_name}</span>
+          <span className="text-[10px] font-semibold text-indigo-100 bg-indigo-50/50 px-3 py-1 rounded-full mb-2">Zone</span>
+          <span className="text-sm font-semibold text-gray-700">{details.zone_name}</span>
         </div>
         <div className="bg-white border-2 border-dashed border-indigo-100 rounded-xl p-6 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] font-black text-indigo-100 bg-indigo-50/50 px-3 py-1 rounded-full uppercase mb-2">Vehicle Type</span>
-          <span className="text-sm font-bold text-gray-700">{details.vehicle_type}</span>
+          <span className="text-[10px] font-semibold text-indigo-100 bg-indigo-50/50 px-3 py-1 rounded-full mb-2">Vehicle Type</span>
+          <span className="text-sm font-semibold text-gray-700">{details.vehicle_type}</span>
         </div>
       </div>
 
@@ -217,23 +217,23 @@ const DriverIncentive = () => {
         <div className="flex border-b border-gray-100 h-16">
           <button
             onClick={() => setActiveTab('daily')}
-            className={`flex-1 flex items-center justify-center text-[12px] font-black uppercase tracking-widest transition-all relative ${activeTab === 'daily' ? 'text-[#00BFA5]' : 'text-gray-400 hover:text-gray-600'}`}
+            className={`flex-1 flex items-center justify-center text-[12px] font-medium transition-all relative ${activeTab === 'daily' ? 'text-[#c2410c]' : 'text-gray-400 hover:text-gray-600'}`}
           >
             Daily
-            {activeTab === 'daily' && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#00BFA5]" />}
+            {activeTab === 'daily' && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#c2410c]" />}
           </button>
           <button
             onClick={() => setActiveTab('weekly')}
-            className={`flex-1 flex items-center justify-center text-[12px] font-black uppercase tracking-widest transition-all relative ${activeTab === 'weekly' ? 'text-[#00BFA5]' : 'text-gray-400 hover:text-gray-600'}`}
+            className={`flex-1 flex items-center justify-center text-[12px] font-medium transition-all relative ${activeTab === 'weekly' ? 'text-[#c2410c]' : 'text-gray-400 hover:text-gray-600'}`}
           >
             Weekly
-            {activeTab === 'weekly' && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#00BFA5]" />}
+            {activeTab === 'weekly' && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#c2410c]" />}
           </button>
         </div>
 
         <div className="p-8 space-y-8 flex-grow">
           <div className="flex justify-end">
-            <button onClick={addRow} className="bg-[#405189] text-white px-4 py-2 rounded-lg text-xs font-bold shadow-md hover:bg-[#344475] transition-all flex items-center gap-2">
+            <button onClick={addRow} className="bg-[#405189] text-white px-4 py-2 rounded-lg text-xs font-semibold shadow-md hover:bg-[#344475] transition-all flex items-center gap-2">
               <Plus size={14} /> Add
             </button>
           </div>
@@ -242,23 +242,23 @@ const DriverIncentive = () => {
             {rows.map((row, idx) => (
               <div key={idx} className="flex flex-col md:flex-row items-end gap-6 animate-in slide-in-from-left-4 duration-300">
                 <div className="flex-1 space-y-2 w-full">
-                  <label className="text-[10px] font-bold text-gray-400 uppercase">
+                  <label className="text-[10px] font-semibold text-gray-400 capitalize">
                     Minimum {activeTab === 'weekly' ? 'Rides This Week' : 'Ride'} Should Complete
                   </label>
                   <input
                     type="number"
                     value={row.min_rides}
                     onChange={(e) => updateRow(idx, 'min_rides', e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm font-bold text-gray-700 focus:border-indigo-500 outline-none"
+                    className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm font-semibold text-gray-700 focus:border-indigo-500 outline-none"
                   />
                 </div>
                 <div className="flex-1 space-y-2 w-full">
-                  <label className="text-[10px] font-bold text-gray-400 uppercase">Incentive Amount</label>
+                  <label className="text-[10px] font-semibold text-gray-400">Incentive Amount</label>
                   <input
                     type="number"
                     value={row.amount}
                     onChange={(e) => updateRow(idx, 'amount', e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm font-bold text-gray-700 focus:border-indigo-500 outline-none"
+                    className="w-full border border-gray-200 rounded-lg px-4 py-2 text-sm font-semibold text-gray-700 focus:border-indigo-500 outline-none"
                   />
                 </div>
                 <button
@@ -276,7 +276,7 @@ const DriverIncentive = () => {
           <button
             onClick={handleSubmit}
             disabled={saving}
-            className="bg-[#405189] text-white px-10 py-2.5 rounded-lg text-sm font-bold shadow-xl hover:bg-[#344475] transition-all active:scale-95 disabled:opacity-60"
+            className="bg-[#405189] text-white px-10 py-2.5 rounded-lg text-sm font-semibold shadow-xl hover:bg-[#344475] transition-all active:scale-95 disabled:opacity-60"
           >
             {saving ? 'Saving…' : 'Submit'}
           </button>

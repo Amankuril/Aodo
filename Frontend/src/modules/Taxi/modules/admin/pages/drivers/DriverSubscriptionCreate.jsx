@@ -88,7 +88,7 @@ const DriverSubscriptionCreate = () => {
           <ChevronRight size={12} />
           <Link to="/taxi/admin/drivers/subscription" className="hover:text-gray-700">Subscription</Link>
           <ChevronRight size={12} />
-          <span className="text-gray-700 uppercase font-medium">Create</span>
+          <span className="text-gray-700 font-medium">Create</span>
         </div>
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-semibold text-gray-900">Create Subscription</h1>

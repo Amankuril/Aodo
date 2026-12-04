@@ -71,15 +71,15 @@ const Stat = ({ label, value, tone = 'slate' }) => {
 
   return (
     <div className="rounded-2xl border border-slate-100 bg-white p-4">
-      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">{label}</p>
-      <p className={`mt-2 inline-flex rounded-full px-3 py-1 text-sm font-black ${toneClass}`}>{value}</p>
+      <p className="text-xs font-medium text-slate-400">{label}</p>
+      <p className={`mt-2 inline-flex rounded-full px-3 py-1 text-sm font-semibold ${toneClass}`}>{value}</p>
     </div>
   );
 };
 
 const AmountField = ({ field, value, onChange }) => (
   <label className="block rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
-    <span className="text-sm font-black text-slate-900">{field.label}</span>
+    <span className="text-sm font-semibold text-slate-900">{field.label}</span>
     <span className="mt-1 block text-xs font-semibold leading-relaxed text-slate-500">{field.help}</span>
     <input
       type="number"
@@ -87,7 +87,7 @@ const AmountField = ({ field, value, onChange }) => (
       value={value ?? ''}
       onChange={(event) => onChange(field.name, event.target.value)}
       placeholder={field.placeholder}
-      className="mt-4 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-900 outline-none transition focus:border-slate-900 focus:bg-white"
+      className="mt-4 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 outline-none transition focus:border-slate-900 focus:bg-white"
     />
   </label>
 );
@@ -99,7 +99,7 @@ const SwitchField = ({ field, checked, onToggle }) => (
     className="flex w-full items-center justify-between gap-4 rounded-2xl border border-slate-100 bg-white p-4 text-left shadow-sm"
   >
     <span>
-      <span className="block text-sm font-black text-slate-900">{field.label}</span>
+      <span className="block text-sm font-semibold text-slate-900">{field.label}</span>
       <span className="mt-1 block text-xs font-semibold leading-relaxed text-slate-500">{field.help}</span>
     </span>
     <span className={`relative h-7 w-12 shrink-0 rounded-full transition ${checked ? 'bg-emerald-500' : 'bg-slate-300'}`}>
@@ -174,10 +174,10 @@ const WalletSettings = () => {
     <div className="min-h-screen bg-[#F6F4EF] p-5 lg:p-8">
       <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">App Settings</p>
-          <h1 className="mt-1 text-2xl font-black text-slate-950">Wallet Settings</h1>
+          <p className="text-xs font-medium text-slate-400">App Settings</p>
+          <h1 className="mt-1 text-2xl font-semibold text-slate-950">Wallet Settings</h1>
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-slate-400">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
           <span>Wallet Settings</span>
           <ChevronRight size={13} strokeWidth={3} />
           <span className="text-slate-900">Wallet</span>
@@ -186,13 +186,13 @@ const WalletSettings = () => {
 
       <div className="grid grid-cols-1 gap-5 pb-28 xl:grid-cols-[1.25fr_0.75fr]">
         <section className="space-y-5">
-          <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
             <div className="mb-5 flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-950 text-white">
                 <Wallet size={21} />
               </div>
               <div>
-                <h2 className="text-lg font-black text-slate-950">Amounts</h2>
+                <h2 className="text-lg font-semibold text-slate-950">Amounts</h2>
                 <p className="text-xs font-semibold text-slate-500">These numbers directly control driver wallet behavior.</p>
               </div>
             </div>
@@ -203,13 +203,13 @@ const WalletSettings = () => {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
             <div className="mb-5 flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">
                 <ShieldCheck size={21} />
               </div>
               <div>
-                <h2 className="text-lg font-black text-slate-950">Feature Controls</h2>
+                <h2 className="text-lg font-semibold text-slate-950">Feature Controls</h2>
                 <p className="text-xs font-semibold text-slate-500">Switch wallet features on or off without touching code.</p>
               </div>
             </div>
@@ -222,12 +222,12 @@ const WalletSettings = () => {
         </section>
 
         <aside className="space-y-5">
-          <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Driver preview</p>
+          <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <p className="text-xs font-medium text-slate-400">Driver preview</p>
             <div className="mt-4 rounded-[2rem] bg-slate-950 p-5 text-white">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/45">Sample wallet balance</p>
-              <h3 className="mt-2 text-4xl font-black">Rs {preview.sampleBalance.toFixed(2)}</h3>
-              <p className={`mt-4 inline-flex rounded-full px-3 py-1 text-[11px] font-black ${preview.canReceiveOrders ? 'bg-emerald-400/15 text-emerald-200' : 'bg-amber-400/15 text-amber-200'}`}>
+              <p className="text-xs font-medium text-white/45">Sample wallet balance</p>
+              <h3 className="mt-2 text-4xl font-semibold">Rs {preview.sampleBalance.toFixed(2)}</h3>
+              <p className={`mt-4 inline-flex rounded-full px-3 py-1 text-[11px] font-semibold ${preview.canReceiveOrders ? 'bg-emerald-400/15 text-emerald-200' : 'bg-amber-400/15 text-amber-200'}`}>
                 {preview.canReceiveOrders ? 'Ready for orders' : 'Top up to receive orders'}
               </p>
             </div>
@@ -238,9 +238,9 @@ const WalletSettings = () => {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-amber-100 bg-amber-50 p-5">
-            <p className="text-sm font-black text-amber-900">How driver control works</p>
-            <p className="mt-2 text-xs font-bold leading-relaxed text-amber-800">
+          <div className="rounded-2xl border border-amber-100 bg-amber-50 p-5">
+            <p className="text-sm font-semibold text-amber-900">How driver control works</p>
+            <p className="mt-2 text-xs font-semibold leading-relaxed text-amber-800">
               The driver wallet page reads these settings from the backend. Top-up minimum is enforced by the API, and order eligibility uses the driver minimum balance.
             </p>
           </div>
@@ -252,7 +252,7 @@ const WalletSettings = () => {
           <button
             onClick={handleUpdate}
             disabled={saving}
-            className="flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 text-sm font-black uppercase tracking-widest text-white shadow-lg disabled:bg-slate-300"
+            className="flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 text-sm font-medium text-white shadow-lg disabled:bg-slate-300"
           >
             {saving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
             Save

@@ -246,11 +246,11 @@ const GlobalDocuments = () => {
             <table className="min-w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Name</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Account Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Image Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Status</th>
-                  <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Action</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Name</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Account Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Image Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Status</th>
+                  <th className="px-6 py-4 text-right text-xs font-medium text-gray-500">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -289,14 +289,14 @@ const GlobalDocuments = () => {
             <table className="min-w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Label</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Field Key</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Field Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Account Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Order</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Required</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Status</th>
-                  <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Action</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Label</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Field Key</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Field Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Account Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Order</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Required</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Status</th>
+                  <th className="px-6 py-4 text-right text-xs font-medium text-gray-500">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">

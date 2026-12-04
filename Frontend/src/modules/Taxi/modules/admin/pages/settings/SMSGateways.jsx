@@ -143,7 +143,7 @@ const SMSGateways = () => {
                  <Smartphone size={20} />
               </div>
               <div>
-                 <h3 className="text-sm font-bold text-gray-900">Push Notifications & OTP</h3>
+                 <h3 className="text-sm font-semibold text-gray-900">Push Notifications & OTP</h3>
                  <p className="text-xs text-gray-400">Enable Firebase OTP for user authentication</p>
               </div>
            </div>
@@ -172,7 +172,7 @@ const SMSGateways = () => {
                              <img src={provider.logo} alt={provider.name} className="w-full h-full object-contain" />
                           </div>
                           <div>
-                             <h3 className="text-sm font-bold text-gray-900 tracking-tight">{provider.name} Integration</h3>
+                             <h3 className="text-sm font-semibold text-gray-900 tracking-tight">{provider.name} Integration</h3>
                              <p className="text-[11px] font-medium text-gray-400 flex items-center gap-1 mt-0.5">
                                 {isEnabled ? (
                                    <span className="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-0.5 rounded-md">
@@ -215,7 +215,7 @@ const SMSGateways = () => {
 
                     {/* Card Footer */}
                     <div className="p-4 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-                       <div className="flex items-center gap-2 text-[10px] text-gray-400 font-semibold uppercase tracking-widest px-2">
+                       <div className="flex items-center gap-2 text-xs text-gray-400 font-medium px-2">
                           <MessageSquare size={12} className="text-gray-300" />
                           SMS Verified
                        </div>

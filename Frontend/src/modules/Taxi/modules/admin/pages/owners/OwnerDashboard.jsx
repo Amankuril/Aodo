@@ -25,13 +25,13 @@ const StatCard = ({ icon: Icon, label, value, color, onViewAll }) => (
         <Icon size={24} />
       </div>
       <div>
-        <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{label}</p>
-        <p className="text-2xl font-black text-gray-900 mt-0.5">{value}</p>
+        <p className="text-xs font-medium text-gray-400">{label}</p>
+        <p className="text-2xl font-semibold text-gray-900 mt-0.5">{value}</p>
       </div>
     </div>
     <button 
       onClick={onViewAll}
-      className="text-[10px] font-bold text-indigo-600 hover:underline uppercase tracking-tighter"
+      className="text-[10px] font-semibold text-indigo-600 hover:underline capitalize tracking-tighter"
     >
       View All
     </button>
@@ -41,8 +41,8 @@ const StatCard = ({ icon: Icon, label, value, color, onViewAll }) => (
 const FinanceCard = ({ icon: Icon, label, value, color }) => (
   <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between">
     <div>
-      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{label}</p>
-      <p className="text-xl font-black text-gray-900 mt-1">₹ {value}</p>
+      <p className="text-xs font-medium text-gray-400">{label}</p>
+      <p className="text-xl font-semibold text-gray-900 mt-1">₹ {value}</p>
     </div>
     <div className={`w-10 h-10 ${color.bg} ${color.text} rounded-lg flex items-center justify-center`}>
       <Icon size={20} />
@@ -82,7 +82,7 @@ const OwnerDashboard = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-4">
         <div className="w-10 h-10 border-4 border-gray-100 border-t-indigo-600 rounded-full animate-spin"></div>
-        <p className="text-[12px] font-black text-gray-400 uppercase tracking-widest leading-none">Fetching Owner Insights...</p>
+        <p className="text-[12px] font-medium text-gray-400 leading-none">Fetching Owner Insights...</p>
       </div>
     );
   }
@@ -93,11 +93,11 @@ const OwnerDashboard = () => {
         <div className="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center text-rose-500">
           <AlertTriangle size={24} />
         </div>
-        <h3 className="text-sm font-black text-gray-900 uppercase tracking-widest">Dashboard Error</h3>
+        <h3 className="text-sm font-medium text-gray-900">Dashboard Error</h3>
         <p className="text-xs font-semibold text-rose-600 max-w-xs">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="mt-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md transition-all active:scale-95"
+          className="mt-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-md transition-all active:scale-95"
         >
           Retry Connection
         </button>
@@ -147,24 +147,24 @@ const OwnerDashboard = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Today Trips Chart Placeholder */}
             <div className="lg:col-span-1 bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex flex-col">
-               <p className="text-[12px] font-bold text-gray-900 uppercase tracking-widest mb-10">Today Trips</p>
+               <p className="text-[12px] font-medium text-gray-900 mb-10">Today Trips</p>
                <div className="flex-1 flex flex-col items-center justify-center relative min-h-[250px]">
                   <div className="w-48 h-48 border-[12px] border-gray-50 rounded-full flex flex-col items-center justify-center">
-                     <p className="text-3xl font-black text-gray-200">0</p>
-                     <p className="text-[10px] font-bold text-gray-400 uppercase">Total Rides</p>
+                     <p className="text-3xl font-semibold text-gray-200">0</p>
+                     <p className="text-[10px] font-semibold text-gray-400">Total Rides</p>
                   </div>
                   <div className="mt-8 w-full space-y-3">
                      <div className="flex items-center justify-between px-4">
-                        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-indigo-600"></div><span className="text-[11px] font-bold text-gray-500">Completed Rides</span></div>
-                        <span className="text-[11px] font-black text-gray-900">0</span>
+                        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-indigo-600"></div><span className="text-[11px] font-semibold text-gray-500">Completed Rides</span></div>
+                        <span className="text-[11px] font-semibold text-gray-900">0</span>
                      </div>
                      <div className="flex items-center justify-between px-4">
-                        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-amber-500"></div><span className="text-[11px] font-bold text-gray-500">Cancelled Rides</span></div>
-                        <span className="text-[11px] font-black text-gray-900">0</span>
+                        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-amber-500"></div><span className="text-[11px] font-semibold text-gray-500">Cancelled Rides</span></div>
+                        <span className="text-[11px] font-semibold text-gray-900">0</span>
                      </div>
                      <div className="flex items-center justify-between px-4">
-                        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-sky-500"></div><span className="text-[11px] font-bold text-gray-500">Scheduled Rides</span></div>
-                        <span className="text-[11px] font-black text-gray-900">0</span>
+                        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-sky-500"></div><span className="text-[11px] font-semibold text-gray-500">Scheduled Rides</span></div>
+                        <span className="text-[11px] font-semibold text-gray-900">0</span>
                      </div>
                   </div>
                </div>
@@ -192,21 +192,21 @@ const OwnerDashboard = () => {
 
              {/* Chart Placeholder */}
              <div className="lg:col-span-1 bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <p className="text-[12px] font-bold text-gray-900 uppercase tracking-widest mb-6">Overall Earnings</p>
+                <p className="text-[12px] font-medium text-gray-900 mb-6">Overall Earnings</p>
                 <div className="h-48 flex items-end justify-between gap-2 px-2 relative border-b-2 border-gray-100">
                    <div className="flex-1 bg-emerald-500/10 h-0.5 rounded-t-sx transition-all"></div>
                    <div className="flex-1 bg-emerald-500/10 h-0.5 rounded-t-sx transition-all"></div>
                    <div className="flex-1 bg-emerald-500/10 h-0.5 rounded-t-sx transition-all"></div>
                    
                    {/* Values axis */}
-                   <div className="absolute left-[-20px] top-0 bottom-0 flex flex-col justify-between text-[8px] font-bold text-gray-300">
+                   <div className="absolute left-[-20px] top-0 bottom-0 flex flex-col justify-between text-[8px] font-semibold text-gray-300">
                       <span>2</span><span>1.6</span><span>1.2</span><span>0.8</span><span>0.4</span><span>0</span>
                    </div>
                 </div>
                 <div className="flex justify-between mt-4 px-2">
-                   <span className="text-[9px] font-bold text-gray-400 uppercase tracking-tighter">January</span>
-                   <span className="text-[9px] font-bold text-gray-400 uppercase tracking-tighter">February</span>
-                   <span className="text-[9px] font-bold text-gray-400 uppercase tracking-tighter">March</span>
+                   <span className="text-[9px] font-semibold text-gray-400 tracking-tighter">January</span>
+                   <span className="text-[9px] font-semibold text-gray-400 tracking-tighter">February</span>
+                   <span className="text-[9px] font-semibold text-gray-400 tracking-tighter">March</span>
                 </div>
              </div>
           </div>

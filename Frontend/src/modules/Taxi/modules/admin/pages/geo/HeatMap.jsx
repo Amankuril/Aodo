@@ -134,7 +134,7 @@ const HeatMap = () => {
               ) : (
                 <div className="h-[400px] flex flex-col items-center justify-center bg-gray-50 gap-4">
                    <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm text-indigo-600"><MapIcon size={32} /></div>
-                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Map API Key Required</p>
+                   <p className="text-xs font-medium text-gray-400">Map API Key Required</p>
                 </div>
               )}
               
@@ -159,8 +159,8 @@ const HeatMap = () => {
                  <Eye size={20} />
               </div>
               <div>
-                 <h3 className="text-[13px] font-black text-gray-900 uppercase tracking-widest">Visibility Controls</h3>
-                 <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tight">Adjust overlay intensity & radius</p>
+                 <h3 className="text-[13px] font-medium text-gray-900">Visibility Controls</h3>
+                 <p className="text-[10px] text-gray-400 font-semibold tracking-tight">Adjust overlay intensity & radius</p>
               </div>
            </div>
            
@@ -181,24 +181,24 @@ const HeatMap = () => {
                  <div className="space-y-4">
                     <div className="flex items-center justify-between">
                        <label className={labelClass}>Layer Opacity</label>
-                       <span className="text-[10px] font-black text-indigo-600 bg-indigo-50 px-2 py-1 rounded">{Math.round(opacity * 100)}%</span>
+                       <span className="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-1 rounded">{Math.round(opacity * 100)}%</span>
                     </div>
                     <input 
                       type="range" min="0" max="1" step="0.01" value={opacity} 
                       onChange={e => setOpacity(Number(e.target.value))}
-                      className="w-full h-2 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-[#00BFA5]"
+                      className="w-full h-2 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-[#c2410c]"
                     />
                  </div>
 
                  <div className="space-y-4">
                     <div className="flex items-center justify-between">
                        <label className={labelClass}>Gradient Radius</label>
-                       <span className="text-[10px] font-black text-[#00BFA5] bg-emerald-50 px-2 py-1 rounded font-mono">{radius}px</span>
+                       <span className="text-[10px] font-semibold text-[#c2410c] bg-emerald-50 px-2 py-1 rounded font-mono">{radius}px</span>
                     </div>
                     <input 
                       type="range" min="1" max="100" step="1" value={radius} 
                       onChange={e => setRadius(Number(e.target.value))}
-                      className="w-full h-2 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-[#00BFA5]"
+                      className="w-full h-2 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-[#c2410c]"
                     />
                  </div>
               </div>
@@ -212,8 +212,8 @@ const HeatMap = () => {
                  <Navigation size={22} />
               </div>
               <div>
-                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-0.5">Coverage</p>
-                 <p className="text-lg font-black text-gray-900 tracking-tight leading-none">{zones.length} Units</p>
+                 <p className="text-xs font-medium text-gray-400 mb-0.5">Coverage</p>
+                 <p className="text-lg font-semibold text-gray-900 tracking-tight leading-none">{zones.length} Units</p>
               </div>
            </div>
 
@@ -222,8 +222,8 @@ const HeatMap = () => {
                  <Activity size={22} />
               </div>
               <div>
-                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-0.5">Live Traffic</p>
-                 <p className="text-lg font-black text-gray-900 tracking-tight leading-none">Active Feed</p>
+                 <p className="text-xs font-medium text-gray-400 mb-0.5">Live Traffic</p>
+                 <p className="text-lg font-semibold text-gray-900 tracking-tight leading-none">Active Feed</p>
               </div>
            </div>
 
@@ -232,8 +232,8 @@ const HeatMap = () => {
                  <Zap size={22} />
               </div>
               <div>
-                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-0.5">Sync State</p>
-                 <p className="text-lg font-black text-emerald-600 tracking-tight leading-none">Synchronized</p>
+                 <p className="text-xs font-medium text-gray-400 mb-0.5">Sync State</p>
+                 <p className="text-lg font-semibold text-emerald-600 tracking-tight leading-none">Synchronized</p>
               </div>
            </div>
         </div>

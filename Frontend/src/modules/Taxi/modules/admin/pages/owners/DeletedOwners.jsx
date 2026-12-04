@@ -151,16 +151,16 @@ const DeletedOwners = () => {
                   <table className="w-full text-left">
                     <thead className="bg-gray-50">
                       <tr>
-                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-semibold text-gray-950">
                           Name
                         </th>
-                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-semibold text-gray-950">
                           Email
                         </th>
-                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-semibold text-gray-950">
                           Mobile Number
                         </th>
-                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-semibold text-gray-950">
                           Action
                         </th>
                       </tr>

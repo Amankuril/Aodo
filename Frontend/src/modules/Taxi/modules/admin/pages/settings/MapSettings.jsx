@@ -106,7 +106,7 @@ const MapSettings = () => {
                  <Globe size={20} />
               </div>
               <div>
-                 <h3 className="text-sm font-bold text-gray-900">Default Map Provider</h3>
+                 <h3 className="text-sm font-semibold text-gray-900">Default Map Provider</h3>
                  <p className="text-xs text-gray-400">Select which mapping service to display on mobile and web apps</p>
               </div>
            </div>
@@ -119,11 +119,11 @@ const MapSettings = () => {
                    className={`relative border-2 rounded-xl transition-all p-2 group cursor-pointer ${settings.map_type === map.id ? 'border-indigo-600 bg-indigo-50/10' : 'border-gray-100 bg-white hover:border-gray-200'}`}
                 >
                    <div className="aspect-video bg-gray-50 rounded-lg flex items-center justify-center p-6 overflow-hidden">
-                      <img src={map.image} alt={map.name} className="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-500" />
+                      <img src={map.image} alt={map.name} className="w-full h-full object-contain transform transition-transform duration-500" />
                    </div>
                    <div className="p-4 flex items-center justify-between">
                       <div>
-                         <p className="text-sm font-bold text-gray-900">{map.name}</p>
+                         <p className="text-sm font-semibold text-gray-900">{map.name}</p>
                          <p className="text-[11px] text-gray-400 font-medium">{map.description}</p>
                       </div>
                       <div className={`w-5 h-5 rounded-full flex items-center justify-center transition-all ${settings.map_type === map.id ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-transparent'}`}>
@@ -142,7 +142,7 @@ const MapSettings = () => {
                  <MapIcon size={20} />
               </div>
               <div>
-                 <h3 className="text-sm font-bold text-gray-900">API Credentials</h3>
+                 <h3 className="text-sm font-semibold text-gray-900">API Credentials</h3>
                  <p className="text-xs text-gray-400">Secure keys for Google Maps Javascript and Distance Matrix APIs</p>
               </div>
            </div>
@@ -179,7 +179,7 @@ const MapSettings = () => {
 
            {/* Card Footer */}
            <div className="p-6 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-[10px] text-gray-400 font-semibold uppercase tracking-widest px-2">
+              <div className="flex items-center gap-2 text-xs text-gray-400 font-medium px-2">
                  <ShieldCheck size={12} className="text-gray-300" />
                  Ready for Production
               </div>

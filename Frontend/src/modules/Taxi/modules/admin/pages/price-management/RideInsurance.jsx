@@ -40,7 +40,7 @@ const Chip = ({ active, onClick, children }) => (
   <button
     type="button"
     onClick={onClick}
-    className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${active ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-gray-200 text-gray-600 hover:border-indigo-300'}`}
+    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${active ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-gray-200 text-gray-600 hover:border-indigo-300'}`}
   >
     {children}
   </button>
@@ -94,7 +94,7 @@ const PlansTab = ({ plans, zones, vehicles, reload }) => {
   return (
     <>
       <div className="flex justify-end mb-4">
-        <button onClick={() => setForm(emptyForm())} className="bg-indigo-600 text-white px-4 py-2.5 rounded-lg text-sm font-bold shadow-md hover:bg-indigo-700 flex items-center gap-2">
+        <button onClick={() => setForm(emptyForm())} className="bg-indigo-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold shadow-md hover:bg-indigo-700 flex items-center gap-2">
           <Plus size={16} /> Add Plan
         </button>
       </div>
@@ -102,11 +102,11 @@ const PlansTab = ({ plans, zones, vehicles, reload }) => {
         {plans.length === 0 ? (
           <div className="py-16 text-center">
             <ShieldCheck className="mx-auto text-gray-300 mb-3" size={32} />
-            <p className="text-sm font-bold text-gray-400">No insurance plans yet</p>
+            <p className="text-sm font-semibold text-gray-400">No insurance plans yet</p>
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500">
+            <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>
                 <th className="text-left px-4 py-3">Plan</th>
                 <th className="text-left px-4 py-3">Premium</th>
@@ -124,7 +124,7 @@ const PlansTab = ({ plans, zones, vehicles, reload }) => {
                     <div className="font-semibold text-gray-800">{plan.name}</div>
                     {plan.provider && <div className="text-xs text-gray-400">{plan.provider}</div>}
                   </td>
-                  <td className="px-4 py-3 font-bold text-indigo-600 whitespace-nowrap">{premiumLabel(plan)}</td>
+                  <td className="px-4 py-3 font-semibold text-indigo-600 whitespace-nowrap">{premiumLabel(plan)}</td>
                   <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{plan.cover_amount ? rupees(plan.cover_amount) : '—'}</td>
                   <td className="px-4 py-3 text-gray-600">{plan.all_vehicles ? 'All vehicles' : plan.vehicle_type_ids.map((v) => vehicleName[v] || 'Unknown').join(', ')}</td>
                   <td className="px-4 py-3 text-gray-600">{plan.all_zones ? 'All zones' : plan.zone_ids.map((z) => zoneName[z] || 'Unknown').join(', ')}</td>
@@ -153,7 +153,7 @@ const PlansTab = ({ plans, zones, vehicles, reload }) => {
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
           <form onSubmit={save} className="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-              <h2 className="text-sm font-black text-gray-800 uppercase tracking-widest">{form.id ? 'Edit' : 'New'} Insurance Plan</h2>
+              <h2 className="text-sm font-medium text-gray-800">{form.id ? 'Edit' : 'New'} Insurance Plan</h2>
               <button type="button" onClick={() => setForm(null)} className="text-gray-400 hover:text-gray-700"><X size={18} /></button>
             </div>
             <div className="p-6 space-y-5">
@@ -222,7 +222,7 @@ const PlansTab = ({ plans, zones, vehicles, reload }) => {
             </div>
             <div className="flex justify-end gap-2 px-6 py-4 border-t border-gray-100 bg-gray-50">
               <button type="button" onClick={() => setForm(null)} className="px-4 py-2 text-sm font-semibold text-gray-600 bg-white border border-gray-200 rounded-lg">Cancel</button>
-              <button type="submit" disabled={saving} className="px-5 py-2 text-sm font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-60 flex items-center gap-2">
+              <button type="submit" disabled={saving} className="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-60 flex items-center gap-2">
                 {saving && <Loader2 size={14} className="animate-spin" />} Save
               </button>
             </div>
@@ -272,8 +272,8 @@ const InsuredRidesTab = ({ plans }) => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         {(data.totals || []).map((t) => (
           <div key={t.plan_id} className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
-            <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">{t.name}</div>
-            <div className="text-2xl font-black text-gray-900 mt-1">{rupees(t.premium_collected)}</div>
+            <div className="text-xs font-medium text-gray-500">{t.name}</div>
+            <div className="text-2xl font-semibold text-gray-900 mt-1">{rupees(t.premium_collected)}</div>
             <div className="text-xs text-gray-500 mt-1">{t.completed} completed of {t.insured} insured</div>
           </div>
         ))}
@@ -283,12 +283,12 @@ const InsuredRidesTab = ({ plans }) => {
         {loading ? (
           <div className="py-12 flex justify-center"><Loader2 className="animate-spin text-indigo-600" /></div>
         ) : loadError ? (
-          <p className="py-12 text-center text-sm font-bold text-rose-600">{loadError}</p>
+          <p className="py-12 text-center text-sm font-semibold text-rose-600">{loadError}</p>
         ) : data.rides.length === 0 ? (
-          <p className="py-12 text-center text-sm font-bold text-gray-400">No insured rides</p>
+          <p className="py-12 text-center text-sm font-semibold text-gray-400">No insured rides</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500">
+            <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>
                 <th className="text-left px-4 py-3">Booked</th>
                 <th className="text-left px-4 py-3">Rider</th>
@@ -308,7 +308,7 @@ const InsuredRidesTab = ({ plans }) => {
                   <td className="px-4 py-3 text-gray-700">{r.plan}</td>
                   <td className="px-4 py-3 text-gray-600">{r.cover_amount ? rupees(r.cover_amount) : '—'}</td>
                   <td className="px-4 py-3 whitespace-nowrap">
-                    <span className="font-bold text-gray-800">{rupees(r.premium)}</span>
+                    <span className="font-semibold text-gray-800">{rupees(r.premium)}</span>
                     <div className="text-xs text-gray-400">{r.premium_charged ? 'charged' : 'not charged'}</div>
                   </td>
                   <td className="px-4 py-3 text-gray-600 capitalize">{r.status}</td>
@@ -363,9 +363,9 @@ const RideInsurance = () => {
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Price Management</span>
           <ChevronRight size={12} />
-          <span className="text-gray-700 font-semibold tracking-tight uppercase">Ride Insurance</span>
+          <span className="text-gray-700 font-semibold tracking-tight">Ride Insurance</span>
         </div>
-        <h1 className="text-xl font-bold text-gray-900 tracking-tight">RIDE INSURANCE</h1>
+        <h1 className="text-xl font-semibold text-gray-900 tracking-tight">Ride insurance</h1>
         <p className="text-xs text-gray-500 mt-1">
           Plans riders can add when booking. Charged only if the ride completes; never part of the driver&apos;s commission or earnings.
         </p>

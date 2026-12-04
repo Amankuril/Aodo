@@ -25,7 +25,7 @@ const VEHICLE_TYPES = [
 ];
 
 const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50';
-const labelClass = 'mb-2 block text-[10px] font-black uppercase tracking-widest text-slate-400';
+const labelClass = 'mb-2 block text-xs font-medium text-slate-400';
 
 const PoolingVehicleForm = ({ mode: propMode }) => {
   const navigate = useNavigate();
@@ -190,14 +190,14 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
         <div className="mb-8">
           <button
             onClick={() => navigate('/taxi/admin/pooling/vehicles')}
-            className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-400 transition hover:text-slate-900"
+            className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-400 transition hover:text-slate-900"
           >
             <ArrowLeft size={16} />
             Back to Fleet
           </button>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-black text-slate-900">
+              <h1 className="text-3xl font-semibold text-slate-900">
                 {isViewMode ? 'View Vehicle' : isEditMode ? 'Edit Vehicle' : 'Add New Vehicle'}
               </h1>
               <p className="text-sm font-medium text-slate-500">
@@ -207,7 +207,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
             {isViewMode ? (
               <button
                 onClick={() => navigate(`/taxi/admin/pooling/vehicles/edit/${id}`)}
-                className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-black text-white shadow-xl shadow-indigo-200 transition-all hover:bg-indigo-700 active:scale-95"
+                className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-xl transition-all hover:bg-indigo-700 active:scale-95"
               >
                 <Save size={18} />
                 Edit Vehicle
@@ -216,7 +216,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
               <button
                 onClick={handleSubmit}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-black text-white shadow-xl shadow-indigo-200 transition-all hover:bg-indigo-700 active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-xl transition-all hover:bg-indigo-700 active:scale-95 disabled:opacity-50"
               >
                 {saving ? <RefreshCcw size={18} className="animate-spin" /> : <Save size={18} />}
                 {isEditMode ? 'Save Changes' : 'Create Vehicle'}
@@ -228,8 +228,8 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
         <div className="grid gap-8 lg:grid-cols-5">
           {/* Form Side */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-[32px] border border-slate-100 bg-white p-8 shadow-sm">
-              <h3 className="mb-6 text-lg font-black text-slate-900">Basic Information</h3>
+            <div className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
+              <h3 className="mb-6 text-lg font-semibold text-slate-900">Basic Information</h3>
               <div className="space-y-4">
                 <div>
                   <label className={labelClass}>Vehicle Type</label>
@@ -246,7 +246,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                             : 'border-slate-100 bg-slate-50 text-slate-400 hover:border-slate-200'
                         } ${isViewMode ? 'cursor-default opacity-80' : ''}`}
                       >
-                        <p className="text-[10px] font-black uppercase tracking-tight">{type.label}</p>
+                        <p className="text-[10px] font-semibold capitalize tracking-tight">{type.label}</p>
                       </button>
                     ))}
                   </div>
@@ -290,7 +290,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className={labelClass}>Capacity</label>
-                    <div className="flex h-11 items-center justify-center rounded-xl bg-slate-100 font-black text-slate-900">
+                    <div className="flex h-11 items-center justify-center rounded-xl bg-slate-100 font-semibold text-slate-900">
                       {formData.capacity} Seats
                     </div>
                   </div>
@@ -339,16 +339,16 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
               </div>
             </div>
 
-            <div className="rounded-[32px] border border-slate-100 bg-white p-8 shadow-sm">
+            <div className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
               <div className="mb-6 flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-black text-slate-900">Vehicle Images</h3>
-                  <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                  <h3 className="text-lg font-semibold text-slate-900">Vehicle Images</h3>
+                  <p className="text-xs font-medium text-slate-400">
                     {isViewMode ? 'Vehicle photo gallery' : 'Add multiple photos of the vehicle'}
                   </p>
                 </div>
                 {isViewMode ? (
-                  <div className="inline-flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-2 text-xs font-black uppercase tracking-wide text-slate-500">
+                  <div className="inline-flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-2 text-xs font-medium text-slate-500">
                     <Eye size={14} />
                     Read Only
                   </div>
@@ -383,7 +383,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                     />
                     <label 
                       htmlFor="vehicle-image-upload"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-50 px-4 py-2 text-xs font-black uppercase tracking-wide text-indigo-600 transition hover:bg-indigo-100"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-50 px-4 py-2 text-xs font-medium text-indigo-600 transition hover:bg-indigo-100"
                     >
                       <Plus size={16} />
                       Upload Image
@@ -408,9 +408,9 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                   </div>
                 ))}
                 {formData.images.length === 0 && (
-                  <div className="col-span-3 flex h-32 flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-100 bg-slate-50/50 text-slate-300">
+                  <div className="col-span-3 flex h-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-100 bg-slate-50/50 text-slate-300">
                     <Car size={24} strokeWidth={1} className="mb-2" />
-                    <p className="text-[10px] font-black uppercase tracking-widest">No images uploaded</p>
+                    <p className="text-xs font-medium">No images uploaded</p>
                   </div>
                 )}
               </div>
@@ -419,20 +419,20 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
 
           {/* Blueprint Side */}
           <div className="lg:col-span-3 space-y-6">
-            <div className="rounded-[32px] border border-slate-100 bg-white p-8 shadow-sm">
+            <div className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
               <div className="mb-6 flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-black text-slate-900">Seat Layout Blueprint</h3>
-                  <p className="text-xs font-medium text-slate-400 uppercase tracking-wide">Interactive Top View Design</p>
+                  <h3 className="text-lg font-semibold text-slate-900">Seat Layout Blueprint</h3>
+                  <p className="text-xs font-medium text-slate-400">Interactive Top View Design</p>
                 </div>
                 <div className="flex gap-2">
                   <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2 py-1">
                     <div className="h-2 w-2 rounded-full bg-indigo-500" />
-                    <span className="text-[10px] font-black uppercase text-slate-500">Seat</span>
+                    <span className="text-[10px] font-semibold text-slate-500">Seat</span>
                   </div>
                   <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2 py-1">
                     <div className="h-2 w-2 rounded-full bg-slate-900" />
-                    <span className="text-[10px] font-black uppercase text-slate-500">Driver</span>
+                    <span className="text-[10px] font-semibold text-slate-500">Driver</span>
                   </div>
                 </div>
               </div>
@@ -470,7 +470,7 @@ const PoolingVehicleForm = ({ mode: propMode }) => {
                         {item.type === 'empty' && <div className="h-2 w-2 rounded-full bg-slate-300" />}
                         
                         {/* Tooltip */}
-                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-[9px] font-black px-2 py-1 rounded uppercase tracking-tighter">
+                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-[9px] font-semibold px-2 py-1 rounded capitalize tracking-tighter">
                           {item.type}
                         </span>
                       </button>

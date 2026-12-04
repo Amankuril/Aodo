@@ -77,7 +77,7 @@ const Ongoing = () => {
       <div className="p-4 space-y-4">
         {/* Header Block exactly as image */}
         <div className="flex items-center justify-between px-4 py-2 bg-white rounded-t-xl">
-           <h1 className="text-[20px] font-black tracking-tight text-slate-800 uppercase">ONGOING REQUESTS</h1>
+           <h1 className="text-[20px] font-semibold tracking-tight text-slate-800">Ongoing requests</h1>
            <div className="flex items-center gap-2 text-[12px] font-medium text-slate-400">
               <span>Ongoing Requests</span>
               <ChevronRight size={14} className="text-slate-300" />
@@ -107,7 +107,7 @@ const Ongoing = () => {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`relative py-1 text-[15px] font-bold transition-all ${
+                  className={`relative py-1 text-[15px] font-semibold transition-all ${
                     activeTab === tab ? 'text-slate-900' : 'text-slate-400 hover:text-slate-600'
                   }`}
                 >
@@ -123,7 +123,7 @@ const Ongoing = () => {
               <button className="w-10 h-10 border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:bg-gray-50">
                 <Search size={18} />
               </button>
-              <button className="flex items-center gap-2 px-5 py-2.5 bg-[#f46b45] text-white rounded-lg text-[13px] font-bold shadow-sm">
+              <button className="flex items-center gap-2 px-5 py-2.5 bg-[#f46b45] text-white rounded-lg text-[13px] font-semibold shadow-sm">
                 <Filter size={16} /> Filters
               </button>
             </div>
@@ -134,7 +134,7 @@ const Ongoing = () => {
               <thead>
                 <tr className="bg-slate-50">
                   {['Request Id', 'Date', 'User Name', 'Driver Name', 'Transport Type', 'Trip Status', 'Payment Option', 'Action'].map((h) => (
-                    <th key={h} className="px-6 py-4 text-[13px] font-bold text-slate-900 border-b border-slate-100">
+                    <th key={h} className="px-6 py-4 text-[13px] font-semibold text-slate-900 border-b border-slate-100">
                       {h}
                     </th>
                   ))}
@@ -156,12 +156,12 @@ const Ongoing = () => {
                       <td className="px-6 py-5 text-[14px] text-slate-600 font-medium">{row.driverName || '----'}</td>
                       <td className="px-6 py-5 text-[14px] text-slate-600 font-medium">{row.transportType}</td>
                       <td className="px-6 py-5">
-                        <span className={`inline-block px-3 py-1 text-[10px] font-bold rounded uppercase ${STATUS_STYLES[row.tripStatus] || 'bg-slate-200 text-slate-700'}`}>
+                        <span className={`inline-block px-3 py-1 text-[10px] font-semibold rounded capitalize ${STATUS_STYLES[row.tripStatus] || 'bg-slate-200 text-slate-700'}`}>
                           {row.tripStatus}
                         </span>
                       </td>
                       <td className="px-6 py-5">
-                        <span className={`inline-block px-3 py-1 text-[10px] font-bold rounded uppercase ${PAYMENT_STYLES[row.paymentOption] || 'bg-primary-orange/50 text-white'}`}>
+                        <span className={`inline-block px-3 py-1 text-[10px] font-semibold rounded capitalize ${PAYMENT_STYLES[row.paymentOption] || 'bg-primary-orange/50 text-white'}`}>
                           {row.paymentOption || 'CASH'}
                         </span>
                       </td>
@@ -189,7 +189,7 @@ const Ongoing = () => {
           </div>
 
           {/* Floating Action Button from image */}
-          <button className="fixed bottom-10 right-10 w-14 h-14 bg-[#00BFA5] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-105 transition-transform z-50">
+          <button className="fixed bottom-10 right-10 w-14 h-14 bg-[#c2410c] text-white rounded-full flex items-center justify-center shadow-xl transition-transform z-50">
             <Menu size={24} />
           </button>
         </div>

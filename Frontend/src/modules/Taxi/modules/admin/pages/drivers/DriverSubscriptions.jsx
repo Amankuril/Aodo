@@ -147,7 +147,7 @@ const DriverSubscriptions = () => {
           </div>
           
           <div className="flex items-center gap-3">
-            <button className="bg-primary-orange/50 text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 shadow-sm uppercase tracking-wide">
+            <button className="bg-primary-orange/50 text-white px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 shadow-sm">
               <Filter size={14} /> Filters
             </button>
             <div className="relative">
@@ -174,10 +174,10 @@ const DriverSubscriptions = () => {
           <table className="w-full">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vehicle Type</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500">Name</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500">Vehicle Type</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500">Status</th>
+                <th className="px-4 py-3 text-center text-xs font-medium text-gray-500">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -199,7 +199,7 @@ const DriverSubscriptions = () => {
               ) : (
                 filteredPlans.map((item) => (
                   <tr key={item._id} className="hover:bg-gray-50/50 transition-colors">
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900 uppercase">{item.name}</td>
+                    <td className="px-6 py-4 text-sm font-medium text-gray-900 capitalize">{item.name}</td>
                     <td className="px-4 py-4 text-sm text-gray-500">
                        <div className="flex items-center gap-2">
                           <Car size={14} className="text-gray-400" /> {item.transport_type} ({item.vehicle_type_id?.name || 'N/A'})

@@ -393,7 +393,7 @@ const PendingDrivers = () => {
                         {driver.status || 'PENDING'}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-center text-gray-400 italic">{driver.reason}</td>
+                    <td className="px-4 py-4 text-center text-gray-400">{driver.reason}</td>
                     <td className="px-4 py-4 text-center">
                       <div className="flex items-center justify-center gap-1">
                         {[1, 2, 3, 4, 5].map((i) => (
@@ -456,11 +456,11 @@ const PendingDrivers = () => {
       <AnimatePresence>
         {passwordModal.isOpen && (
           <div className="fixed inset-0 z-[10000] flex items-center justify-center p-6 bg-black/50 backdrop-blur-sm">
-             <div className="bg-white rounded-[32px] w-full max-w-sm shadow-2xl overflow-hidden border border-gray-100 p-8 space-y-6">
+             <div className="bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden border border-gray-100 p-8 space-y-6">
                 <div className="flex items-center justify-between">
                    <div>
-                     <h3 className="text-xl font-black text-gray-950 uppercase tracking-tight">Security Update</h3>
-                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Update Driver Password</p>
+                     <h3 className="text-xl font-semibold text-gray-950 tracking-tight">Security Update</h3>
+                     <p className="text-xs font-medium text-gray-400">Update Driver Password</p>
                    </div>
                    <button onClick={() => setPasswordModal({ isOpen: false, driverId: null, password: '', isSubmitting: false })} className="text-gray-400 hover:text-gray-900 transition-colors">
                       <XCircle size={24} />
@@ -474,7 +474,7 @@ const PendingDrivers = () => {
                       <input 
                         type="text" 
                         placeholder="New password"
-                        className="w-full pl-14 pr-4 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-[14px] font-bold text-gray-900 outline-none focus:bg-white focus:border-indigo-200 transition-all shadow-inner"
+                        className="w-full pl-14 pr-4 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-[14px] font-semibold text-gray-900 outline-none focus:bg-white focus:border-indigo-200 transition-all shadow-inner"
                         value={passwordModal.password}
                         onChange={(e) => setPasswordModal(prev => ({ ...prev, password: e.target.value }))}
                       />
@@ -483,7 +483,7 @@ const PendingDrivers = () => {
                 <button 
                   onClick={() => handleAction('password', passwordModal.driverId)}
                   disabled={passwordModal.isSubmitting || !passwordModal.password}
-                  className="w-full py-4 bg-gray-950 text-white rounded-2xl text-[12px] font-black uppercase tracking-widest hover:translate-y-[-2px] transition-all shadow-xl disabled:opacity-50"
+                  className="w-full py-4 bg-gray-950 text-white rounded-2xl text-[12px] font-medium hover:translate-y-[-2px] transition-all shadow-xl disabled:opacity-50"
                 >
                   {passwordModal.isSubmitting ? 'Updating...' : 'COMMIT NEW PASSWORD'}
                 </button>

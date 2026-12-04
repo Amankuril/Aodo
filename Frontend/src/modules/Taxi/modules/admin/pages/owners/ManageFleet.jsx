@@ -382,7 +382,7 @@ const ManageFleet = () => {
     };
     const cfg = map[status?.toLowerCase()] || map.pending;
     return (
-      <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider border ${cfg.color}`}>
+      <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border ${cfg.color}`}>
         {cfg.icon} {cfg.label}
       </span>
     );
@@ -396,15 +396,15 @@ const ManageFleet = () => {
       <div className="min-h-screen p-1 font-sans">
         {/* Breadcrumb */}
         <div className="flex items-center justify-between mb-8 px-1">
-          <h1 className="text-[16px] font-black tracking-tight text-gray-800 uppercase">
+          <h1 className="text-[16px] font-semibold tracking-tight text-gray-800 capitalize">
             {view === 'edit' ? 'Edit Fleet' : 'Create'}
           </h1>
-          <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+          <div className="flex items-center gap-2 text-xs font-medium text-gray-400">
             <span className="cursor-pointer hover:text-gray-700 transition-colors" onClick={() => { setView('list'); resetForm(); }}>
               Manage Fleet
             </span>
             <ChevronRight size={12} className="opacity-50" />
-            <span className="text-gray-900 font-black">{view === 'edit' ? 'Edit' : 'Create'}</span>
+            <span className="text-gray-900 font-semibold">{view === 'edit' ? 'Edit' : 'Create'}</span>
           </div>
         </div>
 
@@ -414,7 +414,7 @@ const ManageFleet = () => {
 
               {/* Select Owner */}
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-[0.12em] block">
+                <label className="text-xs font-medium text-gray-400 block">
                   Select Fleet Owner <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
@@ -422,7 +422,7 @@ const ManageFleet = () => {
                     required
                     value={formData.owner_id}
                     onChange={(e) => setFormData({ ...formData, owner_id: e.target.value })}
-                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-bold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all font-bold"
+                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all font-semibold"
                   >
                     <option value="">Select Owner</option>
                     {owners.length > 0 ? (
@@ -441,7 +441,7 @@ const ManageFleet = () => {
 
               {/* Select Area */}
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-[0.12em] block">
+                <label className="text-xs font-medium text-gray-400 block">
                   Select Operating Area <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
@@ -449,7 +449,7 @@ const ManageFleet = () => {
                     required
                     value={formData.service_location_id}
                     onChange={(e) => setFormData({ ...formData, service_location_id: e.target.value })}
-                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-bold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all"
+                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all"
                   >
                     <option value="">Select Area</option>
                     {areas.map(area => (
@@ -464,7 +464,7 @@ const ManageFleet = () => {
 
               {/* Transport Type */}
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-[0.12em] block">
+                <label className="text-xs font-medium text-gray-400 block">
                   Transport Type <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
@@ -472,7 +472,7 @@ const ManageFleet = () => {
                     required
                     value={formData.transport_type}
                     onChange={(e) => setFormData({ ...formData, transport_type: e.target.value })}
-                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-bold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all"
+                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all"
                   >
                     {transportTypes.length > 0 ? (
                       transportTypes.map(tt => (
@@ -493,7 +493,7 @@ const ManageFleet = () => {
 
               {/* Select Type (Vehicle Type) */}
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-[0.12em] block">
+                <label className="text-xs font-medium text-gray-400 block">
                   Select Vehicle Type <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
@@ -501,7 +501,7 @@ const ManageFleet = () => {
                     required
                     value={formData.vehicle_type_id}
                     onChange={(e) => setFormData({ ...formData, vehicle_type_id: e.target.value })}
-                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-bold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all font-bold"
+                    className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none appearance-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all font-semibold"
                   >
                     <option value="">Select vehicle type</option>
                     {vehicleTypes.length > 0 ? (
@@ -525,7 +525,7 @@ const ManageFleet = () => {
 
               {/* Car Brand */}
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-[0.12em] block">
+                <label className="text-xs font-medium text-gray-400 block">
                   Car Brand <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -534,13 +534,13 @@ const ManageFleet = () => {
                   value={formData.car_brand}
                   onChange={(e) => setFormData({ ...formData, car_brand: e.target.value })}
                   placeholder="Enter Car Make"
-                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-bold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
+                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
                 />
               </div>
 
               {/* Car Model */}
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-[0.12em] block">
+                <label className="text-xs font-medium text-gray-400 block">
                   Car Model <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -549,13 +549,13 @@ const ManageFleet = () => {
                   value={formData.car_model}
                   onChange={(e) => setFormData({ ...formData, car_model: e.target.value })}
                   placeholder="Enter Car Model"
-                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-bold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
+                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
                 />
               </div>
 
               {/* License Plate Number */}
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-[0.12em] block">
+                <label className="text-xs font-medium text-gray-400 block">
                   License Plate Number <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -564,13 +564,13 @@ const ManageFleet = () => {
                   value={formData.license_plate_number}
                   onChange={(e) => setFormData({ ...formData, license_plate_number: e.target.value })}
                   placeholder="Enter License Plate Number"
-                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-bold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
+                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
                 />
               </div>
 
               {/* Car Color */}
               <div className="space-y-2 md:col-span-1">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-[0.12em] block">
+                <label className="text-xs font-medium text-gray-400 block">
                   Car Color <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -579,7 +579,7 @@ const ManageFleet = () => {
                   value={formData.car_color}
                   onChange={(e) => setFormData({ ...formData, car_color: e.target.value })}
                   placeholder="Enter Car Color"
-                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-bold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
+                  className="w-full h-13 px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-[14px] font-semibold outline-none focus:bg-white focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all placeholder:text-gray-300"
                 />
               </div>
             </div>
@@ -589,14 +589,14 @@ const ManageFleet = () => {
               <button
                 type="button"
                 onClick={() => { setView('list'); resetForm(); }}
-                className="px-8 py-3 mr-3 text-[13px] font-black uppercase tracking-widest text-gray-400 border border-gray-200 rounded-xl hover:bg-gray-50 transition-all"
+                className="px-8 py-3 mr-3 text-[13px] font-medium text-gray-400 border border-gray-200 rounded-xl hover:bg-gray-50 transition-all"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="bg-[#2D3A6E] hover:bg-gray-900 text-white px-10 py-3 rounded-xl text-[13px] font-black uppercase tracking-widest transition-all shadow-lg active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                className="bg-[#2D3A6E] hover:bg-gray-900 text-white px-10 py-3 rounded-xl text-[13px] font-medium transition-all shadow-lg active:scale-95 disabled:opacity-50 flex items-center gap-2"
               >
                 {submitting ? <Loader2 className="animate-spin" size={16} /> : null}
                 Save
@@ -696,15 +696,15 @@ const ManageFleet = () => {
                 <table className="w-full text-left">
                   <thead className="bg-gray-50">
                     <tr>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">Vehicle Type</th>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">Car Brand</th>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">Car Model</th>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">Document View</th>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">License Plate Number</th>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">Status</th>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">Reason</th>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">Approval</th>
-                      <th className="px-3 py-4 text-sm font-bold text-gray-950">Action</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">Vehicle Type</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">Car Brand</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">Car Model</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">Document View</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">License Plate Number</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">Status</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">Reason</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">Approval</th>
+                      <th className="px-3 py-4 text-sm font-semibold text-gray-950">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-200">
@@ -734,26 +734,26 @@ const ManageFleet = () => {
                       >
                         {/* Vehicle Type */}
                         <td className="px-3 py-5 text-sm text-gray-950">
-                          <span className="text-[13px] font-black text-gray-800 uppercase">
+                          <span className="text-[13px] font-semibold text-gray-800 capitalize">
                             {item.vehicle_type_id?.name || item.vehicle_type_id?.type_name || item.vehicle_type || '—'}
                           </span>
                         </td>
 
                         {/* Fleet Owner */}
                         <td className="hidden">
-                          <span className="text-[12px] font-black text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100 uppercase tracking-wider shadow-sm shadow-indigo-50">
+                          <span className="text-[12px] font-medium text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100 shadow-sm">
                             {item.owner_id?.company_name || item.owner_id?.name || '—'}
                           </span>
                         </td>
 
                         {/* Car Brand */}
                         <td className="px-3 py-5 text-sm text-gray-950">
-                          <span className="text-[13px] font-bold text-gray-600">{item.car_brand || '—'}</span>
+                          <span className="text-[13px] font-semibold text-gray-600">{item.car_brand || '—'}</span>
                         </td>
 
                         {/* Car Model */}
                         <td className="px-3 py-5">
-                          <span className="text-[13px] font-bold text-gray-600">{item.car_model || '—'}</span>
+                          <span className="text-[13px] font-semibold text-gray-600">{item.car_model || '—'}</span>
                         </td>
 
                         {/* Document View */}
@@ -762,7 +762,7 @@ const ManageFleet = () => {
                             type="button"
                             onClick={() => handleViewDocuments(item)}
                             disabled={getFleetDocumentUrls(item?.documents).length === 0}
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-black uppercase tracking-wider transition-all ${
+                            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
                               getFleetDocumentUrls(item?.documents).length > 0
                                 ? 'bg-indigo-50 text-indigo-600 hover:bg-indigo-100'
                                 : 'bg-slate-100 text-slate-400 cursor-not-allowed'
@@ -779,7 +779,7 @@ const ManageFleet = () => {
 
                         {/* License Plate */}
                         <td className="px-3 py-5">
-                          <span className="inline-block px-3 py-1 bg-gray-50 border border-gray-100 rounded-lg text-[12px] font-black text-gray-700 tracking-widest uppercase">
+                          <span className="inline-block px-3 py-1 bg-gray-50 border border-gray-100 rounded-lg text-[12px] font-medium text-gray-700">
                             {item.license_plate_number || '—'}
                           </span>
                         </td>
@@ -791,7 +791,7 @@ const ManageFleet = () => {
 
                         {/* Reason */}
                         <td className="px-3 py-5">
-                          <span className="text-[12px] text-gray-400 italic">
+                          <span className="text-[12px] text-gray-400">
                             {item.status?.toLowerCase() === 'rejected' ? (getFleetStatusReason(item) || 'Rejected without a reason') : '—'}
                           </span>
                         </td>
@@ -803,7 +803,7 @@ const ManageFleet = () => {
                               type="button"
                               onClick={() => handleStatusUpdate(item, 'approved')}
                               disabled={updatingFleetId === item._id || item.status?.toLowerCase() === 'approved'}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-emerald-700 transition-all hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-all hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
                               title="Approve fleet"
                             >
                               {updatingFleetId === item._id ? <Loader2 size={12} className="animate-spin" /> : <CheckCircle size={12} />}
@@ -813,7 +813,7 @@ const ManageFleet = () => {
                               type="button"
                               onClick={() => handleStatusUpdate(item, 'rejected')}
                               disabled={updatingFleetId === item._id || item.status?.toLowerCase() === 'rejected'}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-rose-700 transition-all hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 transition-all hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50"
                               title="Reject fleet"
                             >
                               {updatingFleetId === item._id ? <Loader2 size={12} className="animate-spin" /> : <XCircle size={12} />}
@@ -858,7 +858,7 @@ const ManageFleet = () => {
 
             {/* Pagination */}
             <div className="p-6 bg-gray-50/30 border-t border-gray-50 flex items-center justify-between">
-              <span className="text-[11px] font-black text-gray-400 uppercase tracking-widest italic">
+              <span className="text-xs font-medium text-gray-400">
                 Showing {showingFrom} to {showingTo} of {totalEntries} entries
               </span>
               <div className="flex items-center gap-2">

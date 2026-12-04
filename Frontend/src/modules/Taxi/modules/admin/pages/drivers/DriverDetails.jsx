@@ -815,7 +815,7 @@ const DriverDetails = () => {
                 <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
                   {vehicleFieldSummary.map((item) => (
                     <div key={item.label} className="rounded-xl border border-gray-100 bg-gray-50/70 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{item.label}</p>
+                      <p className="text-xs font-medium text-gray-500">{item.label}</p>
                       <p className="mt-2 text-sm font-semibold text-gray-900">{item.value || 'Not set'}</p>
                     </div>
                   ))}
@@ -860,7 +860,7 @@ const DriverDetails = () => {
                               {doc.status || 'Pending'}
                             </span>
                             {doc.isReuploaded ? (
-                              <div className="mt-1 text-[10px] font-bold uppercase tracking-widest text-blue-600">
+                              <div className="mt-1 text-xs font-medium text-blue-600">
                                 Re-uploaded for review
                               </div>
                             ) : null}
@@ -884,7 +884,7 @@ const DriverDetails = () => {
                           <td className="px-4 py-3">
                             {doc.images?.length ? (
                               <div className="space-y-2">
-                                <div className="text-sm font-bold text-gray-900">
+                                <div className="text-sm font-semibold text-gray-900">
                                   {doc.name || 'Uploaded document'}
                                 </div>
                                 <div className="flex flex-wrap items-center gap-2">
@@ -893,7 +893,7 @@ const DriverDetails = () => {
                                       key={`view-${i}`}
                                       type="button"
                                       onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}
-                                      className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 rounded-md hover:bg-indigo-100 transition-colors inline-flex items-center gap-1"
+                                      className="px-2 py-1 text-xs font-medium text-indigo-600 bg-indigo-50 rounded-md hover:bg-indigo-100 transition-colors inline-flex items-center gap-1"
                                     >
                                       <Eye size={10} /> View
                                     </button>

@@ -217,8 +217,8 @@ const AppModules = ({ mode: propMode }) => {
       <div className="min-h-screen bg-[#F3F4F9] animate-in fade-in duration-500 font-sans flex flex-col">
         {/* Header matches Image 1 */}
         <div className="bg-white border-b border-gray-100 px-8 py-5 flex items-center justify-between shrink-0">
-          <h1 className="text-[14px] font-black text-slate-800 uppercase tracking-tight">APP MODULES</h1>
-          <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400">
+          <h1 className="text-[14px] font-semibold text-slate-800 tracking-tight">App modules</h1>
+          <div className="flex items-center gap-2 text-[11px] font-semibold text-gray-400">
             <span>App Modules</span>
             <ChevronRight size={12} className="opacity-30" />
             <span className="text-gray-500">App Modules</span>
@@ -259,13 +259,13 @@ const AppModules = ({ mode: propMode }) => {
                   <button
                     type="button"
                     onClick={() => setIsFilterOpen((current) => !current)}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#EF6C4D] text-white rounded-lg text-[13px] font-bold shadow-md hover:bg-[#D95B3D] transition-colors"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[#EF6C4D] text-white rounded-lg text-[13px] font-semibold shadow-md hover:bg-[#D95B3D] transition-colors"
                   >
                     <Filter size={16} /> {isFilterOpen ? 'Hide Filters' : 'Filters'}
                   </button>
                   <button 
                     onClick={() => navigate("create")}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#3B488C] text-white rounded-lg text-[13px] font-bold shadow-md hover:bg-[#2D3870] transition-colors"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[#3B488C] text-white rounded-lg text-[13px] font-semibold shadow-md hover:bg-[#2D3870] transition-colors"
                   >
                     <Plus size={18} /> Add App Modules
                   </button>
@@ -281,13 +281,13 @@ const AppModules = ({ mode: propMode }) => {
                     className="overflow-hidden border-t border-gray-100"
                   >
                     <div className="flex items-center justify-between px-8 pt-5">
-                      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
+                      <div className="text-xs font-medium text-gray-400">
                         Filter Sub Module List
                       </div>
                       <button
                         type="button"
                         onClick={() => setIsFilterOpen(false)}
-                        className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[12px] font-bold text-slate-600 transition-colors hover:bg-slate-50"
+                        className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[12px] font-semibold text-slate-600 transition-colors hover:bg-slate-50"
                       >
                         <X size={14} /> Close
                       </button>
@@ -342,7 +342,7 @@ const AppModules = ({ mode: propMode }) => {
                         <button
                           type="button"
                           onClick={clearFilters}
-                          className="h-[42px] w-full rounded-lg border border-gray-200 bg-white px-4 text-sm font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                          className="h-[42px] w-full rounded-lg border border-gray-200 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
                         >
                           Reset Filters
                         </button>
@@ -358,12 +358,12 @@ const AppModules = ({ mode: propMode }) => {
                   <table className="w-full text-left">
                     <thead>
                       <tr className="bg-[#E9E9E9]">
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Name</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Module Service</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Transport Type</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Thumbnail</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Status</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Action</th>
+                        <th className="px-6 py-4 text-[13px] font-semibold text-slate-700">Name</th>
+                        <th className="px-6 py-4 text-[13px] font-semibold text-slate-700">Module Service</th>
+                        <th className="px-6 py-4 text-[13px] font-semibold text-slate-700">Transport Type</th>
+                        <th className="px-6 py-4 text-[13px] font-semibold text-slate-700">Thumbnail</th>
+                        <th className="px-6 py-4 text-[13px] font-semibold text-slate-700">Status</th>
+                        <th className="px-6 py-4 text-[13px] font-semibold text-slate-700">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-50">
@@ -377,7 +377,7 @@ const AppModules = ({ mode: propMode }) => {
                         paginatedModules.map(m => (
                           <tr key={m._id || m.id} className="hover:bg-gray-50/50 transition-colors group border-b border-gray-50 last:border-0">
                             <td className="px-6 py-5">
-                              <span className="text-[14px] font-bold text-slate-700">{m.name}</span>
+                              <span className="text-[14px] font-semibold text-slate-700">{m.name}</span>
                             </td>
                             <td className="px-6 py-5">
                               <span className="text-[14px] font-medium text-slate-600 capitalize">{m.service_type || 'Normal'}</span>
@@ -409,7 +409,7 @@ const AppModules = ({ mode: propMode }) => {
                         ))
                       ) : (
                         <tr>
-                          <td colSpan="6" className="py-32 text-center text-gray-400 font-medium italic">
+                          <td colSpan="6" className="py-32 text-center text-gray-400 font-medium">
                             No records integrated in the system database.
                           </td>
                         </tr>
@@ -457,8 +457,8 @@ const AppModules = ({ mode: propMode }) => {
     <div className="min-h-screen bg-[#F3F4F9] animate-in fade-in duration-500 font-sans flex flex-col">
       {/* Header matches Image 2 */}
       <div className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between shrink-0 shadow-sm relative z-10">
-        <h1 className="text-[14px] font-black text-slate-900 uppercase tracking-tight">{isEdit ? 'EDIT' : 'CREATE'}</h1>
-        <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400">
+        <h1 className="text-[14px] font-semibold text-slate-900 capitalize tracking-tight">{isEdit ? 'EDIT' : 'CREATE'}</h1>
+        <div className="flex items-center gap-2 text-[11px] font-semibold text-gray-400">
           <span className="hover:text-indigo-600 cursor-pointer" onClick={() => navigate("/admin/pricing/app-modules")}>App Modules</span>
           <ChevronRight size={12} className="opacity-50" />
           <span className="text-gray-700">{isEdit ? 'Edit' : 'Create'}</span>
@@ -506,7 +506,7 @@ const AppModules = ({ mode: propMode }) => {
                 <option value="bike">Bike</option>
                 <option value="auto">Auto</option>
                 <option value="truck">Truck</option>
-                <option value="ehcv">EHCV</option>
+                <option value="ehcv">Ehcv</option>
                 <option value="hatchback">Hatchback</option>
                 <option value="hcv">HCV</option>
                 <option value="lcv">LCV</option>
@@ -565,7 +565,7 @@ const AppModules = ({ mode: propMode }) => {
              </button>
              <button 
                 onClick={handleSubmit} disabled={submitting || imageUploading}
-                className="px-8 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 active:scale-95 flex items-center gap-2"
+                className="px-8 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-all shadow-md active:scale-95 flex items-center gap-2"
              >
                 {submitting ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                 {isEdit ? 'Update Module' : 'Push to Production'}

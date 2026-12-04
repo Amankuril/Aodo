@@ -57,13 +57,13 @@ const formatCurrency = (value) => {
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white/95 p-3 text-xs shadow-lg backdrop-blur-sm">
+      <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs shadow-lg">
         <p className="font-semibold text-slate-800 mb-1">{label}</p>
         {payload.map((entry, index) => (
           <p key={`tooltip-${index}`} className="flex items-center gap-2 text-slate-600">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
             <span className="capitalize">{entry.name}:</span>
-            <span className="font-bold text-slate-900">
+            <span className="font-semibold text-slate-900">
               {entry.name.toLowerCase().includes('revenue') || entry.name.toLowerCase().includes('fare')
                 ? formatCurrency(entry.value)
                 : entry.value}
@@ -85,14 +85,14 @@ const StatCard = ({ title, value, helper, icon: Icon, iconColor, iconBg, trend, 
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={onClick ? (e) => e.key === 'Enter' && onClick() : undefined}
       className={`group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 ${
-        onClick ? 'cursor-pointer hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md' : ''
+        onClick ? 'cursor-pointer hover:border-slate-300 hover:shadow-md' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">{title}</p>
+          <p className="text-xs font-medium text-slate-500 truncate">{title}</p>
           <div className="mt-2 flex items-baseline gap-2">
-            <h3 className="text-2xl font-bold tracking-tight text-slate-900">{value}</h3>
+            <h3 className="text-2xl font-semibold tracking-tight text-slate-900">{value}</h3>
             {trend !== undefined && trend !== null && (
               <span
                 className={`inline-flex items-center text-xs font-semibold ${
@@ -113,7 +113,7 @@ const StatCard = ({ title, value, helper, icon: Icon, iconColor, iconBg, trend, 
             </div>
           )}
         </div>
-        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconBg} ${iconColor} transition-transform duration-200 group-hover:scale-105`}>
+        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconBg} ${iconColor} transition-transform duration-200`}>
           <Icon size={20} strokeWidth={2.2} />
         </div>
       </div>
@@ -293,7 +293,7 @@ export default function MainDashboard() {
             <ChevronRight size={12} className="text-slate-400" />
             <span className="font-semibold text-slate-800">Operations Command</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Taxi & Fleet Overview</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Taxi & Fleet Overview</h1>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -328,7 +328,7 @@ export default function MainDashboard() {
         <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900 shadow-sm">
           <CircleAlert size={18} className="mt-0.5 shrink-0 text-amber-600" />
           <div className="flex-1 text-xs">
-            <p className="font-bold text-amber-800">Live Data Unavailable</p>
+            <p className="font-semibold text-amber-800">Live Data Unavailable</p>
             <p className="mt-0.5 text-amber-700">{dashboardError}</p>
           </div>
           <button
@@ -415,7 +415,7 @@ export default function MainDashboard() {
                   <Activity size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Live Ride & Fleet Status</h3>
+                  <h3 className="text-sm font-semibold text-slate-900">Live Ride & Fleet Status</h3>
                   <p className="text-xs text-slate-500">Realtime activity tracking across the active operating zones</p>
                 </div>
               </div>
@@ -431,11 +431,11 @@ export default function MainDashboard() {
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
-                  <Radio size={18} className="animate-pulse" />
+                  <Radio size={18} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Searching</p>
-                  <p className="text-xl font-bold text-slate-900">{live.searching || 0}</p>
+                  <p className="text-xs font-medium text-slate-500">Searching</p>
+                  <p className="text-xl font-semibold text-slate-900">{live.searching || 0}</p>
                 </div>
               </div>
 
@@ -444,8 +444,8 @@ export default function MainDashboard() {
                   <Navigation size={18} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ongoing Trips</p>
-                  <p className="text-xl font-bold text-slate-900">{live.ongoing || 0}</p>
+                  <p className="text-xs font-medium text-slate-500">Ongoing Trips</p>
+                  <p className="text-xl font-semibold text-slate-900">{live.ongoing || 0}</p>
                 </div>
               </div>
 
@@ -454,8 +454,8 @@ export default function MainDashboard() {
                   <Car size={18} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Available Drivers</p>
-                  <p className="text-xl font-bold text-slate-900">{totalDrivers.available || 0}</p>
+                  <p className="text-xs font-medium text-slate-500">Available Drivers</p>
+                  <p className="text-xl font-semibold text-slate-900">{totalDrivers.available || 0}</p>
                 </div>
               </div>
 
@@ -464,9 +464,9 @@ export default function MainDashboard() {
                   <Activity size={18} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Fleet Utilisation</p>
+                  <p className="text-xs font-medium text-slate-500">Fleet Utilisation</p>
                   <div className="flex items-baseline gap-1.5">
-                    <p className="text-xl font-bold text-slate-900">{utilisation}%</p>
+                    <p className="text-xl font-semibold text-slate-900">{utilisation}%</p>
                     <span className="text-[11px] text-slate-400">busy</span>
                   </div>
                 </div>
@@ -480,7 +480,7 @@ export default function MainDashboard() {
             <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-2 flex flex-col">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Fare & Volume Trajectory</h3>
+                  <h3 className="text-base font-semibold text-slate-900">Fare & Volume Trajectory</h3>
                   <p className="text-xs text-slate-500">Gross booking revenue and ride demand over time</p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -530,7 +530,7 @@ export default function MainDashboard() {
             {/* Trips Breakdown Donut */}
             <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm flex flex-col">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-base font-bold text-slate-900">Ride Distribution</h3>
+                <h3 className="text-base font-semibold text-slate-900">Ride Distribution</h3>
                 <div className="flex rounded-lg border border-slate-200 p-0.5 text-xs bg-slate-50">
                   <button
                     type="button"
@@ -573,8 +573,8 @@ export default function MainDashboard() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Rides</span>
-                  <span className="text-2xl font-black text-slate-900">{activeTripTotal}</span>
+                  <span className="text-xs font-medium text-slate-400">Total Rides</span>
+                  <span className="text-2xl font-semibold text-slate-900">{activeTripTotal}</span>
                 </div>
               </div>
 
@@ -589,7 +589,7 @@ export default function MainDashboard() {
                       <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
                       {item.label}
                     </span>
-                    <span className="font-bold text-slate-900">{item.count}</span>
+                    <span className="font-semibold text-slate-900">{item.count}</span>
                   </div>
                 ))}
               </div>
@@ -603,7 +603,7 @@ export default function MainDashboard() {
               <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">Overall Financials</h3>
+                    <h3 className="text-base font-semibold text-slate-900">Overall Financials</h3>
                     <p className="text-xs text-slate-500">Cumulative earnings and commission split</p>
                   </div>
                   <button
@@ -617,20 +617,20 @@ export default function MainDashboard() {
 
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Gross Bookings</p>
-                    <p className="mt-1 text-lg font-bold text-slate-900">{formatCurrency(overallEarnings.total)}</p>
+                    <p className="text-xs font-medium text-slate-400">Gross Bookings</p>
+                    <p className="mt-1 text-lg font-semibold text-slate-900">{formatCurrency(overallEarnings.total)}</p>
                     <p className="mt-0.5 text-[11px] text-slate-500">{overallEarnings.trips || 0} total trips</p>
                   </div>
 
                   <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-3.5">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-500">Platform Comm.</p>
-                    <p className="mt-1 text-lg font-bold text-indigo-900">{formatCurrency(overallEarnings.admin_commission)}</p>
+                    <p className="text-xs font-medium text-indigo-500">Platform Comm.</p>
+                    <p className="mt-1 text-lg font-semibold text-indigo-900">{formatCurrency(overallEarnings.admin_commission)}</p>
                     <p className="mt-0.5 text-[11px] text-indigo-600">Admin revenue</p>
                   </div>
 
                   <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">Driver Payouts</p>
-                    <p className="mt-1 text-lg font-bold text-emerald-900">{formatCurrency(overallEarnings.driver_earnings)}</p>
+                    <p className="text-xs font-medium text-emerald-600">Driver Payouts</p>
+                    <p className="mt-1 text-lg font-semibold text-emerald-900">{formatCurrency(overallEarnings.driver_earnings)}</p>
                     <p className="mt-0.5 text-[11px] text-emerald-600">Disbursed to drivers</p>
                   </div>
                 </div>
@@ -648,7 +648,7 @@ export default function MainDashboard() {
               {/* Payment Methods Visual Breakdown */}
               <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm flex flex-col justify-between">
                 <div className="border-b border-slate-100 pb-3">
-                  <h3 className="text-base font-bold text-slate-900">Payment Channels</h3>
+                  <h3 className="text-base font-semibold text-slate-900">Payment Channels</h3>
                   <p className="text-xs text-slate-500">Passenger settlement method split</p>
                 </div>
 
@@ -690,7 +690,7 @@ export default function MainDashboard() {
                             {method.label}
                             <span className="text-[10px] font-normal text-slate-400">({method.badge})</span>
                           </span>
-                          <span className="font-bold text-slate-900">
+                          <span className="font-semibold text-slate-900">
                             {formatCurrency(method.amount)}{' '}
                             <span className="text-slate-400 font-normal">({percent}%)</span>
                           </span>
@@ -708,7 +708,7 @@ export default function MainDashboard() {
 
                 <div className="border-t border-slate-100 pt-3 text-xs text-slate-500">
                   <span>Net Platform Margin: </span>
-                  <span className="font-bold text-slate-800">
+                  <span className="font-semibold text-slate-800">
                     {formatCurrency(overallEarnings.net_earnings || overallEarnings.admin_commission)}
                   </span>
                 </div>
@@ -722,7 +722,7 @@ export default function MainDashboard() {
             <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-2">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Cancellation Insights</h3>
+                  <h3 className="text-base font-semibold text-slate-900">Cancellation Insights</h3>
                   <p className="text-xs text-slate-500">
                     Total: {cancelChart.total || 0} cancellations{' '}
                     {dashboard?.cancellationRate !== undefined && `(${dashboard.cancellationRate}% rate)`}
@@ -756,20 +756,20 @@ export default function MainDashboard() {
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 border-t border-slate-100 pt-3">
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase text-slate-400">By User</p>
-                  <p className="text-base font-bold text-amber-600">{cancelChart.byUser || 0}</p>
+                  <p className="text-[10px] font-semibold text-slate-400">By User</p>
+                  <p className="text-base font-semibold text-amber-600">{cancelChart.byUser || 0}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase text-slate-400">By Driver</p>
-                  <p className="text-base font-bold text-rose-600">{cancelChart.byDriver || 0}</p>
+                  <p className="text-[10px] font-semibold text-slate-400">By Driver</p>
+                  <p className="text-base font-semibold text-rose-600">{cancelChart.byDriver || 0}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase text-slate-400">No Driver</p>
-                  <p className="text-base font-bold text-indigo-600">{cancelChart.noDriver || 0}</p>
+                  <p className="text-[10px] font-semibold text-slate-400">No Driver</p>
+                  <p className="text-base font-semibold text-indigo-600">{cancelChart.noDriver || 0}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase text-slate-400">Admin/System</p>
-                  <p className="text-base font-bold text-purple-600">
+                  <p className="text-[10px] font-semibold text-slate-400">Admin/System</p>
+                  <p className="text-base font-semibold text-purple-600">
                     {(cancelChart.byAdmin || 0) + (cancelChart.bySystem || 0)}
                   </p>
                 </div>
@@ -789,14 +789,14 @@ export default function MainDashboard() {
                       <ShieldAlert size={18} />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-slate-900">SOS & Safety</h3>
+                      <h3 className="text-base font-semibold text-slate-900">SOS & Safety</h3>
                       <p className="text-xs text-slate-500">Live emergency monitoring</p>
                     </div>
                   </div>
                   <span
-                    className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                       Number(notifiedSos.total || 0) > 0
-                        ? 'bg-rose-100 text-rose-700 animate-pulse'
+                        ? 'bg-rose-100 text-rose-700'
                         : 'bg-emerald-100 text-emerald-700'
                     }`}
                   >
@@ -812,8 +812,8 @@ export default function MainDashboard() {
                   >
                     {Number(notifiedSos.total || 0) > 0 ? <AlertTriangle size={36} /> : <CheckCircle2 size={36} />}
                   </div>
-                  <h4 className="mt-4 text-3xl font-black text-slate-900">{notifiedSos.total || 0}</h4>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
+                  <h4 className="mt-4 text-3xl font-semibold text-slate-900">{notifiedSos.total || 0}</h4>
+                  <p className="text-xs font-medium text-slate-500 mt-1">
                     {Number(notifiedSos.total || 0) > 0 ? 'Active Emergency Alerts' : 'No Active Safety Triggers'}
                   </p>
                   <p className="mt-1 text-xs text-slate-400">

@@ -138,7 +138,7 @@ const FirebaseSettings = () => {
                 <Flame size={20} />
              </div>
              <div>
-                <h3 className="text-sm font-bold text-gray-900">Cloud Infrastructure</h3>
+                <h3 className="text-sm font-semibold text-gray-900">Cloud Infrastructure</h3>
                 <p className="text-xs text-gray-400">Manage your Firebase real-time database and service accounts</p>
              </div>
           </div>
@@ -280,7 +280,7 @@ const FirebaseSettings = () => {
                                {stored.project_id} · {stored.client_email}
                              </span>
                            </div>
-                           <span className="text-[10px] font-bold text-green-500 uppercase tracking-tighter italic">Stored</span>
+                           <span className="text-[10px] font-semibold text-green-500 tracking-tighter">Stored</span>
                          </div>
                        );
                      }
@@ -296,7 +296,7 @@ const FirebaseSettings = () => {
                                  : 'No service account stored — the server is falling back to its environment'}
                            </span>
                          </div>
-                         <span className="text-[10px] font-bold text-amber-500 uppercase tracking-tighter italic">Upload to fix</span>
+                         <span className="text-[10px] font-semibold text-amber-500 tracking-tighter">Upload to fix</span>
                        </div>
                      );
                    })()}
@@ -307,7 +307,7 @@ const FirebaseSettings = () => {
 
           {/* Card Footer */}
           <div className="p-6 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[10px] text-gray-400 font-semibold uppercase tracking-widest px-2">
+            <div className="flex items-center gap-2 text-xs text-gray-400 font-medium px-2">
               <ShieldCheck size={12} className="text-gray-300" />
               Encrypted Storage
             </div>

@@ -178,7 +178,7 @@ const PaymentGateways = () => {
                     <img src={gw.logo} alt={gw.name} className="w-full h-full object-contain" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-900 tracking-tight">{gw.name}</h3>
+                    <h3 className="text-sm font-semibold text-gray-900 tracking-tight">{gw.name}</h3>
                     <p className="text-[11px] font-medium text-gray-400 flex items-center gap-1 mt-0.5">
                       {isEnabled ? (
                         <span className="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-0.5 rounded-md">
@@ -207,8 +207,8 @@ const PaymentGateways = () => {
               {/* Card Body */}
               <div className="p-6 flex-1">
                 <div className="mb-5 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3">
-                  <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Runtime status</p>
-                  <p className="mt-1 text-sm font-bold text-slate-900">
+                  <p className="text-xs font-medium text-slate-500">Runtime status</p>
+                  <p className="mt-1 text-sm font-semibold text-slate-900">
                     {isEnabled
                       ? `${gw.name} is the live gateway for the app right now.`
                       : activeGateway?.slug === gw.slug
@@ -251,7 +251,7 @@ const PaymentGateways = () => {
 
               {/* Card Footer */}
               <div className="p-4 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[10px] text-gray-400 font-semibold uppercase tracking-widest px-2">
+                <div className="flex items-center gap-2 text-xs text-gray-400 font-medium px-2">
                   <ShieldCheck size={12} className="text-gray-300" />
                   SSL Secured
                 </div>

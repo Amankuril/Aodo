@@ -50,7 +50,7 @@ const Chip = ({ active, onClick, children }) => (
   <button
     type="button"
     onClick={onClick}
-    className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${active ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-gray-200 text-gray-600 hover:border-indigo-300'}`}
+    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${active ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-gray-200 text-gray-600 hover:border-indigo-300'}`}
   >
     {children}
   </button>
@@ -150,11 +150,11 @@ const SurgePricing = () => {
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Price Management</span>
           <ChevronRight size={12} />
-          <span className="text-gray-700 font-semibold tracking-tight uppercase">Surge Time Slots</span>
+          <span className="text-gray-700 font-semibold tracking-tight">Surge Time Slots</span>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-gray-900 tracking-tight">SURGE TIME SLOTS</h1>
+            <h1 className="text-xl font-semibold text-gray-900 tracking-tight">Surge time slots</h1>
             <p className="text-xs text-gray-500 mt-1">
               Extra % on the ride fare during set hours, per zone. While a slot runs it replaces the zone&apos;s flat surge. Times are IST.
             </p>
@@ -164,7 +164,7 @@ const SurgePricing = () => {
               <option value="">All zones</option>
               {zones.map((z) => <option key={z.id || z._id} value={String(z.id || z._id)}>{z.name}</option>)}
             </select>
-            <button onClick={openNew} className="bg-indigo-600 text-white px-4 py-2.5 rounded-lg text-sm font-bold shadow-md hover:bg-indigo-700 flex items-center gap-2 whitespace-nowrap">
+            <button onClick={openNew} className="bg-indigo-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold shadow-md hover:bg-indigo-700 flex items-center gap-2 whitespace-nowrap">
               <Plus size={16} /> Add Slot
             </button>
           </div>
@@ -175,11 +175,11 @@ const SurgePricing = () => {
         {visibleSlots.length === 0 ? (
           <div className="py-16 text-center">
             <Zap className="mx-auto text-gray-300 mb-3" size={32} />
-            <p className="text-sm font-bold text-gray-400">No surge slots yet</p>
+            <p className="text-sm font-semibold text-gray-400">No surge slots yet</p>
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500">
+            <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>
                 <th className="text-left px-4 py-3">Slot</th>
                 <th className="text-left px-4 py-3">Zones</th>
@@ -199,9 +199,9 @@ const SurgePricing = () => {
                   <td className="px-4 py-3 text-gray-600">{formatDays(slot.days)}</td>
                   <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
                     {formatTime(slot.start_time)} – {formatTime(slot.end_time)}
-                    {slot.end_time <= slot.start_time && <span className="ml-1 text-[10px] text-amber-600 font-bold">(next day)</span>}
+                    {slot.end_time <= slot.start_time && <span className="ml-1 text-[10px] text-amber-600 font-semibold">(next day)</span>}
                   </td>
-                  <td className="px-4 py-3 font-bold text-indigo-600">+{slot.percent}%</td>
+                  <td className="px-4 py-3 font-semibold text-indigo-600">+{slot.percent}%</td>
                   <td className="px-4 py-3 text-gray-600">
                     {slot.all_vehicles ? 'All vehicles' : slot.vehicle_type_ids.map((v) => vehicleName[v] || 'Unknown').join(', ')}
                   </td>
@@ -230,7 +230,7 @@ const SurgePricing = () => {
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
           <form onSubmit={save} className="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-              <h2 className="text-sm font-black text-gray-800 uppercase tracking-widest">{form.id ? 'Edit' : 'New'} Surge Slot</h2>
+              <h2 className="text-sm font-medium text-gray-800">{form.id ? 'Edit' : 'New'} Surge Slot</h2>
               <button type="button" onClick={() => setForm(null)} className="text-gray-400 hover:text-gray-700"><X size={18} /></button>
             </div>
             <div className="p-6 space-y-5">
@@ -294,7 +294,7 @@ const SurgePricing = () => {
             </div>
             <div className="flex justify-end gap-2 px-6 py-4 border-t border-gray-100 bg-gray-50">
               <button type="button" onClick={() => setForm(null)} className="px-4 py-2 text-sm font-semibold text-gray-600 bg-white border border-gray-200 rounded-lg">Cancel</button>
-              <button type="submit" disabled={saving} className="px-5 py-2 text-sm font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-60 flex items-center gap-2">
+              <button type="submit" disabled={saving} className="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-60 flex items-center gap-2">
                 {saving && <Loader2 size={14} className="animate-spin" />} Save
               </button>
             </div>

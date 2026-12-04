@@ -244,17 +244,17 @@ const BlockedFleetDrivers = () => {
               <table className="w-full text-left">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Name</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Service Locations</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Email</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Mobile Number</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Transport Type</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Document View</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Status</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Declined Reason</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Rating</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Approval</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Action</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Name</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Service Locations</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Email</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Mobile Number</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Transport Type</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Document View</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Status</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Declined Reason</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Rating</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Approval</th>
+                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">

@@ -247,7 +247,7 @@ const SeatCell = ({ cell, onToggle }) => {
     <button
       type="button"
       onClick={onToggle}
-      className={`relative flex h-12 items-center justify-center rounded-2xl border text-[11px] font-black tracking-wide transition ${
+      className={`relative flex h-12 items-center justify-center rounded-2xl border text-[11px] font-semibold tracking-wide transition ${
         blocked
           ? 'border-rose-200 bg-rose-50 text-rose-600'
           : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600'
@@ -260,13 +260,13 @@ const SeatCell = ({ cell, onToggle }) => {
 };
 
 const SeatPreview = ({ blueprint, onToggleSeat }) => (
-  <div className="rounded-[28px] border border-slate-200 bg-slate-50/80 p-5 shadow-inner">
+  <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-inner">
     <div className="mb-4 flex items-center justify-between">
       <div>
-        <h3 className="text-sm font-bold text-slate-900">Vehicle Blueprint</h3>
+        <h3 className="text-sm font-semibold text-slate-900">Vehicle Blueprint</h3>
         <p className="text-[11px] font-medium text-slate-500">Tap seats to block them from the layout.</p>
       </div>
-      <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-bold text-slate-500">
+      <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-semibold text-slate-500">
         {countSeats(blueprint)} seats
       </div>
     </div>
@@ -677,7 +677,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
           </div>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Rental Vehicles</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Rental Vehicles</h1>
               <p className="mt-1 text-sm text-slate-500">Manage rental vehicles in one simple list and open any vehicle for full details.</p>
             </div>
             <button
@@ -698,8 +698,8 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 <Car size={20} />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Total Types</p>
-                <p className="text-2xl font-bold text-slate-900">{items.length}</p>
+                <p className="text-xs font-medium text-slate-400">Total Types</p>
+                <p className="text-2xl font-semibold text-slate-900">{items.length}</p>
               </div>
             </div>
           </div>
@@ -709,8 +709,8 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 <CheckCircle2 size={20} />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Active Types</p>
-                <p className="text-2xl font-bold text-slate-900">{totalActive}</p>
+                <p className="text-xs font-medium text-slate-400">Active Types</p>
+                <p className="text-2xl font-semibold text-slate-900">{totalActive}</p>
               </div>
             </div>
           </div>
@@ -720,8 +720,8 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 <Clock3 size={20} />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Hourly Packages</p>
-                <p className="text-2xl font-bold text-slate-900">{items.reduce((sum, item) => sum + (item.pricing?.length || 0), 0)}</p>
+                <p className="text-xs font-medium text-slate-400">Hourly Packages</p>
+                <p className="text-2xl font-semibold text-slate-900">{items.reduce((sum, item) => sum + (item.pricing?.length || 0), 0)}</p>
               </div>
             </div>
           </div>
@@ -734,12 +734,12 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
         ) : null}
 
         {loading ? (
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 text-sm text-slate-400">Loading rental vehicles...</div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-400">Loading rental vehicles...</div>
         ) : items.length === 0 ? (
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 text-sm text-slate-400">No rental vehicles configured yet.</div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-400">No rental vehicles configured yet.</div>
         ) : (
-          <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
-            <div className="grid grid-cols-[minmax(0,1.6fr)_110px_110px_120px_180px] gap-4 border-b border-slate-100 px-6 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="grid grid-cols-[minmax(0,1.6fr)_110px_110px_120px_180px] gap-4 border-b border-slate-100 px-6 py-4 text-xs font-medium text-slate-400">
               <span>Vehicle</span>
               <span>Seats</span>
               <span>Bags</span>
@@ -760,14 +760,14 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-slate-900">{item.name}</p>
+                    <p className="truncate text-sm font-semibold text-slate-900">{item.name}</p>
                     <p className="truncate text-xs text-slate-500">{item.vehicleCategory || 'Rental vehicle'}</p>
                   </div>
                 </div>
                 <div className="flex items-center text-sm font-semibold text-slate-700">{item.capacity || 0}</div>
                 <div className="flex items-center text-sm font-semibold text-slate-700">{item.luggageCapacity || 0}</div>
                 <div className="flex items-center">
-                  <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${item.active !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
+                  <span className={`rounded-full px-3 py-1 text-xs font-medium ${item.active !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
                     {item.active !== false ? 'Active' : 'Inactive'}
                   </span>
                 </div>
@@ -816,7 +816,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
               <ChevronRight size={12} />
               <span className="text-slate-700">View Details</span>
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">{selectedItem?.name || 'Rental Vehicle Details'}</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">{selectedItem?.name || 'Rental Vehicle Details'}</h1>
             <p className="mt-1 text-sm text-slate-500">A simple detail view for this rental vehicle type.</p>
           </div>
           <div className="flex items-center gap-3">
@@ -842,13 +842,13 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
         </div>
 
         {loading ? (
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 text-sm text-slate-400">Loading rental vehicle details...</div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-400">Loading rental vehicle details...</div>
         ) : !selectedItem ? (
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 text-sm text-slate-400">Rental vehicle not found.</div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-400">Rental vehicle not found.</div>
         ) : (
           <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-            <div className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex h-52 items-center justify-center rounded-[24px] bg-slate-50">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="flex h-52 items-center justify-center rounded-2xl bg-slate-50">
                 {getCoverImage(selectedItem) ? (
                   <img src={getCoverImage(selectedItem)} alt={selectedItem.name} className="max-h-44 w-full object-contain p-4" />
                 ) : (
@@ -865,47 +865,47 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 </div>
               ) : null}
               <div className="mt-5">
-                <p className="text-xl font-bold text-slate-900">{selectedItem.name}</p>
+                <p className="text-xl font-semibold text-slate-900">{selectedItem.name}</p>
                 <p className="mt-1 text-sm text-slate-500">{selectedItem.short_description || 'No short description added.'}</p>
               </div>
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Seats</p>
-                  <p className="mt-1 text-lg font-bold text-slate-900">{selectedItem.capacity || 0}</p>
+                  <p className="text-xs font-medium text-slate-400">Seats</p>
+                  <p className="mt-1 text-lg font-semibold text-slate-900">{selectedItem.capacity || 0}</p>
                 </div>
                 <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Bags</p>
-                  <p className="mt-1 text-lg font-bold text-slate-900">{selectedItem.luggageCapacity || 0}</p>
+                  <p className="text-xs font-medium text-slate-400">Bags</p>
+                  <p className="mt-1 text-lg font-semibold text-slate-900">{selectedItem.luggageCapacity || 0}</p>
                 </div>
                 <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Packages</p>
-                  <p className="mt-1 text-lg font-bold text-slate-900">{selectedItem.pricing?.length || 0}</p>
+                  <p className="text-xs font-medium text-slate-400">Packages</p>
+                  <p className="mt-1 text-lg font-semibold text-slate-900">{selectedItem.pricing?.length || 0}</p>
                 </div>
                 <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Pooling</p>
-                  <p className="mt-1 text-sm font-bold text-slate-900">{selectedItem.poolingEnabled ? 'Enabled' : 'Disabled'}</p>
+                  <p className="text-xs font-medium text-slate-400">Pooling</p>
+                  <p className="mt-1 text-sm font-semibold text-slate-900">{selectedItem.poolingEnabled ? 'Enabled' : 'Disabled'}</p>
                 </div>
               </div>
             </div>
 
             <div className="space-y-6">
-              <div className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="text-lg font-bold text-slate-900">Overview</h2>
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 className="text-lg font-semibold text-slate-900">Overview</h2>
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Category</p>
+                    <p className="text-xs font-medium text-slate-400">Category</p>
                     <p className="mt-1 text-sm font-semibold text-slate-900">{selectedItem.vehicleCategory || 'Rental vehicle'}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Status</p>
+                    <p className="text-xs font-medium text-slate-400">Status</p>
                     <p className="mt-1 text-sm font-semibold text-slate-900">{selectedItem.active !== false ? 'Active' : 'Inactive'}</p>
                   </div>
                   <div className="md:col-span-2">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Description</p>
+                    <p className="text-xs font-medium text-slate-400">Description</p>
                     <p className="mt-1 text-sm leading-6 text-slate-600">{selectedItem.description || 'No description added yet.'}</p>
                   </div>
                   <div className="md:col-span-2">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Amenities</p>
+                    <p className="text-xs font-medium text-slate-400">Amenities</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {(selectedItem.amenities || []).length ? (
                         selectedItem.amenities.map((amenity) => (
@@ -921,18 +921,18 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 </div>
               </div>
 
-              <div className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="text-lg font-bold text-slate-900">Pricing Packages</h2>
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 className="text-lg font-semibold text-slate-900">Pricing Packages</h2>
                 <div className="mt-4 space-y-3">
                   {(selectedItem.pricing || []).length ? (
                     selectedItem.pricing.map((price) => (
                       <div key={price.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 px-4 py-4">
                         <div className="flex items-center justify-between gap-4">
                           <div>
-                            <p className="text-sm font-bold text-slate-900">{price.label}</p>
+                            <p className="text-sm font-semibold text-slate-900">{price.label}</p>
                             <p className="text-xs text-slate-500">{price.durationHours} hours • {price.includedKm} km included</p>
                           </div>
-                          <p className="text-base font-bold text-slate-900">Rs {price.price}</p>
+                          <p className="text-base font-semibold text-slate-900">Rs {price.price}</p>
                         </div>
                         <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-600">
                           <span className="rounded-full bg-white px-3 py-1">Extra hour: Rs {price.extraHourPrice}</span>
@@ -963,7 +963,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
             <ChevronRight size={12} />
             <span className="text-slate-700">{id ? 'Edit' : 'Create'}</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">{id ? 'Edit Rental Vehicle' : 'Create Rental Vehicle'}</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">{id ? 'Edit Rental Vehicle' : 'Create Rental Vehicle'}</h1>
           <p className="mt-1 text-sm text-slate-500">Configure self-drive vehicle details, pricing by hour, and a seat-based blueprint.</p>
         </div>
         <button
@@ -982,11 +982,11 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-2 lg:p-8">
-          <div className="lg:col-span-2 rounded-[24px] border border-slate-200 bg-slate-50/70 px-5 py-4">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 1</p>
-            <h2 className="mt-1 text-lg font-black text-slate-900">Vehicle Identity</h2>
+          <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
+            <p className="text-xs font-medium text-indigo-500">Section 1</p>
+            <h2 className="mt-1 text-lg font-semibold text-slate-900">Vehicle Identity</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">
               Fill these fields to define what this rental vehicle is called, what category it belongs to, and how admins will recognize it.
             </p>
@@ -1060,7 +1060,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                           key={storeId}
                           type="button"
                           onClick={() => toggleServiceStore(storeId)}
-                          className={`rounded-full border px-3 py-2 text-xs font-bold transition-all ${
+                          className={`rounded-full border px-3 py-2 text-xs font-semibold transition-all ${
                             selected
                               ? 'border-slate-900 bg-slate-900 text-white'
                               : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
@@ -1091,9 +1091,9 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
             <p className="mt-2 text-xs text-slate-500">Add a fuller explanation of the vehicle, comfort, or intended use.</p>
           </div>
 
-          <div className="lg:col-span-2 rounded-[24px] border border-slate-200 bg-slate-50/70 px-5 py-4">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 2</p>
-            <h2 className="mt-1 text-lg font-black text-slate-900">Media And Preview</h2>
+          <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
+            <p className="text-xs font-medium text-indigo-500">Section 2</p>
+            <h2 className="mt-1 text-lg font-semibold text-slate-900">Media And Preview</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">
               Upload the vehicle image and review the live card preview so you can confirm the admin setup looks correct.
             </p>
@@ -1117,7 +1117,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
               </div>
               {formData.coverImage ? (
                 <div className="mt-3 flex gap-2">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white">
                     Change
                     <input type="file" accept="image/*" className="hidden" onChange={(event) => handleImageChange(event, 'coverImage')} />
                   </label>
@@ -1127,7 +1127,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                       updateForm('image', '');
                       updateForm('coverImage', '');
                     }}
-                    className="rounded-xl border border-rose-200 px-3 py-2 text-xs font-bold text-rose-600"
+                    className="rounded-xl border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-600"
                   >
                     Remove
                   </button>
@@ -1163,7 +1163,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                   <button
                     type="button"
                     onClick={addGalleryImageByUrl}
-                    className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 shadow-sm"
+                    className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm"
                   >
                     Add URL
                   </button>
@@ -1184,7 +1184,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                         className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 outline-none transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100/60"
                         placeholder="Gallery image URL"
                       />
-                      <label className="mt-2 flex cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700">
+                      <label className="mt-2 flex cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
                         Replace image
                         <input
                           type="file"
@@ -1196,7 +1196,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                       <button
                         type="button"
                         onClick={() => removeGalleryImage(index)}
-                        className="mt-2 w-full rounded-xl border border-rose-200 px-3 py-2 text-xs font-bold text-rose-600"
+                        className="mt-2 w-full rounded-xl border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-600"
                       >
                         Remove
                       </button>
@@ -1211,8 +1211,8 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-[24px] border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-slate-50 p-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Live Summary</p>
+            <div className="rounded-2xl border border-indigo-100 p-4 bg-indigo-50">
+              <p className="text-xs font-medium text-slate-400">Live Summary</p>
               <div className="mt-4 flex items-center gap-3">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm">
                   {formData.coverImage ? (
@@ -1222,7 +1222,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-black text-slate-900">{formData.name || 'Rental Vehicle'}</p>
+                  <p className="truncate text-lg font-semibold text-slate-900">{formData.name || 'Rental Vehicle'}</p>
                   <p className="truncate text-sm font-semibold text-slate-500">{formData.short_description || 'Your hourly rental setup preview appears here.'}</p>
                 </div>
               </div>
@@ -1231,16 +1231,16 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
                   <div className="flex items-center gap-2 text-slate-500">
                     <Armchair size={15} />
-                    <span className="text-[11px] font-bold uppercase tracking-wide">Seats</span>
+                    <span className="text-xs font-medium">Seats</span>
                   </div>
-                  <p className="mt-1 text-lg font-black text-slate-900">{countSeats(formData.blueprint)}</p>
+                  <p className="mt-1 text-lg font-semibold text-slate-900">{countSeats(formData.blueprint)}</p>
                 </div>
                 <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
                   <div className="flex items-center gap-2 text-slate-500">
                     <Luggage size={15} />
-                    <span className="text-[11px] font-bold uppercase tracking-wide">Bags</span>
+                    <span className="text-xs font-medium">Bags</span>
                   </div>
-                  <p className="mt-1 text-lg font-black text-slate-900">{formData.luggageCapacity}</p>
+                  <p className="mt-1 text-lg font-semibold text-slate-900">{formData.luggageCapacity}</p>
                 </div>
               </div>
             </div>
@@ -1268,7 +1268,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <label className="text-sm font-bold text-slate-900">Enable Pooling</label>
+                  <label className="text-sm font-semibold text-slate-900">Enable Pooling</label>
                   <p className="mt-1 text-xs text-slate-500">
                     Turn this on if this rental vehicle type is allowed to be used in pooled or shared rental flows.
                   </p>
@@ -1289,7 +1289,7 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                 <div>
                   <div className="flex items-center gap-2">
                     <CreditCard size={16} className="text-slate-400" />
-                    <label className="text-sm font-bold text-slate-900">Advance Booking Payment</label>
+                    <label className="text-sm font-semibold text-slate-900">Advance Booking Payment</label>
                   </div>
                   <p className="mt-1 text-xs text-slate-500">
                     Decide whether users must pay some amount upfront when they book this rental vehicle in advance.
@@ -1351,10 +1351,10 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
           <div className="lg:col-span-2">
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Layout Blueprint</h2>
+                <h2 className="text-lg font-semibold text-slate-900">Layout Blueprint</h2>
                 <p className="text-xs font-medium text-slate-500">Choose the closest layout and customize blocked seats if needed.</p>
               </div>
-              <div className="rounded-full bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600">
+              <div className="rounded-full bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-600">
                 Capacity auto-sync: {countSeats(formData.blueprint)} seats
               </div>
             </div>
@@ -1373,8 +1373,8 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
                         : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                     }`}
                   >
-                    <p className="text-sm font-bold">{template.label}</p>
-                    <p className={`text-[10px] font-bold uppercase tracking-wide ${active ? 'text-slate-300' : 'text-slate-400'}`}>
+                    <p className="text-sm font-semibold">{template.label}</p>
+                    <p className={`text-xs font-medium ${active ? 'text-slate-300' : 'text-slate-400'}`}>
                       {template.category}
                     </p>
                 </button>
@@ -1388,9 +1388,9 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
             </p>
           </div>
 
-          <div className="lg:col-span-2 rounded-[24px] border border-slate-200 bg-slate-50/70 px-5 py-4">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 3</p>
-            <h2 className="mt-1 text-lg font-black text-slate-900">Pricing Setup</h2>
+          <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
+            <p className="text-xs font-medium text-indigo-500">Section 3</p>
+            <h2 className="mt-1 text-lg font-semibold text-slate-900">Pricing Setup</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">
               Define how much the vehicle costs for different rental durations like 6 hours, 12 hours, or 24 hours.
             </p>
@@ -1399,13 +1399,13 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
           <div className="lg:col-span-2">
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Hourly Pricing Packages</h2>
+                <h2 className="text-lg font-semibold text-slate-900">Hourly Pricing Packages</h2>
                 <p className="text-xs font-medium text-slate-500">Set separate rent for 6 hours, 12 hours, 24 hours, or any custom duration.</p>
               </div>
               <button
                 type="button"
                 onClick={addPricingRow}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-bold text-slate-700 shadow-sm border border-slate-200"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm border border-slate-200"
               >
                 <Plus size={15} />
                 Add Package
@@ -1414,11 +1414,11 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
 
             <div className="space-y-4">
               {formData.pricing.map((price) => (
-                <div key={price.id} className="rounded-[26px] border border-slate-200 bg-slate-50/70 p-4">
+                <div key={price.id} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
                   <div className="mb-4 flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-black text-slate-900">{price.label}</p>
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Rental package</p>
+                      <p className="text-sm font-semibold text-slate-900">{price.label}</p>
+                      <p className="text-xs font-medium text-slate-400">Rental package</p>
                     </div>
                     {formData.pricing.length > 1 ? (
                       <button
@@ -1497,8 +1497,8 @@ const RentalVehicleTypes = ({ mode: propMode }) => {
         <div className="grid grid-cols-1 gap-4 border-t border-slate-100 bg-slate-50/50 p-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="space-y-3">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 4</p>
-              <h2 className="mt-1 text-lg font-black text-slate-900">Publishing</h2>
+              <p className="text-xs font-medium text-indigo-500">Section 4</p>
+              <h2 className="mt-1 text-lg font-semibold text-slate-900">Publishing</h2>
               <p className="mt-1 text-sm font-medium text-slate-500">Use this final part to decide whether the rental vehicle should stay live in the admin catalog.</p>
             </div>
             <div className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">

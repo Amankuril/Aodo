@@ -28,7 +28,7 @@ const ScopeBadgeList = ({ items = [], emptyLabel }) => {
       {items.map((item) => (
         <span
           key={item.id}
-          className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-blue-700"
+          className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700"
         >
           {item.name}
         </span>
@@ -109,12 +109,12 @@ const Admins = () => {
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-slate-400">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-400">
               <span>Admin Management</span>
               <ChevronRight size={12} />
               <span className="text-slate-700">Subadmins</span>
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-950">Scoped Admin Control</h1>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-950">Scoped Admin Control</h1>
             <p className="mt-2 max-w-2xl text-sm font-semibold text-slate-500">
               Create subadmins, assign sidebar permissions, and lock them to specific service locations and zones.
             </p>
@@ -123,7 +123,7 @@ const Admins = () => {
           <button
             type="button"
             onClick={() => navigate('/taxi/admin/management/admins/create')}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-5 py-3 text-sm font-black text-white shadow-lg shadow-blue-200 transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#1E40AF]"
           >
             <Plus size={18} />
             Add Subadmin
@@ -136,29 +136,29 @@ const Admins = () => {
               label: 'Superadmins',
               value: stats.superadmins,
               icon: Crown,
-              tone: 'from-amber-500/15 to-primary-orange/50/5 text-amber-700 border-amber-100',
+              tone: 'text-slate-900 border-slate-200',
             },
             {
               label: 'Subadmins',
               value: stats.subadmins,
               icon: Shield,
-              tone: 'from-blue-500/15 to-cyan-500/5 text-blue-700 border-blue-100',
+              tone: 'text-slate-900 border-slate-200',
             },
             {
               label: 'Active Accounts',
               value: stats.activeAdmins,
               icon: Crown,
-              tone: 'from-emerald-500/15 to-teal-500/5 text-emerald-700 border-emerald-100',
+              tone: 'text-slate-900 border-slate-200',
             },
           ].map((card) => (
             <div
               key={card.label}
-              className={`rounded-[28px] border bg-gradient-to-br ${card.tone} p-5 shadow-sm`}
+              className={`rounded-xl border bg-white ${card.tone} p-5`}
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[11px] font-black uppercase tracking-[0.24em] text-slate-500">{card.label}</p>
-                  <p className="mt-2 text-3xl font-black text-slate-950">{card.value}</p>
+                  <p className="text-xs font-medium text-slate-500">{card.label}</p>
+                  <p className="mt-2 text-3xl font-semibold text-slate-950">{card.value}</p>
                 </div>
                 <div className="rounded-2xl bg-white/80 p-3 shadow-sm">
                   <card.icon size={20} />
@@ -168,7 +168,7 @@ const Admins = () => {
           ))}
         </div>
 
-        <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
           <div className="flex flex-col gap-4 border-b border-slate-100 bg-slate-50/80 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full max-w-md">
               <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -179,7 +179,7 @@ const Admins = () => {
                 className={`${inputClass} pl-11`}
               />
             </div>
-            <div className="text-xs font-black uppercase tracking-[0.24em] text-slate-400">
+            <div className="text-xs font-medium text-slate-400">
               {filteredAdmins.length} visible accounts
             </div>
           </div>
@@ -188,14 +188,14 @@ const Admins = () => {
             {loading ? (
               <div className="flex flex-col items-center justify-center gap-3 px-6 py-24">
                 <Loader2 size={30} className="animate-spin text-blue-600" />
-                <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-400">Loading admin matrix</p>
+                <p className="text-xs font-medium text-slate-400">Loading admin matrix</p>
               </div>
             ) : filteredAdmins.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-3 px-6 py-24 text-center">
-                <div className="rounded-3xl border border-slate-100 bg-slate-50 p-5 text-slate-300">
+                <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 text-slate-300">
                   <FileSearch size={34} strokeWidth={1.5} />
                 </div>
-                <p className="text-sm font-bold text-slate-900">No admin accounts matched your search.</p>
+                <p className="text-sm font-semibold text-slate-900">No admin accounts matched your search.</p>
                 <p className="max-w-md text-xs font-semibold text-slate-500">
                   Create a new subadmin and assign their sidebar permissions, service locations, and zones here.
                 </p>
@@ -203,7 +203,7 @@ const Admins = () => {
             ) : (
               <table className="min-w-full text-left">
                 <thead className="bg-white">
-                  <tr className="border-b border-slate-100 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
+                  <tr className="border-b border-slate-100 text-xs font-medium text-slate-400">
                     <th className="px-6 py-4">Admin</th>
                     <th className="px-6 py-4">Type</th>
                     <th className="px-6 py-4">Permissions</th>
@@ -226,7 +226,7 @@ const Admins = () => {
                               {isSuperadmin ? <Crown size={18} /> : <Shield size={18} />}
                             </div>
                             <div>
-                              <p className="text-sm font-black text-slate-950">{admin.name || '-'}</p>
+                              <p className="text-sm font-semibold text-slate-950">{admin.name || '-'}</p>
                               <p className="mt-1 text-xs font-semibold text-slate-500">{admin.email || '-'}</p>
                               <p className="mt-1 text-xs font-semibold text-slate-400">{admin.phone || 'No phone'}</p>
                             </div>
@@ -234,7 +234,7 @@ const Admins = () => {
                         </td>
                         <td className="px-6 py-5">
                           <span
-                            className={`inline-flex rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] ${
+                            className={`inline-flex rounded-full px-3 py-1 text-xs font-medium   ${
                               isSuperadmin
                                 ? 'bg-amber-50 text-amber-700'
                                 : 'bg-blue-50 text-blue-700'
@@ -244,7 +244,7 @@ const Admins = () => {
                           </span>
                         </td>
                         <td className="px-6 py-5">
-                          <p className="text-sm font-bold text-slate-900">
+                          <p className="text-sm font-semibold text-slate-900">
                             {isSuperadmin ? 'Full sidebar access' : `${(admin.permissions || []).length} modules`}
                           </p>
                           <p className="mt-1 text-xs font-semibold text-slate-500">
@@ -265,7 +265,7 @@ const Admins = () => {
                         </td>
                         <td className="px-6 py-5">
                           <span
-                            className={`inline-flex rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] ${
+                            className={`inline-flex rounded-full px-3 py-1 text-xs font-medium   ${
                               admin.active !== false
                                 ? 'bg-emerald-50 text-emerald-700'
                                 : 'bg-rose-50 text-rose-700'

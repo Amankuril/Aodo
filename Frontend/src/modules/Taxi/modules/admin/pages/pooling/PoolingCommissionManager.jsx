@@ -101,11 +101,11 @@ const PoolingCommissionManager = () => {
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-500">
               <Percent size={14} />
               Pooling Commission
             </div>
-            <h1 className="mt-3 text-3xl font-black text-slate-900">Car Pooling Commission & Service Tax</h1>
+            <h1 className="mt-3 text-3xl font-semibold text-slate-900">Car Pooling Commission & Service Tax</h1>
             <p className="mt-1 text-sm font-medium text-slate-500">
               Manage individual commission and service tax percentages for every pooling vehicle.
             </p>
@@ -124,7 +124,7 @@ const PoolingCommissionManager = () => {
             <button
               type="button"
               onClick={() => navigate('/taxi/admin/pooling/vehicles')}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
             >
               <Car size={16} />
               Open Pooling Fleet
@@ -132,8 +132,8 @@ const PoolingCommissionManager = () => {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[32px] border border-slate-100 bg-white shadow-sm">
-          <div className="grid grid-cols-[minmax(0,1.2fr)_120px_120px_140px_200px_200px_150px] gap-4 bg-slate-100 px-6 py-5 text-sm font-black text-slate-700">
+        <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+          <div className="grid grid-cols-[minmax(0,1.2fr)_120px_120px_140px_200px_200px_150px] gap-4 bg-slate-100 px-6 py-5 text-sm font-semibold text-slate-700">
             <p>Vehicle</p>
             <p>Type</p>
             <p>Capacity</p>
@@ -144,9 +144,9 @@ const PoolingCommissionManager = () => {
           </div>
 
           {loading ? (
-            <div className="bg-white px-6 py-10 text-center text-sm font-bold text-slate-400">Loading pooling commission settings...</div>
+            <div className="bg-white px-6 py-10 text-center text-sm font-semibold text-slate-400">Loading pooling commission settings...</div>
           ) : filteredVehicles.length === 0 ? (
-            <div className="bg-white px-6 py-10 text-center text-sm font-bold text-slate-400">No pooling vehicles found.</div>
+            <div className="bg-white px-6 py-10 text-center text-sm font-semibold text-slate-400">No pooling vehicles found.</div>
           ) : (
             <div className="divide-y divide-slate-100 bg-white">
               {filteredVehicles.map((vehicle) => {
@@ -159,25 +159,25 @@ const PoolingCommissionManager = () => {
                     className="grid grid-cols-[minmax(0,1.2fr)_120px_120px_140px_200px_200px_150px] gap-4 px-6 py-5"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-base font-black text-slate-900">{vehicle.name || 'Untitled Vehicle'}</p>
+                      <p className="truncate text-base font-semibold text-slate-900">{vehicle.name || 'Untitled Vehicle'}</p>
                       <p className="mt-1 truncate text-sm font-semibold text-slate-500">{vehicle.vehicleModel || 'Model not set'}</p>
-                      <p className="mt-1 truncate text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="mt-1 truncate text-xs font-medium text-slate-400">
                         {vehicle.vehicleNumber || 'No vehicle number'}
                       </p>
                     </div>
 
                     <div>
-                      <p className="text-sm font-black uppercase text-slate-900">{vehicle.vehicleType || 'N/A'}</p>
+                      <p className="text-sm font-semibold capitalize text-slate-900">{vehicle.vehicleType || 'N/A'}</p>
                       <p className="mt-1 text-xs font-semibold text-slate-500">{vehicle.color || 'Color not set'}</p>
                     </div>
 
                     <div>
-                      <p className="text-base font-black text-slate-900">{vehicle.capacity || 0}</p>
+                      <p className="text-base font-semibold text-slate-900">{vehicle.capacity || 0}</p>
                       <p className="mt-1 text-xs font-semibold text-slate-500">seats</p>
                     </div>
 
                     <div>
-                      <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-black uppercase tracking-wider text-slate-600">
+                      <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
                         {vehicle.status || 'inactive'}
                       </span>
                     </div>
@@ -217,7 +217,7 @@ const PoolingCommissionManager = () => {
                         type="button"
                         onClick={() => handleSave(vehicle)}
                         disabled={isSaving}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-black text-white transition hover:bg-slate-800 disabled:opacity-60"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
                       >
                         {isSaving ? <RefreshCcw size={16} className="animate-spin" /> : <Save size={16} />}
                         Save

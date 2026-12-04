@@ -425,7 +425,7 @@ const EditDriver = () => {
                   <ArrowLeft size={20} className="text-gray-600" />
                 </button>
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-800">Edit Driver</h1>
+                  <h1 className="text-2xl font-semibold text-gray-800">Edit Driver</h1>
                   <p className="text-sm text-gray-500">Update driver profile and vehicle details</p>
                 </div>
               </div>

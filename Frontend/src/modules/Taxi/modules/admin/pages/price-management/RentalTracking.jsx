@@ -218,31 +218,31 @@ const RentalTracking = () => {
 
       <div className="mb-6 grid grid-cols-2 gap-3 xl:grid-cols-5">
         <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Total</p>
-          <p className="mt-2 text-2xl font-black text-slate-900">{derivedStats.total}</p>
+          <p className="text-xs font-medium text-slate-400">Total</p>
+          <p className="mt-2 text-2xl font-semibold text-slate-900">{derivedStats.total}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Active</p>
-          <p className="mt-2 text-2xl font-black text-emerald-600">{derivedStats.live}</p>
+          <p className="text-xs font-medium text-slate-400">Active</p>
+          <p className="mt-2 text-2xl font-semibold text-emerald-600">{derivedStats.live}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Location Off</p>
-          <p className="mt-2 text-2xl font-black text-amber-600">{derivedStats.locationOff}</p>
+          <p className="text-xs font-medium text-slate-400">Location Off</p>
+          <p className="mt-2 text-2xl font-semibold text-amber-600">{derivedStats.locationOff}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Outside Zone</p>
-          <p className="mt-2 text-2xl font-black text-rose-600">{derivedStats.outsideZone}</p>
+          <p className="text-xs font-medium text-slate-400">Outside Zone</p>
+          <p className="mt-2 text-2xl font-semibold text-rose-600">{derivedStats.outsideZone}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Alerts</p>
-          <p className="mt-2 text-2xl font-black text-slate-900">{derivedStats.alerts}</p>
+          <p className="text-xs font-medium text-slate-400">Alerts</p>
+          <p className="mt-2 text-2xl font-semibold text-slate-900">{derivedStats.alerts}</p>
         </div>
       </div>
 
-      <div className="rounded-[28px] border border-slate-200 bg-white shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="flex flex-col gap-3 border-b border-slate-100 px-6 py-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-lg font-black text-slate-900">Rental Tracking Queue</h2>
+            <h2 className="text-lg font-semibold text-slate-900">Rental Tracking Queue</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">
               Open a rental to view its live location stream, zone status, and customer tracking details.
             </p>
@@ -265,9 +265,9 @@ const RentalTracking = () => {
               <Loader2 size={30} className="animate-spin text-slate-400" />
             </div>
           ) : filteredItems.length === 0 ? (
-            <div className="rounded-[24px] border border-dashed border-slate-200 bg-slate-50/70 px-6 py-16 text-center">
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-16 text-center">
               <CarFront size={34} className="mx-auto text-slate-300" />
-              <h2 className="mt-4 text-xl font-black text-slate-900">No tracked rentals found</h2>
+              <h2 className="mt-4 text-xl font-semibold text-slate-900">No tracked rentals found</h2>
               <p className="mt-2 text-sm font-medium text-slate-500">
                 Tracking items will appear here after a rental booking is assigned and starts sending location updates.
               </p>
@@ -277,14 +277,14 @@ const RentalTracking = () => {
               <table className="w-full min-w-[1180px] border-collapse">
                 <thead>
                   <tr className="border-b border-slate-100 text-left">
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Booking</th>
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Customer</th>
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Vehicle</th>
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Tracking</th>
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Zone</th>
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Last Ping</th>
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Alerts</th>
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400 text-right">Action</th>
+                    <th className="px-4 py-3 text-xs font-medium text-slate-400">Booking</th>
+                    <th className="px-4 py-3 text-xs font-medium text-slate-400">Customer</th>
+                    <th className="px-4 py-3 text-xs font-medium text-slate-400">Vehicle</th>
+                    <th className="px-4 py-3 text-xs font-medium text-slate-400">Tracking</th>
+                    <th className="px-4 py-3 text-xs font-medium text-slate-400">Zone</th>
+                    <th className="px-4 py-3 text-xs font-medium text-slate-400">Last Ping</th>
+                    <th className="px-4 py-3 text-xs font-medium text-slate-400">Alerts</th>
+                    <th className="px-4 py-3 text-xs font-medium text-slate-400 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -295,26 +295,26 @@ const RentalTracking = () => {
                     return (
                       <tr key={item.id} className="border-b border-slate-50 last:border-0">
                         <td className="px-4 py-4">
-                          <p className="text-sm font-black text-slate-900">{item.bookingReference || 'Rental booking'}</p>
+                          <p className="text-sm font-semibold text-slate-900">{item.bookingReference || 'Rental booking'}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-400">{item.serviceLocation?.name || 'Rental hub'}</p>
                         </td>
                         <td className="px-4 py-4">
-                          <p className="text-sm font-bold text-slate-800">{item.user?.name || 'Customer'}</p>
+                          <p className="text-sm font-semibold text-slate-800">{item.user?.name || 'Customer'}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-400">{item.user?.phone || 'No phone'}</p>
                         </td>
                         <td className="px-4 py-4">
-                          <p className="text-sm font-bold text-slate-800">{item.vehicle?.name || 'Assigned Vehicle'}</p>
+                          <p className="text-sm font-semibold text-slate-800">{item.vehicle?.name || 'Assigned Vehicle'}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-400">{item.vehicle?.category || 'Rental'}</p>
                         </td>
                         <td className="px-4 py-4">
-                          <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${statusTone[tracking.trackingStatus] || statusTone.inactive}`}>
+                          <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium ${statusTone[tracking.trackingStatus] || statusTone.inactive}`}>
                             {tracking.trackingStatus === 'active' ? <Radio size={12} /> : <WifiOff size={12} />}
                             {tracking.trackingStatus || 'inactive'}
                           </span>
                         </td>
                         <td className="px-4 py-4">
                           <div className="space-y-1">
-                            <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${zoneTone[tracking.zoneStatus] || zoneTone.unknown}`}>
+                            <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium ${zoneTone[tracking.zoneStatus] || zoneTone.unknown}`}>
                               <ShieldAlert size={12} />
                               {tracking.zoneStatus || 'unknown'}
                             </span>
@@ -322,12 +322,12 @@ const RentalTracking = () => {
                           </div>
                         </td>
                         <td className="px-4 py-4">
-                          <p className="text-sm font-black text-slate-900">{formatMinutesAgo(tracking.lastLocationAt)}</p>
+                          <p className="text-sm font-semibold text-slate-900">{formatMinutesAgo(tracking.lastLocationAt)}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-400">{formatDateTime(tracking.lastLocationAt)}</p>
                         </td>
                         <td className="px-4 py-4">
                           {activeAlerts.length > 0 ? (
-                            <div className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-rose-700">
+                            <div className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700">
                               <AlertTriangle size={12} />
                               {activeAlerts.length} active
                             </div>
@@ -339,7 +339,7 @@ const RentalTracking = () => {
                           <button
                             type="button"
                             onClick={() => navigate(`/taxi/admin/pricing/rental-tracking/${item.id}`, { state: { item } })}
-                            className="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-white shadow-sm transition hover:bg-black"
+                            className="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-medium text-white shadow-sm transition hover:bg-black"
                           >
                             Track
                           </button>

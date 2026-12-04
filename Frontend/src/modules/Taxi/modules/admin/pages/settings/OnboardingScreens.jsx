@@ -193,8 +193,8 @@ const OnboardingScreens = () => {
                 <Users size={20} />
               </div>
               <div>
-                <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{role} screens</h4>
-                <p className="text-xl font-black text-gray-900">
+                <h4 className="text-xs font-medium text-gray-400">{role} screens</h4>
+                <p className="text-xl font-semibold text-gray-900">
                   {screens.filter((s) => (s?.audience || s?.screen) === role).length}
                 </p>
               </div>
@@ -215,11 +215,11 @@ const OnboardingScreens = () => {
               />
             </div>
             <div className="flex items-center gap-2">
-              <label className="text-xs font-bold text-gray-400 uppercase mr-2">Show</label>
+              <label className="text-xs font-semibold text-gray-400 mr-2">Show</label>
               <select
                 value={entries}
                 onChange={(e) => setEntries(Number(e.target.value))}
-                className="bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-xs font-bold text-gray-700 outline-none focus:border-indigo-500"
+                className="bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-xs font-semibold text-gray-700 outline-none focus:border-indigo-500"
               >
                 <option value={10}>10</option>
                 <option value={20}>20</option>
@@ -231,7 +231,7 @@ const OnboardingScreens = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                <tr className="bg-gray-50 text-xs font-medium text-gray-500">
                   <th className="px-6 py-4">Audience</th>
                   <th className="px-6 py-4 text-center">Order</th>
                   <th className="px-6 py-4">Title & Description</th>
@@ -248,7 +248,7 @@ const OnboardingScreens = () => {
                   ))
                 ) : visibleScreens.length === 0 ? (
                   <tr>
-                    <td colSpan="5" className="px-6 py-20 text-center text-gray-400 text-sm italic">No onboarding screens found in the registry.</td>
+                    <td colSpan="5" className="px-6 py-20 text-center text-gray-400 text-sm">No onboarding screens found in the registry.</td>
                   </tr>
                 ) : (
                   visibleScreens.map((screen) => {
@@ -256,26 +256,26 @@ const OnboardingScreens = () => {
                     return (
                       <tr key={screen._id} className="group hover:bg-gray-50/70 transition-colors">
                         <td className="px-6 py-5">
-                          <span className={`px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border ${audience === 'driver' ? 'bg-amber-50 text-amber-600 border-amber-100' : audience === 'owner' ? 'bg-green-50 text-green-600 border-green-100' : 'bg-indigo-50 text-indigo-600 border-indigo-100'}`}>
+                          <span className={`px-2.5 py-1 rounded-md text-xs font-medium border ${audience === 'driver' ? 'bg-amber-50 text-amber-600 border-amber-100' : audience === 'owner' ? 'bg-green-50 text-green-600 border-green-100' : 'bg-indigo-50 text-indigo-600 border-indigo-100'}`}>
                             {audience}
                           </span>
                         </td>
                         <td className="px-6 py-5 text-center">
-                          <span className="text-xs font-black text-gray-400">{String(screen?.order || 0).padStart(2, '0')}</span>
+                          <span className="text-xs font-semibold text-gray-400">{String(screen?.order || 0).padStart(2, '0')}</span>
                         </td>
                         <td className="px-6 py-5">
                           <div>
-                            <p className="text-sm font-bold text-gray-900 mb-0.5">{screen?.title}</p>
+                            <p className="text-sm font-semibold text-gray-900 mb-0.5">{screen?.title}</p>
                             <p className="text-[11px] text-gray-400 font-medium leading-relaxed max-w-md">{screen?.description}</p>
                           </div>
                         </td>
                         <td className="px-6 py-5 text-center">
                           {screen?.active ? (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold uppercase">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-semibold capitalize">
                               <CheckCircle2 size={10} /> Live
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-50 text-gray-400 text-[10px] font-bold uppercase">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-50 text-gray-400 text-[10px] font-semibold capitalize">
                               Hidden
                             </span>
                           )}
@@ -295,7 +295,7 @@ const OnboardingScreens = () => {
           </div>
 
           <div className="p-6 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-            <div className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">
+            <div className="text-xs text-gray-400 font-medium">
               Showing {visibleScreens.length ? 1 : 0} to {visibleScreens.length} of {filteredScreens.length} Registry Items
             </div>
           </div>
@@ -317,7 +317,7 @@ const OnboardingScreens = () => {
 
             <div className="grid grid-cols-1 gap-5 px-6 py-5 md:grid-cols-2">
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Audience</label>
+                <label className="mb-2 block text-xs font-medium text-slate-500">Audience</label>
                 <select
                   value={form.audience}
                   onChange={(e) => setForm((current) => ({ ...current, audience: e.target.value }))}
@@ -330,7 +330,7 @@ const OnboardingScreens = () => {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Order</label>
+                <label className="mb-2 block text-xs font-medium text-slate-500">Order</label>
                 <input
                   type="number"
                   min="1"
@@ -341,7 +341,7 @@ const OnboardingScreens = () => {
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Title</label>
+                <label className="mb-2 block text-xs font-medium text-slate-500">Title</label>
                 <input
                   type="text"
                   value={form.title}
@@ -352,7 +352,7 @@ const OnboardingScreens = () => {
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Description</label>
+                <label className="mb-2 block text-xs font-medium text-slate-500">Description</label>
                 <textarea
                   rows={4}
                   value={form.description}

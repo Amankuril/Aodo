@@ -291,7 +291,7 @@ const WalletPayment = () => {
             <div className="rounded-xl border border-gray-200 bg-white p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <p className="text-xs font-medium text-gray-500">
                     Current Balance
                   </p>
                   <h3 className="mt-2 text-3xl font-semibold text-gray-900">
@@ -383,7 +383,7 @@ const WalletPayment = () => {
                       >
                         {tx.type === 'credit' ? '+' : '-'} INR {Number(tx.amount || 0).toLocaleString('en-IN')}
                       </p>
-                      <p className="mt-0.5 text-[11px] uppercase text-gray-400">{tx.type}</p>
+                      <p className="mt-0.5 text-[11px] capitalize text-gray-400">{tx.type}</p>
                     </div>
                   </div>
                 ))}
