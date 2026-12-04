@@ -8,19 +8,19 @@ import { useSettings } from "../../../../Taxi/shared/context/SettingsContext"
 import { Button } from "@food/components/ui/button"
 import { Input } from "@food/components/ui/input"
 import { Label } from "@food/components/ui/label"
-import { Eye, EyeOff } from "lucide-react"
+import { Eye, EyeOff, Loader2 } from "lucide-react"
+import AdminAuthShell, { AUTH_INPUT, AUTH_LABEL, AUTH_BUTTON, AUTH_EYE } from "./AdminAuthShell"
 import quickSpicyLogo from "@food/assets/super-app-logo.png"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
 
-
 export default function AdminLogin() {
   const navigate = useNavigate()
   const location = useLocation()
   const { activeLogo, settings: taxiSettings } = useSettings() || {}
-  const [email, setEmail] = useState(import.meta.env.DEV ? "admin@superapp.dev" : "")
-  const [password, setPassword] = useState(import.meta.env.DEV ? "Admin@12345" : "")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   // Errors are shown as a top-right toast instead of an inline banner
@@ -135,83 +135,71 @@ export default function AdminLogin() {
     }
   }
 
+  const name = companyName || "Super App"
+  const logo = resolvedLogo || quickSpicyLogo
+
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Form */}
-      <div className="flex min-h-screen items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl shadow-slate-200/60">
-          <div className="mb-8 flex items-center gap-3">
-            <img src={resolvedLogo || quickSpicyLogo} alt={companyName || "Super App"} className="h-12 w-12 object-contain" />
-            <span className="text-xl font-semibold text-slate-900">{companyName || "Super App"}</span>
-          </div>
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-900">Welcome back</h2>
-          <p className="mt-2 text-slate-600">Sign in to the admin dashboard.</p>
+    <AdminAuthShell logo={logo} name={name}>
+      <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
+      <p className="mt-2 text-sm text-neutral-500">Use your admin email and password</p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-semibold text-slate-800">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="admin@domain.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={isLoading}
-                autoComplete="off"
-                required
-                className="h-12 rounded-xl border-slate-300 bg-white text-base focus-visible:ring-indigo-500"
-              />
-            </div>
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
+        <div className="space-y-2">
+          <Label htmlFor="email" className={AUTH_LABEL}>Email</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder="admin@company.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={isLoading}
+            autoComplete="off"
+            required
+            className={AUTH_INPUT}
+          />
+        </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-sm font-semibold text-slate-800">Password</Label>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  disabled={isLoading}
-                  autoComplete="new-password"
-                  required
-                  className="h-12 rounded-xl border-slate-300 bg-white pr-12 text-base focus-visible:ring-indigo-500 [&::-ms-reveal]:hidden [&::-webkit-password-reveal-button]:hidden"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 transition-colors hover:text-slate-800"
-                  disabled={isLoading}
-                >
-                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </button>
-              </div>
-            </div>
-
-            <div className="flex justify-end text-sm">
-              <button
-                type="button"
-                onClick={() => navigate("/admin/forgot-password")}
-                className="font-semibold text-indigo-600 hover:underline focus:outline-none focus:underline"
-                disabled={isLoading}
-              >
-                Forgot password?
-              </button>
-            </div>
-
-            <Button
-              type="submit"
-              className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password" className={AUTH_LABEL}>Password</Label>
+            <button
+              type="button"
+              onClick={() => navigate("/admin/forgot-password")}
+              className="text-sm text-neutral-500 transition-colors hover:text-[#c2410c] disabled:opacity-50"
               disabled={isLoading}
             >
-              {isLoading ? "Signing in..." : "Sign in"}
-            </Button>
-          </form>
-
-          <p className="mt-8 text-center text-xs text-slate-500">Secure sign-in helps protect admin tools.</p>
+              Forgot password?
+            </button>
+          </div>
+          <div className="relative">
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={isLoading}
+              autoComplete="new-password"
+              required
+              className={`${AUTH_INPUT} pr-11`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className={AUTH_EYE}
+              disabled={isLoading}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" strokeWidth={1.5} /> : <Eye className="h-4 w-4" strokeWidth={1.5} />}
+            </button>
+          </div>
         </div>
-      </div>
-    </div>
+
+        <Button type="submit" className={`mt-2 ${AUTH_BUTTON}`} disabled={isLoading}>
+          {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" strokeWidth={1.5} />}
+          {isLoading ? "Signing in" : "Sign in"}
+        </Button>
+      </form>
+    </AdminAuthShell>
   )
 }

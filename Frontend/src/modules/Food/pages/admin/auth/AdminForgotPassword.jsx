@@ -4,7 +4,8 @@ import { toast } from "sonner"
 import { Button } from "@food/components/ui/button"
 import { Input } from "@food/components/ui/input"
 import { Label } from "@food/components/ui/label"
-import { Mail, ArrowLeft, Shield, Eye, EyeOff, Check } from "lucide-react"
+import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react"
+import AdminAuthShell, { AUTH_INPUT, AUTH_LABEL, AUTH_BUTTON, AUTH_EYE } from "./AdminAuthShell"
 import brandLogo from "@food/assets/super-app-logo.png"
 import { adminAPI } from "@food/api"
 import { useCompanyName } from "@food/hooks/useCompanyName"
@@ -220,203 +221,161 @@ export default function AdminForgotPassword() {
   }
 
   const logoSrc = resolvedLogo || brandLogo
-  const titles = ["Forgot password?", "Check your email", "Set a new password"]
+  const name = companyName || "Super App"
+  const titles = ["Reset your password", "Check your email", "Set a new password"]
   const subtitles = [
-    "Enter your admin email and we will send a verification code.",
-    "Enter the 6-digit code we sent to your email.",
-    "Choose a strong password you have not used before.",
+    "Enter your admin email and we will send a 6-digit code",
+    `Enter the 6-digit code sent to ${email}`,
+    "Use at least 6 characters you have not used before",
   ]
+  const spin = isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" strokeWidth={1.5} />
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="flex min-h-screen items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-3">
-            <img src={logoSrc} alt={companyName || "Super App"} className="h-12 w-12 object-contain" />
-            <span className="text-xl font-semibold text-slate-900">{companyName || "Super App"}</span>
+    <AdminAuthShell logo={logoSrc} name={name}>
+      <button
+        type="button"
+        onClick={() => (step === 2 ? setStep(1) : navigate("/admin/login"))}
+        className="mb-8 inline-flex items-center gap-2 text-sm text-neutral-500 transition-colors hover:text-neutral-900 disabled:opacity-50"
+        disabled={isLoading}
+      >
+        <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+        {step === 2 ? "Change email" : "Back to sign in"}
+      </button>
+
+      <p className="font-mono text-xs text-neutral-400 tabular-nums">Step {step} of 3</p>
+      <h2 className="mt-2 text-2xl font-semibold tracking-tight">{titles[step - 1]}</h2>
+      <p className="mt-2 break-words text-sm text-neutral-500">{subtitles[step - 1]}</p>
+
+      {step === 1 && (
+        <form onSubmit={handleEmailSubmit} className="mt-8 space-y-5" noValidate>
+          <div className="space-y-2">
+            <Label htmlFor="email" className={AUTH_LABEL}>Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="admin@company.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={isLoading}
+              autoComplete="email"
+              required
+              className={AUTH_INPUT}
+            />
+          </div>
+          <Button type="submit" className={AUTH_BUTTON} disabled={isLoading}>
+            {spin}
+            {isLoading ? "Sending code" : "Send code"}
+          </Button>
+        </form>
+      )}
+
+      {step === 2 && (
+        <form onSubmit={handleOtpSubmit} className="mt-8 space-y-5" noValidate>
+          <div className="space-y-2">
+            <Label className={`block ${AUTH_LABEL}`}>Verification code</Label>
+            <div className="grid grid-cols-6 gap-2">
+              {otp.map((digit, index) => (
+                <Input
+                  key={index}
+                  ref={(el) => {
+                    if (inputRefs.current) {
+                      inputRefs.current[index] = el
+                    }
+                  }}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete={index === 0 ? "one-time-code" : "off"}
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) => handleOtpChange(index, e.target.value)}
+                  onKeyDown={(e) => handleOtpKeyDown(index, e)}
+                  onPaste={index === 0 ? handleOtpPaste : undefined}
+                  aria-label={`Digit ${index + 1}`}
+                  className="h-12 w-full min-w-0 rounded-lg border-neutral-300 bg-white px-0 text-center font-mono text-lg text-neutral-900 shadow-none focus-visible:border-neutral-500 focus-visible:ring-2 focus-visible:ring-[#c2410c]/20"
+                  disabled={isLoading}
+                />
+              ))}
+            </div>
           </div>
 
-          {/* Step indicator */}
-          <ol className="mb-8 flex items-center" aria-label="Progress">
-            {[1, 2, 3].map((n) => (
-              <li key={n} className="flex flex-1 items-center last:flex-none">
-                <span
-                  aria-current={step === n ? "step" : undefined}
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
-                    step > n ? "bg-slate-900 text-white" : step === n ? "bg-slate-900 text-white ring-4 ring-indigo-100" : "bg-slate-200 text-slate-500"
-                  }`}
-                >
-                  {step > n ? <Check className="h-4 w-4" /> : n}
-                </span>
-                {n < 3 && <span className={`mx-2 h-0.5 flex-1 rounded ${step > n ? "bg-indigo-600" : "bg-slate-200"}`} />}
-              </li>
-            ))}
-          </ol>
+          <Button type="submit" className={AUTH_BUTTON} disabled={isLoading}>
+            Continue
+          </Button>
 
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-900">{titles[step - 1]}</h2>
-          <p className="mt-2 text-slate-600">{subtitles[step - 1]}</p>
+          <p className="text-center text-sm text-neutral-500">
+            No code?{" "}
+            <button
+              type="button"
+              onClick={handleResendOtp}
+              disabled={resendTimer > 0 || isLoading}
+              className="text-neutral-900 underline-offset-4 hover:underline disabled:text-neutral-400 disabled:no-underline"
+            >
+              {resendTimer > 0 ? <span className="font-mono tabular-nums">Resend in {resendTimer}s</span> : "Send it again"}
+            </button>
+          </p>
+        </form>
+      )}
 
-          {step === 1 && (
-            <form onSubmit={handleEmailSubmit} className="mt-6 space-y-5">
-              <div className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-semibold text-slate-800">Email address</Label>
-                <div className="relative">
-                  <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
-                    <Mail className="h-5 w-5" />
-                  </span>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="admin@domain.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={isLoading}
-                    autoComplete="email"
-                    required
-                    className="h-12 rounded-xl border-slate-300 bg-white text-base focus-visible:ring-indigo-500 pl-10"
-                  />
-                </div>
-              </div>
-              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
-                {isLoading ? "Sending..." : "Send verification code"}
-              </Button>
-            </form>
-          )}
+      {step === 3 && (
+        <form onSubmit={handlePasswordSubmit} className="mt-8 space-y-5" noValidate>
+          <div className="space-y-2">
+            <Label htmlFor="newPassword" className={AUTH_LABEL}>New password</Label>
+            <div className="relative">
+              <Input
+                id="newPassword"
+                type={showPassword ? "text" : "password"}
+                placeholder="At least 6 characters"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                disabled={isLoading}
+                autoComplete="new-password"
+                required
+                className={`${AUTH_INPUT} pr-11`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className={AUTH_EYE}
+                disabled={isLoading}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" strokeWidth={1.5} /> : <Eye className="h-4 w-4" strokeWidth={1.5} />}
+              </button>
+            </div>
+          </div>
 
-          {step === 2 && (
-            <form onSubmit={handleOtpSubmit} className="mt-6 space-y-6">
-              <div className="space-y-3">
-                <Label className="block text-sm font-semibold text-slate-800">Verification code</Label>
-                <div className="flex justify-between gap-2">
-                  {otp.map((digit, index) => (
-                    <Input
-                      key={index}
-                      ref={(el) => {
-                        if (inputRefs.current) {
-                          inputRefs.current[index] = el
-                        }
-                      }}
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete={index === 0 ? "one-time-code" : "off"}
-                      maxLength={1}
-                      value={digit}
-                      onChange={(e) => handleOtpChange(index, e.target.value)}
-                      onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                      onPaste={index === 0 ? handleOtpPaste : undefined}
-                      aria-label={`Digit ${index + 1}`}
-                      className="h-14 w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white text-center text-2xl font-semibold text-slate-900 focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500"
-                      disabled={isLoading}
-                    />
-                  ))}
-                </div>
-                <p className="text-sm text-slate-500">
-                  Code sent to <span className="font-semibold text-slate-800">{email}</span>
-                </p>
-              </div>
+          <div className="space-y-2">
+            <Label htmlFor="confirmPassword" className={AUTH_LABEL}>Confirm password</Label>
+            <div className="relative">
+              <Input
+                id="confirmPassword"
+                type={showConfirmPassword ? "text" : "password"}
+                placeholder="Same password again"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                disabled={isLoading}
+                autoComplete="new-password"
+                required
+                className={`${AUTH_INPUT} pr-11`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                className={AUTH_EYE}
+                disabled={isLoading}
+              >
+                {showConfirmPassword ? <EyeOff className="h-4 w-4" strokeWidth={1.5} /> : <Eye className="h-4 w-4" strokeWidth={1.5} />}
+              </button>
+            </div>
+          </div>
 
-              <div className="flex items-center justify-between text-sm">
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="flex items-center gap-2 text-slate-600 transition-colors hover:text-slate-900"
-                  disabled={isLoading}
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Change email
-                </button>
-                <button
-                  type="button"
-                  onClick={handleResendOtp}
-                  disabled={resendTimer > 0 || isLoading}
-                  className="font-semibold text-indigo-600 hover:underline disabled:text-slate-400 disabled:no-underline"
-                >
-                  {resendTimer > 0 ? `Resend in ${resendTimer}s` : "Resend code"}
-                </button>
-              </div>
-
-              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
-                {isLoading ? "Verifying..." : "Verify code"}
-              </Button>
-            </form>
-          )}
-
-          {step === 3 && (
-            <form onSubmit={handlePasswordSubmit} className="mt-6 space-y-5">
-              <div className="space-y-2">
-                <Label htmlFor="newPassword" className="text-sm font-semibold text-slate-800">New password</Label>
-                <div className="relative">
-                  <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
-                    <Shield className="h-5 w-5" />
-                  </span>
-                  <Input
-                    id="newPassword"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="At least 6 characters"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    disabled={isLoading}
-                    autoComplete="new-password"
-                    required
-                    className="h-12 rounded-xl border-slate-300 bg-white text-base focus-visible:ring-indigo-500 pl-10 pr-12 selection:bg-indigo-200 selection:text-slate-900 [&:-webkit-autofill]:[-webkit-box-shadow:0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a] [&::-ms-reveal]:hidden [&::-webkit-password-reveal-button]:hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800"
-                    disabled={isLoading}
-                  >
-                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword" className="text-sm font-semibold text-slate-800">Confirm password</Label>
-                <div className="relative">
-                  <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
-                    <Shield className="h-5 w-5" />
-                  </span>
-                  <Input
-                    id="confirmPassword"
-                    type={showConfirmPassword ? "text" : "password"}
-                    placeholder="Re-enter the new password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    disabled={isLoading}
-                    autoComplete="new-password"
-                    required
-                    className="h-12 rounded-xl border-slate-300 bg-white text-base focus-visible:ring-indigo-500 pl-10 pr-12 selection:bg-indigo-200 selection:text-slate-900 [&:-webkit-autofill]:[-webkit-box-shadow:0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a] [&::-ms-reveal]:hidden [&::-webkit-password-reveal-button]:hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800"
-                    disabled={isLoading}
-                  >
-                    {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                  </button>
-                </div>
-              </div>
-
-              <Button type="submit" className="h-12 w-full rounded-xl bg-indigo-600 text-base font-semibold text-white shadow-lg transition-colors hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" disabled={isLoading}>
-                {isLoading ? "Resetting..." : "Reset password"}
-              </Button>
-            </form>
-          )}
-
-          <button
-            type="button"
-            onClick={() => navigate("/admin/login")}
-            className="mt-8 flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to login
-          </button>
-        </div>
-      </div>
-    </div>
+          <Button type="submit" className={AUTH_BUTTON} disabled={isLoading}>
+            {spin}
+            {isLoading ? "Saving" : "Save new password"}
+          </Button>
+        </form>
+      )}
+    </AdminAuthShell>
   )
 }
