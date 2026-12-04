@@ -3,6 +3,9 @@
 Lasting facts, decisions and how-tos. What changed and when goes in `PROGRESS.md` (entries older than about 25 Nov 2026 are in `PROGRESS-ARCHIVE.md`). Both files are updated as work happens (see the last section).
 No passwords, keys or tokens in this file. Last updated: 2026-11-26 (Home services admin sidebar, customers, reports, support).
 
+## Aodo release signing (2026-12-04)
+Upload keystores live in `~/aodo-keystores/` (not in git); passwords in `~/.gradle/gradle.properties` as `AODO_USER_*`, `AODO_DRIVER_*`, `AODO_PARTNER_*`. Each app's `build.gradle` signs release with them if present, else with `debug.keystore`. Back these up: losing the upload key blocks Play updates until Google resets it. Firebase project is `aodo-0011`; Android packages `in.aodo.user`, `in.aodo.driver`, `in.aodo.partner`. Backend service account: `Backend-v2/.secrets/firebase-service-account.json` (a service account saved in admin Master settings overrides it). The `UPLOAD_*` keys without the AODO_ prefix belong to older projects; Aodo does not use them.
+
 ## Feature flags (2026-12-03)
 - Module on/off per deployment: `food`, `taxi`, `qc` (incl. Medical), `services`. Stored in `platform_feature_flags` (`_id: 'flags'`); read via `getFeatureFlags()` (`Backend-v2/src/core/settings/featureFlags.js`).
 - Only an admin with `isDeveloper: true` sees Master > Feature Flags or can call `/v1/platform/feature-flags`. Set it on a new server with `npm run admin:developer -- <email>` (no API can set it).
