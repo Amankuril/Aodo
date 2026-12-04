@@ -278,7 +278,7 @@ export default function MasterFaqs() {
                         onChange={(e) => patchCat(catIndex, { title: e.target.value })}
                         placeholder="e.g. Payments"
                         aria-label="Category name"
-                        className={`mt-0.5 block w-full rounded-lg border-b-2 bg-transparent px-1 py-0.5 text-xl font-bold tracking-tight text-slate-900 transition-colors placeholder:font-normal placeholder:text-slate-300 focus:border-indigo-500 focus:outline-none ${showErrors && !cat.title.trim() ? "border-red-400" : "border-transparent hover:border-slate-200"}`}
+                        className={`mt-0.5 block w-full rounded-lg border-b-2 bg-transparent px-1 py-0.5 text-xl font-semibold tracking-tight text-slate-900 transition-colors placeholder:font-normal placeholder:text-slate-300 focus:border-indigo-500 focus:outline-none ${showErrors && !cat.title.trim() ? "border-red-400" : "border-transparent hover:border-slate-200"}`}
                       />
                     </div>
                     <div className="inline-flex gap-1 rounded-xl bg-slate-100/80 p-1" role="group" aria-label="Icon">
@@ -303,7 +303,7 @@ export default function MasterFaqs() {
                     return (
                       <Panel key={j} className="overflow-hidden">
                         <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-3 bg-amber-50/70">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm bg-amber-400">{j + 1}</span>
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-white shadow-sm bg-amber-400">{j + 1}</span>
                           <span className="text-xs font-medium text-slate-500">FAQ</span>
                           <span className="ml-auto flex items-center gap-1">
                             <Btn variant="ghost" size="sm" disabled={j === 0} onClick={() => moveFaq(j, -1)} aria-label="Move up">

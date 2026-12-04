@@ -165,7 +165,7 @@ export default function CommissionSchedules() {
             <CalendarClock className="h-5 w-5 text-slate-700" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Commission Schedules</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Commission Schedules</h1>
             <p className="text-sm text-slate-500">A commission rate for a period: a festive week, a launch offer, a new deal. Orders use the rate in force when they were placed.</p>
           </div>
         </div>
@@ -272,7 +272,7 @@ export default function CommissionSchedules() {
         </div>
         {explain.result && (
           <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-800">
-            {explain.result.restaurantName} pays <span className="font-bold">{rateText(explain.result.rate)}</span> on food, from {SOURCE_TEXT[explain.result.rate.source] || explain.result.rate.source}
+            {explain.result.restaurantName} pays <span className="font-semibold">{rateText(explain.result.rate)}</span> on food, from {SOURCE_TEXT[explain.result.rate.source] || explain.result.rate.source}
             {explain.result.rate.label ? ` (${explain.result.rate.label})` : ""}.
           </p>
         )}

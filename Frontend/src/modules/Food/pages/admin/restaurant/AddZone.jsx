@@ -923,7 +923,7 @@ export default function AddZone() {
             <MapPin className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">{isEditMode ? "Edit Zone" : "Add New Zone"}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{isEditMode ? "Edit Zone" : "Add New Zone"}</h1>
             <p className="text-sm text-slate-500">
               {isEditMode ? "Update the delivery area for customers" : "Define the area where customers can order and restaurants can deliver"}
             </p>
@@ -937,7 +937,7 @@ export default function AddZone() {
               {/* Step 1 */}
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">1</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">1</span>
                   <h2 className="text-base font-semibold text-slate-900">Basic details</h2>
                 </div>
                 <div className="space-y-5">
@@ -978,7 +978,7 @@ export default function AddZone() {
               {/* Step 2 */}
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">2</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">2</span>
                   <h2 className="text-base font-semibold text-slate-900">Boundary shape</h2>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -1068,7 +1068,7 @@ export default function AddZone() {
             <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-8">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">3</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">3</span>
                   <h2 className="text-base font-semibold text-slate-900">Draw the zone on the map</h2>
                 </div>
                 <div className="flex items-center gap-2">

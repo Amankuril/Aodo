@@ -179,7 +179,7 @@ export default function CleanDatabase() {
       <div className="w-full mx-auto max-w-7xl">
         {/* Page Title */}
         <div className="mb-3">
-          <h1 className="text-lg font-bold text-slate-900">Clean Database</h1>
+          <h1 className="text-lg font-semibold text-slate-900">Clean Database</h1>
         </div>
 
         {/* Warning Banner */}

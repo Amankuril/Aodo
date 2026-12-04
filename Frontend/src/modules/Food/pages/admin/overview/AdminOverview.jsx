@@ -48,7 +48,7 @@ function Card({ label, value, hint, to, tone = "slate" }) {
   const body = (
     <div className={`rounded-xl border p-4 transition-shadow ${tones[tone]} ${to ? "hover:shadow-md" : ""}`}>
       <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-slate-900">{value}</p>
+      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
       {hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
     </div>
   )
@@ -189,7 +189,7 @@ export default function AdminOverview({ kind = "reports" }) {
     <div className="space-y-5 p-4 lg:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">{meta.title}</h1>
+          <h1 className="text-xl font-semibold text-slate-900">{meta.title}</h1>
           <p className="text-sm text-slate-500">{meta.sub}</p>
         </div>
         <div className="flex items-center gap-2">

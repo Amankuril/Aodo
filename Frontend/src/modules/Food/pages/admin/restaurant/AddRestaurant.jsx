@@ -353,7 +353,7 @@ export default function AddRestaurant() {
               <Building2 className="h-5 w-5 text-white" />
             </div>
             <div>
-              <div className="text-lg font-bold tracking-tight text-slate-900">Add New {Noun}</div>
+              <div className="text-lg font-semibold tracking-tight text-slate-900">Add New {Noun}</div>
               <div className="text-xs text-slate-500">Step {step} of {STEPS.length}: {STEPS[step - 1].title}</div>
             </div>
           </div>
@@ -367,7 +367,7 @@ export default function AddRestaurant() {
                 <li key={s.title} className="flex flex-1 items-center last:flex-none">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition ${
                         done ? "bg-emerald-500 text-white" : active ? "bg-indigo-600 text-white ring-4 ring-indigo-600/15" : "bg-slate-200 text-slate-500"
                       }`}
                     >
@@ -410,7 +410,7 @@ export default function AddRestaurant() {
               </div>
             </div>
             <DialogHeader>
-              <DialogTitle className="text-2xl font-bold text-slate-900 mb-2">{Noun} created</DialogTitle>
+              <DialogTitle className="text-2xl font-semibold text-slate-900 mb-2">{Noun} created</DialogTitle>
               <DialogDescription className="text-sm text-slate-600">
                 {isQuickCommerce ? "Open it from the list to add its address, location and timings." : "Next: set its outlet (address, zone, timings, cuisines) on the page that opens."}
               </DialogDescription>

@@ -132,7 +132,7 @@ export default function OfflinePaymentSetup() {
             <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center">
               <Briefcase className="w-3.5 h-3.5 text-white" />
             </div>
-            <h1 className="text-lg font-bold text-slate-900">Offline Payment Method Setup</h1>
+            <h1 className="text-lg font-semibold text-slate-900">Offline Payment Method Setup</h1>
           </div>
         </div>
 
@@ -172,7 +172,7 @@ export default function OfflinePaymentSetup() {
               <DropdownMenuTrigger asChild>
                 <button className="px-4 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1 transition-all">
                   <Download className="w-3.5 h-3.5" />
-                  <span className="font-bold">Export</span>
+                  <span className="font-semibold">Export</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
               </DropdownMenuTrigger>

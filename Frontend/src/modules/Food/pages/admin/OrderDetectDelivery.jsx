@@ -419,7 +419,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Total Orders</p>
-              <p className="text-2xl font-bold text-slate-900">{stats.total}</p>
+              <p className="text-2xl font-semibold text-slate-900">{stats.total}</p>
             </div>
             <div className="p-3 bg-blue-50 rounded-lg">
               <Package className="w-6 h-6 text-blue-600" />
@@ -430,7 +430,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Ordered</p>
-              <p className="text-2xl font-bold text-blue-600">{stats.ordered}</p>
+              <p className="text-2xl font-semibold text-blue-600">{stats.ordered}</p>
             </div>
             <div className="p-3 bg-blue-50 rounded-lg">
               <Clock className="w-6 h-6 text-blue-600" />
@@ -441,7 +441,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Restaurant Accepted</p>
-              <p className="text-2xl font-bold text-emerald-600">{stats.restaurantAccepted}</p>
+              <p className="text-2xl font-semibold text-emerald-600">{stats.restaurantAccepted}</p>
             </div>
             <div className="p-3 bg-emerald-50 rounded-lg">
               <CheckCircle className="w-6 h-6 text-emerald-600" />
@@ -452,7 +452,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Rejected</p>
-              <p className="text-2xl font-bold text-red-600">{stats.rejected}</p>
+              <p className="text-2xl font-semibold text-red-600">{stats.rejected}</p>
             </div>
             <div className="p-3 bg-red-50 rounded-lg">
               <XCircle className="w-6 h-6 text-red-600" />
@@ -463,7 +463,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Delivery Boy Assigned</p>
-              <p className="text-2xl font-bold text-purple-600">{stats.deliveryBoyAssigned}</p>
+              <p className="text-2xl font-semibold text-purple-600">{stats.deliveryBoyAssigned}</p>
             </div>
             <div className="p-3 bg-purple-50 rounded-lg">
               <Truck className="w-6 h-6 text-purple-600" />
@@ -474,7 +474,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Delivery Boy Reached Pickup</p>
-              <p className="text-2xl font-bold text-accent-orange">{stats.reachedPickup}</p>
+              <p className="text-2xl font-semibold text-accent-orange">{stats.reachedPickup}</p>
             </div>
             <div className="p-3 bg-primary-orange/5 rounded-lg">
               <Package className="w-6 h-6 text-accent-orange" />
@@ -485,7 +485,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Order ID Accepted</p>
-              <p className="text-2xl font-bold text-indigo-600">{stats.orderIdAccepted}</p>
+              <p className="text-2xl font-semibold text-indigo-600">{stats.orderIdAccepted}</p>
             </div>
             <div className="p-3 bg-indigo-50 rounded-lg">
               <CheckCircle className="w-6 h-6 text-indigo-600" />
@@ -496,7 +496,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Reached Drop</p>
-              <p className="text-2xl font-bold text-amber-600">{stats.reachedDrop}</p>
+              <p className="text-2xl font-semibold text-amber-600">{stats.reachedDrop}</p>
             </div>
             <div className="p-3 bg-amber-50 rounded-lg">
               <Truck className="w-6 h-6 text-amber-600" />
@@ -507,7 +507,7 @@ export default function OrderDetectDelivery() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Delivered</p>
-              <p className="text-2xl font-bold text-emerald-600">{stats.delivered}</p>
+              <p className="text-2xl font-semibold text-emerald-600">{stats.delivered}</p>
             </div>
             <div className="p-3 bg-emerald-50 rounded-lg">
               <CheckCircle className="w-6 h-6 text-emerald-600" />

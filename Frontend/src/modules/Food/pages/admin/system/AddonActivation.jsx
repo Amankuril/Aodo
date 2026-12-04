@@ -73,7 +73,7 @@ export default function AddonActivation() {
       <div className="w-full mx-auto max-w-5xl">
         {/* Page Title */}
         <div className="mb-4">
-          <h1 className="text-lg font-bold text-slate-900">Add on activation</h1>
+          <h1 className="text-lg font-semibold text-slate-900">Add on activation</h1>
         </div>
 
         {/* Addon Cards */}

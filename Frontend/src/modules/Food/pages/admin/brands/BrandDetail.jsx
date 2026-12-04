@@ -158,7 +158,7 @@ function MenuCopyDialog({ brand, outlets, onClose }) {
         <div className="space-y-3">
           <p className="text-sm text-slate-600">From <b>{nameOf(result.from)}</b> ({result.sourceDishes} approved dishes):</p>
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase text-slate-500"><tr><th className="py-1">Outlet</th><th>Copied</th><th>Updated</th><th>Already there</th><th>Add-ons</th></tr></thead>
+            <thead className="text-left text-xs capitalize text-slate-500"><tr><th className="py-1">Outlet</th><th>Copied</th><th>Updated</th><th>Already there</th><th>Add-ons</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {result.targets.map((t) => (
                 <tr key={t.restaurantId}><td className="py-1.5 font-medium">{nameOf(t.restaurantId)}</td><td>{t.copied}</td><td>{t.updated}</td><td>{t.skipped}</td><td>{t.addonsCopied}</td></tr>

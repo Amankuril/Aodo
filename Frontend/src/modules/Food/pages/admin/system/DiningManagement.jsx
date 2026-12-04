@@ -213,7 +213,7 @@ export default function DiningManagement() {
                             <UtensilsCrossed className="w-5 h-5 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold text-slate-900">Dining Management</h1>
+                            <h1 className="text-2xl font-semibold text-slate-900">Dining Management</h1>
                             <p className="text-sm text-slate-600 mt-1">Manage dining categories, restaurant links, banners, and stories</p>
                         </div>
                     </div>
@@ -249,7 +249,7 @@ export default function DiningManagement() {
                         <div className="lg:col-span-1">
                             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                                 <div className="flex items-center justify-between gap-3 mb-4">
-                                    <h2 className="text-lg font-bold text-slate-900">{editingCategoryId ? "Edit Category" : "Add Category"}</h2>
+                                    <h2 className="text-lg font-semibold text-slate-900">{editingCategoryId ? "Edit Category" : "Add Category"}</h2>
                                     {editingCategoryId && (
                                         <Button type="button" variant="outline" onClick={resetCategoryForm} className="gap-2">
                                             <X className="w-4 h-4" />
@@ -280,7 +280,7 @@ export default function DiningManagement() {
                         </div>
                         <div className="lg:col-span-2">
                             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                                <h2 className="text-lg font-bold text-slate-900 mb-4">Categories List</h2>
+                                <h2 className="text-lg font-semibold text-slate-900 mb-4">Categories List</h2>
                                 {categoriesLoading ? <div className="flex justify-center p-8"><Loader2 className="w-8 h-8 animate-spin text-blue-600" /></div> : (
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                         {categories.map(cat => (
@@ -311,7 +311,7 @@ export default function DiningManagement() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <div className="lg:col-span-1">
                             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                                <h2 className="text-lg font-bold text-slate-900 mb-2">Add Dining Page Banner</h2>
+                                <h2 className="text-lg font-semibold text-slate-900 mb-2">Add Dining Page Banner</h2>
                                 <p className="text-sm text-slate-500 mb-4">
                                     This banner shows on the user dining page and is not linked to any restaurant.
                                 </p>
@@ -345,14 +345,14 @@ export default function DiningManagement() {
                         </div>
                         <div className="lg:col-span-2">
                             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                                <h2 className="text-lg font-bold text-slate-900 mb-4">Dining Page Banners</h2>
+                                <h2 className="text-lg font-semibold text-slate-900 mb-4">Dining Page Banners</h2>
                                 {bannersLoading ? <div className="flex justify-center p-8"><Loader2 className="w-8 h-8 animate-spin text-blue-600" /></div> : (
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         {banners.map(banner => (
                                             <div key={banner._id} className="border rounded-lg overflow-hidden group relative">
                                                 <img src={banner.imageUrl} alt={banner.title || "Dining banner"} className="w-full h-32 object-cover" />
                                                 <div className="p-3 bg-white">
-                                                    {banner.ctaText && <p className="font-bold text-slate-900">{banner.ctaText}</p>}
+                                                    {banner.ctaText && <p className="font-semibold text-slate-900">{banner.ctaText}</p>}
                                                     {banner.title && <p className="text-sm text-slate-600">{banner.title}</p>}
                                                     <p className="text-xs text-slate-500 mt-1">
                                                         {banner.isActive === false ? "Inactive" : "Active on dining page"}

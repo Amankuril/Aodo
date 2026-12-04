@@ -72,7 +72,7 @@ export default function WithdrawMethod() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6 relative">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-slate-900">Withdraw Method List</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Withdraw Method List</h1>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredMethods.length}
               </span>

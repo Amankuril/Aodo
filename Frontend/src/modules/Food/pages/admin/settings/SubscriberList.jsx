@@ -124,7 +124,7 @@ export default function SubscriberList() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-xl lg:text-2xl font-bold text-slate-900 flex items-center gap-2">
+        <h1 className="text-xl lg:text-2xl font-semibold text-slate-900 flex items-center gap-2">
           <span role="img" aria-label="subscribed">
             ??
           </span>
@@ -156,7 +156,7 @@ export default function SubscriberList() {
                 <span className="text-lg">??</span>
               </div>
             </div>
-            <p className="text-2xl font-bold text-slate-900">{card.value}</p>
+            <p className="text-2xl font-semibold text-slate-900">{card.value}</p>
           </div>
         ))}
       </div>
@@ -170,7 +170,7 @@ export default function SubscriberList() {
                 ?
               </span>
               <div>
-                <p className="font-semibold">TOTAL TRANSACTIONS</p>
+                <p className="font-semibold">Total transactions</p>
                 <p className="text-[11px] text-slate-500">5</p>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function SubscriberList() {
                 ??
               </span>
               <div>
-                <p className="font-semibold">TOTAL EARNING</p>
+                <p className="font-semibold">Total earning</p>
                 <p className="text-[11px] text-emerald-600 font-semibold">
                   $ 4,795.00
                 </p>
@@ -196,7 +196,7 @@ export default function SubscriberList() {
                 ??
               </span>
               <div>
-                <p className="font-semibold">EARNED THIS MONTH</p>
+                <p className="font-semibold">Earned this month</p>
                 <p className="text-[11px] text-slate-500">$ 0.00</p>
               </div>
             </div>
@@ -241,7 +241,7 @@ export default function SubscriberList() {
               <DropdownMenuTrigger asChild>
                 <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                   <Download className="w-4 h-4" />
-                  <span className="text-black font-bold">Export</span>
+                  <span className="text-black font-semibold">Export</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
               </DropdownMenuTrigger>

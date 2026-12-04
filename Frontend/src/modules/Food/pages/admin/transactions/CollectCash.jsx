@@ -153,7 +153,7 @@ export default function CollectCash() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-6">
             <Wallet className="w-5 h-5 text-blue-600" />
-            <h1 className="text-2xl font-bold text-slate-900">Cash Collection</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Cash Collection</h1>
           </div>
 
           <form onSubmit={handleSubmit}>
@@ -282,7 +282,7 @@ export default function CollectCash() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
               <Wallet className="w-5 h-5 text-slate-600" />
-              <h2 className="text-xl font-bold text-slate-900">Transaction Table</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Transaction Table</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredTransactions.length}
               </span>
@@ -304,7 +304,7 @@ export default function CollectCash() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-bold">Export</span>
+                    <span className="text-black font-semibold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>
@@ -557,19 +557,19 @@ export default function CollectCash() {
           {selectedTransaction && (
             <div className="px-6 pb-6 space-y-4">
               <div>
-                <label className="text-xs font-semibold text-slate-500 uppercase">Collected From</label>
+                <label className="text-xs font-semibold text-slate-500">Collected From</label>
                 <p className="text-sm font-medium text-slate-900 mt-1">{selectedTransaction.collectedFrom}</p>
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-500 uppercase">User Type</label>
+                <label className="text-xs font-semibold text-slate-500">User Type</label>
                 <p className="text-sm font-medium text-slate-900 mt-1">{selectedTransaction.userType}</p>
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-500 uppercase">Collected At</label>
+                <label className="text-xs font-semibold text-slate-500">Collected At</label>
                 <p className="text-sm font-medium text-slate-900 mt-1">{selectedTransaction.collectedAt}</p>
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-500 uppercase">Collected Amount</label>
+                <label className="text-xs font-semibold text-slate-500">Collected Amount</label>
                 <p className="text-sm font-medium text-slate-900 mt-1">
                   $ {selectedTransaction.collectedAmount.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -578,11 +578,11 @@ export default function CollectCash() {
                 </p>
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-500 uppercase">Payment Method</label>
+                <label className="text-xs font-semibold text-slate-500">Payment Method</label>
                 <p className="text-sm font-medium text-slate-900 mt-1">{selectedTransaction.paymentMethod}</p>
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-500 uppercase">Reference</label>
+                <label className="text-xs font-semibold text-slate-500">Reference</label>
                 <p className="text-sm font-medium text-slate-900 mt-1">{selectedTransaction.reference}</p>
               </div>
             </div>

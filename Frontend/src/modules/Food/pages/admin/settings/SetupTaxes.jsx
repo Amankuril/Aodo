@@ -11,7 +11,7 @@ export default function SetupTaxes() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-xl lg:text-2xl font-bold text-slate-900">
+        <h1 className="text-xl lg:text-2xl font-semibold text-slate-900">
           Setup Tax Calculation
         </h1>
       </div>

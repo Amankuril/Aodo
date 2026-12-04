@@ -311,7 +311,7 @@ export default function MasterTickets() {
                 <div className="flex items-start gap-3.5">
                   <Avatar name={whoOf(selected)} size="h-12 w-12" />
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-base font-bold leading-snug text-slate-900">{selected.subject || selected.issueType || "No subject"}</h2>
+                    <h2 className="text-base font-semibold leading-snug text-slate-900">{selected.subject || selected.issueType || "No subject"}</h2>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <StatusPill status={selected.status} />
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400">

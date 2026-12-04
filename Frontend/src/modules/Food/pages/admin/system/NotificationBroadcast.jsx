@@ -201,7 +201,7 @@ export default function NotificationBroadcast() {
             <BellRing className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Broadcast Notification</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Broadcast Notification</h1>
             <p className="text-sm text-slate-500 mt-1">
               Send one notification to all, role-based, or selected recipients without touching other admin flows.
             </p>
@@ -319,7 +319,7 @@ export default function NotificationBroadcast() {
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
         <div className="flex items-center justify-between gap-4 mb-4">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">History</h2>
+            <h2 className="text-xl font-semibold text-slate-900">History</h2>
             <p className="text-sm text-slate-500">Latest sent broadcasts and their targets.</p>
           </div>
         </div>

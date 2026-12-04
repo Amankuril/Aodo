@@ -37,7 +37,7 @@ const Stat = ({ icon: Icon, label, value, tone }) => (
     <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${tone}`}><Icon className="w-5 h-5" /></div>
     <div>
       <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="text-2xl font-bold text-slate-900">{value}</p>
+      <p className="text-2xl font-semibold text-slate-900">{value}</p>
     </div>
   </div>
 )
@@ -236,7 +236,7 @@ export default function EarningAddons() {
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center"><Target className="w-5 h-5 text-blue-600" /></div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Earning Add-ons</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Earning Add-ons</h1>
               <p className="text-sm text-slate-500">Reward riders for reaching an order target between two dates.</p>
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function EarningAddons() {
         {/* Offers */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex items-center gap-2 mb-4">
-            <h2 className="text-xl font-bold text-slate-900">Offers</h2>
+            <h2 className="text-xl font-semibold text-slate-900">Offers</h2>
             <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">{offers.length}</span>
           </div>
           <div className="overflow-x-auto">
@@ -304,7 +304,7 @@ export default function EarningAddons() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900">Completions</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Completions</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">{history.length}</span>
             </div>
             <div className="flex flex-wrap items-center gap-3">

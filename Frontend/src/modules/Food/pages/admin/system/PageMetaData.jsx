@@ -85,7 +85,7 @@ export default function PageMetaData() {
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-3 mb-3">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center"><Settings className="w-3.5 h-3.5 text-white" /></div>
-            <h1 className="text-lg font-bold text-slate-900">Manage Page SEO</h1>
+            <h1 className="text-lg font-semibold text-slate-900">Manage Page SEO</h1>
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export default function PageMetaData() {
             </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button type="button" className="px-4 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1"><Download className="w-3.5 h-3.5" /><span className="font-bold">Export</span><ChevronDown className="w-3 h-3" /></button>
+                <button type="button" className="px-4 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1"><Download className="w-3.5 h-3.5" /><span className="font-semibold">Export</span><ChevronDown className="w-3 h-3" /></button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48 bg-white border border-slate-200 rounded-lg shadow-lg z-50">
                 <DropdownMenuLabel>Export format</DropdownMenuLabel>
@@ -105,7 +105,7 @@ export default function PageMetaData() {
                 <DropdownMenuItem onClick={() => handleExport("csv")} className="cursor-pointer"><FileText className="w-4 h-4 mr-2" />CSV</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExport("excel")} className="cursor-pointer"><FileSpreadsheet className="w-4 h-4 mr-2" />Excel</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExport("pdf")} className="cursor-pointer"><FileText className="w-4 h-4 mr-2" />PDF</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleExport("json")} className="cursor-pointer"><Code className="w-4 h-4 mr-2" />JSON</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleExport("json")} className="cursor-pointer"><Code className="w-4 h-4 mr-2" />Json</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

@@ -103,7 +103,7 @@ export default function Bonus() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center"><Wallet className="w-5 h-5 text-white" /></div>
-            <h1 className="text-2xl font-bold text-slate-900">{editingId ? "Edit Wallet Bonus" : "Wallet Bonus Setup"}</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">{editingId ? "Edit Wallet Bonus" : "Wallet Bonus Setup"}</h1>
           </div>
           <p className="text-sm text-slate-500 mb-6">Added to the customer's wallet when they add money. If more than one bonus applies, the customer gets the bigger one.</p>
           <form onSubmit={submit}>
@@ -156,7 +156,7 @@ export default function Bonus() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-3">
-              <h2 className="text-xl font-bold text-slate-900">Bonus List</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Bonus List</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">{filtered.length}</span>
             </div>
             <div className="relative">

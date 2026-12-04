@@ -165,7 +165,7 @@ export default function DeliveryWithdrawal() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
             <Wallet className="w-5 h-5 text-emerald-600" />
-            <h1 className="text-2xl font-bold text-slate-900">Delivery Withdrawal</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Delivery Withdrawal</h1>
           </div>
           <p className="text-sm text-slate-600 mt-1">
             View and manage delivery boy withdrawal requests. Pending requests can be approved or rejected.
@@ -193,7 +193,7 @@ export default function DeliveryWithdrawal() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900">Withdrawal Requests</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Withdrawal Requests</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredRequests.length}
               </span>
@@ -311,26 +311,26 @@ export default function DeliveryWithdrawal() {
             {selectedRequest && (
               <div className="px-6 pb-6 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Amount</label>
+                  <label className="text-xs font-semibold text-slate-500">Amount</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{formatCurrency(selectedRequest.amount)}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Delivery boy</label>
+                  <label className="text-xs font-semibold text-slate-500">Delivery boy</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedRequest.deliveryName || "N/A"}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Delivery ID</label>
+                  <label className="text-xs font-semibold text-slate-500">Delivery ID</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedRequest.deliveryIdString || "N/A"}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Phone</label>
+                  <label className="text-xs font-semibold text-slate-500">Phone</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedRequest.deliveryPhone || "N/A"}</p>
                 </div>
                 {selectedRequest.upiId && (
                   <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-100 mb-2">
                     <div className="flex items-center gap-2 mb-1">
                       <QrCode className="w-4 h-4 text-emerald-600" />
-                      <label className="text-xs font-bold text-emerald-800 uppercase">UPI Information</label>
+                      <label className="text-xs font-semibold text-emerald-800">UPI Information</label>
                     </div>
                     <div className="flex items-center justify-between">
                       <p className="text-sm font-semibold text-slate-900">{selectedRequest.upiId}</p>
@@ -348,42 +348,42 @@ export default function DeliveryWithdrawal() {
                 )}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Bank Name</label>
+                    <label className="text-xs font-semibold text-slate-500">Bank Name</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{selectedRequest.bankDetails?.bankName || "N/A"}</p>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Account Number</label>
+                    <label className="text-xs font-semibold text-slate-500">Account Number</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{selectedRequest.bankDetails?.accountNumber || "N/A"}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">IFSC Code</label>
-                    <p className="text-sm font-medium text-slate-900 mt-1 uppercase text-emerald-600">{selectedRequest.bankDetails?.ifscCode || "N/A"}</p>
+                    <label className="text-xs font-semibold text-slate-500">IFSC Code</label>
+                    <p className="text-sm font-medium text-slate-900 mt-1 capitalize text-emerald-600">{selectedRequest.bankDetails?.ifscCode || "N/A"}</p>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Holder Name</label>
+                    <label className="text-xs font-semibold text-slate-500">Holder Name</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{selectedRequest.bankDetails?.accountHolderName || "N/A"}</p>
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Request time</label>
+                  <label className="text-xs font-semibold text-slate-500">Request time</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{formatDate(selectedRequest.requestedAt || selectedRequest.createdAt)}</p>
                 </div>
                 {(selectedRequest.status === "Approved" || selectedRequest.status === "Processed") && selectedRequest.processedAt && (
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Processed at</label>
+                    <label className="text-xs font-semibold text-slate-500">Processed at</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{formatDate(selectedRequest.processedAt)}</p>
                   </div>
                 )}
                 {selectedRequest.status === "Rejected" && selectedRequest.processedAt && (
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Rejected at</label>
+                    <label className="text-xs font-semibold text-slate-500">Rejected at</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{formatDate(selectedRequest.processedAt)}</p>
                   </div>
                 )}
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Status</label>
+                  <label className="text-xs font-semibold text-slate-500">Status</label>
                   <p className="mt-1">
                     <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadge(selectedRequest.status)}`}>
                       {selectedRequest.status}
@@ -392,7 +392,7 @@ export default function DeliveryWithdrawal() {
                 </div>
                 {selectedRequest.rejectionReason && (
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Rejection reason</label>
+                    <label className="text-xs font-semibold text-slate-500">Rejection reason</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{selectedRequest.rejectionReason}</p>
                   </div>
                 )}

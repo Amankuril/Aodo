@@ -392,7 +392,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
             <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
               <UtensilsCrossed className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">New Restaurant Join Request</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">New Restaurant Join Request</h1>
           </div>
 
           {/* Tabs */}
@@ -622,7 +622,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                     <Filter className="w-5 h-5 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900">Filter Requests</h3>
+                    <h3 className="text-lg font-semibold text-slate-900">Filter Requests</h3>
                     <p className="text-xs text-slate-500">Apply filters to refine your search</p>
                   </div>
                 </div>
@@ -706,7 +706,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
       {docReject && (
         <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] flex items-center justify-center p-4" onClick={() => !docBusy && setDocReject(null)}>
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-lg font-bold text-slate-900">Reject {docReject.label}</h3>
+            <h3 className="text-lg font-semibold text-slate-900">Reject {docReject.label}</h3>
             <p className="text-sm text-slate-600 mt-1">
               The partner will see this reason and send only this document again. The other documents stay as they are.
             </p>
@@ -746,7 +746,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                   <Check className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">Approve Restaurant Request</h3>
+                  <h3 className="text-lg font-semibold text-slate-900">Approve Restaurant Request</h3>
                   <p className="text-sm text-slate-600">{selectedRequest.restaurantName}</p>
                 </div>
               </div>
@@ -796,7 +796,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                   <X className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">Reject Restaurant Request</h3>
+                  <h3 className="text-lg font-semibold text-slate-900">Reject Restaurant Request</h3>
                   <p className="text-sm text-slate-600">{selectedRequest.restaurantName}</p>
                 </div>
               </div>
@@ -865,7 +865,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                 <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
                   <UtensilsCrossed className="w-5 h-5 text-blue-600" />
                 </div>
-                <h2 className="text-xl font-bold text-slate-900">Restaurant Details - {selectedRequest.restaurantName || "N/A"}</h2>
+                <h2 className="text-xl font-semibold text-slate-900">Restaurant Details - {selectedRequest.restaurantName || "N/A"}</h2>
               </div>
               <button
                 onClick={closeDetailsModal}
@@ -924,7 +924,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                       />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                      <h3 className="text-2xl font-semibold text-slate-900 mb-2">
                         {r?.restaurantName || r?.name || "N/A"}
                       </h3>
                       <div className="flex items-center gap-4 flex-wrap">

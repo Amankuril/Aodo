@@ -150,7 +150,7 @@ export default function DisbursementReportDeliverymen() {
             <div className="w-10 h-10 rounded-lg bg-slate-700 flex items-center justify-center">
               <Truck className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">Delivery Man Disbursement Report</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Delivery Man Disbursement Report</h1>
           </div>
         </div>
 
@@ -167,7 +167,7 @@ export default function DisbursementReportDeliverymen() {
               <div className="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center mb-4 relative">
                 <img src={pendingIcon} alt="Pending" className="w-10 h-10" />
               </div>
-              <p className="text-2xl font-bold text-green-600 mb-1">{stats.pending}</p>
+              <p className="text-2xl font-semibold text-green-600 mb-1">{stats.pending}</p>
               <p className="text-sm text-slate-600">Pending Disbursements</p>
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function DisbursementReportDeliverymen() {
               <div className="w-16 h-16 rounded-full bg-primary-orange/50 flex items-center justify-center mb-4">
                 <img src={completedIcon} alt="Completed" className="w-10 h-10" />
               </div>
-              <p className="text-2xl font-bold text-slate-900 mb-1">{stats.completed}</p>
+              <p className="text-2xl font-semibold text-slate-900 mb-1">{stats.completed}</p>
               <p className="text-sm text-slate-600">Completed Disbursements</p>
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function DisbursementReportDeliverymen() {
               <div className="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center mb-4 relative">
                 <img src={canceledIcon} alt="Canceled" className="w-10 h-10" />
               </div>
-              <p className="text-2xl font-bold text-red-600 mb-1">{stats.canceled}</p>
+              <p className="text-2xl font-semibold text-red-600 mb-1">{stats.canceled}</p>
               <p className="text-sm text-slate-600">Canceled Transactions</p>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function DisbursementReportDeliverymen() {
                   <Filter className="w-4 h-4" />
                   Filter
                   {activeFiltersCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
                       {activeFiltersCount}
                     </span>
                   )}
@@ -309,7 +309,7 @@ export default function DisbursementReportDeliverymen() {
         {/* Total Disbursements Table Section */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <h2 className="text-xl font-bold text-slate-900">Total Disbursements {totalDisbursements}</h2>
+            <h2 className="text-xl font-semibold text-slate-900">Total Disbursements {totalDisbursements}</h2>
 
             <div className="flex items-center gap-3">
               <div className="relative flex-1 sm:flex-initial min-w-[200px]">
@@ -327,7 +327,7 @@ export default function DisbursementReportDeliverymen() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-bold">Export</span>
+                    <span className="text-black font-semibold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>

@@ -184,7 +184,7 @@ export default function FeedbackExperienceReport() {
             <div className="w-10 h-10 rounded-lg bg-purple-600 flex items-center justify-center">
               <MessageSquare className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">Feedback Experience Report</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Feedback Experience Report</h1>
           </div>
         </div>
 
@@ -308,7 +308,7 @@ export default function FeedbackExperienceReport() {
                   <Filter className="w-4 h-4" />
                   Filter
                   {activeFiltersCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
                       {activeFiltersCount}
                     </span>
                   )}
@@ -325,7 +325,7 @@ export default function FeedbackExperienceReport() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-slate-600 mb-1">Total Feedback</p>
-                  <p className="text-2xl font-bold text-slate-900">{statistics.totalFeedback || 0}</p>
+                  <p className="text-2xl font-semibold text-slate-900">{statistics.totalFeedback || 0}</p>
                 </div>
                 <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
                   <MessageSquare className="w-6 h-6 text-purple-600" />
@@ -337,7 +337,7 @@ export default function FeedbackExperienceReport() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-slate-600 mb-1">Average Rating</p>
-                  <p className="text-2xl font-bold text-slate-900">
+                  <p className="text-2xl font-semibold text-slate-900">
                     {statistics.averageRating ? statistics.averageRating.toFixed(1) : '0.0'}/10
                   </p>
                 </div>
@@ -351,7 +351,7 @@ export default function FeedbackExperienceReport() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-slate-600 mb-1">Min Rating</p>
-                  <p className="text-2xl font-bold text-slate-900">{statistics.minRating || 0}/10</p>
+                  <p className="text-2xl font-semibold text-slate-900">{statistics.minRating || 0}/10</p>
                 </div>
                 <div className="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center">
                   <Star className="w-6 h-6 text-red-600" />
@@ -363,7 +363,7 @@ export default function FeedbackExperienceReport() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-slate-600 mb-1">Max Rating</p>
-                  <p className="text-2xl font-bold text-slate-900">{statistics.maxRating || 0}/10</p>
+                  <p className="text-2xl font-semibold text-slate-900">{statistics.maxRating || 0}/10</p>
                 </div>
                 <div className="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
                   <Star className="w-6 h-6 text-green-600" />
@@ -399,7 +399,7 @@ export default function FeedbackExperienceReport() {
                 <DropdownMenuItem onClick={() => handleExport('csv')}>CSV</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExport('excel')}>Excel</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExport('pdf')}>PDF</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleExport('json')}>JSON</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleExport('json')}>Json</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -408,7 +408,7 @@ export default function FeedbackExperienceReport() {
         {/* Feedback Table Section */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <h2 className="text-xl font-bold text-slate-900">Feedback Experiences</h2>
+            <h2 className="text-xl font-semibold text-slate-900">Feedback Experiences</h2>
             <p className="text-sm text-slate-600">Total: {filteredFeedback.length}</p>
           </div>
 
@@ -513,7 +513,7 @@ export default function FeedbackExperienceReport() {
       <Dialog open={showDetailsDialog} onOpenChange={setShowDetailsDialog}>
         <DialogContent aria-describedby={undefined} className="max-w-2xl bg-white p-0">
           <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-200">
-            <DialogTitle className="text-xl font-bold text-slate-900">Feedback Details</DialogTitle>
+            <DialogTitle className="text-xl font-semibold text-slate-900">Feedback Details</DialogTitle>
           </DialogHeader>
           {selectedFeedback && (
             <div className="px-6 py-6">

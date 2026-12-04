@@ -198,7 +198,7 @@ export default function NewAdvertisement() {
           {/* Main Form Section */}
           <div className="lg:col-span-2">
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <h1 className="text-2xl font-bold text-slate-900 mb-6">Create Advertisement</h1>
+              <h1 className="text-2xl font-semibold text-slate-900 mb-6">Create Advertisement</h1>
 
               {/* Language Tabs */}
               <div className="flex items-center gap-2 border-b border-slate-200 mb-6">
@@ -571,7 +571,7 @@ export default function NewAdvertisement() {
               </div>
             </div>
             <DialogHeader>
-              <DialogTitle className="text-2xl font-bold text-slate-900 mb-2">
+              <DialogTitle className="text-2xl font-semibold text-slate-900 mb-2">
                 Advertisement Created Successfully!
               </DialogTitle>
               <DialogDescription className="text-sm text-slate-600">

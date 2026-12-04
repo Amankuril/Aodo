@@ -168,7 +168,7 @@ export default function DeliveryEmergencyHelp() {
           <div className="flex items-center gap-3 mb-6">
             <Phone className="w-6 h-6 text-slate-600" />
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Delivery Emergency Help</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Delivery Emergency Help</h1>
               <p className="text-sm text-slate-600 mt-1">
                 Manage emergency contact numbers for delivery partners
               </p>

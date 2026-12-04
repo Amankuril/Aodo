@@ -84,7 +84,7 @@ export default function ExpenseReport() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <h1 className="text-2xl font-bold text-slate-900 mb-1">Expense Report</h1>
+          <h1 className="text-2xl font-semibold text-slate-900 mb-1">Expense Report</h1>
           <p className="text-sm text-slate-500 mb-6">Money the platform spent on customers: coupons it funded, waived delivery fees, cashback, wallet gifts and bonuses.</p>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <select className={input} value={filters.type} onChange={(e) => setFilters((f) => ({ ...f, type: e.target.value }))}>
@@ -102,7 +102,7 @@ export default function ExpenseReport() {
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
           <div className="bg-white rounded-xl border border-slate-200 p-4 col-span-2 lg:col-span-1">
             <div className="text-xs text-slate-500">Total</div>
-            <div className="text-xl font-bold text-slate-900">{rupees(summary.totalAmount)}</div>
+            <div className="text-xl font-semibold text-slate-900">{rupees(summary.totalAmount)}</div>
           </div>
           {TYPES.slice(1).map((t) => (
             <div key={t.value} className="bg-white rounded-xl border border-slate-200 p-4">
@@ -115,7 +115,7 @@ export default function ExpenseReport() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
-              <h2 className="text-xl font-bold text-slate-900">Expense list</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Expense list</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">{summary.count}</span>
             </div>
             <div className="flex items-center gap-3">
@@ -133,7 +133,7 @@ export default function ExpenseReport() {
                   <DropdownMenuItem onClick={() => handleExport("csv")} className="cursor-pointer"><FileText className="w-4 h-4 mr-2" />CSV</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => handleExport("excel")} className="cursor-pointer"><FileSpreadsheet className="w-4 h-4 mr-2" />Excel</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => handleExport("pdf")} className="cursor-pointer"><FileText className="w-4 h-4 mr-2" />PDF</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleExport("json")} className="cursor-pointer"><Code className="w-4 h-4 mr-2" />JSON</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleExport("json")} className="cursor-pointer"><Code className="w-4 h-4 mr-2" />Json</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>

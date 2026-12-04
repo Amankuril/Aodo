@@ -242,7 +242,7 @@ export default function AdminForgotPassword() {
               <li key={n} className="flex flex-1 items-center last:flex-none">
                 <span
                   aria-current={step === n ? "step" : undefined}
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
                     step > n ? "bg-indigo-600 text-white" : step === n ? "bg-indigo-600 text-white ring-4 ring-indigo-100" : "bg-slate-200 text-slate-500"
                   }`}
                 >
@@ -305,7 +305,7 @@ export default function AdminForgotPassword() {
                       onKeyDown={(e) => handleOtpKeyDown(index, e)}
                       onPaste={index === 0 ? handleOtpPaste : undefined}
                       aria-label={`Digit ${index + 1}`}
-                      className="h-14 w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white text-center text-2xl font-bold text-slate-900 focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      className="h-14 w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white text-center text-2xl font-semibold text-slate-900 focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500"
                       disabled={isLoading}
                     />
                   ))}

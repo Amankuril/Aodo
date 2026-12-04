@@ -175,7 +175,7 @@ export default function TaxReport() {
       <div className="w-full max-w-full">
         {/* Page Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Generate Tax Report</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">Generate Tax Report</h1>
         </div>
 
         {/* Admin Tax Report Section */}
@@ -232,7 +232,7 @@ export default function TaxReport() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-slate-600 mb-1">Total Income</p>
-                <p className="text-2xl font-bold text-blue-600">{stats.totalIncome}</p>
+                <p className="text-2xl font-semibold text-blue-600">{stats.totalIncome}</p>
               </div>
               <div className="w-14 h-14 rounded-lg bg-yellow-100 flex items-center justify-center">
                 <DollarSign className="w-8 h-8 text-yellow-600" />
@@ -245,7 +245,7 @@ export default function TaxReport() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-slate-600 mb-1">Total Tax</p>
-                <p className="text-2xl font-bold text-red-600">{stats.totalTax}</p>
+                <p className="text-2xl font-semibold text-red-600">{stats.totalTax}</p>
               </div>
               <div className="w-14 h-14 rounded-lg bg-pink-100 flex items-center justify-center">
                 <FileText className="w-8 h-8 text-purple-600" />
@@ -257,14 +257,14 @@ export default function TaxReport() {
         {/* Tax Report List Section */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <h2 className="text-xl font-bold text-slate-900">Tax Report List ({reports.length})</h2>
+            <h2 className="text-xl font-semibold text-slate-900">Tax Report List ({reports.length})</h2>
 
             <div className="flex items-center gap-3">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-bold">Export</span>
+                    <span className="text-black font-semibold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>
@@ -441,7 +441,7 @@ export default function TaxReport() {
           <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
             <div className="text-sm">
               <span className="text-slate-500">Total Tax: </span>
-              <span className="font-bold text-red-600">{selectedReport?.totalTax}</span>
+              <span className="font-semibold text-red-600">{selectedReport?.totalTax}</span>
             </div>
             <button
               onClick={() => setSelectedReport(null)}

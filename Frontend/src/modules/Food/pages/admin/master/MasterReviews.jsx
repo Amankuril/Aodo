@@ -176,7 +176,7 @@ export default function MasterReviews() {
                       }}
                       className={`group flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-all ${active ? "bg-amber-50 ring-2 ring-amber-400" : "hover:bg-slate-50"}`}
                     >
-                      <span className="flex w-9 shrink-0 items-center gap-1 text-xs font-bold text-slate-700">
+                      <span className="flex w-9 shrink-0 items-center gap-1 text-xs font-semibold text-slate-700">
                         {n}
                         <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                       </span>
@@ -184,7 +184,7 @@ export default function MasterReviews() {
                         <span className={`block h-full rounded-full bg-slate-400 transition-[width] duration-500`} style={{ width: `${pct}%` }} />
                       </span>
                       <span className="w-14 shrink-0 text-right text-xs tabular-nums">
-                        <b className="font-bold text-slate-800">{dist[n]}</b> <span className="text-slate-400">{pct}%</span>
+                        <b className="font-semibold text-slate-800">{dist[n]}</b> <span className="text-slate-400">{pct}%</span>
                       </span>
                     </button>
                   )
@@ -235,7 +235,7 @@ export default function MasterReviews() {
                           </div>
                           <div className="relative rounded-2xl rounded-tl-md bg-slate-50 px-4 py-3.5">
                             <Quote aria-hidden="true" className="absolute right-3 top-3 h-5 w-5 text-slate-200" />
-                            {r.comment ? <p className="whitespace-pre-wrap pr-6 text-sm leading-relaxed text-slate-700">{r.comment}</p> : <p className="text-sm italic text-slate-400">Rated without a comment.</p>}
+                            {r.comment ? <p className="whitespace-pre-wrap pr-6 text-sm leading-relaxed text-slate-700">{r.comment}</p> : <p className="text-sm text-slate-400">Rated without a comment.</p>}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             {r.subject && (

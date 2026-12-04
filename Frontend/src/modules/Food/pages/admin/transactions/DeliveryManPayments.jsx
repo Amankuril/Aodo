@@ -148,7 +148,7 @@ export default function DeliveryManPayments() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-6">
             <Camera className="w-5 h-5 text-blue-600" />
-            <h1 className="text-2xl font-bold text-slate-900">Provide Delivery Man Earning</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Provide Delivery Man Earning</h1>
           </div>
 
           <form onSubmit={handleSubmit}>
@@ -246,7 +246,7 @@ export default function DeliveryManPayments() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
               <FileText className="w-5 h-5 text-blue-600" />
-              <h2 className="text-xl font-bold text-slate-900">Distribute DM Earning Table</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Distribute DM Earning Table</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredPayments.length}
               </span>
@@ -404,15 +404,15 @@ export default function DeliveryManPayments() {
             {selectedPayment && (
               <div className="px-6 pb-6 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Name</label>
+                  <label className="text-xs font-semibold text-slate-500">Name</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedPayment.name}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Received At</label>
+                  <label className="text-xs font-semibold text-slate-500">Received At</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedPayment.receivedAt}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Amount</label>
+                  <label className="text-xs font-semibold text-slate-500">Amount</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">
                     $ {selectedPayment.amount.toLocaleString("en-US", {
                       minimumFractionDigits: 2,
@@ -421,11 +421,11 @@ export default function DeliveryManPayments() {
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Method</label>
+                  <label className="text-xs font-semibold text-slate-500">Method</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedPayment.method}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Reference</label>
+                  <label className="text-xs font-semibold text-slate-500">Reference</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedPayment.reference}</p>
                 </div>
               </div>

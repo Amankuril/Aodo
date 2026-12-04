@@ -131,7 +131,7 @@ export default function SupportTickets() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1100px]">
               <thead>
-                <tr className="text-left text-xs uppercase text-slate-600">
+                <tr className="text-left text-xs capitalize text-slate-600">
                   <th className="px-4 py-3">Id</th>
                   <th className="px-4 py-3">Source</th>
                   <th className="px-4 py-3">User</th>

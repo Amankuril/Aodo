@@ -495,7 +495,7 @@ export default function Banners() {
                     }`}
                 >
                   {m.label}
-                  <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${isActive ? "bg-blue-500 text-white" : "bg-slate-100 text-slate-600"
+                  <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-semibold ${isActive ? "bg-blue-500 text-white" : "bg-slate-100 text-slate-600"
                     }`}>
                     {count}
                   </span>
@@ -513,7 +513,7 @@ export default function Banners() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <Plus className="w-5 h-5 text-blue-600" />
-            <h1 className="text-2xl font-bold text-slate-900">
+            <h1 className="text-2xl font-semibold text-slate-900">
               {editingBannerId ? `Edit Banner — ${activeModuleLabel}` : `Add New Banner — ${activeModuleLabel}`}
             </h1>
           </div>
@@ -765,7 +765,7 @@ export default function Banners() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900">{activeModuleLabel} Banners</h2>
+              <h2 className="text-xl font-semibold text-slate-900">{activeModuleLabel} Banners</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredBanners.length}
               </span>

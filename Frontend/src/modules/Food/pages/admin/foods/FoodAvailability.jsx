@@ -115,7 +115,7 @@ export default function FoodAvailability() {
     <div className="p-4 lg:p-6">
       <div className="max-w-7xl mx-auto">
         <div className="mb-5">
-          <h1 className="text-2xl font-bold text-slate-900">Dish Availability</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">Dish Availability</h1>
           <p className="text-sm text-slate-500 mt-1">Switch a dish off to stop customers ordering it, and on again when it is back. Changes apply at once.</p>
         </div>
 

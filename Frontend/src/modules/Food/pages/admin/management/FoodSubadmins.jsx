@@ -166,21 +166,21 @@ export default function FoodSubadmins() {
             <span className="text-xs font-medium text-slate-400">Superadmins</span>
             <div className="mt-2 flex items-baseline gap-2">
               <span className="text-3xl font-semibold text-slate-900">{stats.superadmins}</span>
-              <span className="text-xs font-bold text-slate-400">accounts</span>
+              <span className="text-xs font-semibold text-slate-400">accounts</span>
             </div>
           </div>
           <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
             <span className="text-xs font-medium text-slate-400">Subadmins</span>
             <div className="mt-2 flex items-baseline gap-2">
               <span className="text-3xl font-semibold text-slate-900">{stats.subadmins}</span>
-              <span className="text-xs font-bold text-slate-400">delegated access</span>
+              <span className="text-xs font-semibold text-slate-400">delegated access</span>
             </div>
           </div>
           <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
             <span className="text-xs font-medium text-slate-400">Active Status</span>
             <div className="mt-2 flex items-baseline gap-2">
               <span className="text-3xl font-semibold text-emerald-600">{stats.activeAdmins}</span>
-              <span className="text-xs font-bold text-slate-400">online / authorized</span>
+              <span className="text-xs font-semibold text-slate-400">online / authorized</span>
             </div>
           </div>
         </div>
@@ -239,11 +239,11 @@ export default function FoodSubadmins() {
                       <tr key={id} className="hover:bg-slate-50/50">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 font-bold text-slate-700">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 font-semibold text-slate-700">
                               {(item.name || 'A').charAt(0).toUpperCase()}
                             </div>
                             <div>
-                              <div className="text-sm font-bold text-slate-900">{item.name}</div>
+                              <div className="text-sm font-semibold text-slate-900">{item.name}</div>
                               <div className="text-xs font-semibold text-slate-400">{item.email}</div>
                               {item.phone && <div className="text-xs text-slate-400">{item.phone}</div>}
                             </div>
@@ -256,7 +256,7 @@ export default function FoodSubadmins() {
                               {levelMeta.label}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
                               <Shield size={12} />
                               Subadmin
                             </span>
@@ -276,16 +276,16 @@ export default function FoodSubadmins() {
                         </td>
                         <td className="px-6 py-4">
                           {isSuper ? (
-                            <span className="text-xs font-bold text-slate-400">{item.adminLevel === 'taxi_superadmin' ? 'Not zone-limited' : 'All zones (Global)'}</span>
+                            <span className="text-xs font-semibold text-slate-400">{item.adminLevel === 'taxi_superadmin' ? 'Not zone-limited' : 'All zones (Global)'}</span>
                           ) : taxiOnly ? (
-                            <span className="text-xs font-bold text-slate-400">Not zone-limited (Taxi)</span>
+                            <span className="text-xs font-semibold text-slate-400">Not zone-limited (Taxi)</span>
                           ) : (
                             <ScopeBadgeList items={item.food_zone_ids} emptyLabel="No zones assigned" />
                           )}
                         </td>
                         <td className="px-6 py-4">
                           {isSuper ? (
-                            <span className="text-xs font-bold text-slate-400">{item.adminLevel === 'taxi_superadmin' ? 'All Taxi sections' : 'Unrestricted'}</span>
+                            <span className="text-xs font-semibold text-slate-400">{item.adminLevel === 'taxi_superadmin' ? 'All Taxi sections' : 'Unrestricted'}</span>
                           ) : (
                             <div className="space-y-2">
                               {(foodPermissions.length > 0 || taxiSections.length === 0) && (

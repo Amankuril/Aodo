@@ -112,7 +112,7 @@ export default function EmployeeList() {
             <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
               <Users className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">Employee List</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Employee List</h1>
           </div>
         </div>
 
@@ -121,7 +121,7 @@ export default function EmployeeList() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div className="flex items-center gap-3">
               <Users className="w-5 h-5 text-slate-600" />
-              <h2 className="text-xl font-bold text-slate-900">Employee List</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Employee List</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredEmployees.length}
               </span>
@@ -143,7 +143,7 @@ export default function EmployeeList() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-bold">Export</span>
+                    <span className="text-black font-semibold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>

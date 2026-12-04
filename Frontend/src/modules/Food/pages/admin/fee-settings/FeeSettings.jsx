@@ -437,7 +437,7 @@ export default function FeeSettings() {
           <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-green-400">
             <DollarSign className="w-6 h-6 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Delivery & Platform Fee</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">Delivery & Platform Fee</h1>
         </div>
       </div>
 
@@ -445,7 +445,7 @@ export default function FeeSettings() {
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-bold text-slate-900">Fee Configuration</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Fee Configuration</h2>
               <p className="text-sm text-slate-500 mt-1">Set the fees and charges that will be applied to all orders</p>
             </div>
             <Button onClick={handleSaveFeeSettings} disabled={savingFeeSettings || loadingFeeSettings} className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2">
@@ -814,7 +814,7 @@ export default function FeeSettings() {
       {slabModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
           <div className="w-full max-w-md rounded-xl bg-white shadow-xl border border-slate-200 p-5">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Edit Distance Slab</h3>
+            <h3 className="text-lg font-semibold text-slate-900 mb-4">Edit Distance Slab</h3>
             <div className="space-y-3">
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1">Rule Name</label>

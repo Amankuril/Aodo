@@ -311,7 +311,7 @@ function PartnerAppTab({ profile, onSaved }) {
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-white"
               style={{ background: `linear-gradient(135deg, ${COLOR_RE.test(v.headerColorFrom || "") ? v.headerColorFrom : "#062C2B"}, ${COLOR_RE.test(v.headerColorTo || "") ? v.headerColorTo : "#0E5A52"})` }}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold" style={{ background: COLOR_RE.test(v.primaryColor || "") ? v.primaryColor : "#0F8F7D" }}>RT</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-semibold" style={{ background: COLOR_RE.test(v.primaryColor || "") ? v.primaryColor : "#0F8F7D" }}>RT</span>
               <span className="text-sm font-semibold">Rehan Test Dhaba</span>
             </div>
           </div>
@@ -412,7 +412,7 @@ function DeliveryAppTab({ profile, onSaved }) {
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-white"
               style={{ background: `linear-gradient(135deg, ${COLOR_RE.test(v.headerColorFrom || "") ? v.headerColorFrom : "#064E3B"}, ${COLOR_RE.test(v.headerColorTo || "") ? v.headerColorTo : "#059669"})` }}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-sm font-bold">RK</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-sm font-semibold">RK</span>
               <span>
                 <span className="block text-sm font-semibold">Good morning, Rider</span>
                 <span className="block text-xs opacity-80">{v.tagline || "Deliver. Earn. Repeat."}</span>
@@ -553,7 +553,7 @@ function CustomerAppTab({ profile, onSaved }) {
           <div className="sm:col-span-2">
             <p className="mb-1 text-xs font-medium text-neutral-600">Preview (Dailyneeds)</p>
             <div className="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-8 text-center">
-              <div className="text-5xl font-bold tracking-tight text-neutral-900/15">{v.footerBrand || "appzeto"}</div>
+              <div className="text-5xl font-semibold tracking-tight text-neutral-900/15">{v.footerBrand || "appzeto"}</div>
               <div className="mx-auto mt-2 h-0.5 w-8 rounded bg-emerald-600" />
               <div className="mt-3 text-sm text-neutral-500">{v.footerDailyneedsTagline || "Fresh essentials, delivered to your doorstep."}</div>
             </div>

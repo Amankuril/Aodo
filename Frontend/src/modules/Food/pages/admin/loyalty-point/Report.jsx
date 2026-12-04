@@ -144,7 +144,7 @@ export default function Report() {
   return (
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-2xl font-bold text-slate-900 mb-6">Customer Loyalty Point Report</h1>
+        <h1 className="text-2xl font-semibold text-slate-900 mb-6">Customer Loyalty Point Report</h1>
 
         {/* Filter Options */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
@@ -211,7 +211,7 @@ export default function Report() {
                 <Filter className="w-4 h-4" />
                 Filter
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -229,7 +229,7 @@ export default function Report() {
                 <TrendingUp className="w-5 h-5 text-green-700" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-green-900">{totalDebit.toFixed(3)}</p>
+            <p className="text-2xl font-semibold text-green-900">{totalDebit.toFixed(3)}</p>
           </div>
 
           <div className="rounded-xl shadow-sm border border-red-200 p-6 bg-red-50">
@@ -239,7 +239,7 @@ export default function Report() {
                 <Wallet className="w-5 h-5 text-red-700" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-red-900">{totalCredit.toFixed(3)}</p>
+            <p className="text-2xl font-semibold text-red-900">{totalCredit.toFixed(3)}</p>
           </div>
 
           <div className="rounded-xl shadow-sm border border-blue-200 p-6 bg-blue-50">
@@ -249,7 +249,7 @@ export default function Report() {
                 <Utensils className="w-5 h-5 text-blue-700" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-blue-900">{balance}</p>
+            <p className="text-2xl font-semibold text-blue-900">{balance}</p>
           </div>
         </div>
 
@@ -277,7 +277,7 @@ export default function Report() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-bold">Export</span>
+                    <span className="text-black font-semibold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>

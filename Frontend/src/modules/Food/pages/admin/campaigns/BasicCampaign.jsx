@@ -174,7 +174,7 @@ export default function BasicCampaign() {
               <Megaphone className="w-5 h-5 text-white" />
             </div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-slate-900">Basic Campaign</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Basic Campaign</h1>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredCampaigns.length}
               </span>
@@ -241,7 +241,7 @@ export default function BasicCampaign() {
             <Filter className="w-4 h-4" />
             <span>Filter</span>
             {activeFiltersCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
                 {activeFiltersCount}
               </span>
             )}

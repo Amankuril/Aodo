@@ -104,7 +104,7 @@ function Editor({ page }) {
     <div className="h-full overflow-y-auto bg-slate-50 p-4 lg:p-6">
       <div className="mx-auto max-w-5xl">
         <div className="mb-5">
-          <h1 className="text-2xl font-bold text-slate-900">{page.title}</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">{page.title}</h1>
           <p className="mt-1 text-sm text-slate-600">{page.hint}</p>
           <p className="mt-1 text-xs text-slate-500">
             {updatedAt ? `Last saved ${new Date(updatedAt).toLocaleString()}. ` : "Not published yet. "}

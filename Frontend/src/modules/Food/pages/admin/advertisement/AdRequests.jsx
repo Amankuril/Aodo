@@ -154,7 +154,7 @@ export default function AdRequests() {
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-slate-900">Advertisement Requests</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Advertisement Requests</h1>
             <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
               {filteredRequests.length}
             </span>
@@ -202,7 +202,7 @@ export default function AdRequests() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-bold">Export</span>
+                    <span className="text-black font-semibold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>
@@ -235,9 +235,9 @@ export default function AdRequests() {
                 }`}
               >
                 <Filter className="w-4 h-4" />
-                <span className="text-black font-bold">Filters</span>
+                <span className="text-black font-semibold">Filters</span>
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
                     {activeFiltersCount}
                   </span>
                 )}

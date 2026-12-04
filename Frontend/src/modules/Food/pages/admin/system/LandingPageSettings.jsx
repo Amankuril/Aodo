@@ -162,7 +162,7 @@ export default function LandingPageSettings({ type = "admin" }) {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3 w-full overflow-hidden" style={{ maxWidth: '100%' }}>
             <div className="flex items-center gap-2 min-w-0">
               <Monitor className="w-5 h-5 text-slate-700 flex-shrink-0" />
-              <h1 className="text-xl lg:text-2xl font-bold text-slate-900 truncate">Admin Landing Page</h1>
+              <h1 className="text-xl lg:text-2xl font-semibold text-slate-900 truncate">Admin Landing Page</h1>
             </div>
             <a href="#" className="text-blue-600 hover:text-blue-700 text-xs sm:text-sm font-medium flex items-center gap-1 flex-shrink-0">
               See how it works!
@@ -1057,7 +1057,7 @@ export default function LandingPageSettings({ type = "admin" }) {
         {/* Page Header */}
         <div className="flex items-center gap-2 mb-3 max-w-full overflow-hidden">
           <Monitor className="w-5 h-5 text-slate-700" />
-          <h1 className="text-xl lg:text-2xl font-bold text-slate-900">React Landing Page</h1>
+          <h1 className="text-xl lg:text-2xl font-semibold text-slate-900">React Landing Page</h1>
         </div>
 
         {/* Main Navigation Tabs */}

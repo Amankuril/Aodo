@@ -93,7 +93,7 @@ export default function AnalyticsScript() {
       <div className="w-full mx-auto max-w-6xl">
         {/* Page Title */}
         <div className="mb-3">
-          <h1 className="text-lg font-bold text-slate-900">Marketing Tool</h1>
+          <h1 className="text-lg font-semibold text-slate-900">Marketing Tool</h1>
         </div>
 
         {/* Info Banner */}

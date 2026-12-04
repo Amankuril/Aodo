@@ -581,7 +581,7 @@ export default function DeliveryBoyViewMap() {
               <Bike className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Delivery Boy View</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Delivery Boy View</h1>
               <p className="text-sm text-slate-600">View zones and online delivery boys on map</p>
             </div>
           </div>

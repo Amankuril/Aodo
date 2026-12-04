@@ -1271,7 +1271,7 @@ export default function LandingPageManagement() {
               <Layout className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Landing Page Management</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Landing Page Management</h1>
               <p className="text-sm text-slate-600 mt-1">Manage hero banners</p>
             </div>
           </div>
@@ -1335,7 +1335,7 @@ export default function LandingPageManagement() {
                         : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}`}
                     >
                       {m.label}
-                      <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${isActive ? 'bg-blue-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-semibold ${isActive ? 'bg-blue-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
                         {count}
                       </span>
                     </button>
@@ -1350,7 +1350,7 @@ export default function LandingPageManagement() {
 
             {/* Upload Section */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-4">
+              <h2 className="text-lg font-semibold text-slate-900 mb-4">
                 Upload New Banner(s) — {bannerModuleLabel}
               </h2>
               <div
@@ -1416,7 +1416,7 @@ export default function LandingPageManagement() {
 
             {/* Banners List */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-4">
+              <h2 className="text-lg font-semibold text-slate-900 mb-4">
                 {bannerModuleLabel} Banners ({bannersForModule.length})
               </h2>
               {bannersLoading ? (
@@ -1511,7 +1511,7 @@ export default function LandingPageManagement() {
           <>
             {/* Upload Section */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-4">Upload New Banner(s)</h2>
+              <h2 className="text-lg font-semibold text-slate-900 mb-4">Upload New Banner(s)</h2>
               <p className="text-sm text-slate-600 -mt-2 mb-4">
                 Shown at the top of the &#8377;{valueShelfCap} shelf in the customer app. Change that price under
                 Promotions &rsaquo; 99 Store.
@@ -1575,7 +1575,7 @@ export default function LandingPageManagement() {
 
             {/* Banners List */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-4">Banner List ({under250Banners.length})</h2>
+              <h2 className="text-lg font-semibold text-slate-900 mb-4">Banner List ({under250Banners.length})</h2>
               {under250BannersLoading ? (
                 <div className="flex items-center justify-center py-12">
                   <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
@@ -1631,7 +1631,7 @@ export default function LandingPageManagement() {
           <>
             {/* Upload Section */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-4">Upload New Dining Banner(s)</h2>
+              <h2 className="text-lg font-semibold text-slate-900 mb-4">Upload New Dining Banner(s)</h2>
               <div
                 className="border-2 border-dashed border-blue-300 rounded-lg p-8 text-center bg-blue-50/30 cursor-pointer transition-colors hover:border-blue-400 hover:bg-blue-50/50"
                 onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
@@ -1691,7 +1691,7 @@ export default function LandingPageManagement() {
 
             {/* Banners List */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-4">Banner List ({diningBanners.length})</h2>
+              <h2 className="text-lg font-semibold text-slate-900 mb-4">Banner List ({diningBanners.length})</h2>
               {diningBannersLoading ? (
                 <div className="flex items-center justify-center py-12">
                   <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
@@ -1747,7 +1747,7 @@ export default function LandingPageManagement() {
           <>
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <h2 className="text-lg font-bold text-slate-900">Landing Settings</h2>
+                <h2 className="text-lg font-semibold text-slate-900">Landing Settings</h2>
                 <Button
                   onClick={handleSaveSettings}
                   disabled={settingsSaving || settingsLoading}
@@ -1865,7 +1865,7 @@ export default function LandingPageManagement() {
             {/* Icons Tab Content */}
             {exploreMoreSubTab === 'icons' && (
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h2 className="text-lg font-bold text-slate-900 mb-6">Manage Explore More Icons</h2>
+                <h2 className="text-lg font-semibold text-slate-900 mb-6">Manage Explore More Icons</h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[
@@ -1930,7 +1930,7 @@ export default function LandingPageManagement() {
             {exploreMoreSubTab === 'gourmet' && (
               <>
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-                  <h2 className="text-lg font-bold text-slate-900 mb-4">Add Restaurant to Gourmet</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 mb-4">Add Restaurant to Gourmet</h2>
                   <div className="space-y-4">
                     <div>
                       <Label htmlFor="restaurant-gourmet">Select Restaurant</Label>
@@ -1962,7 +1962,7 @@ export default function LandingPageManagement() {
                 </div>
 
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                  <h2 className="text-lg font-bold text-slate-900 mb-4">Gourmet Restaurants ({gourmetRestaurants.length})</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 mb-4">Gourmet Restaurants ({gourmetRestaurants.length})</h2>
                   {gourmetLoading ? (
                     <div className="flex items-center justify-center py-12">
                       <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
@@ -2037,7 +2037,7 @@ export default function LandingPageManagement() {
         <Dialog open={showRestaurantModal} onOpenChange={setShowRestaurantModal}>
           <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col p-0">
             <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-200">
-              <DialogTitle className="text-2xl font-bold text-slate-900">Select Restaurants to Link with Banner</DialogTitle>
+              <DialogTitle className="text-2xl font-semibold text-slate-900">Select Restaurants to Link with Banner</DialogTitle>
               <DialogDescription className="text-slate-600 mt-2">
                 Select restaurants that will be linked to this banner. When users click on this banner, they will be redirected to the selected restaurants.
               </DialogDescription>
@@ -2127,7 +2127,7 @@ export default function LandingPageManagement() {
                                 />
                               ) : null}
                               <div
-                                className={`w-16 h-16 rounded-xl flex items-center justify-center text-white font-bold text-lg bg-blue-400 ${profileImageUrl ? 'hidden' : 'flex'
+                                className={`w-16 h-16 rounded-xl flex items-center justify-center text-white font-semibold text-lg bg-blue-400 ${profileImageUrl ? 'hidden' : 'flex'
                                   }`}
                               >
                                 {restaurant.name?.charAt(0)?.toUpperCase() || 'R'}

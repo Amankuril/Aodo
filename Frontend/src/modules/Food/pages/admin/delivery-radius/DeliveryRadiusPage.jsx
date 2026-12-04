@@ -145,7 +145,7 @@ export default function DeliveryRadiusPage() {
             <div className="flex items-center gap-3">
                 <MapPin className="w-6 h-6 text-emerald-600" />
                 <div>
-                    <h1 className="text-xl font-bold text-slate-900">Delivery Radius</h1>
+                    <h1 className="text-xl font-semibold text-slate-900">Delivery Radius</h1>
                     <p className="text-sm text-slate-500">
                         How far each restaurant delivers, measured along the road from its outlet. Customers further
                         away do not see the restaurant and cannot order from it. The zone still applies as well.

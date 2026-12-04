@@ -49,7 +49,7 @@ const PermissionCheckbox = ({ checked, label, onChange }) => (
         : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
     }`}
   >
-    <span className="text-sm font-bold capitalize">{label.replace('_', ' ')}</span>
+    <span className="text-sm font-semibold capitalize">{label.replace('_', ' ')}</span>
     <span
       className={`flex h-5 w-5 items-center justify-center rounded-full border ${
         checked ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white text-transparent'
@@ -78,7 +78,7 @@ const TaxiLevelControl = ({ value, onChange, grant, label }) => {
           disabled={o.disabled}
           onClick={() => onChange(o.v)}
           title={o.disabled ? 'You can only give what you have yourself' : undefined}
-          className={`rounded-lg px-2.5 py-1.5 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+          className={`rounded-lg px-2.5 py-1.5 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
             value === o.v
               ? o.v === 'none'
                 ? 'bg-white text-slate-700 shadow-sm'
@@ -450,7 +450,7 @@ export default function FoodSubadminCreate() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex gap-2 text-xs font-bold">
+                  <div className="flex gap-2 text-xs font-semibold">
                     <button type="button" onClick={() => setAllTaxi('read')} className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-600 hover:bg-slate-50">View all</button>
                     <button type="button" onClick={() => setAllTaxi('write')} className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-600 hover:bg-slate-50">Manage all</button>
                     <button type="button" onClick={() => setAllTaxi('none')} className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-600 hover:bg-slate-50">Clear</button>
@@ -461,7 +461,7 @@ export default function FoodSubadminCreate() {
                   {TAXI_PERMISSION_RESOURCES.map(({ key, label, hint }) => (
                     <div key={key} className="flex flex-wrap items-center justify-between gap-3 py-3">
                       <div className="min-w-0">
-                        <div className="text-sm font-bold text-slate-800">{label}</div>
+                        <div className="text-sm font-semibold text-slate-800">{label}</div>
                         <div className="text-xs font-semibold text-slate-400">{hint}</div>
                       </div>
                       <TaxiLevelControl
@@ -564,7 +564,7 @@ export default function FoodSubadminCreate() {
                               : 'border-slate-150 bg-white text-slate-600 hover:border-slate-300'
                           }`}
                         >
-                          <span className="text-xs font-bold">{zone.name || zone.zoneName}</span>
+                          <span className="text-xs font-semibold">{zone.name || zone.zoneName}</span>
                           <span
                             className={`flex h-4 w-4 items-center justify-center rounded border ${
                               isChecked ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white text-transparent'

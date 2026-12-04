@@ -144,7 +144,7 @@ export default function StatusMonitor() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Live Status Monitor</h1>
+          <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">Live Status Monitor</h1>
           <p className="text-sm text-gray-500 mt-1">Real-time status of service locations and delivery fleets</p>
         </div>
         
@@ -173,7 +173,7 @@ export default function StatusMonitor() {
         {/* Left Column: List */}
         <div className="lg:col-span-4 flex flex-col gap-4 h-full">
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col h-full">
-            <h2 className="text-lg font-bold text-gray-900 mb-4">All {activeTab === 'restaurants' ? 'Restaurants' : 'Partners'}</h2>
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">All {activeTab === 'restaurants' ? 'Restaurants' : 'Partners'}</h2>
             
             {/* Search */}
             <div className="relative mb-4 shrink-0 flex items-center gap-2">
@@ -223,7 +223,7 @@ export default function StatusMonitor() {
                            )}
                          </div>
                          <div>
-                            <p className="text-sm font-bold text-gray-900">{name}</p>
+                            <p className="text-sm font-semibold text-gray-900">{name}</p>
                             <p className="text-xs text-gray-500">{phone}</p>
                          </div>
                       </div>
@@ -253,7 +253,7 @@ export default function StatusMonitor() {
                       </div>
                       <div>
                          <div className="flex items-center gap-2 mb-1">
-                            <h2 className="text-xl font-bold text-gray-900">{selectedName}</h2>
+                            <h2 className="text-xl font-semibold text-gray-900">{selectedName}</h2>
                             <div className={`w-2 h-2 rounded-full ${isOnline ? "bg-[#00E676]" : "bg-gray-300"}`} />
                          </div>
                          <p className="text-sm text-gray-500">{selectedPhone}</p>
@@ -268,7 +268,7 @@ export default function StatusMonitor() {
                      <button
                         onClick={handleToggleStatus}
                         disabled={toggling}
-                        className="px-5 py-2 rounded-full border border-rose-200 text-rose-500 text-sm font-bold hover:bg-rose-50 transition-colors shrink-0 disabled:opacity-50"
+                        className="px-5 py-2 rounded-full border border-rose-200 text-rose-500 text-sm font-semibold hover:bg-rose-50 transition-colors shrink-0 disabled:opacity-50"
                      >
                         {toggling ? "Saving..." : isOnline ? "Stop accepting orders" : "Start accepting orders"}
                      </button>
@@ -278,7 +278,7 @@ export default function StatusMonitor() {
                 {/* Stats Grid: only what the server knows */}
                 <div className="grid grid-cols-2 gap-4 mb-6 shrink-0">
                    <div className="border border-gray-100 rounded-2xl p-5 flex flex-col justify-between h-[120px]">
-                      <p className="text-xs font-medium text-gray-400">CURRENT STATUS</p>
+                      <p className="text-xs font-medium text-gray-400">Current status</p>
                       <div className="flex items-end justify-between">
                          <span className="text-2xl font-semibold text-gray-900">
                            {activeTab === "restaurants" ? (isOnline ? "Accepting orders" : "Not accepting") : (isOnline ? "Online" : "Offline")}
@@ -306,7 +306,7 @@ export default function StatusMonitor() {
                    <div className="rounded-2xl overflow-hidden border border-gray-100 relative bg-gray-50 min-h-[200px]">
                       {!env('VITE_GOOGLE_MAPS_API_KEY') ? (
                          <div className="flex flex-col items-center justify-center h-full p-4 text-center">
-                            <p className="text-sm font-bold text-gray-700">Google Maps is not configured</p>
+                            <p className="text-sm font-semibold text-gray-700">Google Maps is not configured</p>
                             <p className="mt-1 text-xs text-gray-500">Add the Maps API key in Settings → Map to see the live map.</p>
                          </div>
                       ) : loadError ? (
@@ -346,7 +346,7 @@ export default function StatusMonitor() {
                       <div className="absolute bottom-3 right-3 left-3 bg-white p-3 rounded-xl border border-white/50 shadow-sm z-10">
                          <div className="flex items-center gap-2 mb-1">
                             <MapPin size={12} className="text-rose-500 shrink-0" />
-                            <p className="text-xs font-bold text-gray-900 truncate">
+                            <p className="text-xs font-semibold text-gray-900 truncate">
                                {getAddress(selectedItem)}
                             </p>
                          </div>

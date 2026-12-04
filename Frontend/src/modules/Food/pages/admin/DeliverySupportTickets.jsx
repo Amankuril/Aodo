@@ -190,7 +190,7 @@ export default function DeliverySupportTickets() {
           <div className="flex items-center gap-3 mb-6">
             <MessageSquare className="w-6 h-6 text-slate-600" />
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Delivery Support Tickets</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Delivery Support Tickets</h1>
               <p className="text-sm text-slate-600 mt-1">
                 Manage and respond to support tickets from delivery partners
               </p>
@@ -201,23 +201,23 @@ export default function DeliverySupportTickets() {
           {stats && (
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
               <div className="bg-slate-50 rounded-lg p-4 text-center">
-                <p className="text-2xl font-bold text-slate-900">{stats.total}</p>
+                <p className="text-2xl font-semibold text-slate-900">{stats.total}</p>
                 <p className="text-xs text-slate-600 mt-1">Total</p>
               </div>
               <div className="bg-primary-orange/5 rounded-lg p-4 text-center">
-                <p className="text-2xl font-bold text-accent-orange/90">{stats.open}</p>
+                <p className="text-2xl font-semibold text-accent-orange/90">{stats.open}</p>
                 <p className="text-xs text-accent-orange mt-1">Open</p>
               </div>
               <div className="bg-blue-50 rounded-lg p-4 text-center">
-                <p className="text-2xl font-bold text-blue-700">{stats.inProgress}</p>
+                <p className="text-2xl font-semibold text-blue-700">{stats.inProgress}</p>
                 <p className="text-xs text-blue-600 mt-1">In Progress</p>
               </div>
               <div className="bg-green-50 rounded-lg p-4 text-center">
-                <p className="text-2xl font-bold text-green-700">{stats.resolved}</p>
+                <p className="text-2xl font-semibold text-green-700">{stats.resolved}</p>
                 <p className="text-xs text-green-600 mt-1">Resolved</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-4 text-center">
-                <p className="text-2xl font-bold text-gray-700">{stats.closed}</p>
+                <p className="text-2xl font-semibold text-gray-700">{stats.closed}</p>
                 <p className="text-xs text-gray-600 mt-1">Closed</p>
               </div>
             </div>

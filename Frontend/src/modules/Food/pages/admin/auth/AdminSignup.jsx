@@ -266,7 +266,7 @@ export default function AdminSignup() {
                     loading="eager"
                   />
                 ) : (
-                  <div className="text-xl font-bold text-gray-900">
+                  <div className="text-xl font-semibold text-gray-900">
                     {(companyName || "QD").substring(0, 2).toUpperCase()}
                   </div>
                 )}

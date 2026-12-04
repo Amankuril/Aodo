@@ -15,7 +15,7 @@ export default function AdminNotifications() {
               <Bell className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Notifications</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Notifications</h1>
               <p className="text-sm text-slate-500">
                 Approval and support alerts that need admin attention.
               </p>

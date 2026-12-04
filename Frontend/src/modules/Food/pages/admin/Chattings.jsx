@@ -27,7 +27,7 @@ export default function Chattings() {
             {/* Left Panel - Conversation List */}
             <div className="border-r border-slate-200 flex flex-col">
               <div className="p-6 border-b border-slate-200">
-                <h1 className="text-2xl font-bold text-slate-900 mb-4">Conversation List</h1>
+                <h1 className="text-2xl font-semibold text-slate-900 mb-4">Conversation List</h1>
                 
                 {/* Search Bar */}
                 <div className="relative mb-4">

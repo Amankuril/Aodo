@@ -169,7 +169,7 @@ export default function LoginSetup() {
             <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-primary-orange/80">
               <Monitor className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">Login Setup</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Login Setup</h1>
           </div>
         </div>
 

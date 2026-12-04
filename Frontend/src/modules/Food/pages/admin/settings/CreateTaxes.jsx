@@ -71,7 +71,7 @@ export default function CreateTaxes() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl lg:text-2xl font-bold text-slate-900">
+          <h1 className="text-xl lg:text-2xl font-semibold text-slate-900">
             All Taxes
           </h1>
         </div>
@@ -92,7 +92,7 @@ export default function CreateTaxes() {
             <DropdownMenuTrigger asChild>
               <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                 <Download className="w-4 h-4" />
-                <span className="text-black font-bold">Export</span>
+                <span className="text-black font-semibold">Export</span>
                 <ChevronDown className="w-3 h-3" />
               </button>
             </DropdownMenuTrigger>

@@ -187,7 +187,7 @@ export default function AboutUs() {
     <div className="h-full overflow-y-auto bg-slate-50 p-4 lg:p-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">About Us</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">About Us</h1>
           <p className="text-sm text-slate-600 mt-1">Manage your About page content</p>
         </div>
 

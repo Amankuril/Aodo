@@ -73,7 +73,7 @@ export default function AddDeliveryman() {
         <form onSubmit={submit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center"><Bike className="w-5 h-5 text-white" /></div>
-            <h1 className="text-2xl font-bold text-slate-900">Add New Rider</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Add New Rider</h1>
           </div>
 
           <h2 className="text-sm font-medium text-slate-900 mb-3">Personal details</h2>

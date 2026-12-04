@@ -386,7 +386,7 @@ export default function Category() {
       <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Categories</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Categories</h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-500">
               Restaurant-created categories now move through approval, rejection, and optional globalization before every
               restaurant can use them.
@@ -486,7 +486,7 @@ export default function Category() {
                             {category?.image ? (
                               <img src={category.image} alt={category.name} className="h-full w-full object-cover" />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center text-sm font-bold text-slate-500">
+                              <div className="flex h-full w-full items-center justify-center text-sm font-semibold text-slate-500">
                                 {String(category?.name || "C").slice(0, 1).toUpperCase()}
                               </div>
                             )}
@@ -627,7 +627,7 @@ export default function Category() {
                   >
                     <div className="flex items-center justify-between border-b px-6 py-4">
                       <div>
-                        <h2 className="text-xl font-bold text-slate-900">{editingCategory ? "Edit Category" : "Add Category"}</h2>
+                        <h2 className="text-xl font-semibold text-slate-900">{editingCategory ? "Edit Category" : "Add Category"}</h2>
                         <p className="text-xs text-slate-500">
                           Admin categories are approved immediately. Restaurant-created categories can also be updated here.
                         </p>

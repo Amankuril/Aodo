@@ -238,7 +238,7 @@ export default function DiningList() {
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
                         <div className="flex items-center gap-3">
-                            <h1 className="text-2xl font-bold text-slate-900">Dining List</h1>
+                            <h1 className="text-2xl font-semibold text-slate-900">Dining List</h1>
                         </div>
                     </div>
                     <p className="text-slate-500">Manage restaurants available for dining.</p>
@@ -255,7 +255,7 @@ export default function DiningList() {
                             <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-6">
                                 <Building2 className="w-10 h-10 text-slate-300" />
                             </div>
-                            <h2 className="text-xl font-bold text-slate-900 mb-2">No dining restaurants added yet</h2>
+                            <h2 className="text-xl font-semibold text-slate-900 mb-2">No dining restaurants added yet</h2>
                             <p className="text-slate-500 max-w-sm mb-8">
                                 Get started by adding your first restaurant to the dining management system.
                             </p>
@@ -263,7 +263,7 @@ export default function DiningList() {
                     ) : (
                         <>
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                                <h2 className="text-xl font-bold text-slate-900">Registered Dining Restaurants</h2>
+                                <h2 className="text-xl font-semibold text-slate-900">Registered Dining Restaurants</h2>
 
                                 <div className="flex flex-wrap items-center gap-3">
                                     <div className="relative flex-1 sm:flex-initial min-w-[250px]">
@@ -424,7 +424,7 @@ export default function DiningList() {
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
                     <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200">
                         <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-                            <h3 className="text-lg font-bold text-slate-900">Edit Dining Settings</h3>
+                            <h3 className="text-lg font-semibold text-slate-900">Edit Dining Settings</h3>
                             <button onClick={() => setIsEditModalOpen(false)} className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
                                 <Plus className="w-5 h-5 rotate-45 text-slate-500" />
                             </button>

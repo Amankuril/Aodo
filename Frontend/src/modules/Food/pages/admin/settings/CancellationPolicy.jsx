@@ -91,7 +91,7 @@ export default function CancellationPolicy() {
       <div className="max-w-6xl mx-auto">
         {/* Page Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Cancellation Policy</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">Cancellation Policy</h1>
           <p className="text-sm text-slate-600 mt-1">Manage your Cancellation Policy content</p>
         </div>
 

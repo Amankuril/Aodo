@@ -49,7 +49,7 @@ function PhonePreview({ form, errors }) {
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/30">
               <Siren className="h-4 w-4" />
             </span>
-            <span className="text-base font-bold">Emergency help</span>
+            <span className="text-base font-semibold">Emergency help</span>
           </div>
           {note ? <p className="mt-2.5 text-xs leading-relaxed text-white/90">{note}</p> : <p className="mt-2.5 text-xs text-white/70">Tap a number to call.</p>}
         </div>
@@ -70,7 +70,7 @@ function PhonePreview({ form, errors }) {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold text-slate-800">{f.label}</span>
-                    <span className="block truncate text-sm font-bold tabular-nums text-slate-900">{form[f.key].trim()}</span>
+                    <span className="block truncate text-sm font-semibold tabular-nums text-slate-900">{form[f.key].trim()}</span>
                   </span>
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-md bg-emerald-400">
                     <PhoneCall className="h-4 w-4" />
@@ -196,7 +196,7 @@ export default function MasterEmergency() {
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <label htmlFor={`em-${f.key}`} className="block text-sm font-bold text-slate-900">
+                      <label htmlFor={`em-${f.key}`} className="block text-sm font-semibold text-slate-900">
                         {f.label}
                       </label>
                       <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{f.hint}</p>
@@ -248,7 +248,7 @@ export default function MasterEmergency() {
           {/* What a rider sees */}
           <aside className={`${panelCls} p-6 lg:sticky lg:top-24`}>
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900">Rider app preview</h2>
+              <h2 className="text-sm font-semibold text-slate-900">Rider app preview</h2>
               <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-600">Live as you type</span>
             </div>
             <PhonePreview form={form} errors={errors} />

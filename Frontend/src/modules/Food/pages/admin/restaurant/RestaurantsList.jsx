@@ -1354,7 +1354,7 @@ export default function RestaurantsList() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-slate-900">Restaurants List</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Restaurants List</h1>
             </div>
 
           </div>
@@ -1367,7 +1367,7 @@ export default function RestaurantsList() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-slate-600 mb-1">Total restaurants</p>
-                <p className="text-2xl font-bold text-slate-900">{totalRestaurants}</p>
+                <p className="text-2xl font-semibold text-slate-900">{totalRestaurants}</p>
               </div>
               <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center">
                 <img src={locationIcon} alt="Location" className="w-8 h-8" />
@@ -1380,7 +1380,7 @@ export default function RestaurantsList() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-slate-600 mb-1">Active restaurants</p>
-                <p className="text-2xl font-bold text-slate-900">{activeRestaurants}</p>
+                <p className="text-2xl font-semibold text-slate-900">{activeRestaurants}</p>
               </div>
               <div className="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
                 <img src={restaurantIcon} alt="Restaurant" className="w-8 h-8" />
@@ -1393,7 +1393,7 @@ export default function RestaurantsList() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-slate-600 mb-1">Inactive restaurants</p>
-                <p className="text-2xl font-bold text-slate-900">{inactiveRestaurants}</p>
+                <p className="text-2xl font-semibold text-slate-900">{inactiveRestaurants}</p>
               </div>
               <div className="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center">
                 <img src={inactiveIcon} alt="Inactive" className="w-8 h-8" />
@@ -1435,7 +1435,7 @@ export default function RestaurantsList() {
         {/* Restaurants List Section */}
         <div className={`bg-white rounded-xl shadow-sm border border-slate-200 p-6 ${statusTab === "pending" || statusTab === "rejected" ? "hidden" : ""}`}>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <h2 className="text-xl font-bold text-slate-900">Restaurants List</h2>
+            <h2 className="text-xl font-semibold text-slate-900">Restaurants List</h2>
 
             <div className="flex items-center gap-3">
               <div className="relative flex-1 sm:flex-initial min-w-[250px]">
@@ -1726,7 +1726,7 @@ export default function RestaurantsList() {
             {/* Modal Header */}
             <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">Restaurant Details</h2>
+                <h2 className="text-2xl font-semibold text-slate-900">Restaurant Details</h2>
                 <p className="text-sm text-slate-500 mt-1">Detailed overview and information</p>
               </div>
               <div className="flex items-center gap-2">
@@ -1983,7 +1983,7 @@ export default function RestaurantsList() {
                         {(r?.ratings?.average != null) && (
                           <div className="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-50 rounded-xl">
                             <Star className="w-4 h-4 fill-yellow-400 text-yellow-500" />
-                            <span className="text-sm font-bold text-yellow-700">
+                            <span className="text-sm font-semibold text-yellow-700">
                               {(r.ratings?.average ?? 0).toFixed(1)}
                             </span>
                             <span className="text-xs text-yellow-600/70 ml-1 font-medium">
@@ -1993,7 +1993,7 @@ export default function RestaurantsList() {
                         )}
                         <div className="flex items-center gap-2 text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
                           <Building2 className="w-4 h-4" />
-                          <span className="text-xs font-bold tracking-wider">{formatRestaurantId(r?.restaurantId || r?._id)}</span>
+                          <span className="text-xs font-semibold tracking-wider">{formatRestaurantId(r?.restaurantId || r?._id)}</span>
                         </div>
                       </div>
                     </div>
@@ -2013,7 +2013,7 @@ export default function RestaurantsList() {
                           </div>
                           <div>
                             <p className="text-xs text-blue-600 font-medium mb-0.5">Full Name</p>
-                            <p className="text-base font-bold text-slate-800">
+                            <p className="text-base font-semibold text-slate-800">
                               {r?.ownerName || "N/A"}
                             </p>
                           </div>
@@ -2024,7 +2024,7 @@ export default function RestaurantsList() {
                           </div>
                           <div>
                             <p className="text-xs text-emerald-600 font-medium mb-0.5">Contact Number</p>
-                            <p className="text-base font-bold text-slate-800">
+                            <p className="text-base font-semibold text-slate-800">
                               {r?.ownerPhone || r?.phone || "N/A"}
                             </p>
                           </div>
@@ -2036,7 +2036,7 @@ export default function RestaurantsList() {
                             </div>
                             <div>
                               <p className="text-xs text-indigo-600 font-medium mb-0.5">Email Address</p>
-                              <p className="text-base font-bold text-slate-800">{r.ownerEmail || r.email}</p>
+                              <p className="text-base font-semibold text-slate-800">{r.ownerEmail || r.email}</p>
                             </div>
                           </div>
                         )}
@@ -2850,7 +2850,7 @@ export default function RestaurantsList() {
                     }`} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-lg font-semibold text-slate-900">
                     {banConfirmDialog.action === 'ban' ? 'Ban Restaurant' : 'Unban Restaurant'}
                   </h3>
                   <p className="text-sm text-slate-600">

@@ -95,7 +95,7 @@ export default function AppWebSettings() {
             <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center">
               <Settings className="w-3.5 h-3.5 text-white" />
             </div>
-            <h1 className="text-lg font-bold text-slate-900">App & Web Settings</h1>
+            <h1 className="text-lg font-semibold text-slate-900">App & Web Settings</h1>
           </div>
         </div>
 

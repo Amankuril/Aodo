@@ -373,7 +373,7 @@ export default function RegularOrderReport() {
             <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center">
               <BarChart3 className="w-3.5 h-3.5 text-white" />
             </div>
-            <h1 className="text-lg font-bold text-slate-900">Order Report</h1>
+            <h1 className="text-lg font-semibold text-slate-900">Order Report</h1>
           </div>
         </div>
 
@@ -456,7 +456,7 @@ export default function RegularOrderReport() {
             >
               Filter
               {activeFiltersCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[8px] flex items-center justify-center font-bold">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[8px] flex items-center justify-center font-semibold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -480,7 +480,7 @@ export default function RegularOrderReport() {
         {/* Total Orders & Table */}
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900">
               Total Orders <span className="text-blue-600">{statusCounts.total}</span>
             </h2>
 

@@ -383,7 +383,7 @@ export default function FoodApproval() {
                   }
                 }}
                 disabled={processing}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-bold rounded-xl hover:bg-green-700 transition-all shadow-lg disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-semibold rounded-xl hover:bg-green-700 transition-all shadow-lg disabled:opacity-50"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 {selectedRestaurant ? `Approve all from ${selectedRestaurant.name}` : "Bulk Approve All"}
@@ -540,7 +540,7 @@ export default function FoodApproval() {
                             )}
                           </td>
                           <td className="px-3 py-3 whitespace-nowrap text-sm text-gray-700 capitalize text-center">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${request.entityType === 'addon' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}`}>
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${request.entityType === 'addon' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}`}>
                                 {request.entityType || 'food'}
                             </span>
                           </td>
@@ -620,7 +620,7 @@ export default function FoodApproval() {
       <Dialog open={showDetailModal} onOpenChange={setShowDetailModal}>
         <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto p-0 bg-white shadow-2xl rounded-2xl border-none">
           <DialogHeader className="p-6 pb-4 border-b border-gray-100 bg-slate-50/50">
-            <DialogTitle className="text-xl font-bold text-gray-900">
+            <DialogTitle className="text-xl font-semibold text-gray-900">
               {selectedRequest?.entityType === 'addon' ? 'Add-on Details' : 'Food Item Details'}
             </DialogTitle>
             <DialogDescription className="text-sm text-gray-500 mt-1">
@@ -636,7 +636,7 @@ export default function FoodApproval() {
                    <p className="text-sm font-semibold text-gray-900">{selectedRequest.restaurantName || '-'}</p>
                    <p className="text-xs text-gray-500">ID: {selectedRequest.restaurantId || '-'}</p>
                 </div>
-                <div className="px-3 py-1 bg-white rounded-full border border-blue-100 text-[10px] font-bold text-blue-600">
+                <div className="px-3 py-1 bg-white rounded-full border border-blue-100 text-[10px] font-semibold text-blue-600">
                     {selectedRequest.entityType?.toUpperCase()}
                 </div>
               </div>
@@ -662,7 +662,7 @@ export default function FoodApproval() {
                     </div>
                     <div>
                         <label className="block text-xs font-medium text-gray-400 mb-1">Price</label>
-                        <p className="text-sm font-bold text-green-600">{selectedRequest.price !== null && selectedRequest.price !== undefined ? `₹${selectedRequest.price}` : '-'}</p>
+                        <p className="text-sm font-semibold text-green-600">{selectedRequest.price !== null && selectedRequest.price !== undefined ? `₹${selectedRequest.price}` : '-'}</p>
                     </div>
                     <div>
                         <label className="block text-xs font-medium text-gray-400 mb-1">Status</label>
@@ -676,7 +676,7 @@ export default function FoodApproval() {
                             <label className="block text-xs font-medium text-orange-700 mb-1">Packaging Charge</label>
                             {describePackaging(selectedRequest.packagingCharge) ? (
                                 <>
-                                    <p className="text-base font-bold text-orange-700">{describePackaging(selectedRequest.packagingCharge)}</p>
+                                    <p className="text-base font-semibold text-orange-700">{describePackaging(selectedRequest.packagingCharge)}</p>
                                     {Number(selectedRequest.packagingCharge.unitsPerCharge) > 1 && (
                                         <p className="text-xs text-gray-600 mt-0.5">
                                             1–{selectedRequest.packagingCharge.unitsPerCharge} units pay one charge, the next {selectedRequest.packagingCharge.unitsPerCharge} pay another.
@@ -684,7 +684,7 @@ export default function FoodApproval() {
                                     )}
                                     {selectedRequest.price !== null && selectedRequest.price !== undefined && (
                                         <p className="text-xs text-gray-600 mt-0.5">
-                                            One unit: ₹{Number(selectedRequest.price)} + ₹{Number(selectedRequest.packagingCharge.amount)} packaging = <span className="font-bold">₹{Number(selectedRequest.price) + Number(selectedRequest.packagingCharge.amount)}</span>
+                                            One unit: ₹{Number(selectedRequest.price)} + ₹{Number(selectedRequest.packagingCharge.amount)} packaging = <span className="font-semibold">₹{Number(selectedRequest.price) + Number(selectedRequest.packagingCharge.amount)}</span>
                                         </p>
                                     )}
                                 </>
@@ -785,7 +785,7 @@ export default function FoodApproval() {
       <Dialog open={showRejectModal} onOpenChange={setShowRejectModal}>
         <DialogContent className="max-w-md p-0 bg-white rounded-2xl border-none shadow-2xl">
           <DialogHeader className="p-6 pb-4 border-b border-gray-100 bg-red-50/30">
-            <DialogTitle className="text-xl font-bold text-red-700 flex items-center gap-2">
+            <DialogTitle className="text-xl font-semibold text-red-700 flex items-center gap-2">
                 <XCircle className="w-5 h-5" />
                 Reject Item
             </DialogTitle>
@@ -814,7 +814,7 @@ export default function FoodApproval() {
               <button
                 type="button"
                 onClick={() => setShowRejectModal(false)}
-                className="flex-1 px-4 py-2.5 text-sm font-bold text-gray-500 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all"
+                className="flex-1 px-4 py-2.5 text-sm font-semibold text-gray-500 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all"
               >
                 Cancel
               </button>
@@ -822,7 +822,7 @@ export default function FoodApproval() {
                 type="button"
                 onClick={handleReject}
                 disabled={processing || !rejectReason.trim()}
-                className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-red-600 rounded-xl hover:bg-red-700 shadow-lg transition-all active:scale-95 disabled:opacity-50"
+                className="flex-1 px-4 py-2.5 text-sm font-semibold text-white bg-red-600 rounded-xl hover:bg-red-700 shadow-lg transition-all active:scale-95 disabled:opacity-50"
               >
                 {processing ? "Processing..." : "Confirm Rejection"}
               </button>

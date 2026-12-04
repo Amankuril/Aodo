@@ -145,7 +145,7 @@ export default function PartnerDocumentsSettings() {
     <div className="space-y-4 p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Sign-up documents</h1>
+          <h1 className="text-xl font-semibold text-slate-900">Sign-up documents</h1>
           <p className="text-sm text-slate-500">
             What a new {who} uploads in the Partner app before you review it. Required ones must be given; switched-off ones are not asked.
           </p>

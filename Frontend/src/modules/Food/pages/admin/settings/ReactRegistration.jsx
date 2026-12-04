@@ -68,7 +68,7 @@ export default function ReactRegistration() {
       <div className="max-w-4xl mx-auto">
         {/* Page Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">React Registration Page</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">React Registration Page</h1>
         </div>
 
         {/* Tabs */}

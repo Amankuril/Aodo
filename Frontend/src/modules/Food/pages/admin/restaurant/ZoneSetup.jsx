@@ -51,7 +51,7 @@ function StatCard({ icon: Icon, label, value, tone }) {
         <Icon className="h-5 w-5" />
       </div>
       <div>
-        <div className="text-2xl font-bold leading-none text-slate-900">{value}</div>
+        <div className="text-2xl font-semibold leading-none text-slate-900">{value}</div>
         <div className="mt-1 text-sm text-slate-500">{label}</div>
       </div>
     </div>
@@ -207,7 +207,7 @@ export default function ZoneSetup() {
               <MapPin className="h-6 w-6 text-white" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">Zone Setup</h1>
+              <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Zone Setup</h1>
               <p className="truncate text-sm text-slate-500" title="Delivery areas where customers can order. Restaurants must belong to a zone.">Delivery areas where customers can order. Restaurants must belong to a zone.</p>
             </div>
           </div>

@@ -65,7 +65,7 @@ export default function RestaurantsBulkExport() {
             <Download className="w-5 h-5 text-emerald-600" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Export Restaurants</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Export Restaurants</h1>
             <p className="text-sm text-slate-500 mt-1">Export restaurant data in bulk using filters</p>
           </div>
         </div>
@@ -73,8 +73,8 @@ export default function RestaurantsBulkExport() {
 
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-lg">1</div>
-          <h2 className="text-xl font-bold text-slate-900">Choose what to export</h2>
+          <div className="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-semibold text-lg">1</div>
+          <h2 className="text-xl font-semibold text-slate-900">Choose what to export</h2>
         </div>
         <div className="ml-14 grid grid-cols-1 gap-4 md:grid-cols-3">
           <label className="text-sm font-semibold text-slate-700">

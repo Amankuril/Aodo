@@ -66,7 +66,7 @@ export default function DeliveryBoyWallet() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
             <PiggyBank className="w-5 h-5 text-emerald-600" />
-            <h1 className="text-2xl font-bold text-slate-900">Delivery boy Wallet</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Delivery boy Wallet</h1>
           </div>
           <p className="text-sm text-slate-600 mt-1">
             View each delivery boy&apos;s wallet details: name, ID, remaining cash limit, pocket balance, cash collected, total earning, bonus, total withdrawal, cash in hand.
@@ -76,7 +76,7 @@ export default function DeliveryBoyWallet() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900">Wallets</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Wallets</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {total}
               </span>

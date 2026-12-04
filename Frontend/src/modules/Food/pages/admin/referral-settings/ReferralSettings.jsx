@@ -110,7 +110,7 @@ export default function ReferralSettings() {
           <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-primary-orange/80">
             <Gift className="w-6 h-6 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Referral Settings</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">Referral Settings</h1>
         </div>
         <p className="text-sm text-slate-600">
           Configure referral reward amounts and maximum credits per referrer.
@@ -121,7 +121,7 @@ export default function ReferralSettings() {
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-bold text-slate-900">Configuration</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Configuration</h2>
               <p className="text-sm text-slate-500 mt-1">
                 These values apply instantly to new referrals.
               </p>

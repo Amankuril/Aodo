@@ -126,7 +126,7 @@ export default function DocumentReviews({ outletsOnly = false } = {}) {
     <div className="space-y-4 p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">{outletsOnly ? "Outlet documents" : "Restaurant documents"}</h1>
+          <h1 className="text-xl font-semibold text-slate-900">{outletsOnly ? "Outlet documents" : "Restaurant documents"}</h1>
           <p className="text-sm text-slate-500">
             PAN, GST and FSSAI changes sent by restaurants. They keep taking orders while a change waits.
           </p>

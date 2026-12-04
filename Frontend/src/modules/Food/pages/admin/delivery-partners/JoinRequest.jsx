@@ -330,7 +330,7 @@ export default function JoinRequest() {
             <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
               <Package className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">New Joining Request</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">New Joining Request</h1>
           </div>
 
           {/* Tabs */}
@@ -379,9 +379,9 @@ export default function JoinRequest() {
                 }`}
               >
                 <Filter className="w-4 h-4" />
-                <span className="text-black font-bold">Filter</span>
+                <span className="text-black font-semibold">Filter</span>
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -392,7 +392,7 @@ export default function JoinRequest() {
                 title="Export as PDF"
               >
                 <FileText className="w-4 h-4" />
-                <span className="text-black font-bold">PDF</span>
+                <span className="text-black font-semibold">PDF</span>
               </button>
               <button
                 onClick={handleExportExcel}
@@ -400,7 +400,7 @@ export default function JoinRequest() {
                 title="Export as Excel"
               >
                 <FileSpreadsheet className="w-4 h-4" />
-                <span className="text-black font-bold">Excel</span>
+                <span className="text-black font-semibold">Excel</span>
               </button>
             </div>
           </div>
@@ -542,7 +542,7 @@ export default function JoinRequest() {
                               {request.status === "blocked" || request.status === "Blocked" || request.status === "Denied" || request.status === "denied" ? "Rejected" : request.status}
                             </span>
                             {request.rejectionReason && (
-                              <span className="text-xs text-red-600 italic max-w-[200px] truncate" title={request.rejectionReason}>
+                              <span className="text-xs text-red-600 max-w-[200px] truncate" title={request.rejectionReason}>
                                 {request.rejectionReason}
                               </span>
                             )}
@@ -601,7 +601,7 @@ export default function JoinRequest() {
             </p>
             {selectedRequest?.driverClass || selectedRequest?.serviceIntents?.length ? (
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                <p className="text-xs font-semibold text-slate-500 uppercase mb-1">What they applied for</p>
+                <p className="text-xs font-semibold text-slate-500 mb-1">What they applied for</p>
                 <p className="text-sm font-semibold text-slate-800">
                   {CLASS_LABELS[selectedRequest?.driverClass] || selectedRequest?.driverClass || "Not stated"}
                 </p>
@@ -615,7 +615,7 @@ export default function JoinRequest() {
               </div>
             ) : null}
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase mb-2">Which orders will they take?</p>
+              <p className="text-xs font-semibold text-slate-500 mb-2">Which orders will they take?</p>
               <div className="space-y-2">
                 {[
                   ["delivery", "Food delivery"],
@@ -757,7 +757,7 @@ export default function JoinRequest() {
       <Dialog open={isViewOpen} onOpenChange={setIsViewOpen}>
         <DialogContent aria-describedby={undefined} className="max-w-3xl bg-white p-0 opacity-0 data-[state=open]:opacity-100 data-[state=closed]:opacity-0 transition-opacity duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:scale-100 data-[state=closed]:scale-100 max-h-[85vh] overflow-y-auto">
           <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-200">
-            <DialogTitle className="text-xl font-bold text-slate-900">Delivery Partner Details</DialogTitle>
+            <DialogTitle className="text-xl font-semibold text-slate-900">Delivery Partner Details</DialogTitle>
           </DialogHeader>
           <div className="px-6 pb-6">
             {viewDetails ? (
@@ -779,29 +779,29 @@ export default function JoinRequest() {
                   </div>
                   <div className="flex-1 grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase flex items-center gap-1">
+                      <label className="text-xs font-semibold text-slate-500 capitalize flex items-center gap-1">
                         <User className="w-3 h-3" /> Name
                       </label>
                       <p className="text-sm font-medium text-slate-900 mt-1">{viewDetails.name || "N/A"}</p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase flex items-center gap-1">
+                      <label className="text-xs font-semibold text-slate-500 capitalize flex items-center gap-1">
                         <Mail className="w-3 h-3" /> Email
                       </label>
                       <p className="text-sm text-slate-900 mt-1">{viewDetails.email || "N/A"}</p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase flex items-center gap-1">
+                      <label className="text-xs font-semibold text-slate-500 capitalize flex items-center gap-1">
                         <Phone className="w-3 h-3" /> Phone
                       </label>
                       <p className="text-sm text-slate-900 mt-1">{viewDetails.phone || "N/A"}</p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase">Delivery ID</label>
+                      <label className="text-xs font-semibold text-slate-500">Delivery ID</label>
                       <p className="text-sm font-medium text-slate-900 mt-1">{viewDetails.deliveryId || "N/A"}</p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase">Status</label>
+                      <label className="text-xs font-semibold text-slate-500">Status</label>
                       <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
                         viewDetails.status === 'pending' ? 'bg-blue-100 text-blue-700' :
                         viewDetails.status === 'approved' || viewDetails.status === 'active' ? 'bg-green-100 text-green-700' :
@@ -813,7 +813,7 @@ export default function JoinRequest() {
                     </div>
                     {viewDetails.rejectionReason && (
                       <div className="col-span-2">
-                        <label className="text-xs font-semibold text-slate-500 uppercase text-red-600">Rejection Reason</label>
+                        <label className="text-xs font-semibold text-slate-500 text-red-600">Rejection Reason</label>
                         <div className="bg-red-50 border border-red-200 rounded-lg p-3 mt-1">
                           <p className="text-sm text-red-700 whitespace-pre-wrap">{viewDetails.rejectionReason}</p>
                         </div>
@@ -821,7 +821,7 @@ export default function JoinRequest() {
                     )}
                     {viewDetails.dateOfBirth && (
                       <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase flex items-center gap-1">
+                        <label className="text-xs font-semibold text-slate-500 capitalize flex items-center gap-1">
                           <Calendar className="w-3 h-3" /> Date of Birth
                         </label>
                         <p className="text-sm text-slate-900 mt-1">
@@ -831,7 +831,7 @@ export default function JoinRequest() {
                     )}
                     {viewDetails.gender && (
                       <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase">Gender</label>
+                        <label className="text-xs font-semibold text-slate-500">Gender</label>
                         <p className="text-sm text-slate-900 mt-1 capitalize">{viewDetails.gender || "N/A"}</p>
                       </div>
                     )}
@@ -841,49 +841,49 @@ export default function JoinRequest() {
                 {/* Location Details */}
                 {viewDetails.location && (
                   <div className="pb-6 border-b border-slate-200">
-                    <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
                       <MapPin className="w-4 h-4" /> Location Details
                     </h3>
                     <div className="grid grid-cols-2 gap-4">
                       {viewDetails.location.addressLine1 && (
                         <div className="col-span-2">
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Address Line 1</label>
+                          <label className="text-xs font-semibold text-slate-500">Address Line 1</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.addressLine1}</p>
                         </div>
                       )}
                       {viewDetails.location.addressLine2 && (
                         <div className="col-span-2">
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Address Line 2</label>
+                          <label className="text-xs font-semibold text-slate-500">Address Line 2</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.addressLine2}</p>
                         </div>
                       )}
                       {viewDetails.location.area && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Area</label>
+                          <label className="text-xs font-semibold text-slate-500">Area</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.area}</p>
                         </div>
                       )}
                       {viewDetails.location.city && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">City</label>
+                          <label className="text-xs font-semibold text-slate-500">City</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.city}</p>
                         </div>
                       )}
                       {viewDetails.location.state && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">State</label>
+                          <label className="text-xs font-semibold text-slate-500">State</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.state}</p>
                         </div>
                       )}
                       {viewDetails.location.zipCode && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Zip Code</label>
+                          <label className="text-xs font-semibold text-slate-500">Zip Code</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.zipCode}</p>
                         </div>
                       )}
                       {(viewDetails.location.latitude && viewDetails.location.longitude) && (
                         <div className="col-span-2">
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Coordinates</label>
+                          <label className="text-xs font-semibold text-slate-500">Coordinates</label>
                           <p className="text-sm text-slate-900 mt-1">
                             {viewDetails.location.latitude}, {viewDetails.location.longitude}
                           </p>
@@ -896,31 +896,31 @@ export default function JoinRequest() {
                 {/* Vehicle Details */}
                 {viewDetails.vehicle && (
                   <div className="pb-6 border-b border-slate-200">
-                    <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
                       <Bike className="w-4 h-4" /> Vehicle Details
                     </h3>
                     <div className="grid grid-cols-4 gap-4">
                       {viewDetails.vehicle.brand && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Brand</label>
+                          <label className="text-xs font-semibold text-slate-500">Brand</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.vehicle.brand}</p>
                         </div>
                       )}
                       {viewDetails.vehicle.model && (
                         <div className="text-right col-span-1">
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Model</label>
+                          <label className="text-xs font-semibold text-slate-500">Model</label>
                           <p className="text-xs text-slate-900 mt-1">{viewDetails.vehicle.model}</p>
                         </div>
                       )}
                       {viewDetails.vehicle.number && (
                         <div className="col-span-2">
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Vehicle Number</label>
+                          <label className="text-xs font-semibold text-slate-500">Vehicle Number</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.vehicle.number}</p>
                         </div>
                       )}
                       {viewDetails.vehicle.type && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Vehicle Type</label>
+                          <label className="text-xs font-semibold text-slate-500">Vehicle Type</label>
                           <p className="text-sm text-slate-900 mt-1 capitalize">{viewDetails.vehicle.type}</p>
                         </div>
                       )}
@@ -931,14 +931,14 @@ export default function JoinRequest() {
                 {/* Documents */}
                 {viewDetails.documents && (
                   <div className="pb-6 border-b border-slate-200">
-                    <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
                       <FileCheck className="w-4 h-4" /> Documents
                     </h3>
                     <div className="grid grid-cols-2 gap-4">
                       {/* Aadhar */}
                       {viewDetails.documents.aadhar && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Aadhar Card</label>
+                          <label className="text-xs font-semibold text-slate-500">Aadhar Card</label>
                           <div className="mt-2">
                             {viewDetails.documents.aadhar.number && (
                               <p className="text-sm text-slate-700 mb-1">Number: {viewDetails.documents.aadhar.number}</p>
@@ -960,7 +960,7 @@ export default function JoinRequest() {
                       {/* Profile photo: the face to check the ID documents against. */}
                       {viewDetails.documents.profilePhoto?.document && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Profile Photo</label>
+                          <label className="text-xs font-semibold text-slate-500">Profile Photo</label>
                           <a
                             href={viewDetails.documents.profilePhoto.document}
                             target="_blank"
@@ -979,7 +979,7 @@ export default function JoinRequest() {
                       {/* PAN */}
                       {viewDetails.documents.pan && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">PAN Card</label>
+                          <label className="text-xs font-semibold text-slate-500">PAN Card</label>
                           <div className="mt-2">
                             {viewDetails.documents.pan.number && (
                               <p className="text-sm text-slate-700 mb-1">Number: {viewDetails.documents.pan.number}</p>
@@ -1001,7 +1001,7 @@ export default function JoinRequest() {
                       {/* Driving License */}
                       {viewDetails.documents.drivingLicense && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Driving License</label>
+                          <label className="text-xs font-semibold text-slate-500">Driving License</label>
                           <div className="mt-2">
                             {viewDetails.documents.drivingLicense.number && (
                               <p className="text-sm text-slate-700 mb-1">Number: {viewDetails.documents.drivingLicense.number}</p>
@@ -1028,7 +1028,7 @@ export default function JoinRequest() {
                       {/* Vehicle RC */}
                       {viewDetails.documents.vehicleRC && (viewDetails.documents.vehicleRC.number || viewDetails.documents.vehicleRC.document) && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Vehicle RC</label>
+                          <label className="text-xs font-semibold text-slate-500">Vehicle RC</label>
                           <div className="mt-2">
                             {viewDetails.documents.vehicleRC.number && (
                               <p className="text-sm text-slate-700 mb-1">Number: {viewDetails.documents.vehicleRC.number}</p>
@@ -1051,7 +1051,7 @@ export default function JoinRequest() {
                       {viewDetails.docLinks && ["vehicleFrontPhoto", "vehicleBackPhoto", "profilePhoto"].map((key) => (
                         viewDetails.docLinks[key] ? (
                           <div key={key}>
-                            <label className="text-xs font-semibold text-slate-500 uppercase">{REJECTABLE_DOCS.find(([k]) => k === key)?.[1]}</label>
+                            <label className="text-xs font-semibold text-slate-500 capitalize">{REJECTABLE_DOCS.find(([k]) => k === key)?.[1]}</label>
                             <div className="mt-2">
                               <a href={viewDetails.docLinks[key]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700">
                                 <ExternalLink className="w-3 h-3" /> View Document
@@ -1061,24 +1061,24 @@ export default function JoinRequest() {
                         ) : null
                       ))}
                       <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase">Applied for</label>
+                        <label className="text-xs font-semibold text-slate-500">Applied for</label>
                         <p className="text-sm text-slate-900 mt-1">{{ food: "Food", qc: "Quick Commerce", both: "Food and Quick Commerce" }[viewDetails.deliveryType] || "Food and Quick Commerce"}</p>
                       </div>
                       {viewDetails.dob && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Date of birth / gender</label>
+                          <label className="text-xs font-semibold text-slate-500">Date of birth / gender</label>
                           <p className="text-sm text-slate-900 mt-1">{new Date(viewDetails.dob).toLocaleDateString("en-GB", { timeZone: "UTC" })}{viewDetails.gender ? ` · ${viewDetails.gender}` : ""}</p>
                         </div>
                       )}
                       {viewDetails.emergencyContact?.phone && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Emergency contact</label>
+                          <label className="text-xs font-semibold text-slate-500">Emergency contact</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.emergencyContact.name} · {viewDetails.emergencyContact.phone}</p>
                         </div>
                       )}
                       {viewDetails.vehicleColor && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Vehicle</label>
+                          <label className="text-xs font-semibold text-slate-500">Vehicle</label>
                           <p className="text-sm text-slate-900 mt-1">{[viewDetails.vehicleType, viewDetails.vehicleBrand, viewDetails.vehicleColor].filter(Boolean).join(" · ")}</p>
                         </div>
                       )}
@@ -1089,31 +1089,31 @@ export default function JoinRequest() {
                 {/* Bank Details */}
                 {viewDetails.documents?.bankDetails && (
                   <div className="pb-6 border-b border-slate-200">
-                    <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
                       <CreditCard className="w-4 h-4" /> Bank Details
                     </h3>
                     <div className="grid grid-cols-2 gap-4">
                       {viewDetails.documents.bankDetails.accountHolderName && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Account Holder Name</label>
+                          <label className="text-xs font-semibold text-slate-500">Account Holder Name</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.documents.bankDetails.accountHolderName}</p>
                         </div>
                       )}
                       {viewDetails.documents.bankDetails.accountNumber && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Account Number</label>
+                          <label className="text-xs font-semibold text-slate-500">Account Number</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.documents.bankDetails.accountNumber}</p>
                         </div>
                       )}
                       {viewDetails.documents.bankDetails.ifscCode && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">IFSC Code</label>
+                          <label className="text-xs font-semibold text-slate-500">IFSC Code</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.documents.bankDetails.ifscCode}</p>
                         </div>
                       )}
                       {viewDetails.documents.bankDetails.bankName && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500 uppercase">Bank Name</label>
+                          <label className="text-xs font-semibold text-slate-500">Bank Name</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.documents.bankDetails.bankName}</p>
                         </div>
                       )}
@@ -1125,13 +1125,13 @@ export default function JoinRequest() {
                 <div className="grid grid-cols-2 gap-4">
                   {viewDetails.signupMethod && (
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase">Signup Method</label>
+                      <label className="text-xs font-semibold text-slate-500">Signup Method</label>
                       <p className="text-sm text-slate-900 mt-1 capitalize">{viewDetails.signupMethod}</p>
                     </div>
                   )}
                   {viewDetails.phoneVerified !== undefined && (
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase">Phone Verified</label>
+                      <label className="text-xs font-semibold text-slate-500">Phone Verified</label>
                       <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
                         viewDetails.phoneVerified ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                       }`}>
@@ -1141,7 +1141,7 @@ export default function JoinRequest() {
                   )}
                   {viewDetails.createdAt && (
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase">Joined Date</label>
+                      <label className="text-xs font-semibold text-slate-500">Joined Date</label>
                       <p className="text-sm text-slate-900 mt-1">
                         {new Date(viewDetails.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </p>
@@ -1149,7 +1149,7 @@ export default function JoinRequest() {
                   )}
                   {viewDetails.verifiedAt && (
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase">Verified At</label>
+                      <label className="text-xs font-semibold text-slate-500">Verified At</label>
                       <p className="text-sm text-slate-900 mt-1">
                         {new Date(viewDetails.verifiedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </p>

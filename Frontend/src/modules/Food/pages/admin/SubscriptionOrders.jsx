@@ -92,7 +92,7 @@ export default function SubscriptionOrders() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Total Subscriptions</p>
-              <p className="text-2xl font-bold text-slate-900">{stats.total}</p>
+              <p className="text-2xl font-semibold text-slate-900">{stats.total}</p>
             </div>
             <div className="p-3 bg-blue-50 rounded-lg">
               <Package className="w-6 h-6 text-blue-600" />
@@ -103,7 +103,7 @@ export default function SubscriptionOrders() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Active</p>
-              <p className="text-2xl font-bold text-emerald-600">{stats.active}</p>
+              <p className="text-2xl font-semibold text-emerald-600">{stats.active}</p>
             </div>
             <div className="p-3 bg-emerald-50 rounded-lg">
               <CheckCircle className="w-6 h-6 text-emerald-600" />
@@ -114,7 +114,7 @@ export default function SubscriptionOrders() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Expired</p>
-              <p className="text-2xl font-bold text-blue-600">{stats.expired}</p>
+              <p className="text-2xl font-semibold text-blue-600">{stats.expired}</p>
             </div>
             <div className="p-3 bg-blue-50 rounded-lg">
               <Calendar className="w-6 h-6 text-blue-600" />
@@ -125,7 +125,7 @@ export default function SubscriptionOrders() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-500 mb-1">Total Delivered</p>
-              <p className="text-2xl font-bold text-slate-900">{stats.totalDelivered}</p>
+              <p className="text-2xl font-semibold text-slate-900">{stats.totalDelivered}</p>
             </div>
             <div className="p-3 bg-primary-orange/5 rounded-lg">
               <Package className="w-6 h-6 text-accent-orange" />

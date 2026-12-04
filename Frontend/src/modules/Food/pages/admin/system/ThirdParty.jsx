@@ -119,7 +119,7 @@ export default function ThirdParty() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center"><Settings className="w-5 h-5 text-white" /></div>
-            <h1 className="text-2xl font-bold text-slate-900">Third Party Configuration</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">Third Party Configuration</h1>
           </div>
           <div className="flex items-start gap-2 text-sm text-slate-600 bg-blue-50 border border-blue-100 rounded-lg p-3">
             <Info className="w-4 h-4 mt-0.5 text-blue-600 shrink-0" />
@@ -135,7 +135,7 @@ export default function ThirdParty() {
               <div key={s.id} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h2 className="text-lg font-bold text-slate-900">{s.name}</h2>
+                    <h2 className="text-lg font-semibold text-slate-900">{s.name}</h2>
                     <p className="text-xs text-slate-500">{s.category}</p>
                   </div>
                   <span className={`flex items-center gap-1 text-xs font-medium ${status[s.id] ? "text-green-700" : "text-slate-500"}`}>

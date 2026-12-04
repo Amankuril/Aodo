@@ -302,7 +302,7 @@ export default function RestaurantWithdraws() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
               <Building className="w-5 h-5 text-blue-600" />
-              <h1 className="text-2xl font-bold text-slate-900">Restaurant Withdraw Transaction</h1>
+              <h1 className="text-2xl font-semibold text-slate-900">Restaurant Withdraw Transaction</h1>
             </div>
 
             <div className="flex items-center justify-start lg:justify-end">
@@ -362,7 +362,7 @@ export default function RestaurantWithdraws() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900">Withdraw Request Table</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Withdraw Request Table</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredWithdraws.length}
               </span>
@@ -525,37 +525,37 @@ export default function RestaurantWithdraws() {
             {selectedWithdraw && (
               <div className="px-6 pb-6 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Amount</label>
+                  <label className="text-xs font-semibold text-slate-500">Amount</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">
                     {formatCurrency(selectedWithdraw.amount)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Restaurant Name</label>
+                  <label className="text-xs font-semibold text-slate-500">Restaurant Name</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedWithdraw.restaurantName || 'N/A'}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Restaurant ID</label>
+                  <label className="text-xs font-semibold text-slate-500">Restaurant ID</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedWithdraw.restaurantIdString || 'N/A'}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Request Time</label>
+                  <label className="text-xs font-semibold text-slate-500">Request Time</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{formatDate(selectedWithdraw.requestedAt || selectedWithdraw.createdAt)}</p>
                 </div>
                 {(selectedWithdraw.status === 'Approved' || selectedWithdraw.status === 'Processed') && selectedWithdraw.processedAt && (
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Approved Time</label>
+                    <label className="text-xs font-semibold text-slate-500">Approved Time</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{formatDate(selectedWithdraw.processedAt)}</p>
                   </div>
                 )}
                 {selectedWithdraw.status === 'Rejected' && selectedWithdraw.processedAt && (
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Rejected Time</label>
+                    <label className="text-xs font-semibold text-slate-500">Rejected Time</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{formatDate(selectedWithdraw.processedAt)}</p>
                   </div>
                 )}
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Status</label>
+                  <label className="text-xs font-semibold text-slate-500">Status</label>
                   <p className="mt-1">
                     <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadge(selectedWithdraw.status)}`}>
                       {selectedWithdraw.status}
@@ -563,7 +563,7 @@ export default function RestaurantWithdraws() {
                   </p>
                 </div>
                 <div className="border-t border-slate-200 pt-4">
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Bank Details</label>
+                  <label className="text-xs font-semibold text-slate-500">Bank Details</label>
                   <div className="mt-2 space-y-2">
                     <p className="text-sm text-slate-800">
                       <span className="font-semibold">Account Holder:</span>{' '}
@@ -599,7 +599,7 @@ export default function RestaurantWithdraws() {
                 </div>
                 {selectedWithdraw.rejectionReason && (
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 uppercase">Rejection Reason</label>
+                    <label className="text-xs font-semibold text-slate-500">Rejection Reason</label>
                     <p className="text-sm font-medium text-slate-900 mt-1">{selectedWithdraw.rejectionReason}</p>
                   </div>
                 )}
