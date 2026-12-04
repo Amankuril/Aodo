@@ -106,27 +106,15 @@ const useServiceAccess = () =>
     }
   }, [])
 
-/** One accent per Master group, so ten groups are told apart by colour as well as by name. Full class names, for Tailwind. */
-const MASTER_TONES = {
-  "Help & Support": { chip: "bg-rose-50 text-rose-600 ring-rose-100", on: "from-rose-500 to-rose-600 shadow-rose-500/30" },
-  "CMS - Pages": { chip: "bg-sky-50 text-sky-600 ring-sky-100", on: "from-sky-500 to-sky-600 shadow-sky-500/30" },
-  "Master Settings": { chip: "bg-indigo-50 text-indigo-600 ring-indigo-100", on: "from-indigo-500 to-indigo-600 shadow-indigo-500/30" },
-  "Admin & Access": { chip: "bg-violet-50 text-violet-600 ring-violet-100", on: "from-violet-500 to-violet-600 shadow-violet-500/30" },
-  Customers: { chip: "bg-emerald-50 text-emerald-600 ring-emerald-100", on: "from-emerald-500 to-emerald-600 shadow-emerald-500/30" },
-  Partners: { chip: "bg-amber-50 text-amber-600 ring-amber-100", on: "from-amber-500 to-amber-600 shadow-amber-500/30" },
-  Finance: { chip: "bg-teal-50 text-teal-600 ring-teal-100", on: "from-teal-500 to-teal-600 shadow-teal-500/30" },
-  "Offers & Referral": { chip: "bg-pink-50 text-pink-600 ring-pink-100", on: "from-pink-500 to-pink-600 shadow-pink-500/30" },
-  Notifications: { chip: "bg-orange-50 text-orange-600 ring-orange-100", on: "from-orange-500 to-orange-600 shadow-orange-500/30" },
-  System: { chip: "bg-slate-100 text-slate-600 ring-slate-200", on: "from-slate-600 to-slate-700 shadow-slate-500/30" },
-}
-const DEFAULT_TONE = MASTER_TONES["Master Settings"]
-const TONE_LIST = Object.values(MASTER_TONES)
+/**
+ * One quiet look for every group: the icon takes the muted text colour, and only the group that holds the current
+ * page shows the accent. Groups are told apart by name and icon, not by ten different colours.
+ */
+const NEUTRAL_TONE = { chip: "text-[var(--sb-ink-faint)]", on: "text-[var(--sb-accent)]" }
+const MASTER_TONES = {}
+const DEFAULT_TONE = NEUTRAL_TONE
 /** Master's groups have their own colour; any other label (Food's sections and groups) gets a steady one from its name. */
-const toneForLabel = (label = "") => {
-  if (MASTER_TONES[label]) return MASTER_TONES[label]
-  const hash = [...String(label)].reduce((a, c) => a + c.charCodeAt(0), 0)
-  return TONE_LIST[hash % TONE_LIST.length] || DEFAULT_TONE
-}
+const toneForLabel = (label = "") => MASTER_TONES[label] || DEFAULT_TONE
 
 /** Who is signed in, at the foot of the rail. Reads the stored admin session; renders nothing without one. */
 function SidebarAccount() {
@@ -146,14 +134,14 @@ function SidebarAccount() {
     <div className="shrink-0 border-t border-[var(--sb-border)] bg-white px-3 py-3">
       <Link
         to="/admin/food/profile"
-        className="flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-[var(--sb-hover)]"
+        className="flex items-center gap-2.5 rounded-lg p-1.5 transition-colors duration-150 hover:bg-[var(--sb-hover)]"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-bold text-white shadow-sm">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--sb-active-bg)] text-xs font-medium text-[var(--sb-ink)]">
           {initials || "A"}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-semibold text-[var(--sb-ink)]">{name}</span>
-          <span className="block truncate text-[11px] text-[var(--sb-ink-faint)]">{role}</span>
+          <span className="block truncate text-[13px] font-medium text-[var(--sb-ink)]">{name}</span>
+          <span className="block truncate text-xs text-[var(--sb-ink-faint)]">{role}</span>
         </span>
       </Link>
     </div>
@@ -842,21 +830,21 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             }}
             aria-current={on ? "page" : undefined}
             className={cn(
-              "group menu-item-animate flex items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors duration-200",
-              on ? "bg-slate-100/80" : "hover:bg-slate-50"
+              "group flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors duration-150",
+              on ? "bg-[var(--sb-active-bg)]" : "hover:bg-[var(--sb-hover)]"
             )}
             style={{ animationDelay: `${Math.min(Number(String(index).split("-").pop()) || 0, 12) * 0.03}s` }}
           >
             <span
               className={cn(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition duration-200",
-                on ? `bg-gradient-to-br ${tn.on} text-white shadow-md` : `${tn.chip} ring-1`
+                "flex h-4 w-4 shrink-0 items-center justify-center",
+                on ? tn.on : tn.chip
               )}
             >
               <Icon aria-hidden="true" className="h-4 w-4" />
             </span>
-            <span className={cn("flex-1 truncate text-[13px] font-semibold", on ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)] group-hover:text-[var(--sb-ink)]")}>{item.label}</span>
-            {count > 0 && <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">{count > 99 ? "99+" : count}</span>}
+            <span className={cn("flex-1 truncate text-[13px] font-medium", on ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)] group-hover:text-[var(--sb-ink)]")}>{item.label}</span>
+            {count > 0 && <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-white">{count > 99 ? "99+" : count}</span>}
           </Link>
         )
       }
@@ -870,10 +858,9 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             }
           }}
           className={cn(
-            "flex items-center gap-2.5 px-3 py-2 rounded-lg transition duration-300 ease-out menu-item-animate text-left",
-            isInSection ? "text-sm font-semibold" : "text-sm",
+            "flex h-9 items-center gap-2.5 px-2.5 rounded-lg transition-colors duration-150 text-left text-[13px] font-medium",
             isActive(item.path)
-              ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)] font-semibold shadow-sm"
+              ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)]"
               : "text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)] hover:text-[var(--sb-ink)]",
             isCollapsed && "justify-center px-2"
           )}
@@ -887,18 +874,17 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
           <Icon
             aria-hidden="true"
             className={cn(
-              "shrink-0 transition duration-300 text-left",
-              isInSection ? "w-4 h-4" : "w-4 h-4",
-              isActive(item.path) ? "text-[var(--sb-active-ink)] scale-110" : "text-[var(--sb-ink-soft)]"
+              "shrink-0 w-4 h-4",
+              isActive(item.path) ? "text-[var(--sb-accent)]" : "text-[var(--sb-ink-faint)]"
             )}
           />
           {!isCollapsed && (
             <div className="flex-1 flex items-center justify-between overflow-hidden">
-              <span className={cn("text-left truncate", isInSection ? "font-semibold" : "font-medium")}>
+              <span className="text-left truncate">
                 {item.label}
               </span>
               {getBadgeCount(item.label, item.path) > 0 && (
-                <span className="shrink-0 bg-red-600 text-[#FFFFFF] text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-1 min-w-[18px] text-center">
+                <span className="shrink-0 bg-red-600 text-white text-[11px] font-medium leading-none tabular-nums px-1.5 py-0.5 rounded-full ml-1 min-w-5 text-center">
                   {getBadgeCount(item.label, item.path) > 99 ? "99+" : getBadgeCount(item.label, item.path)}
                 </span>
               )}
@@ -922,13 +908,13 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             <button
               onClick={() => toggleSection(sectionKey)}
               className={cn(
-                "w-full flex items-center justify-center px-2 py-2 rounded-lg transition duration-300 ease-out text-sm font-medium",
+                "w-full flex h-9 items-center justify-center px-2 rounded-lg transition-colors duration-150 text-sm font-medium",
                 "text-[var(--sb-ink)] hover:bg-[var(--sb-hover)]"
               )}
               title={item.label}
             >
               <div className="relative">
-                <Icon className="w-4 h-4 shrink-0 text-[var(--sb-ink-soft)] transition-transform duration-300" />
+                <Icon className="w-4 h-4 shrink-0 text-[var(--sb-ink-faint)]" />
                 {getBadgeCount(item.label, item.path) > 0 && (
                   <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-600 rounded-full border-2 border-[var(--sb-surface)]" />
                 )}
@@ -950,30 +936,28 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             onClick={() => toggleSection(sectionKey)}
             aria-expanded={isExpanded}
             className={cn(
-              "group w-full flex items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors duration-200",
-              isExpanded || groupActive ? "bg-slate-100/80" : "hover:bg-slate-50"
+              "group w-full flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors duration-150",
+              groupActive ? "bg-[var(--sb-active-bg)]" : "hover:bg-[var(--sb-hover)]"
             )}
           >
             <span
               className={cn(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200",
-                groupActive
-                  ? `bg-gradient-to-br ${tone.on} text-white shadow-md`
-                  : `${tone.chip} ring-1`
+                "flex h-4 w-4 shrink-0 items-center justify-center",
+                groupActive ? tone.on : tone.chip
               )}
             >
               <Icon aria-hidden="true" className="h-4 w-4" />
             </span>
             <span
               className={cn(
-                "flex-1 truncate text-[13px] font-semibold",
+                "flex-1 truncate text-[13px] font-medium",
                 groupActive ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)] group-hover:text-[var(--sb-ink)]"
               )}
             >
               {item.label}
             </span>
             {getBadgeCount(item.label, item.path) > 0 && (
-              <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-white">
                 {getBadgeCount(item.label, item.path) > 99 ? "99+" : getBadgeCount(item.label, item.path)}
               </span>
             )}
@@ -986,7 +970,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             />
           </button>
           {isExpanded && item.subItems && (
-            <div className="submenu-animate ml-[1.125rem] mt-1 mb-1 space-y-0.5 border-l border-[var(--sb-border)] pl-2.5">
+            <div className="ml-[1.125rem] mt-0.5 mb-1 space-y-0.5 border-l border-[var(--sb-border)] pl-2.5">
               {item.subItems.map((subItem, subIndex) => {
                 const active = isActive(subItem.path, allSubPaths)
                 return (
@@ -998,28 +982,28 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                     }}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors duration-150",
+                      "relative flex h-8 items-center gap-2 rounded-lg px-2.5 text-[13px] transition-colors duration-150",
                       active
-                        ? "bg-indigo-50 font-semibold text-indigo-700"
+                        ? "bg-[var(--sb-active-bg)] font-medium text-[var(--sb-ink)]"
                         : "text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)] hover:text-[var(--sb-ink)]"
                     )}
                   >
                     {active && (
-                      <span aria-hidden="true" className="absolute -left-[0.8125rem] top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-[var(--sb-active-bg)]" />
+                      <span aria-hidden="true" className="absolute -left-[0.8125rem] top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-[var(--sb-accent)]" />
                     )}
                     <span className="flex-1 truncate">{subItem.label}</span>
                     {subItem.countKey && badges[subItem.countKey] > 0 && (
-                      <span className="shrink-0 rounded-full border border-[var(--sb-border)] bg-white px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-[var(--sb-ink-soft)]">
+                      <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--sb-ink-faint)]">
                         {badges[subItem.countKey] > 999 ? "999+" : badges[subItem.countKey]}
                       </span>
                     )}
                     {subItem.alertKey && badges[subItem.alertKey] > 0 && (
-                      <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-white">
                         {badges[subItem.alertKey] > 99 ? "99+" : badges[subItem.alertKey]}
                       </span>
                     )}
                     {!subItem.countKey && !subItem.alertKey && getBadgeCount(subItem.label, subItem.path) > 0 && (
-                      <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-white">
                         {getBadgeCount(subItem.label, subItem.path) > 99 ? "99+" : getBadgeCount(subItem.label, subItem.path)}
                       </span>
                     )}
@@ -1054,20 +1038,22 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
          * fill is easy to miss, and this panel has ~90 destinations to scan.
          */
         .admin-sidebar-root {
-          /* Super App brand: cool slate ground, indigo active pill (from the logo). */
-          --sb-surface: #F8FAFC;
-          --sb-surface-raised: #FFFFFF;
-          --sb-border: #E2E8F0;
-          --sb-hover: #EEF2FF;
+ /* Aodo admin: graphite neutrals, one ember accent (see adminTheme.css). */
+ --sb-surface: #fafafa;
+ --sb-surface-raised: #ffffff;
+ --sb-border: rgba(23, 23, 23, 0.08);
+ --sb-border-strong: rgba(23, 23, 23, 0.14);
+ --sb-hover: rgba(23, 23, 23, 0.04);
 
-          --sb-ink: #0F172A;
-          /* ~7.5:1 on --sb-surface. */
-          --sb-ink-soft: #475569;
-          /* Section labels and inactive icons, ~5.3:1 on --sb-surface. */
-          --sb-ink-faint: #5B6B80;
+ --sb-ink: #171717;
+ --sb-ink-soft: #525252;
+ /* Section labels and inactive icons, ~4.6:1 on --sb-surface. */
+ --sb-ink-faint: #737373;
 
-          --sb-active-bg: #4F46E5;
-          --sb-active-ink: #FFFFFF;
+ /* The current page: one surface step, its icon or marker in the accent. */
+ --sb-active-bg: rgba(23, 23, 23, 0.06);
+ --sb-active-ink: #171717;
+ --sb-accent: #c2410c;
         }
 
         @keyframes slideIn {
@@ -1103,12 +1089,10 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
           }
         }
         
-        .menu-item-animate {
-          animation: slideIn 0.3s ease-out forwards;
-        }
-        
+ /* The rail opens dozens of times a day: no entrance animations on its items. */
+ .menu-item-animate,
         .submenu-animate {
-          animation: expandDown 0.3s ease-out forwards;
+ animation: none;
         }
         
         .admin-sidebar-root[data-resizing="true"] * {
@@ -1125,7 +1109,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         }
 
         .admin-sidebar-scroll {
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+ font-family: inherit;
         }
         
         /* No visible scrollbar: the list still scrolls (wheel, touch, keyboard). The
@@ -1195,11 +1179,11 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         )}
       >
         {/* Header with Logo and Brand */}
-        <div className="shrink-0 px-3 pt-3 pb-3 border-b border-[var(--sb-border)] bg-gradient-to-b from-indigo-50 via-white to-white animate-[fadeIn_0.4s_ease-out]">
+        <div className="shrink-0 px-3 pt-3 pb-3 border-b border-[var(--sb-border)]">
           <div className={cn("flex items-center mb-3", isCollapsed ? "flex-col gap-2" : "justify-between")}>
             {!isCollapsed && (
-              <div className="flex min-w-0 items-center gap-3 animate-[slideIn_0.3s_ease-out]">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-indigo-100 transition">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white p-1 ring-1 ring-[var(--sb-border)]">
                   <img
                     src={logoSrc}
                     alt={displayTitle}
@@ -1208,25 +1192,18 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                   />
                 </div>
                 <div className="flex min-w-0 flex-col">
-                  <h3 className="truncate text-[15px] font-extrabold leading-tight text-[var(--sb-ink)] tracking-tight">
+                  <h3 className="truncate text-[15px] font-semibold leading-tight text-[var(--sb-ink)]">
                     {displayTitle}
                   </h3>
-                  <div className="mt-1 flex items-center gap-1.5">
-                    {/* emerald-600, not 500: the lighter shade was picked to glow on
-                        a near-black rail and sits at roughly 2.3:1 on this one. The
-                        outward glow goes with it — on a light ground it reads as a
-                        smudge rather than a light source. */}
-                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--sb-ink-faint)]">
-                      {isRestricted(access) ? "Sub-admin" : "System Admin"}
+                  <span className="mt-0.5 text-xs text-[var(--sb-ink-faint)]">
+                    {isRestricted(access) ? "Sub-admin" : "System admin"}
                     </span>
-                  </div>
                 </div>
               </div>
             )}
             {isCollapsed && (
               <div className="w-full flex items-center justify-center">
-                <div className="w-10 h-10 rounded-lg bg-[var(--sb-hover)] flex items-center justify-center shadow-lg shadow-[rgba(26,26,26,0.12)] ring-1 ring-[var(--sb-border)]">
+                <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center ring-1 ring-[var(--sb-border)]">
                   <img
                     src={logoSrc}
                     alt={displayTitle}
@@ -1240,7 +1217,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             <div className="flex items-center gap-2">
               <button
                 onClick={toggleCollapse}
-                className="text-[var(--sb-ink-soft)] hover:text-[var(--sb-ink)] transition duration-200 hover:scale-110 p-1.5 rounded-lg hover:bg-[var(--sb-hover)]"
+                className="text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink)] transition-colors duration-150 p-1.5 rounded-lg hover:bg-[var(--sb-hover)]"
                 title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
               >
                 {isCollapsed ? (
@@ -1251,7 +1228,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
               </button>
               <button
                 onClick={onClose}
-                className="lg:hidden text-[var(--sb-ink-soft)] hover:text-[var(--sb-ink)] transition duration-200 hover:scale-110"
+                className="lg:hidden text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink)] transition-colors duration-150"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1260,7 +1237,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
 
           {/* Master on its own, then the four modules as small blocks. */}
           {!isCollapsed && (
-            <div className="mb-3 space-y-3 animate-[slideIn_0.4s_ease-out_0.15s_both]">
+            <div className="mb-3 space-y-3">
               {/* Master: the cross-module panel. Shown when the admin can open at least
                   one of its screens, and it opens on the first one they may -- an owner
                   lands on Master Settings, a sub-admin with only the subadmins permission
@@ -1275,23 +1252,23 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                   }
                   aria-current={inMaster ? "page" : undefined}
                   className={cn(
-                    "group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition duration-200",
+                    "group flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[var(--sb-ink)] transition-colors duration-150",
                     inMaster
-                      ? "bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/25"
-                      : "bg-white text-[var(--sb-ink)] ring-1 ring-[var(--sb-border)] hover:shadow-sm hover:ring-indigo-300"
+                      ? "bg-white ring-1 ring-[var(--sb-border-strong)] shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+                      : "ring-1 ring-[var(--sb-border)] hover:bg-[var(--sb-hover)]"
                   )}
                 >
                   <span
                     className={cn(
-                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
-                      inMaster ? "bg-white/20 text-white" : "bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100"
+                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150",
+                      inMaster ? "bg-[var(--sb-accent)] text-white" : "bg-[var(--sb-active-bg)] text-[var(--sb-ink-soft)]"
                     )}
                   >
-                    <SlidersHorizontal className="h-[18px] w-[18px]" />
+                    <SlidersHorizontal className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold leading-tight">Master</span>
-                    <span className={cn("block text-[11px] leading-tight", inMaster ? "text-white/75" : "text-[var(--sb-ink-faint)]")}>
+                    <span className="block text-sm font-medium leading-tight">Master</span>
+                    <span className="block text-xs leading-tight text-[var(--sb-ink-faint)]">
                       All modules, one place
                     </span>
                   </span>
@@ -1300,7 +1277,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
 
               {moduleTiles.length > 0 && (
               <div>
-                <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--sb-ink-faint)]">Modules</p>
+                <p className="mb-2 px-1 text-xs font-medium text-[var(--sb-ink-faint)]">Modules</p>
                 <div className={cn("grid gap-1.5", ["grid-cols-1", "grid-cols-2", "grid-cols-3", "grid-cols-4"][moduleTiles.length - 1])}>
                   {moduleTiles.map((m) => {
                     const Icon = m.icon
@@ -1315,28 +1292,28 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                         onClick={() => m.enabled && navigate(m.to)}
                         aria-current={m.active ? "page" : undefined}
                         className={cn(
-                          "relative flex min-w-0 flex-col items-center gap-1 rounded-xl px-1 py-2 transition duration-200",
+                          "relative flex min-w-0 flex-col items-center gap-1.5 rounded-lg px-1 py-2 transition-colors duration-150",
                           !m.enabled
-                            ? "cursor-not-allowed bg-slate-50 ring-1 ring-slate-200/70"
+                            ? "cursor-not-allowed ring-1 ring-[var(--sb-border)] opacity-60"
                             : m.active
-                              ? "bg-indigo-50 ring-2 ring-indigo-500"
-                              : "bg-white ring-1 ring-[var(--sb-border)] hover:-translate-y-0.5 hover:shadow-sm hover:ring-indigo-300"
+                              ? "bg-white ring-1 ring-[var(--sb-border-strong)] shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+                              : "ring-1 ring-[var(--sb-border)] hover:bg-[var(--sb-hover)]"
                         )}
                       >
                         <span
                           className={cn(
-                            "flex h-7 w-7 items-center justify-center rounded-lg",
+                            "flex h-4 w-4 items-center justify-center",
                             !m.enabled
-                              ? "bg-slate-200/60 text-slate-400"
+                              ? "text-[var(--sb-ink-faint)]"
                               : m.active
-                                ? "bg-gradient-to-br from-indigo-500 to-violet-500 text-white shadow-md shadow-indigo-500/30"
-                                : "bg-indigo-50 text-indigo-600"
+                                ? "text-[var(--sb-accent)]"
+                                : "text-[var(--sb-ink-soft)]"
                           )}
                         >
-                          <Icon className="h-3.5 w-3.5" />
+                          <Icon className="h-4 w-4" />
                         </span>
-                        <span className={cn("max-w-full truncate text-[10px] font-bold leading-none", m.enabled ? "text-[var(--sb-ink)]" : "text-slate-400")}>{m.short}</span>
-                        {!m.enabled && <Lock aria-hidden="true" className="absolute right-1 top-1 h-2.5 w-2.5 text-slate-300" />}
+                        <span className={cn("max-w-full truncate text-xs font-medium leading-none", m.active ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)]")}>{m.short}</span>
+                        {!m.enabled && <Lock aria-hidden="true" className="absolute right-1 top-1 h-3 w-3 text-[var(--sb-ink-faint)]" />}
                       </button>
                     )
                   })}
@@ -1348,22 +1325,22 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
 
           {/* Search Bar */}
           {!isCollapsed && (
-            <div className="relative animate-[slideIn_0.4s_ease-out_0.2s_both]">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[var(--sb-ink-faint)] w-4 h-4 z-10 transition-colors duration-200" />
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--sb-ink-faint)] w-4 h-4 z-10" />
               <Input
                 type="text"
-                placeholder="Search Menu..."
+                placeholder="Search menu"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={cn(
-                  "w-full pl-9 py-2 bg-slate-100 border border-transparent rounded-xl text-sm text-[var(--sb-ink)] placeholder:text-[var(--sb-ink-faint)] focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 text-left",
+                  "w-full h-9 pl-9 bg-[var(--sb-hover)] border border-transparent rounded-lg text-[13px] text-[var(--sb-ink)] placeholder:text-[var(--sb-ink-faint)] focus:outline-none focus:bg-white focus:border-[var(--sb-border-strong)] focus:ring-2 focus:ring-[var(--sb-accent)]/20 transition-colors duration-150 text-left",
                   searchQuery ? "pr-9" : "pr-3"
                 )}
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink)] transition duration-200 hover:scale-110 z-10"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink)] transition-colors duration-150 z-10"
                   aria-label="Clear search"
                 >
                   <X className="w-4 h-4" />
@@ -1374,9 +1351,9 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         </div>
 
         {/* Navigation Menu */}
-        <nav className="admin-sidebar-scroll flex-1 min-h-0 overflow-y-auto overscroll-y-contain px-3 pt-3 pb-6 space-y-2">
+        <nav className="admin-sidebar-scroll flex-1 min-h-0 overflow-y-auto overscroll-y-contain px-3 pt-3 pb-6 space-y-0.5">
           {filteredMenuData.length === 0 && searchQuery.trim() ? (
-            <div className="px-3 py-12 text-left animate-[fadeIn_0.4s_ease-out]">
+            <div className="px-3 py-12 text-left">
               <p className="text-[var(--sb-ink-soft)] text-sm font-medium text-left">No menu items found</p>
               <p className="text-[var(--sb-ink-faint)] text-sm mt-2 text-left">Try a different search term</p>
             </div>
@@ -1391,19 +1368,17 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                   <div
                     key={index}
                     className={cn(
-                      index > 0 ? "mt-5" : "",
-                      "animate-[fadeIn_0.4s_ease-out]"
+                      index > 0 ? "mt-6" : ""
                     )}
                     style={{ animationDelay: `${Math.min(index, 6) * 0.03}s` }}
                   >
                     {!isCollapsed && !inMaster && multiSection && (
                       <div className="mb-2 flex items-center gap-2 px-2.5">
-                        <span aria-hidden="true" className={cn("h-1.5 w-1.5 shrink-0 rounded-full", toneForLabel(item.label).dot)} />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--sb-ink-faint)]">{item.label}</span>
+                        <span className="text-xs font-medium text-[var(--sb-ink-faint)]">{item.label}</span>
                         <span aria-hidden="true" className="h-px flex-1 bg-[var(--sb-border)]" />
                       </div>
                     )}
-                    <div className="space-y-1.5">
+                    <div className="space-y-0.5">
                       {item.items.map((subItem, subIndex) => renderMenuItem(subItem, `${index}-${subIndex}`, true, inMaster || !multiSection ? undefined : toneForLabel(item.label)))}
                     </div>
                   </div>
@@ -1415,7 +1390,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
           )}
         </nav>
         {/* Fades the list out at the bottom so it reads as scrollable without a scrollbar. */}
-        <div aria-hidden="true" className="pointer-events-none relative z-10 -mt-6 h-6 shrink-0 bg-gradient-to-t from-[var(--sb-surface)] to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none relative z-10 -mt-6 h-6 shrink-0 bg-[var(--sb-surface)]" />
         {!isCollapsed && <SidebarAccount />}
       </div>
     </>

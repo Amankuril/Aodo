@@ -21,7 +21,6 @@ import {
   PlusCircle,
   Bell,
   BellOff,
-  Sparkles,
   SlidersHorizontal,
   Car,
   Truck,
@@ -73,41 +72,41 @@ function getAdminRouteDetails(pathname) {
     name: "Food Admin",
     shortName: "Food",
     icon: UtensilsCrossed,
-    badgeColor: "bg-amber-50 text-amber-700 border-amber-200/80",
-    iconColor: "text-amber-600",
+    badgeColor: "bg-white text-slate-700 border-slate-200",
+    iconColor: "text-slate-500",
   };
 
   if (path.includes("/master")) {
     module = {
       name: "Master Control",
       shortName: "Master",
-      icon: Sparkles,
-      badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200/80",
-      iconColor: "text-indigo-600",
+      icon: SlidersHorizontal,
+      badgeColor: "bg-white text-slate-700 border-slate-200",
+      iconColor: "text-slate-500",
     };
   } else if (path.includes("/quick-commerce")) {
     module = {
       name: "Quick Commerce Admin",
       shortName: "Quick",
       icon: ShoppingBasket,
-      badgeColor: "bg-violet-50 text-violet-700 border-violet-200/80",
-      iconColor: "text-violet-600",
+      badgeColor: "bg-white text-slate-700 border-slate-200",
+      iconColor: "text-slate-500",
     };
   } else if (path.includes("/taxi")) {
     module = {
       name: "Taxi Admin",
       shortName: "Taxi",
       icon: Car,
-      badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
-      iconColor: "text-emerald-600",
+      badgeColor: "bg-white text-slate-700 border-slate-200",
+      iconColor: "text-slate-500",
     };
   } else if (path.includes("/delivery")) {
     module = {
       name: "Delivery Fleet",
       shortName: "Delivery",
       icon: Truck,
-      badgeColor: "bg-blue-50 text-blue-700 border-blue-200/80",
-      iconColor: "text-blue-600",
+      badgeColor: "bg-white text-slate-700 border-slate-200",
+      iconColor: "text-slate-500",
     };
   }
 
@@ -466,7 +465,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] transition-all">
+      <header className="sticky top-0 z-40 bg-white border-b border-slate-200/80">
         <div className="flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 h-16">
           
           {/* Left Section: Mobile Menu & Breadcrumbs / Context */}
@@ -474,7 +473,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
             {/* Mobile Hamburger Trigger */}
             <button
               onClick={onMenuClick}
-              className="lg:hidden h-9.5 w-9.5 flex items-center justify-center rounded-xl text-slate-700 bg-slate-100 hover:bg-slate-200/80 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/20"
+              className="lg:hidden h-9 w-9 flex items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 active:scale-[0.97] transition-[background-color,transform] duration-150"
               aria-label="Toggle navigation menu"
             >
               <Menu className="w-5 h-5" />
@@ -482,7 +481,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
 
             {/* Mobile Brand (When Sidebar is Hidden) */}
             <div className="flex lg:hidden items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-indigo-50/80 border border-indigo-100 flex items-center justify-center p-1 overflow-hidden shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center p-1 overflow-hidden shrink-0">
                 <img
                   src={companyLogoUrl}
                   alt={companyName}
@@ -492,7 +491,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                   }}
                 />
               </div>
-              <span className="text-sm font-bold text-slate-900 truncate max-w-[110px] sm:max-w-[160px]">
+              <span className="text-sm font-semibold text-slate-900 truncate max-w-[110px] sm:max-w-[160px]">
                 {companyName}
               </span>
             </div>
@@ -500,7 +499,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
             {/* Desktop Brand (Only when sidebar is collapsed to 80px) */}
             {isSidebarCollapsed && (
               <div className="hidden lg:flex items-center gap-2.5 pr-3 border-r border-slate-200">
-                <div className="h-8 w-8 rounded-lg bg-indigo-50 border border-indigo-100/80 flex items-center justify-center p-1 overflow-hidden shadow-2xs">
+                <div className="h-8 w-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center p-1 overflow-hidden">
                   <img
                     src={companyLogoUrl}
                     alt={companyName}
@@ -510,7 +509,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                     }}
                   />
                 </div>
-                <span className="text-xs font-bold text-slate-800 tracking-tight">
+                <span className="text-sm font-semibold text-slate-900">
                   {companyName}
                 </span>
               </div>
@@ -520,7 +519,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
             <div className="hidden lg:flex items-center gap-2 min-w-0">
               {/* Module Pill */}
               <div
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border shadow-2xs transition-colors shrink-0 ${module.badgeColor}`}
+                className={`inline-flex h-7 items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium border shrink-0 ${module.badgeColor}`}
               >
                 <ModuleIcon className={`w-3.5 h-3.5 ${module.iconColor}`} />
                 <span>{module.name}</span>
@@ -529,7 +528,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
               <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
 
               {/* Active Page Title */}
-              <h1 className="text-sm font-semibold text-slate-800 tracking-tight truncate max-w-[220px] xl:max-w-xs">
+              <h1 className="text-sm font-medium text-slate-900 truncate max-w-[220px] xl:max-w-xs">
                 {pageTitle}
               </h1>
             </div>
@@ -541,15 +540,15 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Universal search (Ctrl + K)"
-              className="group flex items-center justify-between w-full h-9.5 sm:h-10 px-3 sm:px-3.5 rounded-xl bg-slate-100/70 hover:bg-white text-slate-500 hover:text-slate-800 border border-slate-200/80 hover:border-slate-300 hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/20 transition-all cursor-pointer"
+              className="group flex items-center justify-between w-full h-9 px-3 rounded-lg bg-slate-100 hover:bg-slate-200/60 text-slate-500 border border-transparent transition-colors duration-150 cursor-pointer"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <Search className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-colors shrink-0" />
-                <span className="text-xs sm:text-sm text-slate-400 group-hover:text-slate-600 truncate">
-                  Search orders, users, restaurants...
+                <Search className="w-4 h-4 text-slate-500 shrink-0" />
+                <span className="text-[13px] text-slate-500 truncate">
+                  Search orders, customers, restaurants
                 </span>
               </div>
-              <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-400 group-hover:text-slate-600 bg-white border border-slate-200/90 rounded-md shadow-2xs shrink-0">
+              <kbd className="hidden sm:inline-flex items-center gap-0.5 h-5 px-1.5 text-[11px] font-mono text-slate-500 bg-white border border-slate-200 rounded shrink-0">
                 <span className="text-[11px] leading-none">⌘</span>K
               </kbd>
             </button>
@@ -557,26 +556,16 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
 
           {/* Right Section: Status, Live Store, Notifications & Admin Menu */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            {/* Live System Beacon (Desktop only) */}
-            <div className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] font-semibold">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>Live System</span>
-            </div>
-
             {/* Quick Live App / Store Preview Link */}
             <a
               href="/food/user"
               target="_blank"
               rel="noopener noreferrer"
               title="Open customer app in a new tab"
-              className="hidden md:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-indigo-600 bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 hover:border-indigo-200/80 shadow-2xs transition-all"
+              className="hidden md:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors duration-150"
             >
-              <Globe className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600" />
-              <span>Live App</span>
-              <ExternalLink className="w-3 h-3 opacity-60" />
+              <span>Customer app</span>
+              <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
             </a>
 
             {pushStatus === "prompt" && (
@@ -584,7 +573,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                 type="button"
                 onClick={enablePush}
                 title="Get a phone/browser alert when a restaurant request is waiting for you"
-                className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 shadow-2xs transition-all"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors duration-150"
               >
                 <Bell className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Enable notifications</span>
@@ -596,31 +585,28 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
               <PopoverTrigger asChild>
                 <button
                   type="button"
-                  className="relative h-9.5 w-9.5 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 shadow-2xs flex items-center justify-center transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/20"
+                  className="relative h-9 w-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-[background-color,color,transform] duration-150 active:scale-[0.97]"
                   aria-label={notificationCount > 0 ? `${notificationCount} unread notifications` : "Notifications"}
                 >
-                  <Bell className="w-4.5 h-4.5" />
+                  <Bell className="w-4 h-4" />
                   {notificationCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center px-1 ring-2 ring-white shadow-2xs animate-pulse">
+                    <span className="absolute -top-1 -right-1 min-w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-medium tabular-nums flex items-center justify-center px-1 ring-2 ring-white">
                       {notificationCount > 9 ? "9+" : notificationCount}
                     </span>
                   )}
                 </button>
               </PopoverTrigger>
               <PopoverContent
-                className="w-88 sm:w-96 p-0 mt-2 border border-slate-200/90 shadow-2xl rounded-2xl overflow-hidden bg-white z-50 animate-in fade-in-0 zoom-in-95 duration-150"
+                className="w-88 sm:w-96 p-0 mt-2 border border-slate-200 shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl overflow-hidden bg-white z-50 animate-in fade-in-0 slide-in-from-top-1 duration-150"
                 align="end"
               >
                 <div className="bg-white">
                   {/* Notifications Header */}
-                  <div className="px-4 py-3 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between">
+                  <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="p-1 rounded-md bg-indigo-50 text-indigo-600">
-                        <Bell className="w-3.5 h-3.5" />
-                      </div>
                       <span className="text-sm font-semibold text-slate-900">Notifications</span>
                       {notificationCount > 0 && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700">
+                        <span className="text-xs tabular-nums text-slate-500">
                           {notificationCount} new
                         </span>
                       )}
@@ -632,7 +618,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                           onClick={() => {
                             if (clearAllNotifications) clearAllNotifications();
                           }}
-                          className="text-[11px] font-medium text-slate-500 hover:text-slate-700 transition-colors"
+                          className="text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors duration-150"
                         >
                           Clear all
                         </button>
@@ -640,7 +626,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                       <button
                         type="button"
                         onClick={openNotificationsPage}
-                        className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5"
+                        className="text-xs font-medium text-indigo-700 hover:text-indigo-800 flex items-center gap-0.5"
                       >
                         <span>View all</span>
                         <ChevronRight className="w-3 h-3" />
@@ -652,12 +638,12 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                   <div className="max-h-84 overflow-y-auto divide-y divide-slate-100">
                     {adminNotifications.length === 0 ? (
                       <div className="px-6 py-12 text-center flex flex-col items-center justify-center gap-2">
-                        <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-1">
-                          <BellOff className="w-6 h-6" />
+                        <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 mb-1">
+                          <BellOff className="w-[18px] h-[18px]" />
                         </div>
-                        <p className="text-sm font-semibold text-slate-800">All caught up!</p>
+                        <p className="text-sm font-medium text-slate-800">Nothing waiting for you</p>
                         <p className="text-xs text-slate-500 max-w-xs">
-                          There are no pending approvals or support alerts at this moment.
+                          No approvals or support alerts are pending
                         </p>
                       </div>
                     ) : (
@@ -666,17 +652,17 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                           key={item?.id}
                           type="button"
                           onClick={() => handleNotificationItemClick(item)}
-                          className="w-full text-left p-3.5 hover:bg-slate-50/80 transition-colors flex items-start gap-3 group"
+                          className="w-full text-left px-4 py-3 hover:bg-slate-50 transition-colors duration-150 flex items-start gap-3"
                         >
-                          <div className="p-2 rounded-xl bg-slate-100 group-hover:bg-white group-hover:shadow-2xs transition-all shrink-0 mt-0.5 border border-slate-200/60">
+                          <div className="p-2 rounded-lg bg-slate-100 shrink-0 mt-0.5">
                             {getNotificationCategoryIcon(item?.category, item?.type)}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
-                              <p className="text-xs font-semibold text-slate-900 truncate">
+                              <p className="text-[13px] font-medium text-slate-900 truncate">
                                 {item?.title || "System Alert"}
                               </p>
-                              <span className="text-[10px] text-slate-400 shrink-0">
+                              <span className="text-xs text-slate-500 tabular-nums shrink-0">
                                 {item?.timeLabel || "Now"}
                               </span>
                             </div>
@@ -684,7 +670,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                               {item?.message || "-"}
                             </p>
                             {item?.metaLabel && (
-                              <p className="text-[10px] text-slate-400 mt-1 truncate">
+                              <p className="text-xs text-slate-500 mt-1 truncate">
                                 {item.metaLabel}
                               </p>
                             )}
@@ -696,13 +682,13 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
 
                   {/* Popover Footer */}
                   {adminNotifications.length > 0 && (
-                    <div className="p-2.5 bg-slate-50/90 border-t border-slate-100 text-center">
+                    <div className="p-2 border-t border-slate-200 text-center">
                       <button
                         type="button"
                         onClick={openNotificationsPage}
-                        className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 w-full py-1 text-center"
+                        className="text-xs font-medium text-indigo-700 hover:text-indigo-800 w-full py-1 text-center"
                       >
-                        Open Notification Center →
+                        Open notification center
                       </button>
                     </div>
                   )}
@@ -718,11 +704,11 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="group flex items-center gap-2 pl-1 sm:pl-1.5 pr-1.5 sm:pr-2.5 py-1 rounded-xl border border-transparent hover:border-slate-200 hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/20 transition-all cursor-pointer"
+                  className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-lg hover:bg-slate-100 transition-colors duration-150 cursor-pointer"
                   aria-label="Account menu"
                 >
                   <div className="relative">
-                    <div className="w-8.5 h-8.5 rounded-xl bg-gradient-to-tr from-slate-900 via-indigo-950 to-indigo-800 text-white flex items-center justify-center overflow-hidden text-xs font-bold shadow-2xs ring-1 ring-slate-200/80">
+                    <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-800 flex items-center justify-center overflow-hidden text-xs font-medium">
                       {adminData?.profileImage?.trim() ? (
                         <img
                           src={adminData.profileImage}
@@ -733,31 +719,29 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                         adminInitials
                       )}
                     </div>
-                    {/* Active Online Status Beacon */}
-                    <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
                   </div>
 
                   <div className="hidden md:block text-left leading-tight">
-                    <p className="text-xs font-semibold text-slate-800 max-w-[125px] truncate">
+                    <p className="text-[13px] font-medium text-slate-900 max-w-[125px] truncate">
                       {adminData?.name || "Admin User"}
                     </p>
-                    <span className="text-[10px] font-medium text-indigo-600 bg-indigo-50 px-1 py-0.2 rounded">
+                    <span className="text-xs text-slate-500">
                       {({ subadmin: "Sub-admin", food_superadmin: "Food Super Admin", taxi_superadmin: "Taxi Super Admin" })[adminData?.adminLevel] || "Super Admin"}
                     </span>
                   </div>
 
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 group-hover:translate-y-0.5 transition-all hidden md:block" />
+                  <ChevronDown className="w-4 h-4 text-slate-500 hidden md:block" />
                 </button>
               </DropdownMenuTrigger>
 
               <DropdownMenuContent
                 align="end"
-                className="w-72 mt-2 p-1.5 bg-white border border-slate-200/90 rounded-2xl shadow-2xl z-50 text-slate-900 animate-in fade-in-0 zoom-in-95 duration-150"
+                className="w-72 mt-2 p-1.5 bg-white border border-slate-200 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] z-50 text-slate-900 animate-in fade-in-0 slide-in-from-top-1 duration-150"
               >
                 {/* Hero User Card */}
-                <div className="p-3.5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-xl mb-1.5 shadow-xs">
+                <div className="px-2.5 py-2.5 mb-1 border-b border-slate-200">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-white/10 ring-1 ring-white/20 flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden shrink-0">
                       {adminData?.profileImage?.trim() ? (
                         <img
                           src={adminData.profileImage}
@@ -765,24 +749,21 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <span className="text-sm font-bold text-white">
+                        <span className="text-sm font-medium text-slate-800">
                           {adminInitials}
                         </span>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <p className="text-sm font-bold text-white truncate">
+                        <p className="text-sm font-medium text-slate-900 truncate">
                           {adminData?.name || "Administrator"}
                         </p>
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        
                       </div>
-                      <p className="text-[11px] text-slate-300 truncate">
-                        {adminData?.email || "admin@superapp.com"}
+                      <p className="text-xs text-slate-500 truncate">
+                        {adminData?.email || ""}
                       </p>
-                      <span className="inline-block mt-1 text-[9px] font-bold uppercase tracking-wider bg-white/15 px-1.5 py-0.5 rounded text-indigo-200">
-                        System Owner
-                      </span>
                     </div>
                   </div>
                 </div>
@@ -790,56 +771,56 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                 {/* Dropdown Menu Items */}
                 <DropdownMenuGroup className="space-y-0.5">
                   <DropdownMenuItem
-                    className="cursor-pointer py-2 px-3 rounded-xl hover:bg-slate-100 focus:bg-slate-100 text-slate-700 text-xs font-medium flex items-center justify-between"
+                    className="cursor-pointer h-9 px-2.5 rounded-lg hover:bg-slate-100 focus:bg-slate-100 text-slate-700 text-[13px] font-medium flex items-center justify-between"
                     onClick={() => navigate("/admin/food/profile")}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+                      <div className="text-slate-500">
                         <User className="w-3.5 h-3.5" />
                       </div>
-                      <span>Admin Profile</span>
+                      <span>Admin profile</span>
                     </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                    
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
-                    className="cursor-pointer py-2 px-3 rounded-xl hover:bg-slate-100 focus:bg-slate-100 text-slate-700 text-xs font-medium flex items-center justify-between"
+                    className="cursor-pointer h-9 px-2.5 rounded-lg hover:bg-slate-100 focus:bg-slate-100 text-slate-700 text-[13px] font-medium flex items-center justify-between"
                     onClick={() => navigate("/admin/food/settings")}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+                      <div className="text-slate-500">
                         <Settings className="w-3.5 h-3.5" />
                       </div>
-                      <span>Platform Settings</span>
+                      <span>Platform settings</span>
                     </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                    
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
-                    className="cursor-pointer py-2 px-3 rounded-xl hover:bg-slate-100 focus:bg-slate-100 text-slate-700 text-xs font-medium flex items-center justify-between"
+                    className="cursor-pointer h-9 px-2.5 rounded-lg hover:bg-slate-100 focus:bg-slate-100 text-slate-700 text-[13px] font-medium flex items-center justify-between"
                     onClick={() => window.open("/food/user", "_blank")}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+                      <div className="text-slate-500">
                         <Globe className="w-3.5 h-3.5" />
                       </div>
-                      <span>Customer Store App</span>
+                      <span>Customer app</span>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
 
-                <DropdownMenuSeparator className="my-1.5 bg-slate-100" />
+                <DropdownMenuSeparator className="my-1 bg-slate-200" />
 
                 {/* Logout Button */}
                 <DropdownMenuItem
-                  className="cursor-pointer py-2 px-3 rounded-xl text-rose-600 hover:bg-rose-50 hover:text-rose-700 focus:bg-rose-50 focus:text-rose-700 text-xs font-semibold flex items-center gap-2.5 transition-colors"
+                  className="cursor-pointer h-9 px-2.5 rounded-lg text-red-700 hover:bg-red-50 focus:bg-red-50 focus:text-red-700 text-[13px] font-medium flex items-center gap-2.5 transition-colors duration-150"
                   onSelect={() => setTimeout(() => setLogoutOpen(true), 0)}
                 >
-                  <div className="p-1.5 rounded-lg bg-rose-100/60 text-rose-600">
+                  <div className="text-red-700">
                     <LogOut className="w-3.5 h-3.5" />
                   </div>
-                  <span>Sign Out</span>
+                  <span>Sign out</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -863,7 +844,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
         <DialogContent
           aria-describedby={undefined}
-          className="max-w-2xl p-0 bg-white border border-slate-200/90 rounded-2xl shadow-2xl overflow-hidden focus:outline-none"
+          className="max-w-2xl p-0 bg-white border border-slate-200 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] overflow-hidden focus:outline-none"
         >
           {/* Spotlight Search Header */}
           <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/50">
@@ -906,7 +887,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                   key={tab.id}
                   type="button"
                   onClick={() => setSearchCategory(tab.id)}
-                  className={`px-3 py-1 rounded-lg font-medium transition-all shrink-0 cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg font-medium transition-colors shrink-0 cursor-pointer ${
                     searchCategory === tab.id
                       ? "bg-indigo-600 text-white shadow-2xs"
                       : "bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-100/70"
@@ -923,7 +904,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
             {searchQuery.trim() === "" ? (
               <div className="space-y-5">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-1">
+                  <p className="text-xs font-medium text-slate-500 mb-3 px-1">
                     Quick Navigation
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -932,49 +913,49 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                         icon: Package,
                         label: "All Orders",
                         path: "/admin/food/orders/all",
-                        color: "bg-indigo-50 text-indigo-600 border-indigo-100",
+                        color: "bg-slate-100 text-slate-600 border-transparent",
                       },
                       {
                         icon: Building2,
                         label: "Restaurants",
                         path: "/admin/food/restaurants",
-                        color: "bg-amber-50 text-amber-600 border-amber-100",
+                        color: "bg-slate-100 text-slate-600 border-transparent",
                       },
                       {
                         icon: UtensilsCrossed,
                         label: "Foods Menu",
                         path: "/admin/food/foods",
-                        color: "bg-orange-50 text-orange-600 border-orange-100",
+                        color: "bg-slate-100 text-slate-600 border-transparent",
                       },
                       {
                         icon: Users,
                         label: "Customers",
                         path: "/admin/food/customers",
-                        color: "bg-emerald-50 text-emerald-600 border-emerald-100",
+                        color: "bg-slate-100 text-slate-600 border-transparent",
                       },
                       {
                         icon: FileText,
                         label: "Reports",
                         path: "/admin/food/transaction-report",
-                        color: "bg-purple-50 text-purple-600 border-purple-100",
+                        color: "bg-slate-100 text-slate-600 border-transparent",
                       },
                       {
                         icon: SlidersHorizontal,
                         label: "Master Settings",
                         path: "/admin/master/platform-settings",
-                        color: "bg-sky-50 text-sky-600 border-sky-100",
+                        color: "bg-slate-100 text-slate-600 border-transparent",
                       },
                       {
                         icon: ShieldCheck,
                         label: "Safety & SOS",
                         path: "/admin/master/safety",
-                        color: "bg-rose-50 text-rose-600 border-rose-100",
+                        color: "bg-slate-100 text-slate-600 border-transparent",
                       },
                       {
                         icon: Bell,
                         label: "Notifications",
                         path: "/admin/food/notifications",
-                        color: "bg-teal-50 text-teal-600 border-teal-100",
+                        color: "bg-slate-100 text-slate-600 border-transparent",
                       },
                     ].map((action, idx) => (
                       <button
@@ -983,14 +964,14 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                           setSearchOpen(false);
                           navigate(action.path);
                         }}
-                        className="flex flex-col items-start p-3 rounded-xl border border-slate-200/80 bg-white hover:border-indigo-300 hover:shadow-xs transition-all text-left group"
+                        className="flex flex-col items-start p-3 rounded-xl border border-slate-200/80 bg-white hover:border-indigo-300 hover:shadow-xs transition-colors text-left group"
                       >
                         <div
-                          className={`p-2 rounded-lg border mb-2 group-hover:scale-105 transition-transform ${action.color}`}
+                          className={`p-2 rounded-lg border mb-2 transition-transform ${action.color}`}
                         >
                           <action.icon className="w-4 h-4" />
                         </div>
-                        <span className="text-xs font-semibold text-slate-800 group-hover:text-indigo-600">
+                        <span className="text-[13px] font-medium text-slate-800">
                           {action.label}
                         </span>
                       </button>
@@ -1004,13 +985,13 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                     <div className="flex items-center justify-between mb-2 px-1">
                       <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                         <Clock className="w-3.5 h-3.5" />
-                        <span>Recent Searches</span>
+                        <span>Recent searches</span>
                       </div>
                       <button
                         onClick={clearRecent}
-                        className="text-[11px] text-rose-500 hover:underline cursor-pointer"
+                        className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
                       >
-                        Clear All
+                        Clear all
                       </button>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1048,7 +1029,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                   Object.entries(filteredAndGroupedResults).map(([type, results]) => (
                     <div key={type} className="mb-4">
                       <div className="flex items-center gap-2 mb-2 px-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <span className="text-[10px] font-medium text-slate-500">
                           {type}s ({results.length})
                         </span>
                         <div className="h-px flex-1 bg-slate-100"></div>
@@ -1058,7 +1039,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                           <button
                             key={`${type}-${idx}`}
                             onClick={() => handleResultClick(result)}
-                            className="w-full flex items-center gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/40 transition-all text-left group"
+                            className="w-full flex items-center gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/40 transition-colors text-left group"
                           >
                             <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 group-hover:bg-white group-hover:text-indigo-600 group-hover:shadow-2xs transition-colors shrink-0">
                               {result.type === "Order" && <Package className="w-4 h-4" />}
@@ -1081,7 +1062,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
                                 </p>
                               )}
                             </div>
-                            <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all shrink-0" />
+                            <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-colors shrink-0" />
                           </button>
                         ))}
                       </div>

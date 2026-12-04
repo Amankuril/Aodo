@@ -4,6 +4,7 @@ import AdminSidebar from "./AdminSidebar"
 import AdminNavbar from "./AdminNavbar"
 import AdminPageGate from "./AdminPageGate"
 import { API_BASE_URL } from "@food/api/config"
+import "./adminTheme.css"
 
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
@@ -48,6 +49,12 @@ export default function AdminLayout() {
   }, [])
   const closeSidebar = useCallback(() => setSidebarOpen(false), [])
   const toggleSidebar = useCallback(() => setSidebarOpen((open) => !open), [])
+
+  // The admin theme (adminTheme.css) is scoped to <body> so portalled dialogs get it; the customer site does not.
+  useEffect(() => {
+    document.body.classList.add('aodo-admin')
+    return () => document.body.classList.remove('aodo-admin')
+  }, [])
 
   // The mobile drawer closes on navigation and on Escape.
   useEffect(() => { setSidebarOpen(false) }, [location.pathname])
