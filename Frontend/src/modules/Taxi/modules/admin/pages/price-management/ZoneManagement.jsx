@@ -115,8 +115,9 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
         adminService.getDrivers(1, 200),
       ]);
 
+      // Declared out here: the edit lookup below reads it too (it was scoped to this if and threw on /edit/:id).
+      const zoneData = zoneRes ? (zoneRes.success ? (zoneRes.data?.results || zoneRes.data) : zoneRes) : [];
       if (zoneRes) {
-        const zoneData = zoneRes.success ? (zoneRes.data?.results || zoneRes.data) : zoneRes;
         setZones(Array.isArray(zoneData) ? zoneData : []);
       }
 
@@ -218,7 +219,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
         icon: {
           path: google.maps.SymbolPath.CIRCLE,
           scale: 8,
-          fillColor: "#4f46e5",
+          fillColor: "#c2410c",
           fillOpacity: 1,
           strokeColor: "#ffffff",
           strokeWeight: 2,
@@ -281,9 +282,9 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
     if (ordered.length >= 2) {
       polygonRef.current = new google.maps.Polygon({
         paths: ordered,
-        fillColor: "#4f46e5",
+        fillColor: "#c2410c",
         fillOpacity: 0.25,
-        strokeColor: "#4f46e5",
+        strokeColor: "#c2410c",
         strokeWeight: 2,
         clickable: false,
         editable: false,
@@ -308,10 +309,10 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
     
     const polygon = new google.maps.Polygon({
       paths: path,
-      strokeColor: "#4f46e5",
+      strokeColor: "#c2410c",
       strokeOpacity: 0.8,
       strokeWeight: 3,
-      fillColor: "#4f46e5",
+      fillColor: "#c2410c",
       fillOpacity: 0.25,
       editable: true,
       draggable: false,
@@ -868,7 +869,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
             <div className="bg-white rounded-xl border border-gray-200 p-6 flex items-center justify-between shadow-sm">
                <div className="flex items-center gap-4">
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${enablePeakZoneGlobal ? 'bg-amber-50 text-amber-600' : 'bg-gray-50 text-gray-300'}`}>
-                     <Zap size={20} className={enablePeakZoneGlobal ? 'animate-pulse' : ''} />
+                     <Zap size={20} />
                   </div>
                   <div>
                      <h3 className="text-sm font-semibold text-gray-900">Dynamic Peak Pricing</h3>
@@ -907,19 +908,19 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="bg-gray-50/50 border-b border-gray-100">
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold text-gray-400 uppercase tracking-widest">S.No</th>
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold text-gray-400 uppercase tracking-widest">Market Zone Identity</th>
-                        <th className="px-6 py-3.5 text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest">Status</th>
-                        <th className="px-6 py-3.5 text-right text-[10px] font-bold text-gray-400 uppercase tracking-widest">Actions</th>
+                        <th className="px-6 py-3.5 text-left text-xs font-medium text-gray-400">S.No</th>
+                        <th className="px-6 py-3.5 text-left text-xs font-medium text-gray-400">Market Zone Identity</th>
+                        <th className="px-6 py-3.5 text-center text-xs font-medium text-gray-400">Status</th>
+                        <th className="px-6 py-3.5 text-right text-xs font-medium text-gray-400">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100">
                       {filteredZones.map((zone, idx) => (
                         <tr key={zone._id || zone.id} className="hover:bg-gray-50/50 transition-colors group">
-                          <td className="px-6 py-4 whitespace-nowrap text-xs font-bold text-gray-400">{(idx + 1).toString().padStart(2, '0')}</td>
+                          <td className="px-6 py-4 whitespace-nowrap text-xs font-semibold text-gray-400">{(idx + 1).toString().padStart(2, '0')}</td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center gap-3">
-                              <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 shadow-sm border border-indigo-100/50 transition-transform group-hover:scale-105">
+                              <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 shadow-sm border border-indigo-100/50 transition-transform">
                                 <Target size={16} />
                               </div>
                               <span className="font-semibold text-gray-900">{zone.name || zone.zone_name}</span>
@@ -928,7 +929,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                           <td className="px-6 py-4 whitespace-nowrap text-center">
                             <button 
                                onClick={() => handleStatusToggle(zone._id || zone.id, zone.active)} 
-                               className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${zone.active ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-gray-50 text-gray-400 border border-gray-200'}`}
+                               className={`px-2.5 py-1 rounded-full text-xs font-medium ${zone.active ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-gray-50 text-gray-400 border border-gray-200'}`}
                             >
                                {zone.active ? 'Active' : 'Inactive'}
                             </button>
@@ -1022,7 +1023,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                         </select>
                       </div>
 
-                      <div className={`rounded-[26px] border p-5 transition-all ${
+                      <div className={`rounded-2xl border p-5 transition-all ${
                         formData.ride_surge_enabled
                           ? 'border-emerald-200 bg-[linear-gradient(135deg,rgba(236,253,245,0.92),rgba(255,255,255,1))] shadow-[0_12px_30px_rgba(15,118,110,0.08)]'
                           : 'border-slate-200 bg-white'
@@ -1165,7 +1166,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                                       className="h-full w-full object-cover"
                                     />
                                   ) : (
-                                    <div className="flex h-full w-full items-center justify-center text-lg font-bold text-gray-300">
+                                    <div className="flex h-full w-full items-center justify-center text-lg font-semibold text-gray-300">
                                       {(place.name || '?').charAt(0).toUpperCase()}
                                     </div>
                                   )}
@@ -1189,7 +1190,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                                   </p>
 
                                   <div className="mt-2 flex items-center gap-3">
-                                    <label className="cursor-pointer text-[11px] font-semibold uppercase tracking-wide text-indigo-600 hover:text-indigo-700">
+                                    <label className="cursor-pointer text-xs font-medium text-indigo-600 hover:text-indigo-700">
                                       <input
                                         type="file"
                                         accept="image/*"
@@ -1306,7 +1307,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                         <button
                           type="button"
                           onClick={toggleDrawingMode}
-                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[11px] font-black uppercase tracking-widest text-white shadow-sm transition-all active:scale-95 ${
+                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium text-white shadow-sm transition-all active:scale-95 ${
                             isDrawing
                               ? 'bg-rose-600 hover:bg-rose-700'
                               : 'bg-indigo-600 hover:bg-indigo-700'
@@ -1322,7 +1323,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                         <button 
                           type="button"
                           onClick={clearDrawing}
-                          className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-widest text-rose-600 shadow-sm transition-all border border-gray-200 hover:bg-rose-50 active:scale-95"
+                          className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-medium text-rose-600 shadow-sm transition-all border border-gray-200 hover:bg-rose-50 active:scale-95"
                         >
                           <X size={14} />
                           Clear Map
