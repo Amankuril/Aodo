@@ -132,7 +132,7 @@ function SidebarAccount() {
   const role = admin.adminLevel === "platform_superadmin" ? "Super Admin" : admin.role || "Admin"
   const initials = String(name).split(/\s+/).map((w) => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase()
   return (
-    <div className="shrink-0 border-t border-[var(--sb-border)] bg-white px-3 py-3">
+    <div className="shrink-0 border-t border-[var(--sb-border)] bg-[var(--sb-surface)] px-3 py-3">
       <Link
         to="/admin/food/profile"
         className="flex items-center gap-2.5 rounded-lg p-1.5 transition-colors duration-150 hover:bg-[var(--sb-hover)]"
@@ -1039,22 +1039,25 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
          * fill is easy to miss, and this panel has ~90 destinations to scan.
          */
         .admin-sidebar-root {
- /* Aodo admin: graphite neutrals, one ember accent (see adminTheme.css). */
- --sb-surface: #fafafa;
- --sb-surface-raised: #ffffff;
- --sb-border: rgba(23, 23, 23, 0.08);
- --sb-border-strong: rgba(23, 23, 23, 0.14);
- --sb-hover: rgba(23, 23, 23, 0.04);
+ /* Aodo admin: a charcoal rail beside the light canvas, one ember accent (see adminTheme.css). */
+ --sb-surface: #171717;
+ --sb-surface-raised: #232323;
+ --sb-border: rgba(255, 255, 255, 0.08);
+ --sb-border-strong: rgba(255, 255, 255, 0.14);
+ --sb-hover: rgba(255, 255, 255, 0.05);
 
- --sb-ink: #171717;
- --sb-ink-soft: #525252;
- /* Section labels and inactive icons, ~4.6:1 on --sb-surface. */
- --sb-ink-faint: #737373;
+ --sb-ink: #fafafa;
+ --sb-ink-soft: #b4b4b4;
+ /* Section labels and inactive icons, ~5.4:1 on --sb-surface. */
+ --sb-ink-faint: #8f8f8f;
 
  /* The current page: one surface step, its icon or marker in the accent. */
- --sb-active-bg: rgba(23, 23, 23, 0.06);
- --sb-active-ink: #171717;
- --sb-accent: #c2410c;
+ --sb-active-bg: rgba(255, 255, 255, 0.08);
+ --sb-active-ink: #ffffff;
+ /* Accent as ink (icons, markers) is a lighter ember so it reads on charcoal;
+    as a fill under white text it stays the panel's #c2410c. */
+ --sb-accent: #f07a3e;
+ --sb-accent-fill: #c2410c;
         }
 
         @keyframes slideIn {
@@ -1118,7 +1121,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
            rules, which is why an older ::-webkit-only bar drew as a fat grey strip. */
         .admin-sidebar-scroll {
           scrollbar-width: thin;
-          scrollbar-color: rgba(23, 23, 23, 0.14) transparent;
+          scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
         }
 
         /*
@@ -1251,14 +1254,14 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                   className={cn(
                     "group flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[var(--sb-ink)] transition-colors duration-150",
                     inMaster
-                      ? "bg-white ring-1 ring-[var(--sb-border-strong)] shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+                      ? "bg-[var(--sb-surface-raised)] ring-1 ring-[var(--sb-border-strong)]"
                       : "ring-1 ring-[var(--sb-border)] hover:bg-[var(--sb-hover)]"
                   )}
                 >
                   <span
                     className={cn(
                       "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150",
-                      inMaster ? "bg-[var(--sb-accent)] text-white" : "bg-[var(--sb-active-bg)] text-[var(--sb-ink-soft)]"
+                      inMaster ? "bg-[var(--sb-accent-fill)] text-white" : "bg-[var(--sb-active-bg)] text-[var(--sb-ink-soft)]"
                     )}
                   >
                     <SlidersHorizontal className="h-4 w-4" />
@@ -1293,7 +1296,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                           !m.enabled
                             ? "cursor-not-allowed ring-1 ring-[var(--sb-border)] opacity-60"
                             : m.active
-                              ? "bg-white ring-1 ring-[var(--sb-border-strong)] shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+                              ? "bg-[var(--sb-surface-raised)] ring-1 ring-[var(--sb-border-strong)]"
                               : "ring-1 ring-[var(--sb-border)] hover:bg-[var(--sb-hover)]"
                         )}
                       >
@@ -1330,7 +1333,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={cn(
-                  "w-full h-9 pl-9 bg-[var(--sb-hover)] border border-transparent rounded-lg text-[13px] text-[var(--sb-ink)] placeholder:text-[var(--sb-ink-faint)] focus:outline-none focus:bg-white focus:border-[var(--sb-border-strong)] focus:ring-2 focus:ring-[var(--sb-accent)]/20 transition-colors duration-150 text-left",
+                  "w-full h-9 pl-9 bg-[var(--sb-hover)] border border-transparent rounded-lg text-[13px] text-[var(--sb-ink)] placeholder:text-[var(--sb-ink-faint)] focus:outline-none focus:bg-[var(--sb-surface-raised)] focus:border-[var(--sb-border-strong)] focus:ring-2 focus:ring-[var(--sb-accent)]/20 transition-colors duration-150 text-left",
                   searchQuery ? "pr-9" : "pr-3"
                 )}
               />

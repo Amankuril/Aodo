@@ -363,8 +363,8 @@ const AdminSidebar = ({ isOpen, onClose }) => {
           className={`
             flex h-9 items-center gap-2.5 px-3 rounded-lg transition-colors cursor-pointer text-sm
             ${active
-              ? "bg-neutral-900/[0.06] text-neutral-900"
-              : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-900/[0.04]"
+              ? "bg-white/[0.08] text-white"
+              : "text-[#b4b4b4] hover:text-white hover:bg-white/[0.05]"
             }
           `}
           onClick={() => {
@@ -375,7 +375,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             }
           }}>
           <Icon
-            className={`h-4 w-4 flex-shrink-0 ${active ? "text-[#c2410c]" : "text-neutral-500"
+            className={`h-4 w-4 flex-shrink-0 ${active ? "text-[#f07a3e]" : "text-[#8f8f8f]"
               }`}
           />
           <span className="flex-1 truncate text-sm font-medium">{item.title}</span>
@@ -406,7 +406,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.2 }}>
-              <ChevronDown className="h-3.5 w-3.5 text-neutral-400" />
+              <ChevronDown className="h-3.5 w-3.5 text-[#8f8f8f]" />
             </motion.div>
           )}
         </div>
@@ -420,7 +420,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
               className="overflow-hidden">
-              <div className="ml-5 mt-0.5 space-y-0.5 border-l border-neutral-900/[0.08] pl-3">
+              <div className="ml-5 mt-0.5 space-y-0.5 border-l border-white/[0.08] pl-3">
                 {item.children.map((child, index) => {
                   const childRoute = getChildRoute(item.route, child);
                   const isChildActive =
@@ -437,8 +437,8 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                       className={`
                         flex h-8 cursor-pointer items-center justify-between rounded-lg px-3 text-[13px] transition-colors
                         ${isChildActive
-                          ? "bg-neutral-900/[0.06] font-medium text-neutral-900"
-                          : "text-neutral-500 hover:bg-neutral-900/[0.04] hover:text-neutral-900"
+                          ? "bg-white/[0.08] font-medium text-white"
+                          : "text-[#8f8f8f] hover:bg-white/[0.05] hover:text-white"
                         }
                       `}>
                       <span>{child}</span>
@@ -468,12 +468,12 @@ const AdminSidebar = ({ isOpen, onClose }) => {
 
   // Sidebar content
   const sidebarContent = (
-    <div className="h-full w-full flex flex-col bg-[#fafafa] border-r border-neutral-900/[0.08] overflow-hidden">
+    <div className="h-full w-full flex flex-col bg-[#171717] border-r border-white/[0.08] overflow-hidden">
       {/* Header Section */}
-      <div className="shrink-0 px-3 py-3 border-b border-neutral-900/[0.08] bg-white">
+      <div className="shrink-0 px-3 py-3 border-b border-white/[0.08] bg-[#171717]">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-neutral-900/[0.08] bg-neutral-900/[0.04] p-1">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white p-1">
               <img
                 src={effectiveLogo}
                 alt={servicesTitle}
@@ -486,11 +486,11 @@ const AdminSidebar = ({ isOpen, onClose }) => {
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <h3 className="truncate text-[15px] font-semibold leading-tight text-neutral-900">
+              <h3 className="truncate text-[15px] font-semibold leading-tight text-white">
                 {servicesTitle}
               </h3>
               <div className="mt-1 flex items-center gap-1.5">
-                <span className="text-xs text-neutral-500">
+                <span className="text-xs text-[#8f8f8f]">
                   {adminUser.role === 'super_admin' ? 'Super admin' : 'Admin'}
                 </span>
               </div>
@@ -500,7 +500,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
           {/* Close Button - Mobile Only */}
           <button
             onClick={onClose}
-            className="p-1.5 hover:bg-neutral-900/[0.04] rounded-lg transition-colors flex-shrink-0 lg:hidden text-neutral-500 hover:text-neutral-900"
+            className="p-1.5 hover:bg-white/[0.05] rounded-lg transition-colors flex-shrink-0 lg:hidden text-[#8f8f8f] hover:text-white"
             aria-label="Close sidebar">
             <FiX className="text-xl" />
           </button>
@@ -508,19 +508,19 @@ const AdminSidebar = ({ isOpen, onClose }) => {
 
         {/* Admin Panel Label */}
         <div className="mb-3">
-          <h2 className="text-sm font-medium text-neutral-600 text-left">
+          <h2 className="text-sm font-medium text-[#b4b4b4] text-left">
             Admin panel
           </h2>
         </div>
 
         {/* Platform module switcher */}
-        <div className="mb-1 flex gap-0.5 rounded-lg border border-neutral-900/[0.08] bg-[#fafafa] p-0.5">
+        <div className="mb-1 flex gap-0.5 rounded-lg border border-white/[0.08] bg-[#171717] p-0.5">
           {showPanel("food") && (
             <button
               type="button"
               onClick={() => navigate("/admin/food")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-neutral-500 hover:text-neutral-900 hover:bg-neutral-900/[0.04]">
-              <UtensilsCrossed className="w-3.5 h-3.5 text-neutral-400" />
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#8f8f8f] hover:text-white hover:bg-white/[0.05]">
+              <UtensilsCrossed className="w-3.5 h-3.5 text-[#8f8f8f]" />
               Food
             </button>
           )}
@@ -528,24 +528,24 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => navigate("/taxi/admin/dashboard")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-neutral-500 hover:text-neutral-900 hover:bg-neutral-900/[0.04]">
-              <Truck className="w-3.5 h-3.5 text-neutral-400" />
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#8f8f8f] hover:text-white hover:bg-white/[0.05]">
+              <Truck className="w-3.5 h-3.5 text-[#8f8f8f]" />
               Taxi
             </button>
           )}
           <button
             type="button"
             onClick={() => navigate("/admin/sp/dashboard")}
-            className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors bg-white text-neutral-900 ring-1 ring-neutral-900/[0.08]">
-            <Wrench className="w-3.5 h-3.5 text-[#c2410c]" />
+            className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors bg-[#232323] text-white ring-1 ring-white/[0.14]">
+            <Wrench className="w-3.5 h-3.5 text-[#f07a3e]" />
             Services
           </button>
           {QUICK_COMMERCE_ADMIN_ENABLED && showPanel("quickCommerce") && (
             <button
               type="button"
               onClick={() => navigate("/admin/quick-commerce")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-neutral-500 hover:text-neutral-900 hover:bg-neutral-900/[0.04]">
-              <ShoppingBasket className="w-3.5 h-3.5 text-neutral-400" />
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#8f8f8f] hover:text-white hover:bg-white/[0.05]">
+              <ShoppingBasket className="w-3.5 h-3.5 text-[#8f8f8f]" />
               Quick
             </button>
           )}
@@ -553,8 +553,8 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => navigate("/admin/medical")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-neutral-500 hover:text-neutral-900 hover:bg-neutral-900/[0.04]">
-              <Pill className="w-3.5 h-3.5 text-neutral-400" />
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#8f8f8f] hover:text-white hover:bg-white/[0.05]">
+              <Pill className="w-3.5 h-3.5 text-[#8f8f8f]" />
               Medical
             </button>
           )}
@@ -573,7 +573,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
       <style>{`
         .admin-sidebar-scroll {
           scrollbar-width: thin;
-          scrollbar-color: rgba(23, 23, 23, 0.14) transparent;
+          scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
         }
       `}</style>
 

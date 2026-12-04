@@ -332,7 +332,7 @@ const SidebarBadge = ({ count, isActive = false }) => {
       // The default badge sits on either the light rail or the dark active pill, so
       // it drops the 50% alpha and goes solid: half-opacity orange under white text
       // was already thin on black and is unreadable on cream.
-      className={`ml-auto inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums ${isActive ? 'bg-[var(--sb-ink)] text-[var(--sb-surface)]' : 'bg-[var(--sb-accent)] text-white'
+      className={`ml-auto inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums ${isActive ? 'bg-[var(--sb-ink)] text-[var(--sb-surface)]' : 'bg-[var(--sb-accent-fill)] text-white'
         }`}
     >
       {count > 99 ? '99+' : count}
@@ -1344,18 +1344,19 @@ const AdminLayout = () => {
         // The active state inverts to a dark pill. On a light ground a lightly tinted
         // fill is easy to miss, and this rail has a lot of destinations to scan.
         style={{
-          // Same graphite palette as the Food rail (AdminSidebar.jsx): the current page is a
-          // surface step with its icon in the ember accent, not a dark pill.
-          '--sb-surface': '#fafafa',
-          '--sb-surface-raised': '#ffffff',
-          '--sb-border': 'rgba(23, 23, 23, 0.08)',
-          '--sb-hover': 'rgba(23, 23, 23, 0.04)',
-          '--sb-ink': '#171717',
-          '--sb-ink-soft': '#525252',
-          '--sb-ink-faint': '#737373',
-          '--sb-active-bg': 'rgba(23, 23, 23, 0.06)',
-          '--sb-active-ink': '#171717',
-          '--sb-accent': '#c2410c',
+          // Same charcoal palette as the Food rail (AdminSidebar.jsx): the current page is a
+          // surface step with its icon in the ember accent, not a pill.
+          '--sb-surface': '#171717',
+          '--sb-surface-raised': '#232323',
+          '--sb-border': 'rgba(255, 255, 255, 0.08)',
+          '--sb-hover': 'rgba(255, 255, 255, 0.05)',
+          '--sb-ink': '#fafafa',
+          '--sb-ink-soft': '#b4b4b4',
+          '--sb-ink-faint': '#8f8f8f',
+          '--sb-active-bg': 'rgba(255, 255, 255, 0.08)',
+          '--sb-active-ink': '#ffffff',
+          '--sb-accent': '#f07a3e',
+          '--sb-accent-fill': '#c2410c',
         }}
         className={cn(
           "relative z-50 flex h-screen flex-col overflow-hidden transition-all duration-300 ease-in-out bg-[var(--sb-surface)] border-r border-[var(--sb-border)]",
@@ -1369,7 +1370,7 @@ const AdminLayout = () => {
             <div className="flex items-center justify-between mb-3">
               {!isCollapsed && (
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--sb-border)] bg-[var(--sb-hover)] p-1 transition-all">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white p-1 ring-1 ring-[var(--sb-border)]">
                     <img src={cachedLogo || settings?.logos?.admin || settings?.logos?.landing} alt={taxiTitle} className="h-9 w-9 object-contain" />
                   </div>
                   <div className="flex flex-col">
@@ -1390,7 +1391,7 @@ const AdminLayout = () => {
               )}
               {isCollapsed && (
                 <div className="w-full flex items-center justify-center">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--sb-hover)] flex items-center justify-center ring-1 ring-[var(--sb-border)]">
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center ring-1 ring-[var(--sb-border)]">
                     <img src={cachedLogo || settings?.logos?.admin || settings?.logos?.landing} alt={taxiTitle} className="w-8 h-8 object-contain" />
                   </div>
                 </div>
