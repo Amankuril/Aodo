@@ -65,11 +65,11 @@ export default function ViewSubscriptionDialog({ isOpen, onOpenChange, order }) 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-xs text-slate-500 mb-1">Total Orders</p>
-                  <p className="text-lg font-bold text-slate-900">{order.totalOrders}</p>
+                  <p className="text-lg font-semibold text-slate-900">{order.totalOrders}</p>
                 </div>
                 <div>
                   <p className="text-xs text-slate-500 mb-1">Delivered</p>
-                  <p className="text-lg font-bold text-emerald-600">{order.delivered}</p>
+                  <p className="text-lg font-semibold text-emerald-600">{order.delivered}</p>
                 </div>
               </div>
             </div>

@@ -103,7 +103,7 @@ export default function DriverServicesPanel({ kind = "rider", id }) {
 
   return (
     <div className="col-span-2">
-      <label className="text-xs font-semibold text-slate-500 uppercase">Services</label>
+      <label className="text-xs font-semibold text-slate-500">Services</label>
       {error ? (
         <div className="mt-1 flex items-center gap-3 text-sm text-red-600">
           {error}

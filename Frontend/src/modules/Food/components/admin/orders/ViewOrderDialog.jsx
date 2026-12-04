@@ -201,7 +201,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
                     <CheckCircle2 className="w-4 h-4" />
                     Handover Code (OTP)
                   </p>
-                  <p className="text-lg font-bold text-slate-950 tracking-[0.2em]">{order.orderOtp}</p>
+                  <p className="text-lg font-semibold text-slate-950 tracking-[0.2em]">{order.orderOtp}</p>
                 </div>
               )}
               {order.estimatedDeliveryTime && (
@@ -345,7 +345,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
                   <div key={index} className="flex items-start justify-between p-3 bg-slate-50 rounded-lg">
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-slate-700 bg-white px-2 py-1 rounded">
+                        <span className="text-xs font-semibold text-slate-700 bg-white px-2 py-1 rounded">
                           {item.quantity || 1}x
                         </span>
                         <p className="text-sm font-medium text-slate-900">{item.name || "Unknown Item"}</p>
@@ -668,7 +668,7 @@ export default function ViewOrderDialog({ isOpen, onOpenChange, order, vertical,
               <div className="pt-2 border-t border-slate-200">
                 <div className="flex justify-between items-center">
                   <span className="text-base font-semibold text-slate-700">Total Amount</span>
-                  <span className="text-xl font-bold text-emerald-600">
+                  <span className="text-xl font-semibold text-emerald-600">
                     ₹{(order.totalAmount || order.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 </div>

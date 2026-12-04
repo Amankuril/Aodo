@@ -69,7 +69,7 @@ export default function RefundModal({ isOpen, onOpenChange, order, onConfirm, is
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-xl font-bold text-slate-900">
+          <DialogTitle className="flex items-center gap-2 text-xl font-semibold text-slate-900">
             <Wallet className="w-5 h-5 text-purple-600" />
             Wallet Refund
           </DialogTitle>

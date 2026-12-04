@@ -291,7 +291,7 @@ export default function OrdersTable({
                           </div>
                         ))
                       ) : (
-                        <span className="text-sm text-slate-400 italic">No items found</span>
+                        <span className="text-sm text-slate-400">No items found</span>
                       )}
                     </div>
                   </td>

@@ -126,7 +126,7 @@ export default function DisbursementPage({
               <DropdownMenuTrigger asChild>
                 <button className="px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                   <Download className="w-4 h-4" />
-                  <span className="text-black font-bold">Export</span>
+                  <span className="text-black font-semibold">Export</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
               </DropdownMenuTrigger>
@@ -161,7 +161,7 @@ export default function DisbursementPage({
 
           <div className="flex items-center gap-3 mb-4">
             {Icon && <Icon className="w-5 h-5 text-blue-600" />}
-            <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
+            <h1 className="text-2xl font-semibold text-slate-900">{title}</h1>
             <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
               {filteredDisbursements.length}
             </span>
@@ -197,9 +197,9 @@ export default function DisbursementPage({
               }`}
             >
               <Filter className="w-4 h-4" />
-              <span className="text-black font-bold">Filter</span>
+              <span className="text-black font-semibold">Filter</span>
               {activeFiltersCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -248,7 +248,7 @@ export default function DisbursementPage({
                   {/* Left Side */}
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-bold text-slate-900">
+                      <h3 className="text-lg font-semibold text-slate-900">
                         {disbursement.restaurantName || "Disbursement"} # {disbursement.id.slice(-6).toUpperCase()}
                       </h3>
                       <span
@@ -268,7 +268,7 @@ export default function DisbursementPage({
                   <div className="flex items-center gap-4">
                     <div className="text-right">
                       <p className="text-sm text-slate-500 mb-1">Total amount</p>
-                      <p className="text-lg font-bold text-slate-900">
+                      <p className="text-lg font-semibold text-slate-900">
                         ₹ {disbursement.totalAmount.toLocaleString("en-IN", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
