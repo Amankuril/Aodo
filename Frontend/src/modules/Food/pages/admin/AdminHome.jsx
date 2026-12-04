@@ -16,15 +16,12 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  Legend,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts"
-import { Activity, ArrowUpRight, ShoppingBag, CreditCard, Truck, Receipt, DollarSign, Store, UserCheck, Package, UserCircle, Clock, CheckCircle, Plus, XCircle } from "lucide-react"
+import { Activity, ArrowUpRight, Truck, Store, UserCircle, Clock, CheckCircle, XCircle } from "lucide-react"
 import { adminAPI } from "@food/api"
 const debugLog = () => {}
 const debugError = () => {}
@@ -94,19 +91,19 @@ export default function AdminHome() {
   const getOrderStats = () => {
     if (!dashboardData?.orders?.byStatus) {
       return [
-        { label: "Delivered", value: 0, color: "#0ea5e9" },
-        { label: "Cancelled", value: 0, color: "#ef4444" },
-        { label: "Refunded", value: 0, color: "#f59e0b" },
-        { label: "Pending", value: 0, color: "#10b981" },
+        { label: "Delivered", value: 0, color: "#16a34a" },
+        { label: "Cancelled", value: 0, color: "#dc2626" },
+        { label: "Refunded", value: 0, color: "#d97706" },
+        { label: "Pending", value: 0, color: "#a1a1aa" },
       ]
     }
 
     const byStatus = dashboardData.orders.byStatus
     return [
-      { label: "Delivered", value: byStatus.delivered || 0, color: "#0ea5e9" },
-      { label: "Cancelled", value: byStatus.cancelled || 0, color: "#ef4444" },
-      { label: "Refunded", value: 0, color: "#f59e0b" }, // Refunded not tracked separately
-      { label: "Pending", value: byStatus.pending || 0, color: "#10b981" },
+      { label: "Delivered", value: byStatus.delivered || 0, color: "#16a34a" },
+      { label: "Cancelled", value: byStatus.cancelled || 0, color: "#dc2626" },
+      { label: "Refunded", value: 0, color: "#d97706" }, // Refunded not tracked separately
+      { label: "Pending", value: byStatus.pending || 0, color: "#a1a1aa" },
     ]
   }
 
@@ -151,61 +148,55 @@ export default function AdminHome() {
   const completedOrders = dashboardData?.orderStats?.completed || 0
   const activeOrdersTotal = pendingOrders
 
-  const pieData = orderStats.map((item) => ({
-    name: item.label,
-    value: item.value,
-    fill: item.color,
-  }))
+  const orderMixTotal = orderStats.reduce((sum, item) => sum + item.value, 0)
+  const lastSixMonths = monthlyData.slice(-6)
 
   const deliveryProfit = dashboardData?.deliveryProfit || 0
-  const periodLabel = selectedPeriod === "overall" ? "Overall" : 
-                    selectedPeriod === "today" ? "Today's" : 
-                    `This ${selectedPeriod}'s`
+  const periodText = {
+    overall: "Overall",
+    today: "Today",
+    week: "This week",
+    month: "This month",
+    year: "This year",
+  }[selectedPeriod] || "Overall"
 
   const activityFeed = dashboardData?.liveSignals || []
-  const totalRevenueHelper = [
-    `Comm: ${formatCurrency(commissionTotal)}`,
-    `Platform: ${formatCurrency(platformFeeTotal)}`,
-    `Delivery Net: ${formatCurrency(deliveryProfit)}`,
-    `GST: ${formatCurrency(gstTotal)}`,
-  ].join(" + ")
 
   return (
-    <div className="px-4 pb-10 lg:px-6 pt-4">
-      <div className="relative overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-[0_30px_120px_-60px_rgba(0,0,0,0.28)]">
+    <div className="px-4 pb-10 pt-4 lg:px-6">
+      <div className="relative">
         {isLoading && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/70 backdrop-blur-sm">
-            <div className="flex items-center gap-3 rounded-full bg-white px-4 py-2 text-sm text-neutral-700 ring-1 ring-neutral-200">
-              <span className="h-3 w-3 animate-ping rounded-full bg-neutral-800/70" />
-              Updating metrics...
+          <div className="absolute inset-0 z-20 flex items-start justify-center bg-white/60 pt-24">
+            <div className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm text-neutral-600 ring-1 ring-neutral-200">
+              <span className="h-3 w-3 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-700" />
+              Updating
             </div>
           </div>
         )}
 
-        <div className="flex flex-col gap-4 border-b border-neutral-200 bg-linear-to-br from-white via-neutral-50 to-neutral-100 px-6 py-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-4">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-neutral-500">Admin Overview</p>
-              <h1 className="text-2xl font-semibold text-neutral-900">Operations Command</h1>
-            </div>
-
+        <div className="flex flex-col gap-4 pb-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold text-neutral-900">Dashboard</h1>
+            <p className="mt-1 text-sm text-neutral-500">
+              Food orders, money and partners, {periodText.toLowerCase()}
+            </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2">
             <Select value={selectedZone} onValueChange={setSelectedZone}>
-              <SelectTrigger className="min-w-[160px] border-neutral-300 bg-white text-neutral-900">
+              <SelectTrigger className="h-9 min-w-[160px] border-neutral-200 bg-white text-neutral-900">
                 <SelectValue placeholder="All zones" />
               </SelectTrigger>
               <SelectContent className="border-neutral-200 bg-white text-neutral-900">
                 <SelectItem value="all">All zones</SelectItem>
                 {zones.map((zone) => (
                   <SelectItem key={zone._id} value={zone._id}>
-                    {zone.zoneName || zone.name || "Unnamed Zone"}
+                    {zone.zoneName || zone.name || "Unnamed zone"}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
             <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
-              <SelectTrigger className="min-w-[140px] border-neutral-300 bg-white text-neutral-900">
+              <SelectTrigger className="h-9 min-w-[140px] border-neutral-200 bg-white text-neutral-900">
                 <SelectValue placeholder="Overall" />
               </SelectTrigger>
               <SelectContent className="border-neutral-200 bg-white text-neutral-900">
@@ -219,191 +210,82 @@ export default function AdminHome() {
           </div>
         </div>
 
-        <div className="space-y-6 px-6 py-6">
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="space-y-6">
+          {/* Money: the four figures that matter most */}
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <MetricCard
+              title="Platform total"
+              value={formatCurrency(totalAdminEarnings, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              helper="Commission, platform fee, delivery net and GST"
+              path="/admin/food/transaction-report"
+              lead
+            />
             <MetricCard
               title="Gross revenue"
               value={formatCurrency(revenueTotal)}
-              helper={`${periodLabel} transaction volume`}
-              icon={<ShoppingBag className="h-5 w-5 text-emerald-600" />}
-              accent="bg-emerald-200/40"
+              helper={`All order value, ${periodText.toLowerCase()}`}
               path="/admin/food/transaction-report"
             />
             <MetricCard
               title="Commission earned"
               value={formatCurrency(commissionTotal)}
-              helper={`${periodLabel} restaurant cut`}
-              icon={<ArrowUpRight className="h-5 w-5 text-indigo-600" />}
-              accent="bg-indigo-200/40"
+              helper="Restaurant cut"
               path={verticalAdminPath("/admin/food/restaurants/commission")}
             />
             <MetricCard
-              title="Orders processed"
+              title="Orders in progress"
               value={activeOrdersTotal.toLocaleString("en-IN")}
-              helper="Orders currently being processed"
-              icon={<Activity className="h-5 w-5 text-amber-600" />}
-              accent="bg-amber-200/40"
+              helper="Waiting to be processed"
               path="/admin/food/orders/processing"
-            />
-            <MetricCard
-              title="Platform fee"
-              value={formatCurrency(platformFeeTotal)}
-              helper={`Platform service fees: ${periodLabel}`}
-              icon={<CreditCard className="h-5 w-5 text-purple-600" />}
-              accent="bg-purple-200/40"
-              path="/admin/food/fee-settings"
-            />
-            <MetricCard
-              title="Delivery fee"
-              value={formatCurrency(deliveryFeeTotal)}
-              helper={`Total delivery fees: ${periodLabel}`}
-              icon={<Truck className="h-5 w-5 text-blue-600" />}
-              accent="bg-blue-200/40"
-              path="/admin/food/transaction-report"
-            />
-            <MetricCard
-              title="GST"
-              value={formatCurrency(gstTotal)}
-              helper={`Total tax collected: ${periodLabel}`}
-              icon={<Receipt className="h-5 w-5 text-accent-orange" />}
-              accent="bg-primary-orange/20/40"
-              path="/admin/food/tax-report"
-            />
-            <MetricCard
-              title="Platform Total"
-              value={formatCurrency(totalAdminEarnings, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              helper={totalRevenueHelper}
-              icon={<DollarSign className="h-5 w-5 text-green-600" />}
-              accent="bg-green-200/40"
-              path="/admin/food/transaction-report"
-            />
-            <MetricCard
-              title="Total restaurants"
-              value={totalRestaurants.toLocaleString("en-IN")}
-              helper="Approved restaurants"
-              icon={<Store className="h-5 w-5 text-blue-600" />}
-              accent="bg-blue-200/40"
-              path={verticalAdminPath("/admin/food/restaurants")}
-            />
-            <MetricCard
-              title="Restaurant request pending"
-              value={pendingRestaurantRequests.toLocaleString("en-IN")}
-              helper="Awaiting approval"
-              icon={<UserCheck className="h-5 w-5 text-accent-orange" />}
-              accent="bg-primary-orange/20/40"
-              path={verticalAdminPath("/admin/food/restaurants/joining-request")}
-            />
-            <MetricCard
-              title="Total delivery boy"
-              value={totalDeliveryBoys.toLocaleString("en-IN")}
-              helper="Approved delivery partners"
-              icon={<Truck className="h-5 w-5 text-indigo-600" />}
-              accent="bg-indigo-200/40"
-              path="/admin/food/delivery-partners"
-            />
-            <MetricCard
-              title="Delivery boy request pending"
-              value={pendingDeliveryBoyRequests.toLocaleString("en-IN")}
-              helper="Awaiting verification"
-              icon={<Clock className="h-5 w-5 text-yellow-600" />}
-              accent="bg-yellow-200/40"
-              path="/admin/food/delivery-partners/join-request"
-            />
-            <MetricCard
-              title="Total foods"
-              value={totalFoods.toLocaleString("en-IN")}
-              helper="Approved menu items"
-              icon={<Package className="h-5 w-5 text-purple-600" />}
-              accent="bg-purple-200/40"
-              path="/admin/food/foods"
-            />
-            <MetricCard
-              title="Total addons"
-              value={totalAddons.toLocaleString("en-IN")}
-              helper="Approved addon items"
-              icon={<Plus className="h-5 w-5 text-pink-600" />}
-              accent="bg-pink-200/40"
-              path="/admin/food/addons"
-            />
-            <MetricCard
-              title="Total customers"
-              value={totalCustomers.toLocaleString("en-IN")}
-              helper="Registered users"
-              icon={<UserCircle className="h-5 w-5 text-cyan-600" />}
-              accent="bg-cyan-200/40"
-              path="/admin/food/customers"
-            />
-            <MetricCard
-              title="Pending orders"
-              value={pendingOrders.toLocaleString("en-IN")}
-              helper="Orders awaiting processing"
-              icon={<Clock className="h-5 w-5 text-red-600" />}
-              accent="bg-red-200/40"
-              path="/admin/food/orders/pending"
-            />
-            <MetricCard
-              title="Completed orders"
-              value={completedOrders.toLocaleString("en-IN")}
-              helper="Successfully delivered"
-              icon={<CheckCircle className="h-5 w-5 text-emerald-600" />}
-              accent="bg-emerald-200/40"
-              path="/admin/food/orders/delivered"
             />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-3">
-            <Card className="lg:col-span-2 min-w-0 border-neutral-200 bg-white">
-              <CardHeader className="flex flex-col gap-2 border-b border-neutral-200 pb-4">
-                <CardTitle className="text-lg text-neutral-900">Revenue trajectory</CardTitle>
-                <p className="text-sm text-neutral-500">
-                  Commission and gross revenue with monthly order volume
-                </p>
+            <Card className="min-w-0 border-neutral-200 bg-white shadow-none lg:col-span-2">
+              <CardHeader className="flex flex-row items-start justify-between gap-4 pb-2">
+                <div>
+                  <CardTitle className="text-base font-medium text-neutral-900">Revenue by month</CardTitle>
+                  <p className="mt-1 text-sm text-neutral-500">Gross revenue and commission</p>
+                </div>
+                <div className="flex items-center gap-4 text-xs text-neutral-500">
+                  <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded-full bg-[#c2410c]" />Revenue</span>
+                  <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded-full bg-neutral-400" />Commission</span>
+                </div>
               </CardHeader>
-              <CardContent className="min-w-0 pt-4">
+              <CardContent className="min-w-0 pt-2">
                 <div className="h-80 w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0} debounce={200}>
-                    <AreaChart data={monthlyData}>
+                    <AreaChart data={monthlyData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                       <defs>
                         <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.25} />
-                          <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0} />
-                        </linearGradient>
-                        <linearGradient id="comFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#a855f7" stopOpacity={0.25} />
-                          <stop offset="95%" stopColor="#a855f7" stopOpacity={0} />
+                          <stop offset="0%" stopColor="#c2410c" stopOpacity={0.14} />
+                          <stop offset="100%" stopColor="#c2410c" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                      <XAxis dataKey="month" stroke="#6b7280" />
-                      <YAxis stroke="#6b7280" />
+                      <CartesianGrid vertical={false} stroke="#f0f0f0" />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={AXIS_TICK} />
+                      <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} width={56} tickFormatter={compactNumber} />
                       <Tooltip
-                        contentStyle={{ background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 12 }}
-                        labelStyle={{ color: "#111827" }}
-                        itemStyle={{ color: "#111827" }}
+                        contentStyle={TOOLTIP_STYLE}
+                        labelStyle={{ color: "#171717" }}
+                        itemStyle={{ color: "#404040" }}
+                        formatter={(v) => formatCurrency(v)}
                       />
-                      <Legend />
                       <Area isAnimationActive={false}
                         type="monotone"
                         dataKey="revenue"
-                        stroke="#0ea5e9"
-                        fillOpacity={1}
+                        stroke="#c2410c"
+                        strokeWidth={2}
                         fill="url(#revFill)"
                         name="Gross revenue"
                       />
                       <Area isAnimationActive={false}
                         type="monotone"
                         dataKey="commission"
-                        stroke="#a855f7"
-                        fillOpacity={1}
-                        fill="url(#comFill)"
+                        stroke="#a3a3a3"
+                        strokeWidth={1.5}
+                        fill="transparent"
                         name="Commission"
-                      />
-                      <Bar isAnimationActive={false}
-                        dataKey="orders"
-                        fill="#ef4444"
-                        radius={[6, 6, 0, 0]}
-                        name="Orders"
-                        barSize={10}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -411,203 +293,146 @@ export default function AdminHome() {
               </CardContent>
             </Card>
 
-            <Card className="min-w-0 border-neutral-200 bg-white">
-              <CardHeader className="flex items-center justify-between border-b border-neutral-200 pb-4">
+            <Card className="min-w-0 border-neutral-200 bg-white shadow-none">
+              <CardHeader className="flex flex-row items-start justify-between gap-4 pb-2">
                 <div>
-                  <CardTitle className="text-lg text-neutral-900">Order mix</CardTitle>
-                  <p className="text-sm text-neutral-500">Distribution by state</p>
+                  <CardTitle className="text-base font-medium text-neutral-900">Order mix</CardTitle>
+                  <p className="mt-1 text-sm text-neutral-500">Share by status</p>
                 </div>
-                <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs text-neutral-700">
-                  {orderStats.reduce((s, o) => s + o.value, 0)} orders
-                </span>
+                <span className="font-mono text-xs text-neutral-500">{orderMixTotal.toLocaleString("en-IN")} orders</span>
               </CardHeader>
-              <CardContent className="min-w-0 pt-4">
-                <div className="h-72 w-full min-w-0">
-                  <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0} debounce={200}>
-                    <PieChart>
-                      <Pie isAnimationActive={false}
-                        data={pieData}
-                        dataKey="value"
-                        nameKey="name"
-                        innerRadius={60}
-                        outerRadius={90}
-                        paddingAngle={4}
-                      >
-                        {pieData.map((entry, index) => (
-                          <Cell key={index} fill={entry.fill} stroke="none" />
-                        ))}
-                      </Pie>
-                      <Tooltip
-                        contentStyle={{ background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 12 }}
-                        labelStyle={{ color: "#111827" }}
-                        itemStyle={{ color: "#111827" }}
-                      />
-                      <Legend
-                        formatter={(value) => <span style={{ color: "#111827", fontSize: 12 }}>{value}</span>}
-                      />
-                    </PieChart>
-                  </ResponsiveContainer>
+              <CardContent className="min-w-0 pt-2">
+                <div className="flex h-2 w-full overflow-hidden rounded-full bg-neutral-100">
+                  {orderMixTotal > 0 && orderStats.map((item) => (
+                    <span key={item.label} style={{ width: `${(item.value / orderMixTotal) * 100}%`, background: item.color }} />
+                  ))}
                 </div>
-                <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="mt-4 divide-y divide-neutral-100">
                   {orderStats.map((item) => (
-                    <div
+                    <button
+                      type="button"
                       key={item.label}
-                    onClick={() => {
-                        const routes = {
-                          'Delivered': '/admin/food/orders/delivered',
-                          'Cancelled': '/admin/food/orders/canceled',
-                          'Refunded': '/admin/food/orders/refunded',
-                          'Pending': '/admin/food/orders/pending'
-                        }
-                        navigate(routes[item.label] || '/admin/food/orders/all')
-                      }}
-                      className="flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-3 py-2 cursor-pointer hover:bg-neutral-50 hover:border-neutral-300 transition-all group"
+                      onClick={() => navigate(ORDER_ROUTES[item.label] || "/admin/food/orders/all")}
+                      className="flex w-full items-center justify-between gap-3 rounded-md px-1 py-2.5 text-left transition-colors hover:bg-neutral-50"
                     >
-                      <div className="flex items-center gap-2">
-                        <span className="h-2.5 w-2.5 rounded-full transition-transform group-hover:scale-125" style={{ background: item.color }} />
-                        <p className="text-sm text-neutral-800 group-hover:text-neutral-900">{item.label}</p>
-                      </div>
-                      <p className="text-sm font-semibold text-neutral-900">{item.value}</p>
-                    </div>
+                      <span className="flex items-center gap-2 text-sm text-neutral-800">
+                        <span className="h-2 w-2 rounded-full" style={{ background: item.color }} />
+                        {item.label}
+                      </span>
+                      <span className="flex items-baseline gap-3">
+                        <span className="font-mono text-sm text-neutral-900 tabular-nums">{item.value.toLocaleString("en-IN")}</span>
+                        <span className="w-10 text-right font-mono text-xs text-neutral-400 tabular-nums">
+                          {orderMixTotal > 0 ? `${Math.round((item.value / orderMixTotal) * 100)}%` : "–"}
+                        </span>
+                      </span>
+                    </button>
                   ))}
                 </div>
               </CardContent>
             </Card>
           </div>
 
+          {/* Fees and the network: quieter, compact */}
           <div className="grid gap-4 lg:grid-cols-3">
-            <Card className="min-w-0 border-neutral-200 bg-white">
-              <CardHeader className="flex items-center justify-between border-b border-neutral-200 pb-4">
-                <CardTitle className="text-lg text-neutral-900">Momentum snapshot</CardTitle>
-                <span className="text-xs text-neutral-500">Summary: {ordersTotal} Orders</span>
+            <Card className="border-neutral-200 bg-white shadow-none">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base font-medium text-neutral-900">Fees and tax</CardTitle>
               </CardHeader>
-              <CardContent className="min-w-0 pt-4">
-                <div className="h-64 w-full min-w-0">
+              <CardContent className="divide-y divide-neutral-100 pt-0">
+                <StatRow label="Platform fee" value={formatCurrency(platformFeeTotal)} path="/admin/food/fee-settings" />
+                <StatRow label="Delivery fee" value={formatCurrency(deliveryFeeTotal)} path="/admin/food/transaction-report" />
+                <StatRow label="Delivery net" value={formatCurrency(deliveryProfit)} path="/admin/food/transaction-report" />
+                <StatRow label="GST collected" value={formatCurrency(gstTotal)} path="/admin/food/tax-report" />
+              </CardContent>
+            </Card>
+
+            <Card className="border-neutral-200 bg-white shadow-none">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base font-medium text-neutral-900">Partners and customers</CardTitle>
+              </CardHeader>
+              <CardContent className="divide-y divide-neutral-100 pt-0">
+                <StatRow label="Restaurants" value={totalRestaurants.toLocaleString("en-IN")} path={verticalAdminPath("/admin/food/restaurants")} />
+                <StatRow label="Restaurant requests" value={pendingRestaurantRequests.toLocaleString("en-IN")} path={verticalAdminPath("/admin/food/restaurants/joining-request")} flag={pendingRestaurantRequests > 0} />
+                <StatRow label="Delivery partners" value={totalDeliveryBoys.toLocaleString("en-IN")} path="/admin/food/delivery-partners" />
+                <StatRow label="Delivery partner requests" value={pendingDeliveryBoyRequests.toLocaleString("en-IN")} path="/admin/food/delivery-partners/join-request" flag={pendingDeliveryBoyRequests > 0} />
+                <StatRow label="Customers" value={totalCustomers.toLocaleString("en-IN")} path="/admin/food/customers" />
+              </CardContent>
+            </Card>
+
+            <Card className="border-neutral-200 bg-white shadow-none">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base font-medium text-neutral-900">Menu and orders</CardTitle>
+              </CardHeader>
+              <CardContent className="divide-y divide-neutral-100 pt-0">
+                <StatRow label="Food items" value={totalFoods.toLocaleString("en-IN")} path="/admin/food/foods" />
+                <StatRow label="Add-ons" value={totalAddons.toLocaleString("en-IN")} path="/admin/food/addons" />
+                <StatRow label="Pending orders" value={pendingOrders.toLocaleString("en-IN")} path="/admin/food/orders/pending" flag={pendingOrders > 0} />
+                <StatRow label="Delivered orders" value={completedOrders.toLocaleString("en-IN")} path="/admin/food/orders/delivered" />
+                <StatRow label="All orders" value={ordersTotal.toLocaleString("en-IN")} path="/admin/food/orders/all" />
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            <Card className="min-w-0 border-neutral-200 bg-white shadow-none">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base font-medium text-neutral-900">Orders, last 6 months</CardTitle>
+                <p className="mt-1 text-sm text-neutral-500">Latest month in colour</p>
+              </CardHeader>
+              <CardContent className="min-w-0 pt-2">
+                <div className="h-56 w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0} debounce={200}>
-                    <BarChart data={monthlyData.slice(-6)}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                      <XAxis dataKey="month" stroke="#6b7280" />
-                      <YAxis stroke="#6b7280" />
-                      <Tooltip
-                        contentStyle={{ background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 12 }}
-                        labelStyle={{ color: "#111827" }}
-                        itemStyle={{ color: "#111827" }}
-                      />
-                      <Legend />
-                      <Bar isAnimationActive={false} dataKey="orders" fill="#0ea5e9" radius={[8, 8, 0, 0]} name="Orders" />
-                      <Bar isAnimationActive={false} dataKey="commission" fill="#a855f7" radius={[8, 8, 0, 0]} name="Commission" />
+                    <BarChart data={lastSixMonths} margin={{ top: 8, right: 0, left: 0, bottom: 0 }}>
+                      <CartesianGrid vertical={false} stroke="#f0f0f0" />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={AXIS_TICK} />
+                      <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} width={40} allowDecimals={false} />
+                      <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: "#fafafa" }} labelStyle={{ color: "#171717" }} itemStyle={{ color: "#404040" }} />
+                      <Bar isAnimationActive={false} dataKey="orders" radius={[4, 4, 0, 0]} name="Orders" maxBarSize={28}>
+                        {lastSixMonths.map((_, i) => (
+                          <Cell key={i} fill={i === lastSixMonths.length - 1 ? "#c2410c" : "#d4d4d8"} />
+                        ))}
+                      </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-neutral-200 bg-white">
-              <CardHeader className="border-b border-neutral-200 pb-4">
-                <CardTitle className="text-lg text-neutral-900">Live signals</CardTitle>
-                <p className="text-sm text-neutral-500">Ops notes and service health</p>
+            <Card className="border-neutral-200 bg-white shadow-none lg:col-span-2">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base font-medium text-neutral-900">Recent activity</CardTitle>
+                <p className="mt-1 text-sm text-neutral-500">Orders, partners and customers as they happen</p>
               </CardHeader>
-              <CardContent className="space-y-3 pt-4 h-[300px] overflow-y-auto custom-scrollbar">
+              <CardContent className="h-[268px] overflow-y-auto pt-0 custom-scrollbar">
                 {activityFeed.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-full py-10 text-neutral-400">
-                    <Activity className="h-10 w-10 mb-2 opacity-20" />
-                    <p className="text-sm">No recent signals</p>
+                  <div className="flex h-full flex-col items-center justify-center text-neutral-400">
+                    <Activity className="mb-2 h-5 w-5" strokeWidth={1.5} />
+                    <p className="text-sm">Nothing new yet</p>
                   </div>
                 ) : (
-                  activityFeed.map((item, idx) => {
-                    const getIcon = (type) => {
-                      switch (type) {
-                        case "order_pending":
-                          return <Clock className="h-4 w-4 text-amber-600" />
-                        case "order_delivered":
-                          return <CheckCircle className="h-4 w-4 text-emerald-600" />
-                        case "order_cancelled":
-                          return <XCircle className="h-4 w-4 text-red-600" />
-                        case "restaurant":
-                          return <Store className="h-4 w-4 text-blue-600" />
-                        case "delivery":
-                          return <Truck className="h-4 w-4 text-purple-600" />
-                        case "customer":
-                          return <UserCircle className="h-4 w-4 text-pink-600" />
-                        default:
-                          return <Activity className="h-4 w-4 text-neutral-600" />
-                      }
-                    }
-
-                    const getBg = (type) => {
-                      switch (type) {
-                        case "order_pending":
-                          return "bg-amber-50"
-                        case "order_delivered":
-                          return "bg-emerald-50"
-                        case "order_cancelled":
-                          return "bg-red-50"
-                        case "restaurant":
-                          return "bg-blue-50"
-                        case "delivery":
-                          return "bg-purple-50"
-                        case "customer":
-                          return "bg-pink-50"
-                        default:
-                          return "bg-neutral-50"
-                      }
-                    }
-
-                    return (
-                      <div
-                        key={idx}
-                        className={`flex items-start gap-3 rounded-xl border border-neutral-200 ${getBg(item.type)} px-3 py-3 hover:border-neutral-300 transition-all`}
-                      >
-                        <div className="mt-0.5">{getIcon(item.type)}</div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <p className="text-sm font-semibold text-neutral-900 truncate">{item.title}</p>
-                            <span className="text-[10px] text-neutral-400 whitespace-nowrap">{item.time}</span>
+                  <div className="divide-y divide-neutral-100">
+                    {activityFeed.map((item, idx) => {
+                      const Icon = ACTIVITY_ICON[item.type] || Activity
+                      return (
+                        <div key={idx} className="flex items-start gap-3 py-2.5">
+                          <span className="relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
+                            <Icon className="h-4 w-4 text-neutral-400" strokeWidth={1.5} />
+                            {ACTIVITY_DOT[item.type] && (
+                              <span className={`absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full ${ACTIVITY_DOT[item.type]}`} />
+                            )}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline justify-between gap-3">
+                              <p className="truncate text-sm text-neutral-900">{item.title}</p>
+                              <span className="whitespace-nowrap font-mono text-xs text-neutral-400">{item.time}</span>
+                            </div>
+                            <p className="line-clamp-1 text-xs text-neutral-500">{item.detail}</p>
                           </div>
-                          <p className="text-xs text-neutral-600 line-clamp-1">{item.detail}</p>
                         </div>
-                      </div>
-                    )
-                  })
-                )}
-              </CardContent>
-            </Card>
-
-            <Card className="border-neutral-200 bg-white">
-              <CardHeader className="border-b border-neutral-200 pb-4">
-                <CardTitle className="text-lg text-neutral-900">Order states</CardTitle>
-                <p className="text-sm text-neutral-500">Quick glance by status</p>
-              </CardHeader>
-              <CardContent className="grid gap-3 pt-4">
-                {orderStats.map((item) => (
-                  <div
-                    key={item.label}
-                    onClick={() => {
-                      const routes = {
-                        'Delivered': '/admin/food/orders/delivered',
-                        'Cancelled': '/admin/food/orders/canceled',
-                        'Refunded': '/admin/food/orders/refunded',
-                        'Pending': '/admin/food/orders/pending'
-                      }
-                      navigate(routes[item.label] || '/admin/food/orders/all')
-                    }}
-                    className="flex items-center justify-between rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-3 cursor-pointer hover:bg-neutral-100 transition-colors group"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold text-neutral-900 transition-transform group-hover:scale-110"
-                        style={{ background: `${item.color}1A`, color: item.color }}
-                      >
-                        {item.label.slice(0, 2).toUpperCase()}
-                      </span>
-                      <div>
-                        <p className="text-sm text-neutral-900 group-hover:font-medium">{item.label}</p>
-                        <p className="text-xs text-neutral-500">Tracked in {selectedPeriod}</p>
-                      </div>
-                    </div>
-                    <p className="text-sm font-semibold text-neutral-900">{item.value}</p>
+                      )
+                    })}
                   </div>
-                ))}
+                )}
               </CardContent>
             </Card>
           </div>
@@ -617,30 +442,73 @@ export default function AdminHome() {
   )
 }
 
-function MetricCard({ title, value, helper, icon, accent, path }) {
+const AXIS_TICK = { fill: "#737373", fontSize: 12, fontFamily: "JetBrains Mono, ui-monospace, monospace" }
+const TOOLTIP_STYLE = { background: "#ffffff", border: "1px solid #e4e4e7", borderRadius: 8, boxShadow: "0 4px 12px rgba(0,0,0,0.06)", fontSize: 12 }
+
+const ORDER_ROUTES = {
+  Delivered: "/admin/food/orders/delivered",
+  Cancelled: "/admin/food/orders/canceled",
+  Refunded: "/admin/food/orders/refunded",
+  Pending: "/admin/food/orders/pending",
+}
+
+const ACTIVITY_ICON = {
+  order_pending: Clock,
+  order_delivered: CheckCircle,
+  order_cancelled: XCircle,
+  restaurant: Store,
+  delivery: Truck,
+  customer: UserCircle,
+}
+
+// Only states that need attention get a colour.
+const ACTIVITY_DOT = {
+  order_pending: "bg-amber-500",
+  order_delivered: "bg-emerald-500",
+  order_cancelled: "bg-red-500",
+}
+
+function compactNumber(n) {
+  const v = Number(n || 0)
+  if (v >= 10000000) return `${(v / 10000000).toFixed(1).replace(/\.0$/, "")}Cr`
+  if (v >= 100000) return `${(v / 100000).toFixed(1).replace(/\.0$/, "")}L`
+  if (v >= 1000) return `${(v / 1000).toFixed(1).replace(/\.0$/, "")}k`
+  return String(v)
+}
+
+function MetricCard({ title, value, helper, path, lead = false }) {
   const navigate = useNavigate()
   return (
-    <Card
-      className="group relative overflow-hidden border-neutral-200 bg-white p-0 cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 active:scale-[0.98]"
+    <button
+      type="button"
       onClick={() => path && navigate(path)}
+      className="group flex flex-col items-start rounded-xl border border-neutral-200 bg-white px-5 py-4 text-left transition-colors hover:border-neutral-300"
     >
-      <CardContent className="relative flex flex-col gap-2 px-4 pb-4 pt-4 h-full">
-        <div className={`absolute inset-0 opacity-40 transition-opacity duration-300 group-hover:opacity-60 ${accent}`} />
-        <div className="relative flex items-center justify-between z-10">
-          <div className="flex-1 min-w-0 mr-2">
-            <p className="text-[10px] uppercase tracking-[0.18em] text-neutral-500 font-bold mb-1 truncate">{title}</p>
-            <p className="text-xl font-bold text-neutral-900 leading-tight mb-1">{value}</p>
-            <p className="text-[10px] text-neutral-500 font-medium line-clamp-1">{helper}</p>
-          </div>
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/90 ring-1 ring-neutral-200 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-md">
-            {icon}
-          </div>
-        </div>
-        <div className="absolute bottom-2 right-2 opacity-0 transform translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
-          <ArrowUpRight className="h-3 w-3 text-neutral-400" />
-        </div>
-      </CardContent>
-    </Card>
+      <span className="flex w-full items-center justify-between text-sm text-neutral-500">
+        {title}
+        <ArrowUpRight className="h-4 w-4 text-neutral-300 transition-colors group-hover:text-neutral-500" strokeWidth={1.5} />
+      </span>
+      <span className={`mt-2 font-mono text-2xl tabular-nums leading-tight ${lead ? "text-[#c2410c]" : "text-neutral-900"}`}>
+        {value}
+      </span>
+      <span className="mt-1 line-clamp-1 text-xs text-neutral-500">{helper}</span>
+    </button>
   )
 }
 
+function StatRow({ label, value, path, flag = false }) {
+  const navigate = useNavigate()
+  return (
+    <button
+      type="button"
+      onClick={() => path && navigate(path)}
+      className="flex w-full items-center justify-between gap-3 rounded-md px-1 py-2.5 text-left transition-colors hover:bg-neutral-50"
+    >
+      <span className="flex items-center gap-2 text-sm text-neutral-600">
+        {label}
+        {flag && <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-label="Needs attention" />}
+      </span>
+      <span className="font-mono text-sm text-neutral-900 tabular-nums">{value}</span>
+    </button>
+  )
+}

@@ -1,4 +1,4 @@
-import { Search, Filter, Download, ChevronDown, Settings } from "lucide-react"
+import { Search, SlidersHorizontal, Download, ChevronDown, Columns3, FileSpreadsheet, FileText } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,7 +7,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@food/components/ui/dropdown-menu"
-import { FileSpreadsheet, FileText } from "lucide-react"
+
+const QUIET_BUTTON =
+  "inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
 
 export default function OrdersTopbar({
   title,
@@ -19,78 +21,65 @@ export default function OrdersTopbar({
   onExport,
   onSettingsClick,
 }) {
+  const filtered = activeFiltersCount > 0
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            {title}
-            <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
-              {count}
-            </span>
-          </h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="relative flex-1 sm:flex-initial">
-            <input
-              type="text"
-              placeholder="Search your order..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-4 pr-12 py-2.5 w-full sm:w-80 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-slate-400 transition-all"
-            />
-            <button className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md hover:bg-slate-100">
-              <Search className="w-4 h-4 text-slate-500" />
+    <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <h1 className="flex items-baseline gap-3 text-2xl font-semibold text-slate-900">
+        {title}
+        <span className="font-mono text-sm font-normal text-slate-500 tabular-nums">{count}</span>
+      </h1>
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="relative flex-1 sm:flex-initial">
+          <span className="sr-only">Search orders</span>
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" strokeWidth={1.5} />
+          <input
+            type="text"
+            placeholder="Search orders"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none sm:w-72"
+          />
+        </label>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button type="button" className={QUIET_BUTTON}>
+              <Download className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
+              Export
+              <ChevronDown className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
             </button>
-          </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
-                <Download className="w-4 h-4" />
-                <span className="text-black font-bold">Export</span>
-                <ChevronDown className="w-3 h-3" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 bg-white border border-slate-200 rounded-lg shadow-lg z-50">
-              <DropdownMenuLabel>Export Format</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => onExport("excel")} className="cursor-pointer">
-                <div className="w-6 h-6 rounded-md bg-green-50 flex items-center justify-center mr-3">
-                  <FileSpreadsheet className="w-4 h-4 text-green-600" />
-                </div>
-                <span>Excel</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => onExport("pdf")} className="cursor-pointer">
-                <div className="w-6 h-6 rounded-md bg-red-50 flex items-center justify-center mr-3">
-                  <FileText className="w-4 h-4 text-red-600" />
-                </div>
-                <span>PDF</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <button 
-            onClick={onFilterClick}
-            className={`px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all relative ${
-              activeFiltersCount > 0 ? "border-emerald-500 bg-emerald-50" : ""
-            }`}
-          >
-            <Filter className="w-4 h-4" />
-            <span className="text-black font-bold">Filters</span>
-            {activeFiltersCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
-                {activeFiltersCount}
-              </span>
-            )}
-          </button>
-          <button 
-            onClick={onSettingsClick}
-            className="p-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition-all"
-          >
-            <Settings className="w-5 h-5" />
-          </button>
-        </div>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="z-50 w-48 rounded-lg border border-slate-200 bg-white shadow-md">
+            <DropdownMenuLabel className="text-xs font-normal text-slate-500">Export as</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => onExport("excel")} className="cursor-pointer gap-2">
+              <FileSpreadsheet className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
+              Excel
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onExport("pdf")} className="cursor-pointer gap-2">
+              <FileText className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
+              PDF
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <button
+          type="button"
+          onClick={onFilterClick}
+          className={`${QUIET_BUTTON} ${filtered ? "border-indigo-300 bg-indigo-50 text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50" : ""}`}
+        >
+          <SlidersHorizontal className={`h-4 w-4 ${filtered ? "text-indigo-600" : "text-slate-500"}`} strokeWidth={1.5} />
+          Filters
+          {filtered && <span className="font-mono text-xs tabular-nums">{activeFiltersCount}</span>}
+        </button>
+        <button
+          type="button"
+          onClick={onSettingsClick}
+          aria-label="Choose columns"
+          title="Choose columns"
+          className={`${QUIET_BUTTON} w-9 justify-center px-0`}
+        >
+          <Columns3 className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
+        </button>
       </div>
     </div>
   )
 }
-

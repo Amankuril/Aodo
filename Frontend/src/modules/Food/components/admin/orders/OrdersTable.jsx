@@ -1,23 +1,28 @@
 import { useState, useEffect, useMemo } from "react"
-import { Eye, Printer, ArrowUpDown, Loader2, Check, X, Trash2 } from "lucide-react"
+import { Eye, Printer, ArrowUpDown, Loader2, Check, X, Trash2, Inbox } from "lucide-react"
 
 const getStatusColor = (orderStatus) => {
+  // Colour only where it means something: waiting (amber), done (green), stopped (red). Everything in between is neutral.
+  const WAITING = "bg-amber-50 text-amber-800 ring-amber-600/20"
+  const DONE = "bg-emerald-50 text-emerald-700 ring-emerald-600/20"
+  const STOPPED = "bg-red-50 text-red-700 ring-red-600/20"
+  const NEUTRAL = "bg-slate-50 text-slate-700 ring-slate-500/20"
   const colors = {
-    "Delivered": "bg-emerald-100 text-emerald-700",
-    "Pending": "bg-blue-100 text-blue-700",
-    "Scheduled": "bg-blue-100 text-blue-700",
-    "Accepted": "bg-green-100 text-green-700",
-    "Processing": "bg-primary-orange/10 text-accent-orange/90",
-    "Food On The Way": "bg-yellow-100 text-yellow-700",
-    "Canceled": "bg-rose-100 text-rose-700",
-    "Cancelled by Restaurant": "bg-red-100 text-red-700",
-    "Cancelled by User": "bg-primary-orange/10 text-accent-orange/90",
-    "Payment Failed": "bg-red-100 text-red-700",
-    "Refunded": "bg-sky-100 text-sky-700",
-    "Dine In": "bg-indigo-100 text-indigo-700",
-    "Offline Payments": "bg-slate-100 text-slate-700",
+    "Delivered": DONE,
+    "Pending": WAITING,
+    "Scheduled": NEUTRAL,
+    "Accepted": NEUTRAL,
+    "Processing": NEUTRAL,
+    "Food On The Way": NEUTRAL,
+    "Canceled": STOPPED,
+    "Cancelled by Restaurant": STOPPED,
+    "Cancelled by User": STOPPED,
+    "Payment Failed": STOPPED,
+    "Refunded": NEUTRAL,
+    "Dine In": NEUTRAL,
+    "Offline Payments": NEUTRAL,
   }
-  return colors[orderStatus] || "bg-slate-100 text-slate-700"
+  return colors[orderStatus] || NEUTRAL
 }
 
 const getPaymentStatusColor = (paymentStatus) => {
@@ -100,28 +105,24 @@ export default function OrdersTable({
 
   if (orders.length === 0) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200">
-        <div className="flex flex-col items-center justify-center py-20">
-          <div className="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-6 shadow-inner">
-            <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-md">
-              <span className="text-5xl text-primary-orange/50 font-bold">!</span>
-            </div>
-          </div>
-          <p className="text-lg font-semibold text-slate-700 mb-1">No Data Found</p>
-          <p className="text-sm text-slate-500">There are no orders matching your criteria</p>
+      <div className="rounded-xl border border-slate-200 bg-white">
+        <div className="flex flex-col items-center justify-center px-6 py-20 text-center">
+          <Inbox className="mb-3 h-6 w-6 text-slate-400" strokeWidth={1.5} />
+          <p className="text-sm font-medium text-slate-900">No orders here</p>
+          <p className="mt-1 text-sm text-slate-500">Nothing matches this list or the filters you set</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden w-full max-w-full">
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden w-full max-w-full">
       <div className="overflow-x-auto">
         <table className="w-full min-w-full">
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
               {visibleColumns.si && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>SI</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -129,7 +130,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.orderId && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Order ID</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -137,7 +138,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.orderDate && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Order Date</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -145,7 +146,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.orderOtp && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Order OTP</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -153,7 +154,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.customer && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Customer Information</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -161,7 +162,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.restaurant && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Restaurant</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -169,7 +170,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.foodItems && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider min-w-[200px]">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700 min-w-[200px]">
                   <div className="flex items-center gap-2">
                     <span>Food Items</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -177,7 +178,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.totalAmount && (
-                <th className="px-6 py-4 text-right text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-right text-xs font-medium text-slate-700">
                   <div className="flex items-center justify-end gap-2">
                     <span>Total Amount</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -185,7 +186,7 @@ export default function OrdersTable({
                 </th>
               )}
               {(visibleColumns.paymentType !== false) && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Payment Type</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -193,7 +194,7 @@ export default function OrdersTable({
                 </th>
               )}
               {(visibleColumns.paymentCollectionStatus !== false) && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Payment Status</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -201,7 +202,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.orderStatus && (
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
                   <div className="flex items-center gap-2">
                     <span>Order Status</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -209,7 +210,7 @@ export default function OrdersTable({
                 </th>
               )}
               {visibleColumns.actions && (
-                <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+                <th className="px-4 py-3 text-center text-xs font-medium text-slate-700">
                   Actions
                 </th>
               )}
@@ -222,13 +223,13 @@ export default function OrdersTable({
                 className="hover:bg-slate-50 transition-colors"
               >
                 {visibleColumns.si && (
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     <span className="text-sm font-medium text-slate-700">{(currentPage - 1) * itemsPerPage + index + 1}</span>
                   </td>
                 )}
                 {visibleColumns.orderId && (
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="text-sm font-medium text-slate-900">{order.orderId}</span>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    <span className="font-mono text-sm text-slate-900">{order.orderId}</span>
                     {order.orderType === "bulk" && (
                       <span
                         title={
@@ -238,7 +239,7 @@ export default function OrdersTable({
                               ? "Bulk order: waiting for the store to approve"
                               : `Bulk order (${order.bulk?.approvalStatus || "no approval needed"})`
                         }
-                        className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${order.bulk?.noRiderSince ? "bg-red-100 text-red-700" : order.bulk?.approvalStatus === "pending" ? "bg-amber-100 text-amber-800" : "bg-indigo-100 text-indigo-700"}`}
+                        className={`ml-2 rounded-full px-2 py-0.5 text-xs font-medium ${order.bulk?.noRiderSince ? "bg-red-100 text-red-700" : order.bulk?.approvalStatus === "pending" ? "bg-amber-100 text-amber-800" : "bg-indigo-100 text-indigo-700"}`}
                       >
                         Bulk{order.bulk?.noRiderSince ? " · no rider" : order.bulk?.approvalStatus === "pending" ? " · waiting" : ""}
                       </span>
@@ -246,19 +247,19 @@ export default function OrdersTable({
                   </td>
                 )}
                 {visibleColumns.orderDate && (
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     <span className="text-sm font-medium text-slate-700">{order.date}, {order.time}</span>
                   </td>
                 )}
                 {visibleColumns.orderOtp && (
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     <span className="text-sm font-semibold text-slate-900">
                       {order.orderOtp || "--"}
                     </span>
                   </td>
                 )}
                 {visibleColumns.customer && (
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-3">
                     <div className="flex flex-col">
                       <span className="text-sm font-medium text-slate-700">{order.customerName}</span>
                       <span className="text-xs text-slate-500 mt-0.5">{order.customerPhone}</span>
@@ -266,17 +267,17 @@ export default function OrdersTable({
                   </td>
                 )}
                 {visibleColumns.restaurant && (
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     <span className="text-sm font-medium text-slate-700">{formatRestaurantName(order.restaurant)}</span>
                   </td>
                 )}
                 {visibleColumns.foodItems && (
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-3">
                     <div className="flex flex-col gap-2 min-w-[200px] max-w-md">
                       {order.items && Array.isArray(order.items) && order.items.length > 0 ? (
                         order.items.map((item, idx) => (
                           <div key={idx || item.itemId || idx} className="flex items-center gap-2 text-sm">
-                            <span className="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded min-w-[2.5rem] text-center">
+                            <span className="font-mono text-xs text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded min-w-[2.25rem] text-center tabular-nums">
                               {item.quantity || 1}x
                             </span>
                             <span className="text-slate-800 font-medium flex-1">
@@ -296,7 +297,7 @@ export default function OrdersTable({
                   </td>
                 )}
                 {visibleColumns.totalAmount && (
-                  <td className="px-6 py-4 whitespace-nowrap text-right">
+                  <td className="px-4 py-3 whitespace-nowrap text-right">
                     <div className="text-sm font-medium text-slate-900">
                       {(() => {
                         const rawAmount =
@@ -319,7 +320,7 @@ export default function OrdersTable({
                   </td>
                 )}
                 {(visibleColumns.paymentType !== false) && (
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     {(() => {
                       // Determine payment type display
                       let paymentTypeDisplay = order.paymentType;
@@ -357,7 +358,7 @@ export default function OrdersTable({
                   </td>
                 )}
                 {(visibleColumns.paymentCollectionStatus !== false) && (
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     <div className="flex flex-col">
                       <span className={`text-sm font-medium ${getPaymentStatusColor(order.paymentStatus)}`}>
                         {order.paymentStatus || "Pending"}
@@ -371,10 +372,10 @@ export default function OrdersTable({
                   </td>
                 )}
                 {visibleColumns.orderStatus && (
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center gap-2">
-                        <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(order.orderStatus)}`}>
+                        <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${getStatusColor(order.orderStatus)}`}>
                           {order.orderStatus}
                         </span>
                         <span className="text-xs text-slate-500">{order.deliveryType}</span>
@@ -394,7 +395,7 @@ export default function OrdersTable({
                   </td>
                 )}
                 {visibleColumns.actions && (
-                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                  <td className="px-4 py-3 whitespace-nowrap text-center">
                     <div className="flex items-center justify-center gap-2">
                       {order.orderStatus === "Pending" && onAcceptOrder && (
                         <button
@@ -493,7 +494,7 @@ export default function OrdersTable({
                           ) : onRefund ? (
                             <button 
                               onClick={() => onRefund(order)}
-                              className={`px-3 py-1.5 rounded-md text-white text-xs font-medium hover:opacity-90 transition-colors shadow-sm flex items-center gap-1.5 ${
+                              className={`px-3 py-1.5 rounded-md text-white text-xs font-medium hover:opacity-90 transition-colors flex items-center gap-1.5 ${
                                 order.paymentType === "Wallet" || order.payment?.method === "wallet"
                                   ? "bg-purple-600 hover:bg-purple-700"
                                   : "bg-blue-600 hover:bg-blue-700"
@@ -519,7 +520,7 @@ export default function OrdersTable({
       
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
           <div className="text-sm text-slate-600">
             Showing <span className="font-semibold">{(currentPage - 1) * itemsPerPage + 1}</span> to{" "}
             <span className="font-semibold">
@@ -551,9 +552,9 @@ export default function OrdersTable({
                   <button
                     key={pageNum}
                     onClick={() => setCurrentPage(pageNum)}
-                    className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-all ${
+                    className={`min-w-8 px-2.5 py-1.5 font-mono text-sm rounded-lg tabular-nums transition-colors ${
                       currentPage === pageNum
-                        ? "bg-emerald-500 text-white shadow-md"
+                        ? "bg-slate-900 text-white"
                         : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
                     }`}
                   >

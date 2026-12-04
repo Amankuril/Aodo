@@ -3,21 +3,17 @@ import {
   Eye,
   EyeOff,
   Loader2,
-  MapPin,
   Save,
   CheckCircle2,
   Copy,
   Check,
   ShieldCheck,
-  Globe,
   UtensilsCrossed,
   Car,
   Truck,
   Wrench,
   ShoppingBag,
-  RefreshCw,
-  ExternalLink,
-  Sparkles
+  RefreshCw
 } from "lucide-react"
 import { Button } from "@food/components/ui/button"
 import { adminAPI } from "@food/api"
@@ -95,7 +91,7 @@ export default function MapSettings() {
           success: true,
           message: "API Key is valid and active! Geocoding & Places APIs are responsive."
         })
-        toast.success("Google Maps API key is valid and working!")
+        toast.success("The key works")
       } else if (data.status === "REQUEST_DENIED") {
         setTestResult({
           success: false,
@@ -130,7 +126,7 @@ export default function MapSettings() {
       })
 
       if (response?.data?.success) {
-        toast.success("Google Maps key saved successfully for all platform apps!")
+        toast.success("Maps key saved. Every app uses it from its next load")
         setSource(apiKey.trim() ? "database" : "environment")
         // Refresh local runtime environment in memory immediately
         try {
@@ -158,267 +154,211 @@ export default function MapSettings() {
     {
       key: "food",
       name: "Food Delivery",
-      desc: "Live rider tracking, restaurant location geofencing & delivery zones",
-      icon: UtensilsCrossed,
-      color: "bg-rose-50 text-rose-600 border-rose-100"
+      desc: "Rider tracking, restaurant locations and delivery zones",
+      icon: UtensilsCrossed
     },
     {
       key: "taxi",
       name: "Taxi & Rides",
-      desc: "Live cab tracking, pickup/drop geocoding & peak surge heatmaps",
-      icon: Car,
-      color: "bg-amber-50 text-amber-600 border-amber-100"
+      desc: "Driver tracking and pickup and drop addresses",
+      icon: Car
     },
     {
       key: "parcel",
       name: "Parcel Logistics",
-      desc: "Courier route polylines & real-time shipment map tracking",
-      icon: Truck,
-      color: "bg-emerald-50 text-emerald-600 border-emerald-100"
+      desc: "Parcel routes and tracking",
+      icon: Truck
     },
     {
       key: "services",
       name: "Service Provider",
-      desc: "Technician travel routes & customer service location selection",
-      icon: Wrench,
-      color: "bg-purple-50 text-purple-600 border-purple-100"
+      desc: "Worker routes and the customer's service address",
+      icon: Wrench
     },
     {
       key: "qc",
       name: "Quick Commerce",
-      desc: "Dark store radius coverage & 10-minute instant dropoff maps",
-      icon: ShoppingBag,
-      color: "bg-sky-50 text-sky-600 border-sky-100"
+      desc: "Store coverage areas and delivery addresses",
+      icon: ShoppingBag
     }
   ].filter((p) => moduleOn(flags, p.key))
 
   return (
-    <div className="p-4 lg:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="p-4 lg:p-8 max-w-4xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200">
-            <MapPin className="h-6 w-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl lg:text-2xl font-bold text-slate-900">Google Maps Settings</h1>
-              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 border border-indigo-100">
-                <Sparkles className="h-3 w-3" /> Unified Platform Key
-              </span>
-            </div>
-            <p className="text-xs lg:text-sm text-slate-500 mt-0.5">
-              One master key automatically powers Maps across {[...platforms.map((p) => p.name.replace(/ (Delivery|& Rides|Logistics)$/, "")), "Admin"].join(", ")}.
-            </p>
-          </div>
-        </div>
-
-        {/* Status Indicator */}
-        <div className="flex items-center gap-2">
-          {source === "database" && apiKey ? (
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              Database Active
-            </span>
-          ) : hasEnvFallback ? (
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-blue-50 border border-blue-200 px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-blue-500" />
-              Environment Fallback
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 border border-amber-200 px-3 py-1.5 text-xs font-semibold text-amber-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-amber-500" />
-              No Key Configured
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Main Configuration Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
-        <div className="border-b border-slate-100 pb-4">
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Globe className="h-4 w-4 text-indigo-600" />
-            Maps JavaScript & Places API Key
-          </h2>
-          <p className="text-xs text-slate-500 mt-1">
-            This browser-safe key is loaded dynamically by the frontend apps for interactive maps, location autocomplete, and geocoding.
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-medium text-slate-900">Google Maps</h1>
+          <p className="mt-1 text-sm text-slate-600">
+            One key for maps in {[...platforms.map((p) => p.name.replace(/ (Delivery|& Rides|Logistics)$/, "")), "Admin"].join(", ")}
           </p>
         </div>
+        {source === "database" && apiKey ? (
+          <span className="inline-flex h-7 items-center gap-1.5 self-start rounded-md bg-white px-2.5 text-xs text-slate-700 ring-1 ring-slate-200">
+            <span className="h-1.5 w-1.5 rounded-full bg-green-600" />
+            Saved here
+          </span>
+        ) : hasEnvFallback ? (
+          <span className="inline-flex h-7 items-center gap-1.5 self-start rounded-md bg-white px-2.5 text-xs text-slate-700 ring-1 ring-slate-200">
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+            Using the server file
+          </span>
+        ) : (
+          <span className="inline-flex h-7 items-center gap-1.5 self-start rounded-md bg-amber-50 px-2.5 text-xs text-amber-800 ring-1 ring-amber-200">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+            No key set
+          </span>
+        )}
+      </div>
 
-        {/* API Key Input Field */}
-        <div className="space-y-2">
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-            Google Maps Web API Key <span className="text-red-500">*</span>
-          </label>
-          <div className="flex gap-2">
-            <div className="relative flex-1">
-              <input
-                type={revealed ? "text" : "password"}
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-                placeholder="AIzaSyD..."
-                autoComplete="off"
-                spellCheck={false}
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 pr-20 font-mono text-xs lg:text-sm text-slate-900 shadow-sm transition-all focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-100"
-              />
-              <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setRevealed((v) => !v)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-                  title={revealed ? "Hide key" : "Show key"}
-                >
-                  {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-                {apiKey && (
+      {/* Keys */}
+      <section className="rounded-xl bg-white ring-1 ring-slate-900/[0.08]">
+        <div className="space-y-6 p-6">
+          <div className="space-y-2">
+            <div>
+              <label htmlFor="maps-web-key" className="block text-sm font-medium text-slate-900">
+                Browser key <span className="text-red-600">*</span>
+              </label>
+              <p className="mt-0.5 text-[13px] text-slate-600">Maps, address search and geocoding in the apps and this panel</p>
+            </div>
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <input
+                  id="maps-web-key"
+                  type={revealed ? "text" : "password"}
+                  value={apiKey}
+                  onChange={(e) => setApiKey(e.target.value)}
+                  placeholder="AIzaSy…"
+                  autoComplete="off"
+                  spellCheck={false}
+                  className={"h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-[13px] text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 pr-20"}
+                />
+                <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
                   <button
                     type="button"
-                    onClick={handleCopy}
-                    className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-                    title="Copy key"
+                    onClick={() => setRevealed((v) => !v)}
+                    className="rounded-md p-1.5 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-800"
+                    aria-label={revealed ? "Hide key" : "Show key"}
                   >
-                    {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+                    {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
-                )}
+                  {apiKey && (
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="rounded-md p-1.5 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-800"
+                      aria-label="Copy key"
+                    >
+                      {copied ? <Check className="h-4 w-4 text-green-700" /> : <Copy className="h-4 w-4" />}
+                    </button>
+                  )}
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={handleTestKey}
+                disabled={testingKey || !apiKey.trim()}
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3.5 text-sm font-medium text-slate-800 ring-1 ring-slate-300 transition-colors duration-150 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {testingKey ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4 text-slate-500" />}
+                Test
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={handleTestKey}
-              disabled={testingKey || !apiKey.trim()}
-              className="px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100 transition-colors flex items-center gap-1.5 shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {testingKey ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5" />}
-              Test Key
-            </button>
-          </div>
-
-          {/* Test Feedback Notice */}
-          {testResult && (
-            <div className={`mt-2.5 rounded-xl p-3.5 border flex items-start gap-2.5 text-xs ${
-              testResult.success
-                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                : "bg-rose-50 border-rose-200 text-rose-800"
-            }`}>
-              <CheckCircle2 className={`h-4 w-4 shrink-0 mt-0.5 ${testResult.success ? "text-emerald-600" : "text-rose-600"}`} />
-              <div>
-                <p className="font-semibold">{testResult.success ? "Key Verification Succeeded" : "Key Verification Failed"}</p>
-                <p className="mt-0.5">{testResult.message}</p>
+            {testResult && (
+              <div
+                role="status"
+                className={`flex items-start gap-2.5 rounded-lg p-3 text-[13px] ring-1 ${
+                  testResult.success ? "bg-green-50 text-green-900 ring-green-200" : "bg-red-50 text-red-900 ring-red-200"
+                }`}
+              >
+                <CheckCircle2 className={`mt-0.5 h-4 w-4 shrink-0 ${testResult.success ? "text-green-700" : "text-red-700"}`} />
+                <div>
+                  <p className="font-medium">{testResult.success ? "The key works" : "The key was refused"}</p>
+                  <p className="mt-0.5">{testResult.message}</p>
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          <p className="text-[11px] text-slate-500">
-            Make sure <strong>Maps JavaScript API</strong>, <strong>Places API (New)</strong>, and <strong>Geocoding API</strong> are enabled in your Google Cloud Console project.
-          </p>
-        </div>
-
-        {/* Server / Distance Matrix Key (Optional) */}
-        <div className="space-y-2 pt-2 border-t border-slate-100">
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-            Distance Matrix / Server Routing Key <span className="text-slate-400 font-normal lowercase">(optional)</span>
-          </label>
-          <div className="relative">
-            <input
-              type={revealedServer ? "text" : "password"}
-              value={serverKey}
-              onChange={(e) => setServerKey(e.target.value)}
-              placeholder="Leave blank to use the same web API key for server distance calculations"
-              autoComplete="off"
-              spellCheck={false}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 pr-10 font-mono text-xs lg:text-sm text-slate-900 shadow-sm transition-all focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-100"
-            />
-            <button
-              type="button"
-              onClick={() => setRevealedServer((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1"
-            >
-              {revealedServer ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
-          </div>
-          <p className="text-[11px] text-slate-500">
-            Used by the backend server for accurate distance matrix & route estimation between drivers and orders.
-          </p>
-        </div>
-
-        {/* Notice Info */}
-        <div className="rounded-xl bg-slate-50 border border-slate-200/60 p-4 text-xs text-slate-600 flex items-start gap-3">
-          <ShieldCheck className="h-5 w-5 text-indigo-600 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="font-semibold text-slate-800">Zero Downtime & Instant Synchronization</p>
-            <p>
-              Saving your API key here immediately updates the live configuration for all customer portals, delivery rider apps, restaurant dashboards, and admin control screens without requiring any frontend rebuilds or server restarts.
+            <p className="text-xs text-slate-500">
+              In Google Cloud, switch on Maps JavaScript API, Places API (New) and Geocoding API for this key
             </p>
           </div>
+
+          <div className="space-y-2 border-t border-slate-100 pt-6">
+            <div>
+              <label htmlFor="maps-server-key" className="block text-sm font-medium text-slate-900">
+                Server key <span className="font-normal text-slate-500">(optional)</span>
+              </label>
+              <p className="mt-0.5 text-[13px] text-slate-600">Distances and travel times between riders and orders. Empty uses the browser key</p>
+            </div>
+            <div className="relative">
+              <input
+                id="maps-server-key"
+                type={revealedServer ? "text" : "password"}
+                value={serverKey}
+                onChange={(e) => setServerKey(e.target.value)}
+                placeholder="Same as the browser key"
+                autoComplete="off"
+                spellCheck={false}
+                className={"h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-[13px] text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 pr-10"}
+              />
+              <button
+                type="button"
+                onClick={() => setRevealedServer((v) => !v)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-800"
+                aria-label={revealedServer ? "Hide key" : "Show key"}
+              >
+                {revealedServer ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Save Actions */}
-        <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={fetchSettings}
-            disabled={saving}
-            className="flex items-center gap-1.5 text-xs text-slate-600"
-          >
-            <RefreshCw className="h-3.5 w-3.5" />
-            Reset to Saved
-          </Button>
-
-          <Button
-            onClick={handleSave}
-            disabled={saving}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-6 py-2 rounded-xl flex items-center gap-2 shadow-sm active:scale-95 transition-all"
-          >
-            {saving ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Saving Key...
-              </>
-            ) : (
-              <>
-                <Save className="h-4 w-4" />
-                Save & Apply to Entire Platform
-              </>
-            )}
-          </Button>
+        <div className="flex flex-col-reverse gap-3 border-t border-slate-100 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-slate-500">Apps pick up a saved key on their next load, no rebuild needed</p>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={fetchSettings}
+              disabled={saving}
+              className="h-9 gap-1.5 rounded-lg text-sm text-slate-700"
+            >
+              <RefreshCw className="h-4 w-4" />
+              Undo changes
+            </Button>
+            <Button
+              onClick={handleSave}
+              disabled={saving}
+              className="h-9 gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-indigo-700 active:scale-[0.98]"
+            >
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+              {saving ? "Saving" : "Save"}
+            </Button>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Modules Connected to This Key */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="border-b border-slate-100 pb-3 mb-4 flex items-center justify-between">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-indigo-600" />
-            Apps & Modules Consuming This Key
-          </h3>
-          <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-            {platforms.length} {platforms.length === 1 ? "Module" : "Modules"} Connected
-          </span>
+      {/* Where the key is used */}
+      <section className="rounded-xl bg-white ring-1 ring-slate-900/[0.08]">
+        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-3">
+          <h2 className="text-sm font-medium text-slate-900">Where this key is used</h2>
+          <span className="font-mono text-xs tabular-nums text-slate-500">{platforms.length}</span>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <ul className="divide-y divide-slate-100">
           {platforms.map((p) => {
             const IconComp = p.icon
             return (
-              <div
-                key={p.name}
-                className="rounded-xl border border-slate-100 p-3.5 bg-slate-50/50 hover:bg-white hover:border-slate-200 transition-all flex items-start gap-3"
-              >
-                <div className={`p-2.5 rounded-xl border ${p.color} shrink-0`}>
-                  <IconComp className="h-4 w-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-slate-800">{p.name}</h4>
-                  <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">{p.desc}</p>
-                </div>
-              </div>
+              <li key={p.name} className="flex items-center gap-3 px-6 py-3">
+                <IconComp className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                <span className="w-36 shrink-0 text-sm text-slate-900">{p.name}</span>
+                <span className="text-[13px] text-slate-600">{p.desc}</span>
+              </li>
             )
           })}
-        </div>
-      </div>
+        </ul>
+      </section>
     </div>
   )
 }

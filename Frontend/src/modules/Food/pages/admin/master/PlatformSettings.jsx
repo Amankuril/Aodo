@@ -28,7 +28,7 @@ const TABS = [
 const inputCls =
   "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 disabled:bg-neutral-50"
 const btnCls =
-  "inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800 disabled:bg-neutral-200 disabled:text-neutral-500"
+  "inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:bg-neutral-200 disabled:text-neutral-500"
 const ghostCls =
   "inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
 
@@ -48,7 +48,7 @@ function Card({ title, description, children, footer }) {
   return (
     <section className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
       <div className="border-b border-neutral-100 px-5 py-4">
-        <h2 className="font-semibold text-neutral-900">{title}</h2>
+        <h2 className="text-base font-medium text-neutral-900">{title}</h2>
         {description && <p className="mt-0.5 text-sm text-neutral-500">{description}</p>}
       </div>
       <div className="px-5 py-4">{children}</div>
@@ -812,7 +812,7 @@ function SmsCard({ sms, appName, onSaved }) {
           aria-checked={on}
           aria-label="Send OTP by SMS"
           onClick={() => setOn((x) => !x)}
-          className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? "bg-emerald-600" : "bg-neutral-300"}`}
+          className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? "bg-indigo-600" : "bg-neutral-300"}`}
         >
           <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? "left-[22px]" : "left-0.5"}`} />
         </button>
@@ -1002,7 +1002,7 @@ function IntegrationsTab({ profile, onSaved }) {
         inUse={
           <InUse source={razorpay.inUse.source}>
             Current key: <b>{razorpay.inUse.keyId || "none"}</b>
-            {razorpay.inUse.mode === "test" && <span className="ml-1 font-semibold text-amber-700">(TEST mode: no real money is collected)</span>}
+            {razorpay.inUse.mode === "test" && <span className="ml-1 font-medium text-amber-700">(test mode: no real money is collected)</span>}
           </InUse>
         }
         fields={[
@@ -1074,14 +1074,14 @@ export default function PlatformSettings() {
   }
 
   return (
-    <div className="min-h-full bg-neutral-100 p-4 lg:p-6">
+    <div className="min-h-full bg-neutral-50 p-4 lg:p-6">
       <div className="mx-auto max-w-3xl space-y-5">
         <div>
           <h1 className="text-2xl font-semibold text-neutral-900">Master settings</h1>
           <p className="mt-1 text-sm text-neutral-600">Set once here for Food, Quick Commerce and Taxi.</p>
         </div>
 
-        <div className="flex gap-1 overflow-x-auto rounded-xl border border-neutral-200 bg-white p-1">
+        <div className="flex gap-1 overflow-x-auto border-b border-neutral-200">
           {/* shrink-0, not flex-1: with nowrap labels flex-1 squeezed each tab
               below its text width and they drew over one another. */}
           {TABS.map(({ key, label, icon: Icon }) => (
@@ -1089,9 +1089,9 @@ export default function PlatformSettings() {
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium ${tab === key ? "bg-neutral-900 text-white" : "text-neutral-600 hover:bg-neutral-100"}`}
+              className={`-mb-px flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm transition-colors ${tab === key ? "border-indigo-600 text-neutral-900" : "border-transparent text-neutral-500 hover:text-neutral-900"}`}
             >
-              <Icon className="h-4 w-4 shrink-0" />
+              <Icon className={`h-4 w-4 shrink-0 ${tab === key ? "text-indigo-600" : "text-neutral-400"}`} strokeWidth={1.5} />
               {label}
             </button>
           ))}
