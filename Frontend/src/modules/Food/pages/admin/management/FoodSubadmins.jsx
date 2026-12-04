@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useFeatureFlags, moduleOn } from '@/config/featureFlags';
 import {
   ChevronRight,
   Crown,
@@ -52,6 +53,7 @@ const taxiBadges = (permissions = []) =>
   Object.entries(taxiLevelsFrom(permissions)).map(([key, level]) => `${TAXI_LABELS[key] || key} · ${level === 'write' ? 'Manage' : 'View'}`);
 
 export default function FoodSubadmins() {
+  const flags = useFeatureFlags();
   const navigate = useNavigate();
   const [admins, setAdmins] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -230,7 +232,7 @@ export default function FoodSubadmins() {
                     const panels = servicesOfAccount(item.adminLevel, item.permissions);
                     const taxiOnly = !isSuper && panels.length === 1 && panels[0] === 'taxi';
                     const foodPermissions = (item.permissions || []).filter((p) => !isTaxiResource(String(p).split('.')[0]));
-                    const taxiSections = taxiBadges(item.permissions);
+                    const taxiSections = flags.taxi !== false ? taxiBadges(item.permissions) : [];
                     const isDeleting = deletingId === String(id);
 
                     return (
@@ -262,7 +264,7 @@ export default function FoodSubadmins() {
                         </td>
                         <td className="px-6 py-4">
                           <div className="flex flex-wrap gap-1.5">
-                            {panels.map((service) => (
+                            {panels.filter((service) => moduleOn(flags, service)).map((service) => (
                               <span
                                 key={service}
                                 className={`rounded-full px-2.5 py-1 text-[11px] font-black uppercase tracking-wide ${service === 'taxi' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'}`}

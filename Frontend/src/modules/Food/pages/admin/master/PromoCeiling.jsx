@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react"
 import { platformSettingsAPI } from "@food/api"
 import { toast } from "sonner"
 import { Loader2, Ticket, ShieldCheck } from "lucide-react"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 
 /**
  * Master > Promotions: a ceiling on what any promo code may give away.
@@ -73,6 +74,8 @@ function Row({ label, hint, value, onChange, effective, disabled }) {
 }
 
 export default function PromoCeiling() {
+  const flags = useFeatureFlags()
+  const modules = MODULES.filter((m) => moduleOn(flags, m.id))
   const [moduleId, setModuleId] = useState("*")
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -80,7 +83,7 @@ export default function PromoCeiling() {
   const [total, setTotal] = useState(null)
   const [settings, setSettings] = useState({ perUser: null, total: null })
 
-  const mod = MODULES.find((m) => m.id === moduleId) || MODULES[0]
+  const mod = modules.find((m) => m.id === moduleId) || modules[0]
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -133,7 +136,7 @@ export default function PromoCeiling() {
 
         <div className="space-y-5">
       <div className="flex gap-1 overflow-x-auto rounded-xl border border-neutral-200 bg-white p-1">
-        {MODULES.map((m) => (
+        {modules.map((m) => (
           <button
             key={m.id}
             type="button"

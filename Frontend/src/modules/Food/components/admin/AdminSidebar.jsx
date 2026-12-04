@@ -1301,7 +1301,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
               {moduleTiles.length > 0 && (
               <div>
                 <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--sb-ink-faint)]">Modules</p>
-                <div className="grid grid-cols-4 gap-1.5">
+                <div className={cn("grid gap-1.5", ["grid-cols-1", "grid-cols-2", "grid-cols-3", "grid-cols-4"][moduleTiles.length - 1])}>
                   {moduleTiles.map((m) => {
                     const Icon = m.icon
                     return (

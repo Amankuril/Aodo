@@ -5,6 +5,7 @@ import { Loader2, Plus, Trash2, RotateCcw, Bike, Gift, Calculator } from "lucide
 import ZonePicker from "./ZonePicker"
 import { useAdminAccess, isRestricted, can, hasPanel } from "@food/utils/adminAccess"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 
 /**
  * Master > Delivery earnings: what the customer pays for delivery and what the
@@ -219,6 +220,7 @@ function BandRow({ band, onChange, onRemove, disabled, isLast }) {
 }
 
 export default function DeliveryEarnings() {
+  const flags = useFeatureFlags()
   const [moduleId, setModuleId] = useState("*")
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -233,16 +235,16 @@ export default function DeliveryEarnings() {
   // modules they have, and saving only with Manage on zone earnings.
   const access = useAdminAccess()
   const limited = isRestricted(access)
-  const visibleModules = limited
+  const visibleModules = (limited
     ? MODULES.filter((m) => m.id !== "*" && hasPanel(access, m.id))
-    : MODULES
+    : MODULES).filter((m) => moduleOn(flags, m.id))
   useEffect(() => {
     if (limited && visibleModules.length && !visibleModules.some((m) => m.id === moduleId)) setModuleId(visibleModules[0].id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [limited, visibleModules.length, moduleId])
   const canEdit = !limited || (Boolean(zone.id) && can(access, "zone_earnings", "write"))
 
-  const mod = MODULES.find((m) => m.id === moduleId) || MODULES[0]
+  const mod = visibleModules.find((m) => m.id === moduleId) || visibleModules[0] || MODULES[0]
   // Where a save goes: this zone, else the module, else all modules.
   const target = zone.id
     ? { level: "zone", scopeId: zone.id, label: `${mod.label} · ${zone.name}` }

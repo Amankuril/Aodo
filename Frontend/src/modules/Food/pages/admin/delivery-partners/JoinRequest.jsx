@@ -4,6 +4,7 @@ import { adminAPI } from "@food/api"
 import { toast } from "sonner"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@food/components/ui/dialog"
 import { exportJoinRequestsToExcel, exportJoinRequestsToPDF } from "@food/components/admin/deliveryman/joinRequestExportUtils"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 /**
  * What the applicant answered at onboarding, in words.
  *
@@ -67,6 +68,9 @@ const debugError = (...args) => {}
 
 
 export default function JoinRequest() {
+  const flags = useFeatureFlags()
+  // A capability of a module switched off in Master > Feature flags is neither shown nor pre-ticked.
+  const capOn = (key) => (key === "delivery" ? flags.food !== false : moduleOn(flags, key))
   const [activeTab, setActiveTab] = useState("pending")
   const [searchQuery, setSearchQuery] = useState("")
   const [requests, setRequests] = useState([])
@@ -95,7 +99,9 @@ export default function JoinRequest() {
       && selectedRequest.requestedCapabilities.length
       ? selectedRequest.requestedCapabilities
       : capabilitiesRequestedBy(selectedRequest.serviceIntents)
-    setApproveCapabilities(requested.length ? requested : ["delivery"])
+    const allowed = requested.filter(capOn)
+    setApproveCapabilities(allowed.length ? allowed : ["delivery"])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isApproveOpen, selectedRequest])
   const [filters, setFilters] = useState({
     zone: "",
@@ -620,7 +626,7 @@ export default function JoinRequest() {
                   // without its own box there is no way to approve someone
                   // for boxes but not for passengers.
                   ["parcel", "Parcel & Porter"],
-                ].map(([key, label]) => (
+                ].filter(([key]) => capOn(key)).map(([key, label]) => (
                   <label key={key} className="flex items-center gap-2 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white cursor-pointer">
                     <input
                       type="checkbox"

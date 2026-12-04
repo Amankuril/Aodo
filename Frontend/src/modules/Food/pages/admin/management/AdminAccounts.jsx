@@ -17,6 +17,7 @@ import {
 } from "lucide-react"
 import { adminAccountsAPI } from "@food/api"
 import { refreshAdminAccess } from "@food/utils/adminAccess"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 
 /**
  * Admin accounts, for every panel.
@@ -201,6 +202,9 @@ function ZonePicker({ title, zones, value, onChange, note }) {
 }
 
 function AdminForm({ meta, editing, onClose, onSaved }) {
+  const flags = useFeatureFlags()
+  // Panels of a module switched off in Master > Feature flags are not offered; an account keeps what it already has.
+  const shownServices = meta.services.filter((s) => moduleOn(flags, s.key))
   const isEdit = Boolean(editing)
   const panelLabels = Object.fromEntries(meta.services.map((s) => [s.key, s.label]))
   const [form, setForm] = useState(() => ({
@@ -210,7 +214,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
     password: "",
     confirm: "",
     role: editing?.role && meta.roles.some((r) => r.key === editing.role) ? editing.role : "custom",
-    servicesAccess: editing?.servicesAccess?.filter((s) => panelLabels[s]) || (meta.services[0] ? [meta.services[0].key] : []),
+    servicesAccess: editing?.servicesAccess?.filter((s) => panelLabels[s]) || (shownServices[0] ? [shownServices[0].key] : []),
     levels: levelsFrom(editing?.permissions || []),
     serviceLocationIds: editing?.serviceLocationIds || [],
     foodZoneIds: editing?.foodZoneIds || [],
@@ -409,7 +413,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
             <section className="space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Panels</h3>
               <div className="flex flex-wrap gap-2">
-                {meta.services.map((s) => {
+                {shownServices.map((s) => {
                   const on = form.servicesAccess.includes(s.key)
                   return (
                     <button
@@ -607,6 +611,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
 /* ------------------------------------------------------------ the page */
 
 export default function AdminAccounts() {
+  const flags = useFeatureFlags()
   const navigate = useNavigate()
   const location = useLocation()
   const { id: routeId } = useParams()
@@ -772,7 +777,7 @@ export default function AdminAccounts() {
             aria-label="Filter by panel"
           >
             <option value="">All panels</option>
-            {(meta?.services || []).map((s) => (
+            {(meta?.services || []).filter((s) => moduleOn(flags, s.key)).map((s) => (
               <option key={s.key} value={s.key}>{s.label}</option>
             ))}
           </select>
@@ -824,7 +829,7 @@ export default function AdminAccounts() {
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-3"><PanelChips services={r.servicesAccess} labels={{ ...panelLabels, food: "Food", quickCommerce: "Quick Commerce", medical: "Medical", taxi: "Taxi" }} /></td>
+                        <td className="px-4 py-3"><PanelChips services={(r.servicesAccess || []).filter((s) => moduleOn(flags, s))} labels={{ ...panelLabels, food: "Food", quickCommerce: "Quick Commerce", medical: "Medical", taxi: "Taxi" }} /></td>
                         <td className="px-4 py-3 text-xs text-neutral-500">
                           {when(r.createdAt)}
                           {r.createdBy && <span className="block">by {r.createdBy}</span>}

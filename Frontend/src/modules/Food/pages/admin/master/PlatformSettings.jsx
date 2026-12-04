@@ -497,6 +497,7 @@ function CustomerAppTab({ profile, onSaved }) {
         {!["food", "rides", "dailyneeds", "services"].some((k) => flagOfSvc[k] !== false && svcOn(k)) ? <p className="mt-2 text-xs text-red-600">Every service is off: customers will see nothing to order.</p> : null}
       </Card>
 
+      {flags.taxi !== false && (
       <Card
         title="Rides services"
         description="The four tiles at the top of the Rides tab. Switch one off and it disappears from the app the next time it opens. Bike Taxi and Parcel open their booking; Outstation and Rental show a coming-soon note for now. The banners under the tiles are set in Banners > Rides."
@@ -519,6 +520,7 @@ function CustomerAppTab({ profile, onSaved }) {
           ))}
         </div>
       </Card>
+      )}
 
       <Card
         title="Home page footer"

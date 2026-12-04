@@ -82,6 +82,23 @@ export function useFeatureFlags() {
 }
 
 /**
+ * Is the module behind a service / option key on (runtime flag only)? For lists and choices that name a
+ * module: rides, parcel and the other taxi kinds follow Taxi; Medical and Dailyneeds follow Quick
+ * Commerce; an unknown key stays shown.
+ */
+const MODULE_OF = {
+  food: "food",
+  taxi: "taxi", rides: "taxi", ride: "taxi", parcel: "taxi", biketaxi: "taxi", outstation: "taxi", rental: "taxi", cab: "taxi", car: "taxi",
+  porter: "taxi",
+  qc: "qc", quick: "qc", quickcommerce: "qc", quick_commerce: "qc", medical: "qc", dailyneeds: "qc",
+  services: "services", serviceprovider: "services", service_provider: "services", sp: "services",
+}
+export const moduleOn = (flags, key) => {
+  const module = MODULE_OF[String(key || "").replace(/^app:/, "").toLowerCase()]
+  return module ? flags?.[module] !== false : true
+}
+
+/**
  * Is an admin panel on? The runtime flag AND this build's switch (config/features.js).
  *   module: food | taxi | quickCommerce | serviceProvider
  */

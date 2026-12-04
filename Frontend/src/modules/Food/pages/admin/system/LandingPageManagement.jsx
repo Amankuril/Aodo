@@ -11,12 +11,14 @@ import { Checkbox } from "@food/components/ui/checkbox"
 import { useValueShelfCap } from "@food/utils/valueShelf"
 import { PLACEHOLDER_400 } from "@food/utils/imagePlaceholder"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
 
 
 export default function LandingPageManagement() {
+  const flags = useFeatureFlags()
   const [activeTab, setActiveTab] = useState('banners')
   /*
    * These banners sit on top of the value shelf, so the tab is named after the
@@ -47,7 +49,7 @@ export default function LandingPageManagement() {
     // app, so it gets its own artwork rather than inheriting Quick's.
     { value: 'medical', label: 'Medical' },
     { value: 'porter', label: 'Porter' },
-  ]
+  ].filter((m) => moduleOn(flags, m.value))
 
   // Linking a banner to restaurants only means something inside Food.
   const isFoodBannerSection = bannerModule === 'food'

@@ -23,6 +23,7 @@ import { Button } from "@food/components/ui/button"
 import { adminAPI } from "@food/api"
 import { toast } from "sonner"
 import { loadRuntimeEnv } from "@/config/runtimeEnv"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 
 /**
  * Google Maps API Key Management for the entire SuperApp / Super App platform.
@@ -32,6 +33,7 @@ import { loadRuntimeEnv } from "@/config/runtimeEnv"
  * through /api/v1/env/public at runtime.
  */
 export default function MapSettings() {
+  const flags = useFeatureFlags()
   const [apiKey, setApiKey] = useState("")
   const [serverKey, setServerKey] = useState("")
   const [source, setSource] = useState("none")
@@ -154,36 +156,41 @@ export default function MapSettings() {
 
   const platforms = [
     {
+      key: "food",
       name: "Food Delivery",
       desc: "Live rider tracking, restaurant location geofencing & delivery zones",
       icon: UtensilsCrossed,
       color: "bg-rose-50 text-rose-600 border-rose-100"
     },
     {
+      key: "taxi",
       name: "Taxi & Rides",
       desc: "Live cab tracking, pickup/drop geocoding & peak surge heatmaps",
       icon: Car,
       color: "bg-amber-50 text-amber-600 border-amber-100"
     },
     {
+      key: "parcel",
       name: "Parcel Logistics",
       desc: "Courier route polylines & real-time shipment map tracking",
       icon: Truck,
       color: "bg-emerald-50 text-emerald-600 border-emerald-100"
     },
     {
+      key: "services",
       name: "Service Provider",
       desc: "Technician travel routes & customer service location selection",
       icon: Wrench,
       color: "bg-purple-50 text-purple-600 border-purple-100"
     },
     {
+      key: "qc",
       name: "Quick Commerce",
       desc: "Dark store radius coverage & 10-minute instant dropoff maps",
       icon: ShoppingBag,
       color: "bg-sky-50 text-sky-600 border-sky-100"
     }
-  ]
+  ].filter((p) => moduleOn(flags, p.key))
 
   return (
     <div className="p-4 lg:p-8 max-w-5xl mx-auto space-y-6">
@@ -201,7 +208,7 @@ export default function MapSettings() {
               </span>
             </div>
             <p className="text-xs lg:text-sm text-slate-500 mt-0.5">
-              One master key automatically powers Maps across Food, Taxi, Delivery, Service Provider, and Admin.
+              One master key automatically powers Maps across {[...platforms.map((p) => p.name.replace(/ (Delivery|& Rides|Logistics)$/, "")), "Admin"].join(", ")}.
             </p>
           </div>
         </div>
@@ -388,7 +395,7 @@ export default function MapSettings() {
             Apps & Modules Consuming This Key
           </h3>
           <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-            5 Modules Connected
+            {platforms.length} {platforms.length === 1 ? "Module" : "Modules"} Connected
           </span>
         </div>
 

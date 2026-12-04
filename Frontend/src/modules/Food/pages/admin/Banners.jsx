@@ -4,6 +4,7 @@ import api from "@food/api"
 import { getModuleToken } from "@food/utils/auth"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 import BannerTextFields, { BANNER_TEXT_DEFAULTS } from "./BannerTextFields"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 
 // What a banner with no restaurant can open in the customer app (stored as ctaLink "app:<name>")
 const APP_SCREENS = [
@@ -31,6 +32,7 @@ const RIDE_SCREENS = [
 ]
 
 export default function Banners() {
+  const flags = useFeatureFlags()
   const [activeLanguage, setActiveLanguage] = useState("default")
   const [searchQuery, setSearchQuery] = useState("")
   const [bannerType, setBannerType] = useState("all")
@@ -53,7 +55,7 @@ export default function Banners() {
     { value: 'quick_commerce', label: 'Quick Commerce' },
     { value: 'services', label: 'Services' },
     { value: 'porter', label: 'Porter' },
-  ]
+  ].filter((m) => moduleOn(flags, m.value))
 
   // Which section is being managed. Food is first so the page opens on what it
   // has always shown.

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import apiClient from "@/services/api/axios"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 
 /**
  * The services one driver works on: Food, Quick Commerce, Rides, Parcel. Shows each with its approval status and lets the admin
@@ -33,6 +34,7 @@ const listOf = (res) => {
 const errText = (e, fallback) => e?.response?.data?.message || e?.message || fallback
 
 export default function DriverServicesPanel({ kind = "rider", id }) {
+  const flags = useFeatureFlags()
   const base = kind === "taxi" ? `/taxi/admin/drivers/${id}/services` : `/food/admin/delivery/${id}/services`
   const [services, setServices] = useState(null)
   const [error, setError] = useState("")
@@ -111,7 +113,7 @@ export default function DriverServicesPanel({ kind = "rider", id }) {
         <p className="mt-1 text-sm text-slate-500">Loading...</p>
       ) : (
         <div className="mt-1 divide-y divide-slate-100 rounded-lg border border-slate-200">
-          {ROWS.map(([key, label]) => {
+          {ROWS.filter(([key]) => moduleOn(flags, key)).map(([key, label]) => {
             const s = services[key]
             return (
               <div key={key} className="flex items-center justify-between gap-3 px-3 py-2">

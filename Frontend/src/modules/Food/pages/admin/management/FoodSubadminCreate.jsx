@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useFeatureFlags, moduleOn } from '@/config/featureFlags';
 import { ArrowLeft, Car, Check, ChevronRight, Loader2, LockKeyhole, MapPinned, Shield, UserRound } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
@@ -95,6 +96,7 @@ const TaxiLevelControl = ({ value, onChange, grant, label }) => {
 };
 
 export default function FoodSubadminCreate() {
+  const flags = useFeatureFlags();
   const navigate = useNavigate();
   const { id } = useParams();
   const isEdit = Boolean(id);
@@ -227,7 +229,8 @@ export default function FoodSubadminCreate() {
   const taxiChosen = Object.values(form.taxiLevels).filter((level) => level === 'read' || level === 'write').length;
   const hasExistingTaxi = isEdit && taxiChosen > 0;
   const canGrantAnyTaxi = TAXI_PERMISSION_RESOURCES.some(({ key }) => taxiGrantLevel(currentUser, key) !== 'none');
-  const showTaxiGroup = form.adminLevel === 'subadmin' && (canGrantAnyTaxi || hasExistingTaxi);
+  // Taxi switched off in Master > Feature flags: its section is hidden (any access already given is kept as is).
+  const showTaxiGroup = flags.taxi !== false && form.adminLevel === 'subadmin' && (canGrantAnyTaxi || hasExistingTaxi);
   // Taxi is not limited by zone, so the Food zone card goes when the account is Taxi-only.
   const taxiOnly = form.adminLevel === 'subadmin' && taxiChosen > 0 && form.permissions.length === 0;
   const accountPermissions = form.adminLevel === 'subadmin'

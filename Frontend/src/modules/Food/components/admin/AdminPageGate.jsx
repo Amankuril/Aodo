@@ -10,6 +10,7 @@ import {
   hasPanel,
   firstOpenPath,
 } from "@food/utils/adminAccess"
+import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
 
 const PANELS = [
   { service: "food", base: "/admin/food", label: "Food" },
@@ -33,6 +34,7 @@ export default function AdminPageGate({ children }) {
   const access = useAdminAccess()
   const location = useLocation()
   const navigate = useNavigate()
+  const flags = useFeatureFlags()
 
   if (!isRestricted(access) || canOpenPath(access, location.pathname)) return children
   if (!access) {
@@ -44,7 +46,7 @@ export default function AdminPageGate({ children }) {
   }
 
   const here = panelOfPath(location.pathname)
-  const panels = PANELS.filter((p) => hasPanel(access, p.service))
+  const panels = PANELS.filter((p) => hasPanel(access, p.service) && moduleOn(flags, p.service))
     .map((p) => ({ ...p, to: landingFor(access, p) }))
     .filter((p) => p.to)
 
