@@ -86,9 +86,9 @@ const NotificationWindow = ({
           >
             <div className="sticky top-0 bg-white border-b border-gray-200 p-4 flex items-center justify-between z-10">
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-bold text-gray-800">Notifications</h3>
+                <h3 className="text-lg font-semibold text-gray-800">Notifications</h3>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 bg-red-500 text-white text-xs font-bold rounded-full">
+                  <span className="px-2 py-0.5 bg-red-500 text-white text-xs font-semibold rounded-full">
                     {unreadCount}
                   </span>
                 )}
@@ -132,7 +132,7 @@ const NotificationWindow = ({
                           <FiBell className="text-gray-600" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-bold text-gray-800 text-sm">{n.title}</p>
+                          <p className="font-semibold text-gray-800 text-sm">{n.title}</p>
                           <p className="text-xs text-gray-600 mt-1 line-clamp-2">{n.message}</p>
                           <p className="text-[11px] text-gray-400 mt-2">{new Date(n.createdAt).toLocaleString()}</p>
                         </div>

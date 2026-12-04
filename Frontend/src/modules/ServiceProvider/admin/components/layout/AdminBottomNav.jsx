@@ -33,7 +33,7 @@ const AdminBottomNav = () => {
     },
     active: {
       scale: 1.1,
-      color: "#2874F0", // Primary color
+      color: "#c2410c", // Primary color
       transition: {
         duration: 0.3,
         ease: "easeOut",
@@ -60,7 +60,7 @@ const AdminBottomNav = () => {
               className="flex flex-col items-center justify-center flex-1 h-full gap-1">
               <motion.div
                 className={`relative flex items-center justify-center ${
-                  active ? "text-[#2874F0]" : "text-[#878787]"
+                  active ? "text-[#c2410c]" : "text-[#878787]"
                 }`}
                 variants={iconVariants}
                 initial="inactive"

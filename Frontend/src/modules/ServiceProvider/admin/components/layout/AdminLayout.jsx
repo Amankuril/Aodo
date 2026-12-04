@@ -4,8 +4,10 @@ import AdminSidebar from './AdminSidebar';
 import AdminHeader from './AdminHeader';
 import AdminBottomNav from './AdminBottomNav';
 import useAdminHeaderHeight from '../../hooks/useAdminHeaderHeight';
+import { useAdminTheme } from '@food/components/admin/useAdminTheme';
 
 const AdminLayout = () => {
+  useAdminTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const headerHeight = useAdminHeaderHeight();
 
