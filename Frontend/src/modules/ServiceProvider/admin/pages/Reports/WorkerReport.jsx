@@ -40,14 +40,14 @@ const WorkerReport = () => {
     );
   }
 
-  const COLORS = ['#10B981', '#EF4444', '#F59E0B', '#2874F0', '#6366F1'];
+  const COLORS = ['#10B981', '#EF4444', '#F59E0B', '#c2410c', '#6366F1'];
 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Top Workers by Bookings */}
         <CardShell className="bg-white p-4">
-          <h3 className="text-base font-bold mb-4 flex items-center gap-2">
+          <h3 className="text-base font-semibold mb-4 flex items-center gap-2">
             <FiTrendingUp className="text-primary-600" />
             Top 10 Workers by Bookings
           </h3>
@@ -58,7 +58,7 @@ const WorkerReport = () => {
                 <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: 11 }} />
                 <YAxis dataKey="fullName" type="category" axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 10 }} width={100} />
                 <Tooltip />
-                <Bar dataKey="totalBookings" name="Bookings" fill="#2874F0" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="totalBookings" name="Bookings" fill="#c2410c" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -67,7 +67,7 @@ const WorkerReport = () => {
         <div className="space-y-6">
           {/* Status Distribution */}
           <CardShell className="bg-white p-4">
-            <h3 className="text-base font-bold mb-4 flex items-center gap-2">
+            <h3 className="text-base font-semibold mb-4 flex items-center gap-2">
               <FiUserCheck className="text-amber-600" />
               Worker Approval Status
             </h3>
@@ -97,7 +97,7 @@ const WorkerReport = () => {
 
           {/* Average Rating Distribution */}
           <CardShell className="bg-white p-4">
-            <h3 className="text-base font-bold mb-4 flex items-center gap-2">
+            <h3 className="text-base font-semibold mb-4 flex items-center gap-2">
               <FiStar className="text-indigo-600" />
               Average Rating Overview
             </h3>

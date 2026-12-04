@@ -81,7 +81,7 @@ const AdminScrapPage = () => {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${filter === f ? 'bg-blue-600 text-white shadow-sm' : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${filter === f ? 'bg-blue-600 text-white shadow-sm' : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
                 }`}
             >
               {f}
@@ -94,13 +94,13 @@ const AdminScrapPage = () => {
           <table className="w-full text-left border-collapse">
             <thead className="bg-gray-50/50 border-b border-gray-100">
               <tr>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Item</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">User</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Vendor</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Location</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Date</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Item</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">User</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Vendor</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Status</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Location</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Date</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -117,28 +117,27 @@ const AdminScrapPage = () => {
                           <img src={item.images[0]} alt="" className="w-8 h-8 rounded object-cover border border-gray-100" />
                         )}
                         <div>
-                          <p className="text-xs font-bold text-gray-900">{item.title}</p>
+                          <p className="text-xs font-semibold text-gray-900">{item.title}</p>
                           <p className="text-[10px] text-gray-500">{item.category} • {item.quantity} • ₹{item.expectedPrice || 0}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-xs font-bold text-gray-900">{item.userId?.name}</p>
+                      <p className="text-xs font-semibold text-gray-900">{item.userId?.name}</p>
                       <p className="text-[10px] text-gray-500">{item.userId?.phone}</p>
                     </td>
                     <td className="px-4 py-3">
                       {item.vendorId ? (
                         <div>
-                          <p className="text-xs font-bold text-gray-900">{item.vendorId?.name}</p>
+                          <p className="text-xs font-semibold text-gray-900">{item.vendorId?.name}</p>
                           <p className="text-[10px] text-gray-500">{item.vendorId?.phone}</p>
                         </div>
                       ) : (
-                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tight italic">Unassigned</span>
+                        <span className="text-[10px] font-semibold text-gray-400 tracking-tight">Unassigned</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex px-2 py-0.5 text-[9px] font-bold rounded-full uppercase tracking-wider
-                        ${item.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : ''}
+                      <span className={`inline-flex px-2 py-0.5 text-xs font-medium rounded-full                          ${item.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : ''}
                         ${item.status === 'accepted' ? 'bg-green-100 text-green-700' : ''}
                         ${item.status === 'completed' ? 'bg-gray-100 text-gray-700' : ''}
                       `}>
@@ -158,7 +157,7 @@ const AdminScrapPage = () => {
                         {item.status === 'pending' && (
                           <button
                             onClick={() => handleAccept(item._id)}
-                            className="px-2 py-1 bg-blue-600 text-white text-[9px] font-bold rounded uppercase tracking-wider hover:bg-blue-700 transition-colors"
+                            className="px-2 py-1 bg-blue-600 text-white text-xs font-medium rounded hover:bg-blue-700 transition-colors"
                           >
                             Confirm Pickup / Buy
                           </button>
@@ -166,7 +165,7 @@ const AdminScrapPage = () => {
                         {item.status === 'accepted' && (
                           <button
                             onClick={() => handleComplete(item._id)}
-                            className="px-2 py-1 bg-green-600 text-white text-[9px] font-bold rounded uppercase tracking-wider hover:bg-green-700 transition-colors"
+                            className="px-2 py-1 bg-green-600 text-white text-xs font-medium rounded hover:bg-green-700 transition-colors"
                           >
                             Complete Pickup
                           </button>

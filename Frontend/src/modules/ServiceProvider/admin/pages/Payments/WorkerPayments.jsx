@@ -116,7 +116,7 @@ const WorkerPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Total Workers</p>
-          <h3 className="text-2xl font-bold text-gray-900 mt-1">
+          <h3 className="text-2xl font-semibold text-gray-900 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -138,7 +138,7 @@ const WorkerPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Total Lifetime Earnings</p>
-          <h3 className="text-2xl font-bold text-green-600 mt-1">
+          <h3 className="text-2xl font-semibold text-green-600 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -161,7 +161,7 @@ const WorkerPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Pending Payouts</p>
-          <h3 className="text-2xl font-bold text-gray-900 mt-1">
+          <h3 className="text-2xl font-semibold text-gray-900 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -219,9 +219,9 @@ const WorkerPayments = () => {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-gray-50/50 border-b border-gray-100">
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Worker</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Wallet Balance</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Worker</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Wallet Balance</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -244,7 +244,7 @@ const WorkerPayments = () => {
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className={`font-bold ${worker.wallet?.balance > 0 ? 'text-green-600' : 'text-gray-900'}`}>
+                        <span className={`font-semibold ${worker.wallet?.balance > 0 ? 'text-green-600' : 'text-gray-900'}`}>
                           {formatCurrency(worker.wallet?.balance)}
                         </span>
                       </td>

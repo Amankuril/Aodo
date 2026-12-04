@@ -75,8 +75,8 @@ const UserAnalytics = () => {
               <FiUsers className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Total Users</p>
-              <h3 className="text-lg font-bold text-gray-900">{data.totalUsers}</h3>
+              <p className="text-xs text-gray-500 font-medium">Total Users</p>
+              <h3 className="text-lg font-semibold text-gray-900">{data.totalUsers}</h3>
             </div>
           </div>
         </div>
@@ -86,8 +86,8 @@ const UserAnalytics = () => {
               <FiShoppingBag className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Total Bookings</p>
-              <h3 className="text-lg font-bold text-gray-900">{data.totalBookings}</h3>
+              <p className="text-xs text-gray-500 font-medium">Total Bookings</p>
+              <h3 className="text-lg font-semibold text-gray-900">{data.totalBookings}</h3>
             </div>
           </div>
         </div>
@@ -97,8 +97,8 @@ const UserAnalytics = () => {
               <FiTrendingUp className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Growth</p>
-              <h3 className="text-lg font-bold text-gray-900">{data.growth || '8.2%'}</h3>
+              <p className="text-xs text-gray-500 font-medium">Growth</p>
+              <h3 className="text-lg font-semibold text-gray-900">{data.growth || '8.2%'}</h3>
             </div>
           </div>
         </div>
@@ -108,8 +108,8 @@ const UserAnalytics = () => {
               <FiActivity className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Retention</p>
-              <h3 className="text-lg font-bold text-gray-900">{data.retentionRate || '65%'}</h3>
+              <p className="text-xs text-gray-500 font-medium">Retention</p>
+              <h3 className="text-lg font-semibold text-gray-900">{data.retentionRate || '65%'}</h3>
             </div>
           </div>
         </div>

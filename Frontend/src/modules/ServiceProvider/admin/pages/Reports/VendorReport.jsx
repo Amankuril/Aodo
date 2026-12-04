@@ -40,14 +40,14 @@ const VendorReport = () => {
     );
   }
 
-  const COLORS = ['#2874F0', '#10B981', '#F59E0B', '#EF4444', '#6366F1'];
+  const COLORS = ['#c2410c', '#10B981', '#F59E0B', '#EF4444', '#6366F1'];
 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Top Vendors by Revenue */}
         <CardShell className="bg-white p-4">
-          <h3 className="text-base font-bold mb-4 flex items-center gap-2">
+          <h3 className="text-base font-semibold mb-4 flex items-center gap-2">
             <FiTrendingUp className="text-primary-600" />
             Top 10 Vendors by Revenue
           </h3>
@@ -58,7 +58,7 @@ const VendorReport = () => {
                 <XAxis type="number" axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v}`} tick={{ fontSize: 11 }} />
                 <YAxis dataKey="businessName" type="category" axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 10 }} width={100} />
                 <Tooltip />
-                <Bar dataKey="totalRevenue" name="Revenue" fill="#2874F0" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="totalRevenue" name="Revenue" fill="#c2410c" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -67,7 +67,7 @@ const VendorReport = () => {
         <div className="space-y-6">
           {/* Status Distribution */}
           <CardShell className="bg-white p-4">
-            <h3 className="text-base font-bold mb-4 flex items-center gap-2">
+            <h3 className="text-base font-semibold mb-4 flex items-center gap-2">
               <FiBriefcase className="text-amber-600" />
               Vendor Approval Status
             </h3>
@@ -97,7 +97,7 @@ const VendorReport = () => {
 
           {/* Category Distribution */}
           <CardShell className="bg-white p-4">
-            <h3 className="text-base font-bold mb-4 flex items-center gap-2">
+            <h3 className="text-base font-semibold mb-4 flex items-center gap-2">
               <FiBriefcase className="text-indigo-600" />
               Vendors by Category
             </h3>

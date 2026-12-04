@@ -108,7 +108,7 @@ const Notifications = () => {
               <FiBell className="text-blue-600 text-lg" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-gray-900">Notifications</h1>
+              <h1 className="text-lg font-semibold text-gray-900">Notifications</h1>
               <p className="text-xs text-gray-500">
                 {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up!'}
               </p>
@@ -161,7 +161,7 @@ const Notifications = () => {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${filter === f
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${filter === f
                 ? 'bg-blue-600 text-white'
                 : 'text-gray-500 hover:bg-gray-100'
                 }`}

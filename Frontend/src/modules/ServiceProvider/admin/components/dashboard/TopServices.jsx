@@ -29,7 +29,7 @@ const TopServices = ({ bookings = [], periodLabel = 'Top Services' }) => {
 
   return (
     <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-      <h3 className="text-lg font-bold text-gray-800 mb-6">{periodLabel}</h3>
+      <h3 className="text-lg font-semibold text-gray-800 mb-6">{periodLabel}</h3>
       <div className="space-y-4">
         {paginated.map((svc, index) => {
           const globalIndex = (currentPage - 1) * itemsPerPage + index;
@@ -42,7 +42,7 @@ const TopServices = ({ bookings = [], periodLabel = 'Top Services' }) => {
               className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
             >
               <div className="flex items-center gap-4 flex-1 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-semibold flex-shrink-0">
                   {globalIndex + 1}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -56,7 +56,7 @@ const TopServices = ({ bookings = [], periodLabel = 'Top Services' }) => {
                 </div>
               </div>
               <div className="text-right flex-shrink-0 ml-4">
-                <p className="font-bold text-gray-800">{formatCurrency(svc.revenue)}</p>
+                <p className="font-semibold text-gray-800">{formatCurrency(svc.revenue)}</p>
                 <p className="text-xs text-gray-500">Revenue (completed)</p>
               </div>
             </motion.div>

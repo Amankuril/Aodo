@@ -118,7 +118,7 @@ const CityManagement = () => {
   return (
     <div className="p-6">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">City Management</h1>
+        <h1 className="text-2xl font-semibold text-gray-800">City Management</h1>
         <button
           onClick={openCreateModal}
           className="flex items-center gap-2 bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors"
@@ -200,7 +200,7 @@ const CityManagement = () => {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
             <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-              <h2 className="font-bold text-lg">{editingCity ? 'Edit City' : 'Add City'}</h2>
+              <h2 className="font-semibold text-lg">{editingCity ? 'Edit City' : 'Add City'}</h2>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="text-gray-500 hover:bg-gray-200 rounded-full p-1"

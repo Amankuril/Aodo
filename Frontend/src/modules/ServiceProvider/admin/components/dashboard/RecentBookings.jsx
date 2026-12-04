@@ -42,7 +42,7 @@ const RecentBookings = ({ bookings = [], onViewBooking }) => {
 
   return (
     <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-      <h3 className="text-lg font-bold text-gray-800 mb-6">Recent Bookings</h3>
+      <h3 className="text-lg font-semibold text-gray-800 mb-6">Recent Bookings</h3>
       <div className="space-y-4">
         {paginated.map((b, index) => (
           <motion.div
@@ -67,7 +67,7 @@ const RecentBookings = ({ bookings = [], onViewBooking }) => {
             </div>
             <div className="flex items-center gap-4 flex-shrink-0 ml-4">
               <div className="text-right">
-                <p className="font-bold text-gray-800">{formatCurrency(b.price || 0)}</p>
+                <p className="font-semibold text-gray-800">{formatCurrency(b.price || 0)}</p>
               </div>
               {/* {onViewBooking && (
                 <button

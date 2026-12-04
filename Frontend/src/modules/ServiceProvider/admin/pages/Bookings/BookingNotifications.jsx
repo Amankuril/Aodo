@@ -85,7 +85,7 @@ const BookingNotifications = () => {
 
         <div className="flex items-center gap-3">
           {unreadCount > 0 && (
-            <span className="bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-md">
+            <span className="bg-orange-500 text-white text-xs font-semibold px-3 py-1.5 rounded-md">
               {unreadCount} unread
             </span>
           )}
@@ -117,7 +117,7 @@ const BookingNotifications = () => {
                     {getIcon(notification.type)}
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-900">{notification.title}</h3>
+                    <h3 className="text-sm font-semibold text-gray-900">{notification.title}</h3>
                     <p className="text-sm text-gray-500">{notification.message}</p>
                     <div className="flex items-center gap-3 mt-1">
                       <span className="text-xs text-gray-400">{notification.time}</span>

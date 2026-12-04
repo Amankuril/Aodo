@@ -84,13 +84,13 @@ const WorkerPayments = () => {
                     <tr key={worker._id} className="border-b border-gray-100 hover:bg-gray-50">
                       <td className="px-4 py-4">
                         <div className="flex flex-col">
-                          <span className="font-bold text-gray-900">{worker.name}</span>
+                          <span className="font-semibold text-gray-900">{worker.name}</span>
                           <span className="text-xs text-gray-500">{worker.phone}</span>
                         </div>
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-700">{worker.serviceCategory}</td>
                       <td className="px-4 py-4">
-                        <span className={`font-bold ${worker.wallet?.balance > 0 ? 'text-green-600' : 'text-gray-900'}`}>
+                        <span className={`font-semibold ${worker.wallet?.balance > 0 ? 'text-green-600' : 'text-gray-900'}`}>
                           ₹{(worker.wallet?.balance || 0).toLocaleString()}
                         </span>
                       </td>

@@ -46,11 +46,11 @@ const RevenueLineChart = ({ data, period = 'month' }) => {
     >
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h3 className="text-base sm:text-lg font-extrabold text-gray-800">Revenue Trend</h3>
+          <h3 className="text-base sm:text-lg font-semibold text-gray-800">Revenue Trend</h3>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">Track revenue over time</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500" />
+          <div className="w-3 h-3 rounded-full bg-blue-500" />
           <span className="text-xs text-gray-600">Revenue</span>
         </div>
       </div>

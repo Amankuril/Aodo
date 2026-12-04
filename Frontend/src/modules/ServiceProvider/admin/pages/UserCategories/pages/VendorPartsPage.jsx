@@ -182,12 +182,12 @@ const VendorPartsPage = () => {
             <table className="w-full">
               <thead className="bg-gray-50 text-left">
                 <tr>
-                  <th className="p-3 text-xs font-bold text-gray-500 uppercase">Category</th>
-                  <th className="p-3 text-xs font-bold text-gray-500 uppercase">HSN</th>
-                  <th className="p-3 text-xs font-bold text-gray-500 uppercase">Name</th>
-                  <th className="p-3 text-xs font-bold text-gray-500 uppercase">Price (₹)</th>
-                  <th className="p-3 text-xs font-bold text-gray-500 uppercase">Description</th>
-                  <th className="p-3 text-right text-xs font-bold text-gray-500 uppercase">Actions</th>
+                  <th className="p-3 text-xs font-semibold text-gray-500">Category</th>
+                  <th className="p-3 text-xs font-semibold text-gray-500">HSN</th>
+                  <th className="p-3 text-xs font-semibold text-gray-500">Name</th>
+                  <th className="p-3 text-xs font-semibold text-gray-500">Price (₹)</th>
+                  <th className="p-3 text-xs font-semibold text-gray-500">Description</th>
+                  <th className="p-3 text-right text-xs font-semibold text-gray-500">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -199,7 +199,7 @@ const VendorPartsPage = () => {
                           {s.categoryId.title}
                         </span>
                       ) : (
-                        <span className="text-gray-400 italic">Uncategorized</span>
+                        <span className="text-gray-400">Uncategorized</span>
                       )}
                     </td>
                     <td className="p-3 font-medium text-xs text-gray-500">{s.hsnCode || "—"}</td>
@@ -225,7 +225,7 @@ const VendorPartsPage = () => {
       <Modal isOpen={isModalOpen} onClose={reset} title={editingId ? "Edit Vendor Part" : "Add Vendor Part"}>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-bold mb-1">Category</label>
+            <label className="block text-sm font-semibold mb-1">Category</label>
             <select
               value={form.categoryId}
               onChange={(e) => setForm(p => ({ ...p, categoryId: e.target.value }))}
@@ -238,7 +238,7 @@ const VendorPartsPage = () => {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-bold mb-1">Part Name</label>
+            <label className="block text-sm font-semibold mb-1">Part Name</label>
             <input
               value={form.name}
               onChange={(e) => setForm(p => ({ ...p, name: e.target.value }))}
@@ -247,7 +247,7 @@ const VendorPartsPage = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-bold mb-1">HSN Number (Optional)</label>
+            <label className="block text-sm font-semibold mb-1">HSN Number (Optional)</label>
             <input
               value={form.hsnCode}
               onChange={(e) => setForm(p => ({ ...p, hsnCode: e.target.value }))}
@@ -256,7 +256,7 @@ const VendorPartsPage = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-bold mb-1">Base Price (₹)</label>
+            <label className="block text-sm font-semibold mb-1">Base Price (₹)</label>
             <input
               type="number"
               value={form.basePrice}
@@ -266,7 +266,7 @@ const VendorPartsPage = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-bold mb-1">Description (Optional)</label>
+            <label className="block text-sm font-semibold mb-1">Description (Optional)</label>
             <textarea
               value={form.description}
               onChange={(e) => setForm(p => ({ ...p, description: e.target.value }))}
@@ -277,7 +277,7 @@ const VendorPartsPage = () => {
           <button
             onClick={handleSave}
             disabled={loading}
-            className="w-full py-3 bg-primary-600 text-white rounded-xl font-bold hover:bg-primary-700 disabled:opacity-50"
+            className="w-full py-3 bg-primary-600 text-white rounded-xl font-semibold hover:bg-primary-700 disabled:opacity-50"
           >
             {loading ? "Saving..." : "Save Part"}
           </button>

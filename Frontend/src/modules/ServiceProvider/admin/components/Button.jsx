@@ -31,9 +31,9 @@ const Button = forwardRef(
 
     const variantStyles = {
       primary: {
-        base: 'bg-gradient-to-r from-[#2874F0] to-[#4787F7] text-white shadow-[0_2px_8px_rgba(40,116,240,0.15)]',
-        hover: 'hover:shadow-[0_4px_12px_rgba(40,116,240,0.25)] hover:scale-[1.02]',
-        focus: 'focus:ring-[#2874F0]',
+        base: '   text-white bg-[#c2410c]',
+        hover: ' ',
+        focus: 'focus:ring-[#c2410c]',
         active: 'active:scale-[0.98]',
       },
       ghost: {

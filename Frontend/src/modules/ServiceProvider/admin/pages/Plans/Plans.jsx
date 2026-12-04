@@ -30,7 +30,7 @@ const Plans = () => {
     }
     if (lower.includes('diamond')) {
       return {
-        container: 'bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white border-transparent shadow-xl ring-0',
+        container: '    text-white border-transparent shadow-xl ring-0 bg-indigo-500',
         text: 'text-white',
         subtext: 'text-indigo-100',
         badge: 'bg-white/20 text-white',
@@ -41,7 +41,7 @@ const Plans = () => {
     }
     if (lower.includes('gold')) {
       return {
-        container: 'bg-gradient-to-br from-amber-100 to-yellow-100 border-amber-200 text-amber-900',
+        container: '   border-amber-200 text-amber-900 bg-amber-100',
         text: 'text-amber-900',
         subtext: 'text-amber-700',
         badge: 'bg-amber-200 text-amber-800',
@@ -293,18 +293,18 @@ const Plans = () => {
               <div key={plan._id} className={`rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition-all flex flex-col h-full ${style.container}`}>
                 <div className="p-4 flex-1">
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className={`text-lg font-bold ${style.text}`}>{plan.name}</h3>
+                    <h3 className={`text-lg font-semibold ${style.text}`}>{plan.name}</h3>
                     <span className={`px-1.5 py-0.5 text-[10px] rounded-full font-medium ${plan.isActive ? 'bg-green-500 text-white' : 'bg-gray-500 text-white'}`}>
                       {plan.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </div>
                   <div className={`flex items-baseline gap-2 mb-4 ${style.price}`}>
-                    <span className="text-2xl font-bold">₹{plan.price}</span>
+                    <span className="text-2xl font-semibold">₹{plan.price}</span>
                     <span className={`text-[10px] font-medium opacity-60`}>/ {plan.duration || plan.validityMonths || '1'} Months</span>
                   </div>
 
                   <div className="space-y-2 mb-4">
-                    <h4 className={`text-[10px] font-bold uppercase tracking-wider ${style.subtext}`}>Includes</h4>
+                    <h4 className={`text-xs font-medium ${style.subtext}`}>Includes</h4>
                     <div className="space-y-1.5">
                       {plan.freeCategories && plan.freeCategories.length > 0 && (
                         <div className={`flex flex-col gap-1 text-xs ${style.text}`}>
@@ -353,7 +353,7 @@ const Plans = () => {
 
                       {plan.bonusServices && plan.bonusServices.length > 0 && (
                         <div className={`flex flex-col gap-1 text-xs ${style.text} mt-2`}>
-                          <h5 className="text-[9px] font-bold opacity-70 uppercase mb-0.5 whitespace-nowrap overflow-hidden text-ellipsis">Free Benefit from Prev. Plan</h5>
+                          <h5 className="text-[9px] font-semibold opacity-70 mb-0.5 whitespace-nowrap overflow-hidden text-ellipsis">Free Benefit from Prev. Plan</h5>
                           {(() => {
                             const groups = new Map();
                             plan.bonusServices.forEach(bs => {
@@ -373,7 +373,7 @@ const Plans = () => {
                                   <FiPlus className={`w-3 h-3 opacity-50`} />
                                   <span className="truncate max-w-[160px] font-medium">{group.svc.title}</span>
                                 </div>
-                                <span className="text-[10px] opacity-40 font-bold">₹</span>
+                                <span className="text-[10px] opacity-40 font-semibold">₹</span>
                               </div>
                             ));
                           })()}
@@ -381,7 +381,7 @@ const Plans = () => {
                       )}
 
                       {(!plan.freeCategories?.length && !plan.freeServices?.length) && (
-                        <span className={`text-xs italic ${style.subtext}`}>No benefits configured</span>
+                        <span className={`text-xs ${style.subtext}`}>No benefits configured</span>
                       )}
                     </div>
                   </div>
@@ -421,7 +421,7 @@ const Plans = () => {
 
             <div className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
               <div>
-                <h2 className="text-2xl font-bold text-gray-800">{currentPlan ? 'Edit Configuration' : 'Create New Plan'}</h2>
+                <h2 className="text-2xl font-semibold text-gray-800">{currentPlan ? 'Edit Configuration' : 'Create New Plan'}</h2>
                 <p className="text-sm text-gray-500 mt-1">Define plan details and benefits</p>
               </div>
               <button onClick={() => setIsModalOpen(false)} className="bg-white p-2 rounded-full text-gray-400 hover:text-gray-600 shadow-sm border border-gray-200 transition-all hover:rotate-90">
@@ -450,13 +450,13 @@ const Plans = () => {
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-gray-700">Monthly Price (₹)</label>
                   <div className="relative">
-                    <span className="absolute left-4 top-3.5 text-gray-500 font-bold">₹</span>
+                    <span className="absolute left-4 top-3.5 text-gray-500 font-semibold">₹</span>
                     <input
                       type="number"
                       name="price"
                       value={formData.price}
                       onChange={handleInputChange}
-                      className="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all font-bold text-gray-800"
+                      className="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all font-semibold text-gray-800"
                       required
                       placeholder="999"
                       min="0"
@@ -471,7 +471,7 @@ const Plans = () => {
                     name="validityMonths"
                     value={formData.validityMonths}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all font-bold text-gray-800"
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all font-semibold text-gray-800"
                     required
                     placeholder="1"
                     min="1"
@@ -512,7 +512,7 @@ const Plans = () => {
                       <FiCheck className="w-5 h-5" />
                     </span>
                     <div>
-                      <h3 className="font-bold text-gray-800">Plan Benefits</h3>
+                      <h3 className="font-semibold text-gray-800">Plan Benefits</h3>
                       <p className="text-xs text-gray-500">Configure free services included in this plan</p>
                     </div>
                   </div>
@@ -521,7 +521,7 @@ const Plans = () => {
                 <div className="p-6 bg-white space-y-6">
                   <div className="flex flex-col md:flex-row gap-3 items-end">
                     <div className="flex-1 w-full space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-500 uppercase">Category</label>
+                      <label className="text-xs font-semibold text-gray-500">Category</label>
                       <select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
@@ -535,7 +535,7 @@ const Plans = () => {
                     </div>
 
                     <div className="flex-1 w-full space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-500 uppercase">Service</label>
+                      <label className="text-xs font-semibold text-gray-500">Service</label>
                         <select
                           value={selectedService}
                           onChange={(e) => setSelectedService(e.target.value)}
@@ -585,7 +585,7 @@ const Plans = () => {
                           toast.error('Benefit already in list or nothing selected');
                         }
                       }}
-                      className="h-[42px] px-6 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md shadow-blue-500/20 active:scale-95 transition-all w-full md:w-auto"
+                      className="h-[42px] px-6 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md active:scale-95 transition-all w-full md:w-auto"
                     >
                       Add Benefit
                     </button>
@@ -605,7 +605,7 @@ const Plans = () => {
                           <div key={`c-tag-${idx}`} className="flex items-center gap-2 pl-3 pr-2 py-1.5 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-full text-sm font-medium shadow-sm">
                             <FiPackage className="w-4 h-4" />
                             <span>{displayTitle}</span>
-                            <span className="bg-indigo-200 text-indigo-800 text-[10px] px-1.5 rounded-full uppercase">All Free</span>
+                            <span className="bg-indigo-200 text-indigo-800 text-[10px] px-1.5 rounded-full">All Free</span>
                             <button
                               type="button"
                               onClick={() => setFormData(p => ({ ...p, freeCategories: p.freeCategories.filter(id => String(id?._id || id) !== targetId) }))}
@@ -643,8 +643,8 @@ const Plans = () => {
                           return (
                             <div key={`svc-tag-${idx}`} className="flex items-center gap-2 pl-3 pr-2 py-1.5 bg-rose-50 text-rose-700 border border-rose-100 rounded-full text-sm font-medium shadow-sm">
                               <FiTool className="w-4 h-4" />
-                              <span className="text-[10px] bg-rose-200/50 px-1.5 rounded uppercase font-black mr-1">{catName}</span>
-                              <span className="font-bold">{displayTitle}</span>
+                              <span className="text-[10px] bg-rose-200/50 px-1.5 rounded capitalize font-semibold mr-1">{catName}</span>
+                              <span className="font-semibold">{displayTitle}</span>
                               <span className="text-[9px] opacity-60 ml-1">All Brands</span>
                               <button
                                 type="button"
@@ -664,7 +664,7 @@ const Plans = () => {
                       })()}
 
                       {formData.freeCategories.length === 0 && formData.freeServices.length === 0 && (
-                        <p className="text-gray-400 text-sm italic w-full">No benefits added yet. Select a category above to start.</p>
+                        <p className="text-gray-400 text-sm w-full">No benefits added yet. Select a category above to start.</p>
                       )}
                     </div>
                   </div>
@@ -678,7 +678,7 @@ const Plans = () => {
                       <FiPackage className="w-5 h-5" />
                     </span>
                     <div>
-                      <h3 className="font-bold text-gray-800">Free Benefit from Previous Plan</h3>
+                      <h3 className="font-semibold text-gray-800">Free Benefit from Previous Plan</h3>
                       <p className="text-xs text-gray-500">Add services inherited from lower tiers</p>
                     </div>
                   </div>
@@ -688,7 +688,7 @@ const Plans = () => {
                   <div className="flex flex-col gap-4">
                     <div className="flex flex-col md:flex-row gap-3 items-end">
                       <div className="flex-1 w-full space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-500 uppercase">Category</label>
+                        <label className="text-xs font-semibold text-gray-500">Category</label>
                         <select
                           value={selectedCategory}
                           onChange={(e) => setSelectedCategory(e.target.value)}
@@ -702,7 +702,7 @@ const Plans = () => {
                       </div>
 
                       <div className="flex-1 w-full space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-500 uppercase">Service</label>
+                        <label className="text-xs font-semibold text-gray-500">Service</label>
                         <select
                           value={selectedService}
                           onChange={(e) => setSelectedService(e.target.value)}
@@ -756,7 +756,7 @@ const Plans = () => {
                             toast.error('Service group already in benefit list');
                           }
                         }}
-                        className="h-[42px] px-8 bg-emerald-600 text-white rounded-lg font-bold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md shadow-emerald-500/20 active:scale-95 transition-all w-full"
+                        className="h-[42px] px-8 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md active:scale-95 transition-all w-full"
                       >
                         Add Service Group to Previous Plan Benefits
                       </button>
@@ -793,7 +793,7 @@ const Plans = () => {
                           return (
                             <div key={`bs-tag-${idx}`} className="flex flex-col gap-1 pl-3 pr-2 py-3 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-xl text-sm font-medium shadow-sm relative">
                               <div className="flex items-center justify-between">
-                                <span className="text-[10px] bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded uppercase font-black tracking-wider">
+                                <span className="text-xs bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded font-medium">
                                   {catName}
                                 </span>
                                 <button
@@ -813,10 +813,10 @@ const Plans = () => {
                                 </button>
                               </div>
                               <div className="flex flex-col mt-1">
-                                <span className="font-bold text-gray-800 leading-tight">
+                                <span className="font-semibold text-gray-800 leading-tight">
                                   {displayTitle} <span className="text-[10px] font-normal opacity-50 ml-1">(All Brands)</span>
                                 </span>
-                                <div className="flex items-center mt-2 text-[10px] opacity-40 uppercase tracking-widest italic">
+                                <div className="flex items-center mt-2 text-xs opacity-40">
                                   Tier Inheritance
                                 </div>
                               </div>
@@ -825,7 +825,7 @@ const Plans = () => {
                         });
                       })()}
                       {formData.bonusServices.length === 0 && (
-                        <p className="text-gray-400 text-sm italic col-span-full">No bonus services added yet.</p>
+                        <p className="text-gray-400 text-sm col-span-full">No bonus services added yet.</p>
                       )}
                     </div>
                   </div>
@@ -845,7 +845,7 @@ const Plans = () => {
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="px-8 py-2.5 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 transition-all shadow-lg shadow-primary-600/20 active:scale-95"
+                className="px-8 py-2.5 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 transition-all shadow-lg active:scale-95"
               >
                 {currentPlan ? 'Save Changes' : 'Create Plan'}
               </button>

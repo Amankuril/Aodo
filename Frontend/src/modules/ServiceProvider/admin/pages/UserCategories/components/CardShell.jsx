@@ -20,7 +20,7 @@ const CardShell = ({ icon: Icon, title, subtitle, className = '', children }) =>
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'linear-gradient(to bottom right, #2874F0, #1e5fd4)',
+                background: 'linear-gradient(to bottom right, #c2410c, #1e5fd4)',
               }}
             >
               <Icon
@@ -36,8 +36,8 @@ const CardShell = ({ icon: Icon, title, subtitle, className = '', children }) =>
             </div>
           ) : null}
           <div className="flex-1">
-            <div className="text-lg font-bold text-gray-900 leading-tight">{title}</div>
-            {subtitle ? <div className="text-[11px] font-medium text-gray-500 mt-0.5 uppercase tracking-wider">{subtitle}</div> : null}
+            <div className="text-lg font-semibold text-gray-900 leading-tight">{title}</div>
+            {subtitle ? <div className="text-xs font-medium text-gray-500 mt-0.5">{subtitle}</div> : null}
           </div>
         </div>
       ) : null}

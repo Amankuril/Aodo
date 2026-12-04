@@ -51,7 +51,7 @@ const BookingStatusPieChart = ({ bookings = [] }) => {
       className="bg-white rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200"
     >
       <div className="mb-4">
-        <h3 className="text-base sm:text-lg font-extrabold text-gray-800">Booking Status</h3>
+        <h3 className="text-base sm:text-lg font-semibold text-gray-800">Booking Status</h3>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">Status distribution</p>
       </div>
 

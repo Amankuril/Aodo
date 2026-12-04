@@ -110,11 +110,11 @@ const Tracking = () => {
             <table className="w-full text-left border-collapse">
               <thead className="sticky top-0 bg-white z-10 shadow-sm">
                 <tr className="bg-gray-50/50">
-                  <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">BOOKING ID</th>
-                  <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">CUSTOMER</th>
-                  <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">STATUS</th>
-                  <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">BOOKING DATE</th>
-                  {/* <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">ACTIONS</th> */}
+                  <th className="p-4 text-xs font-medium text-gray-500">Booking ID</th>
+                  <th className="p-4 text-xs font-medium text-gray-500">Customer</th>
+                  <th className="p-4 text-xs font-medium text-gray-500">Status</th>
+                  <th className="p-4 text-xs font-medium text-gray-500">Booking date</th>
+                  {/* <th className="p-4 text-xs font-medium text-gray-500 text-right">Actions</th> */}
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -143,8 +143,7 @@ const Tracking = () => {
                         </div>
                       </td>
                       <td className="p-4">
-                        <span className={`px-3 py-1 rounded-full text-xs font-semibold text-white uppercase tracking-wide
-                                    ${getStatusColor(booking.status)}`}>
+                        <span className={`px-3 py-1 rounded-full text-xs font-medium text-white ${getStatusColor(booking.status)}`}>
                           {booking.status === 'no_vendors' ? 'no worker' : booking.status?.replace('_', ' ')}
                         </span>
                       </td>
@@ -181,11 +180,11 @@ const Tracking = () => {
               exit={{ x: 20, opacity: 0 }}
               className="w-full lg:w-96 bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col h-full overflow-y-auto"
             >
-              <h2 className="text-lg font-bold text-gray-900 mb-6">Tracking Details</h2>
+              <h2 className="text-lg font-semibold text-gray-900 mb-6">Tracking Details</h2>
 
               <div className="mb-6">
                 <p className="text-sm text-gray-500 mb-1">Order ID</p>
-                <p className="text-lg font-bold text-gray-900">#{selectedOrder.bookingNumber || selectedOrder._id.slice(-6).toUpperCase()}</p>
+                <p className="text-lg font-semibold text-gray-900">#{selectedOrder.bookingNumber || selectedOrder._id.slice(-6).toUpperCase()}</p>
               </div>
 
               <div className="mb-8">

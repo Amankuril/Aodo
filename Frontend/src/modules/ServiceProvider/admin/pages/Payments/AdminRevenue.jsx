@@ -152,7 +152,7 @@ const AdminRevenue = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Total Revenue</p>
-          <h3 className="text-2xl font-bold text-gray-900 mt-1">
+          <h3 className="text-2xl font-semibold text-gray-900 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -174,7 +174,7 @@ const AdminRevenue = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Total Commissions</p>
-          <h3 className="text-2xl font-bold text-blue-600 mt-1">
+          <h3 className="text-2xl font-semibold text-blue-600 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -195,7 +195,7 @@ const AdminRevenue = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Net Income</p>
-          <h3 className="text-2xl font-bold text-gray-900 mt-1">
+          <h3 className="text-2xl font-semibold text-gray-900 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -273,12 +273,12 @@ const AdminRevenue = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50/50 border-b border-gray-100">
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Transaction ID</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Booking / Source</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Income Type</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Amount</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
+                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Transaction ID</th>
+                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Booking / Source</th>
+                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Income Type</th>
+                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Amount</th>
+                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Status</th>
+                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -303,12 +303,12 @@ const AdminRevenue = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-gray-50 border border-gray-100 ${getTypeColor(tx.type)}`}>
+                      <span className={`px-2.5 py-1 rounded-md text-xs font-medium bg-gray-50 border border-gray-100 ${getTypeColor(tx.type)}`}>
                         {tx.type?.replace('_', ' ')}
                       </span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-sm font-bold text-green-600">
+                      <span className="text-sm font-semibold text-green-600">
                         +{formatCurrency(tx.amount)}
                       </span>
                     </td>

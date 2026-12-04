@@ -28,7 +28,7 @@ const TimePeriodFilter = ({ selectedPeriod, onPeriodChange, onExport, customDate
             <FiCalendar className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center bg-gray-100/80 backdrop-blur-sm rounded-2xl p-1.5 shadow-inner">
+          <div className="flex items-center bg-gray-100/80 rounded-2xl p-1.5 shadow-inner">
             {periods.map((p) => {
               const active = selectedPeriod === p.key;
               return (
@@ -36,7 +36,7 @@ const TimePeriodFilter = ({ selectedPeriod, onPeriodChange, onExport, customDate
                   key={p.key}
                   type="button"
                   onClick={() => onPeriodChange(p.key)}
-                  className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 ${
+                  className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                     active
                       ? 'bg-white text-primary-700 shadow-md transform scale-100'
                       : 'text-gray-500 hover:text-gray-700 hover:bg-white/40'
@@ -64,7 +64,7 @@ const TimePeriodFilter = ({ selectedPeriod, onPeriodChange, onExport, customDate
                 }}
                 className="border-0 bg-transparent text-sm font-semibold focus:ring-0 text-gray-700 py-1 w-36 cursor-pointer"
               />
-              <span className="text-gray-400 font-bold text-xs uppercase tracking-widest">to</span>
+              <span className="text-gray-400 font-medium text-xs">to</span>
               <input
                 type="date"
                 value={customDates?.end || ''}
@@ -87,7 +87,7 @@ const TimePeriodFilter = ({ selectedPeriod, onPeriodChange, onExport, customDate
         {/* <button
           type="button"
           onClick={onExport}
-          className="h-10 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-[0.95] transition-all whitespace-nowrap"
+          className="h-10 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold flex items-center justify-center gap-2 shadow-lg active:scale-[0.95] transition-all whitespace-nowrap"
         >
           <FiDownload className="w-4 h-4" />
           <span>Export CSV</span>

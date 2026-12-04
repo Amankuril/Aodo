@@ -70,7 +70,7 @@ const LegalSettings = ({ type }) => {
             <Icon className="text-xl text-primary-600" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-800">{title}</h1>
+            <h1 className="text-2xl font-semibold text-slate-800">{title}</h1>
             <p className="text-sm text-slate-500">
               Manage the content for your {title.toLowerCase()} page. You can use basic HTML tags for formatting.
             </p>

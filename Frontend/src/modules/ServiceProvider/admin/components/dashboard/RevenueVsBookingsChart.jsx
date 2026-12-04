@@ -48,7 +48,7 @@ const RevenueVsBookingsChart = ({ data, period = 'month' }) => {
       className="bg-white rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200"
     >
       <div className="mb-4">
-        <h3 className="text-base sm:text-lg font-extrabold text-gray-800">Revenue vs Bookings</h3>
+        <h3 className="text-base sm:text-lg font-semibold text-gray-800">Revenue vs Bookings</h3>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">Compare revenue and booking count</p>
       </div>
 

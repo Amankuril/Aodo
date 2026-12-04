@@ -69,7 +69,7 @@ const RevenueReport = () => {
     );
   }
 
-  const COLORS = ['#2874F0', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
+  const COLORS = ['#c2410c', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
   return (
     <div className="space-y-4">
@@ -86,7 +86,7 @@ const RevenueReport = () => {
             <button
               key={p}
               onClick={() => setPeriod(p)}
-              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${period === p
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${period === p
                 ? 'bg-primary-600 text-white shadow-md'
                 : 'text-slate-500 hover:text-slate-700'
                 }`}
@@ -101,7 +101,7 @@ const RevenueReport = () => {
         {/* Revenue Trends */}
         <CardShell className="bg-white p-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-base font-bold flex items-center gap-2">
+            <h3 className="text-base font-semibold flex items-center gap-2">
               <FiTrendingUp className="text-primary-600" />
               Revenue & Commission Trends
             </h3>
@@ -114,7 +114,7 @@ const RevenueReport = () => {
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 11 }} tickFormatter={(v) => `₹${v}`} />
                 <Tooltip contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
                 <Legend iconType="circle" />
-                <Area type="monotone" dataKey="revenue" name="Total Revenue" stroke="#2874F0" fill="#2874F0" fillOpacity={0.1} strokeWidth={3} />
+                <Area type="monotone" dataKey="revenue" name="Total Revenue" stroke="#c2410c" fill="#c2410c" fillOpacity={0.1} strokeWidth={3} />
                 <Area type="monotone" dataKey="commission" name="Commission" stroke="#10B981" fill="#10B981" fillOpacity={0.1} strokeWidth={3} />
               </AreaChart>
             </ResponsiveContainer>
@@ -124,7 +124,7 @@ const RevenueReport = () => {
         {/* Revenue by Service */}
         <CardShell className="bg-white p-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-base font-bold flex items-center gap-2">
+            <h3 className="text-base font-semibold flex items-center gap-2">
               <FiPieChart className="text-amber-600" />
               Revenue by Service
             </h3>
@@ -139,7 +139,7 @@ const RevenueReport = () => {
                 <XAxis type="number" axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v}`} tick={{ fontSize: 11 }} />
                 <YAxis dataKey="_id" type="category" axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 10 }} width={80} />
                 <Tooltip cursor={{ fill: 'transparent' }} contentStyle={{ borderRadius: '12px', border: 'none' }} />
-                <Bar dataKey="revenue" fill="#2874F0" radius={[0, 4, 4, 0]}>
+                <Bar dataKey="revenue" fill="#c2410c" radius={[0, 4, 4, 0]}>
                   {data?.revenueByService?.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}

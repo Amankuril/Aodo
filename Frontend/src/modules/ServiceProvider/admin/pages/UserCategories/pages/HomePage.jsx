@@ -82,12 +82,12 @@ const RedirectionSelector = ({
 
   return (
     <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
-      <label className="block text-sm font-bold text-gray-700 mb-3">{label}</label>
+      <label className="block text-sm font-semibold text-gray-700 mb-3">{label}</label>
 
       <div className="space-y-4">
         {/* Step 1: Category Selection */}
         <div>
-          <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase tracking-wide">
+          <label className="block text-xs font-medium text-gray-500 mb-1">
             1. Select Category
           </label>
           <select
@@ -106,7 +106,7 @@ const RedirectionSelector = ({
 
         {/* Step 2: Service Selection */}
         <div>
-          <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase tracking-wide">
+          <label className="block text-xs font-medium text-gray-500 mb-1">
             2. Select Service
           </label>
           <select
@@ -325,7 +325,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
         isCategoriesVisible: homeData.isCategoriesVisible
       };
       await homeContentService.update(payload, { cityId: selectedCity });
-      toast.success('Home page updated successfully!');
+      toast.success('Home page updated');
     } catch (error) {
       console.error('Failed to sync home content:', error);
       const msg = error.response?.data?.message || error.message || 'Failed to save changes to server';
@@ -532,8 +532,8 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
       <CardShell icon={FiGrid}>
         <div className="space-y-4">
           <div>
-            <div className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-3">
-              <div className="w-1.5 h-6 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full"></div>
+            <div className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-3">
+              <div className="w-1.5 h-6 rounded-full bg-primary-500"></div>
               <span>Home Banners</span>
             </div>
           </div>
@@ -554,7 +554,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'linear-gradient(to right, #2874F0, #1e5fd4)',
+                background: 'linear-gradient(to right, #c2410c, #1e5fd4)',
                 border: 'none',
                 cursor: 'pointer'
               }}
@@ -571,12 +571,12 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               <table className="w-full">
                 <thead>
                   <tr className="border-b-2 border-gray-200">
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700 w-12">#</th>
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700 w-24">Image</th>
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">Text</th>
-                    {/* <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">Redirect</th>
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">Scroll To</th> */}
-                    <th className="text-center py-2 px-3 text-sm font-bold text-gray-700 w-32">Actions</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700 w-12">#</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700 w-24">Image</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">Text</th>
+                    {/* <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">Redirect</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">Scroll To</th> */}
+                    <th className="text-center py-2 px-3 text-sm font-semibold text-gray-700 w-32">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -645,7 +645,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
           <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
             <div className="flex items-start justify-between gap-3 pb-2 mb-3 border-b border-gray-200">
               <div>
-                <div className="text-lg font-bold text-gray-900">Home Promo Carousel</div>
+                <div className="text-lg font-semibold text-gray-900">Home Promo Carousel</div>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -665,7 +665,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: 'linear-gradient(to right, #2874F0, #1e5fd4)',
+                  background: 'linear-gradient(to right, #c2410c, #1e5fd4)',
                   border: 'none',
                   cursor: 'pointer'
                 }}
@@ -682,13 +682,13 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               <table className="w-full">
                 <thead>
                   <tr className="border-b-2 border-gray-200">
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700 w-12">#</th>
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700 w-24">Image</th>
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">Title</th>
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">Subtitle</th>
-                    {/* <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">Button Text</th>
-                    <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">Redirect</th> */}
-                    <th className="text-center py-2 px-3 text-sm font-bold text-gray-700 w-32">Actions</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700 w-12">#</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700 w-24">Image</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">Title</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">Subtitle</th>
+                    {/* <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">Button Text</th>
+                    <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">Redirect</th> */}
+                    <th className="text-center py-2 px-3 text-sm font-semibold text-gray-700 w-32">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -752,7 +752,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
         <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
           <div className="flex items-start justify-between gap-3 pb-2 mb-3 border-b border-gray-200">
             <div>
-              <div className="text-lg font-bold text-gray-900">Thoughtful Curations</div>
+              <div className="text-lg font-semibold text-gray-900">Thoughtful Curations</div>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -772,7 +772,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'linear-gradient(to right, #2874F0, #1e5fd4)',
+                background: 'linear-gradient(to right, #c2410c, #1e5fd4)',
                 border: 'none',
                 cursor: 'pointer'
               }}
@@ -788,10 +788,10 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
             <table className="w-full">
               <thead>
                 <tr className="border-b-2 border-gray-200">
-                  <th className="text-left py-2 px-3 text-sm font-bold text-gray-700 w-12">#</th>
-                  <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">Title</th>
-                  <th className="text-left py-2 px-3 text-sm font-bold text-gray-700">YouTube URL</th>
-                  <th className="text-center py-2 px-3 text-sm font-bold text-gray-700 w-32">Actions</th>
+                  <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700 w-12">#</th>
+                  <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">Title</th>
+                  <th className="text-left py-2 px-3 text-sm font-semibold text-gray-700">YouTube URL</th>
+                  <th className="text-center py-2 px-3 text-sm font-semibold text-gray-700 w-32">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -840,7 +840,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
         <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
           <div className="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-gray-200">
             <div>
-              <div className="text-xl font-bold text-gray-900">New & Noteworthy</div>
+              <div className="text-xl font-semibold text-gray-900">New & Noteworthy</div>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -860,7 +860,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'linear-gradient(to right, #2874F0, #1e5fd4)',
+                background: 'linear-gradient(to right, #c2410c, #1e5fd4)',
                 border: 'none',
                 cursor: 'pointer'
               }}
@@ -877,11 +877,11 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                 <table className="w-full">
                   <thead>
                     <tr className="border-b-2 border-gray-200">
-                      <th className="text-left py-3 px-4 text-sm font-bold text-gray-700 w-12">#</th>
-                      <th className="text-left py-3 px-4 text-sm font-bold text-gray-700 w-24">Image</th>
-                      <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Title</th>
-                      <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Redirect</th>
-                      <th className="text-center py-3 px-4 text-sm font-bold text-gray-700 w-32">Actions</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 w-12">#</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 w-24">Image</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Title</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Redirect</th>
+                      <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700 w-32">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -945,7 +945,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
           < div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm" >
             <div className="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-gray-200">
               <div>
-                <div className="text-xl font-bold text-gray-900">Most Booked Services</div>
+                <div className="text-xl font-semibold text-gray-900">Most Booked Services</div>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -965,7 +965,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: 'linear-gradient(to right, #2874F0, #1e5fd4)',
+                  background: 'linear-gradient(to right, #c2410c, #1e5fd4)',
                   border: 'none',
                   cursor: 'pointer'
                 }}
@@ -981,16 +981,16 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               <table className="w-full">
                 <thead>
                   <tr className="border-b-2 border-gray-200">
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700 w-12">#</th>
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700 w-24">Image</th>
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Title</th>
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Rating</th>
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Reviews</th>
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Price</th>
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Original</th>
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Discount</th>
-                    <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Redirect</th>
-                    <th className="text-center py-3 px-4 text-sm font-bold text-gray-700 w-32">Actions</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 w-12">#</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 w-24">Image</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Title</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Rating</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Reviews</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Price</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Original</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Discount</th>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Redirect</th>
+                    <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700 w-32">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1069,7 +1069,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
           <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
             <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-gray-100">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">Category Sections</h3>
+                <h3 className="text-xl font-semibold text-gray-900">Category Sections</h3>
                 <p className="text-sm text-gray-500 mt-1">Horizontal scrollable sections like "Cleaning Essentials"</p>
               </div>
             </div>
@@ -1086,9 +1086,9 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                   setIsCategorySectionModalOpen(true);
                 }}
                 className="px-5 py-2.5 text-white rounded-xl font-semibold shadow-md hover:shadow-lg transition-all flex items-center gap-2"
-                style={{ backgroundColor: '#2874F0' }}
+                style={{ backgroundColor: '#c2410c' }}
                 onMouseEnter={(e) => e.target.style.backgroundColor = '#1e5fd4'}
-                onMouseLeave={(e) => e.target.style.backgroundColor = '#2874F0'}
+                onMouseLeave={(e) => e.target.style.backgroundColor = '#c2410c'}
               >
                 <FiPlus className="w-5 h-5" />
                 <span>Add Section</span>
@@ -1103,7 +1103,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                 <button
                   onClick={() => setIsCategorySectionModalOpen(true)}
                   className="mt-2 font-semibold hover:underline text-sm"
-                  style={{ color: '#2874F0' }}
+                  style={{ color: '#c2410c' }}
                 >
                   Create one now
                 </button>
@@ -1120,7 +1120,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
 
                     <div className="p-4 flex-1 relative z-10">
                       <div className="flex justify-between items-start mb-3">
-                        <h4 className="font-bold text-lg text-gray-900 line-clamp-1" title={sec.title}>{sec.title || "Untitled"}</h4>
+                        <h4 className="font-semibold text-lg text-gray-900 line-clamp-1" title={sec.title}>{sec.title || "Untitled"}</h4>
                         <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                           <button
                             onClick={() => {
@@ -1153,7 +1153,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
 
                       <div className="space-y-3">
                         <div className="flex items-center gap-2 text-sm text-gray-600">
-                          <span className="px-2 py-0.5 bg-gray-100 rounded text-xs font-semibold text-gray-500 uppercase tracking-wider">Redirect</span>
+                          <span className="px-2 py-0.5 bg-gray-100 rounded text-xs font-medium text-gray-500">Redirect</span>
                           <span className="truncate flex-1 font-medium text-gray-800">
                             {sec.seeAllTargetCategoryId ? getCategoryTitle(sec.seeAllTargetCategoryId) : "None"}
                           </span>
@@ -1161,24 +1161,24 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
 
                         <div>
                           <div className="flex justify-between items-center mb-2">
-                            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Content Preview</span>
-                            <span className="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md text-xs font-bold">{(sec.cards || []).length} Cards</span>
+                            <span className="text-xs font-medium text-gray-400">Content Preview</span>
+                            <span className="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md text-xs font-semibold">{(sec.cards || []).length} Cards</span>
                           </div>
                           <div className="flex -space-x-2 overflow-hidden py-1 h-12 items-center">
                             {(sec.cards || []).length === 0 && (
-                              <span className="text-xs text-gray-400 italic pl-1">No content</span>
+                              <span className="text-xs text-gray-400 pl-1">No content</span>
                             )}
                             {(sec.cards || []).slice(0, 5).map((c, i) => (
                               <div key={i} className="relative w-10 h-10 rounded-full border-2 border-white bg-gray-100 flex-shrink-0">
                                 {c.imageUrl ? (
                                   <img src={c.imageUrl} alt="" className="w-full h-full rounded-full object-cover" />
                                 ) : (
-                                  <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400 font-bold">?</div>
+                                  <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400 font-semibold">?</div>
                                 )}
                               </div>
                             ))}
                             {(sec.cards || []).length > 5 && (
-                              <div className="w-10 h-10 rounded-full border-2 border-white bg-gray-50 flex items-center justify-center text-xs font-bold text-gray-500 z-10">
+                              <div className="w-10 h-10 rounded-full border-2 border-white bg-gray-50 flex items-center justify-center text-xs font-semibold text-gray-500 z-10">
                                 +{(sec.cards || []).length - 5}
                               </div>
                             )}
@@ -1211,13 +1211,13 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
             <table className="w-full">
               <thead>
                 <tr className="border-b-2 border-gray-200">
-                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700 w-12">#</th>
-                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700 w-20">Icon</th>
-                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Name</th>
-                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Slug</th>
-                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Badge</th>
-                  <th className="text-center py-3 px-4 text-sm font-bold text-gray-700 w-32">Status</th>
-                  <th className="text-center py-3 px-4 text-sm font-bold text-gray-700 w-40">Order</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 w-12">#</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 w-20">Icon</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Name</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Slug</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Badge</th>
+                  <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700 w-32">Status</th>
+                  <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700 w-40">Order</th>
                 </tr>
               </thead>
               <tbody>
@@ -1234,7 +1234,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                       )}
                     </td>
                     <td className="py-4 px-4">
-                      <div className="font-bold text-gray-900">{c.title || "Untitled"}</div>
+                      <div className="font-semibold text-gray-900">{c.title || "Untitled"}</div>
                     </td>
                     <td className="py-4 px-4">
                       <div className="text-sm text-gray-600">{c.slug || "—"}</div>
@@ -1247,7 +1247,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                       )}
                     </td>
                     <td className="py-4 px-4 text-center">
-                      <span className={`inline-block px-3 py-1 text-xs font-bold rounded ${c.showOnHome !== false ? "bg-green-500 text-white" : "bg-gray-300 text-gray-700"}`}>
+                      <span className={`inline-block px-3 py-1 text-xs font-semibold rounded ${c.showOnHome !== false ? "bg-green-500 text-white" : "bg-gray-300 text-gray-700"}`}>
                         {c.showOnHome !== false ? "VISIBLE" : "HIDDEN"}
                       </span>
                     </td>
@@ -1287,7 +1287,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Image</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Image</label>
             <div className="space-y-3">
               <input
                 type="file"
@@ -1304,7 +1304,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                       });
                       if (response.success) {
                         setBannerForm((p) => ({ ...p, imageUrl: response.imageUrl }));
-                        toast.success("Image uploaded!");
+                        toast.success("Image uploaded");
                       }
                     } catch (error) {
                       console.error('Banner upload error:', error);
@@ -1350,7 +1350,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
             </div>
           </div>
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Text (optional)</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Text (optional)</label>
             <input
               value={bannerForm.text}
               onChange={(e) => setBannerForm((p) => ({ ...p, text: e.target.value }))}
@@ -1367,7 +1367,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
             label="Redirect to..."
           />
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Scroll To Section (ID)</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Scroll To Section (ID)</label>
             <input
               value={bannerForm.scrollToSection}
               onChange={(e) => setBannerForm((p) => ({ ...p, scrollToSection: e.target.value }))}
@@ -1380,7 +1380,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               onClick={saveBanner}
               disabled={uploading || isSyncing}
               className={`flex-1 py-3.5 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg ${(uploading || isSyncing) ? 'opacity-50 cursor-not-allowed bg-gray-400' : ''}`}
-              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#2874F0' }}
+              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#c2410c' }}
             >
               {(uploading || isSyncing) ? (
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -1405,7 +1405,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Image</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Image</label>
             <div className="space-y-3">
               <input
                 type="file"
@@ -1422,7 +1422,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                       });
                       if (response.success) {
                         setPromoForm((p) => ({ ...p, imageUrl: response.imageUrl }));
-                        toast.success("Image uploaded!");
+                        toast.success("Image uploaded");
                       }
                     } catch (error) {
                       console.error('Promo upload error:', error);
@@ -1469,7 +1469,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Title</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Title</label>
               <input
                 value={promoForm.title}
                 onChange={(e) => setPromoForm((p) => ({ ...p, title: e.target.value }))}
@@ -1478,7 +1478,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Subtitle</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Subtitle</label>
               <input
                 value={promoForm.subtitle}
                 onChange={(e) => setPromoForm((p) => ({ ...p, subtitle: e.target.value }))}
@@ -1489,7 +1489,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
           </div>
           {/* <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Button Text</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Button Text</label>
               <input
                 value={promoForm.buttonText}
                 onChange={(e) => setPromoForm((p) => ({ ...p, buttonText: e.target.value }))}
@@ -1498,7 +1498,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Gradient Class</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Gradient Class</label>
               <input
                 value={promoForm.gradientClass}
                 onChange={(e) => setPromoForm((p) => ({ ...p, gradientClass: e.target.value }))}
@@ -1516,7 +1516,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
             label="Redirect to..."
           />
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Scroll To Section (optional)</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Scroll To Section (optional)</label>
             <input
               value={promoForm.scrollToSection}
               onChange={(e) => setPromoForm((p) => ({ ...p, scrollToSection: e.target.value }))}
@@ -1529,7 +1529,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               onClick={savePromo}
               disabled={uploading || isSyncing}
               className={`flex-1 py-3.5 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg ${(uploading || isSyncing) ? 'opacity-50 cursor-not-allowed bg-gray-400' : ''}`}
-              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#2874F0' }}
+              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#c2410c' }}
             >
               {(uploading || isSyncing) ? (
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -1554,7 +1554,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Title</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Title</label>
             <input
               value={curatedForm.title}
               onChange={(e) => setCuratedForm((p) => ({ ...p, title: e.target.value }))}
@@ -1564,7 +1564,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
           </div>
 
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">YouTube URL</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">YouTube URL</label>
             <input
               value={curatedForm.youtubeUrl}
               onChange={(e) => setCuratedForm((p) => ({ ...p, youtubeUrl: e.target.value }))}
@@ -1578,7 +1578,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               onClick={saveCurated}
               disabled={uploading || isSyncing}
               className={`flex-1 py-3.5 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg ${(uploading || isSyncing) ? 'opacity-50 cursor-not-allowed bg-gray-400' : ''}`}
-              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#2874F0' }}
+              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#c2410c' }}
             >
               {(uploading || isSyncing) ? (
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -1603,7 +1603,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Title</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Title</label>
             <input
               value={noteworthyForm.title}
               onChange={(e) => setNoteworthyForm((p) => ({ ...p, title: e.target.value }))}
@@ -1612,7 +1612,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
             />
           </div>
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Image</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Image</label>
             <div className="space-y-3">
               <input
                 type="file"
@@ -1629,7 +1629,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                       });
                       if (response.success) {
                         setNoteworthyForm((p) => ({ ...p, imageUrl: response.imageUrl }));
-                        toast.success("Image uploaded!");
+                        toast.success("Image uploaded");
                       }
                     } catch (error) {
                       console.error('Noteworthy upload error:', error);
@@ -1689,7 +1689,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               onClick={saveNoteworthy}
               disabled={uploading || isSyncing}
               className={`flex-1 py-3.5 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg ${(uploading || isSyncing) ? 'opacity-50 cursor-not-allowed bg-gray-400' : ''}`}
-              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#2874F0' }}
+              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#c2410c' }}
             >
               {(uploading || isSyncing) ? (
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -1715,7 +1715,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Title</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Title</label>
             <input
               value={bookedForm.title}
               onChange={(e) => setBookedForm((p) => ({ ...p, title: e.target.value }))}
@@ -1724,7 +1724,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
             />
           </div>
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Image</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Image</label>
             <div className="space-y-3">
               <input
                 type="file"
@@ -1741,7 +1741,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                       });
                       if (response.success) {
                         setBookedForm((p) => ({ ...p, imageUrl: response.imageUrl }));
-                        toast.success("Image uploaded!");
+                        toast.success("Image uploaded");
                       }
                     } catch (error) {
                       console.error('Booked upload error:', error);
@@ -1788,7 +1788,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Rating</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Rating</label>
               <input
                 value={bookedForm.rating}
                 onChange={(e) => setBookedForm((p) => ({ ...p, rating: e.target.value }))}
@@ -1797,7 +1797,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Reviews</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Reviews</label>
               <input
                 value={bookedForm.reviews}
                 onChange={(e) => setBookedForm((p) => ({ ...p, reviews: e.target.value }))}
@@ -1806,7 +1806,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Price</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Price</label>
               <input
                 value={bookedForm.price}
                 onChange={(e) => {
@@ -1831,7 +1831,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Original Price</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Original Price</label>
               <input
                 value={bookedForm.originalPrice}
                 onChange={(e) => {
@@ -1856,7 +1856,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Discount (auto)</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Discount (auto)</label>
               <input
                 value={bookedForm.discount}
                 onChange={(e) => setBookedForm((p) => ({ ...p, discount: e.target.value }))}
@@ -1878,7 +1878,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               onClick={saveBooked}
               disabled={uploading || isSyncing}
               className={`flex-1 py-3.5 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg ${(uploading || isSyncing) ? 'opacity-50 cursor-not-allowed bg-gray-400' : ''}`}
-              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#2874F0' }}
+              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#c2410c' }}
             >
               {(uploading || isSyncing) ? (
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -1905,7 +1905,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Section Title</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Section Title</label>
             <input
               value={categorySectionForm.title}
               onChange={(e) => setCategorySectionForm((p) => ({ ...p, title: e.target.value }))}
@@ -1928,7 +1928,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
 
           <div>
             <div className="flex items-center justify-between mb-3">
-              <label className="block text-base font-bold text-gray-900">Cards ({categorySectionForm.cards.length})</label>
+              <label className="block text-base font-semibold text-gray-900">Cards ({categorySectionForm.cards.length})</label>
               <button
                 type="button"
                 onClick={() => {
@@ -1937,7 +1937,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                 }}
                 className="px-4 py-2 rounded-xl text-white transition-all flex items-center gap-2 text-sm font-semibold shadow-md hover:shadow-lg"
                 style={{
-                  background: 'linear-gradient(to right, #2874F0, #1e5fd4)',
+                  background: 'linear-gradient(to right, #c2410c, #1e5fd4)',
                   border: 'none',
                   cursor: 'pointer'
                 }}
@@ -2028,9 +2028,9 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               onClick={saveCategorySection}
               disabled={isSyncing}
               className={`flex-1 py-3.5 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg ${isSyncing ? 'opacity-50 cursor-not-allowed bg-gray-400' : ''}`}
-              style={{ backgroundColor: isSyncing ? '#cbd5e1' : '#2874F0' }}
+              style={{ backgroundColor: isSyncing ? '#cbd5e1' : '#c2410c' }}
               onMouseEnter={(e) => !isSyncing && (e.target.style.backgroundColor = '#1e5fd4')}
-              onMouseLeave={(e) => !isSyncing && (e.target.style.backgroundColor = '#2874F0')}
+              onMouseLeave={(e) => !isSyncing && (e.target.style.backgroundColor = '#c2410c')}
             >
               {isSyncing ? (
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -2056,7 +2056,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Card Title *</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Card Title *</label>
             <input
               value={cardForm.title}
               onChange={(e) => setCardForm((p) => ({ ...p, title: e.target.value }))}
@@ -2066,7 +2066,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
           </div>
 
           <div>
-            <label className="block text-base font-bold text-gray-900 mb-2">Image</label>
+            <label className="block text-base font-semibold text-gray-900 mb-2">Image</label>
             <div className="space-y-3">
               <input
                 type="file"
@@ -2083,7 +2083,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
                       });
                       if (response.success) {
                         setCardForm((p) => ({ ...p, imageUrl: response.imageUrl }));
-                        toast.success("Media uploaded!");
+                        toast.success("Media uploaded");
                       }
                     } catch (error) {
                       console.error('Card upload error:', error);
@@ -2137,7 +2137,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Rating (optional)</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Rating (optional)</label>
               <input
                 type="text"
                 value={cardForm.rating}
@@ -2147,7 +2147,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Reviews (optional)</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Reviews (optional)</label>
               <input
                 type="text"
                 value={cardForm.reviews}
@@ -2160,7 +2160,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
 
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Price *</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Price *</label>
               <input
                 type="text"
                 value={cardForm.price}
@@ -2186,7 +2186,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Original Price (optional)</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Original Price (optional)</label>
               <input
                 type="text"
                 value={cardForm.originalPrice}
@@ -2212,7 +2212,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-gray-900 mb-2">Discount (auto)</label>
+              <label className="block text-base font-semibold text-gray-900 mb-2">Discount (auto)</label>
               <input
                 type="text"
                 value={cardForm.discount}
@@ -2235,7 +2235,7 @@ const HomePage = ({ catalog, setCatalog, selectedCity }) => {
               onClick={saveCard}
               disabled={uploading || isSyncing}
               className={`flex-1 py-3.5 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg ${(uploading || isSyncing) ? 'opacity-50 cursor-not-allowed bg-gray-400' : ''}`}
-              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#2874F0' }}
+              style={{ backgroundColor: (uploading || isSyncing) ? '#cbd5e1' : '#c2410c' }}
             >
               {uploading ? (
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>

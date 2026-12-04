@@ -14,8 +14,8 @@ const BookingStatsCard = ({ title, count, icon: Icon, colorClass, bgClass }) => 
       <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 ${colorClass.replace('text-', 'bg-').replace('600', '100')}`}>
         <Icon className={`w-4 h-4 ${colorClass}`} />
       </div>
-      <h3 className="text-gray-500 text-[10px] font-bold uppercase tracking-wider">{title}</h3>
-      <p className="text-xl font-bold text-gray-800 mt-0.5">{count}</p>
+      <h3 className="text-gray-500 text-xs font-medium">{title}</h3>
+      <p className="text-xl font-semibold text-gray-800 mt-0.5">{count}</p>
     </div>
     <div className={`w-12 h-12 rounded-full opacity-10 -mr-3 -mb-3 ${colorClass.replace('text-', 'bg-')}`}></div>
   </div>
@@ -185,7 +185,7 @@ const Bookings = () => {
 
           <button
             onClick={handleExport}
-            className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm shadow-green-200"
+            className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm"
           >
             <FiDownload className="w-4 h-4" /> Export
           </button>
@@ -198,13 +198,13 @@ const Bookings = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-gray-100 bg-gray-50/50">
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Order ID</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Customer</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Items</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Total (₹)</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Payment</th>
-                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Order Date</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Order ID</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Customer</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Items</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Total (₹)</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Status</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Payment</th>
+                <th className="px-4 py-3 text-xs font-medium text-gray-500">Order Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -220,25 +220,24 @@ const Bookings = () => {
                 bookings.map((booking) => (
                   <tr key={booking._id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-4 py-3">
-                      <span className="font-bold text-gray-900 text-xs">#{booking.bookingNumber || booking._id.slice(-6).toUpperCase()}</span>
+                      <span className="font-semibold text-gray-900 text-xs">#{booking.bookingNumber || booking._id.slice(-6).toUpperCase()}</span>
                     </td>
                     <td className="px-4 py-3">
                       <div>
-                        <p className="font-bold text-gray-900 text-xs">{booking.userId?.name || 'Guest'}</p>
+                        <p className="font-semibold text-gray-900 text-xs">{booking.userId?.name || 'Guest'}</p>
                         <p className="text-[10px] text-gray-400">{booking.userId?.phone || booking.customerPhone}</p>
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <div className="text-blue-600 text-[11px] font-bold">
+                      <div className="text-blue-600 text-[11px] font-semibold">
                         {booking.items?.length || 1} items
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="font-bold text-gray-900 text-xs">₹{booking.finalAmount?.toLocaleString()}</span>
+                      <span className="font-semibold text-gray-900 text-xs">₹{booking.finalAmount?.toLocaleString()}</span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider
-                            ${booking.status === 'completed' ? 'bg-green-100 text-green-700' :
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-medium                              ${booking.status === 'completed' ? 'bg-green-100 text-green-700' :
                           booking.status === 'cancelled' ? 'bg-red-100 text-red-700' :
                             booking.status === 'in_progress' ? 'bg-purple-100 text-purple-700' :
                               'bg-yellow-100 text-yellow-700'}`}>
@@ -265,22 +264,22 @@ const Bookings = () => {
         {/* Pagination Footer */}
         {!loading && bookings.length > 0 && (
           <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 bg-gray-50/30">
-            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-tight">Showing {bookings.length} of {stats.total} entries</p>
+            <p className="text-[10px] text-gray-500 font-semibold tracking-tight">Showing {bookings.length} of {stats.total} entries</p>
             <div className="flex gap-1.5 items-center">
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-3 py-1.5 border border-gray-200 rounded-lg text-xs font-bold text-gray-600 disabled:opacity-50 hover:bg-white transition-all"
+                className="px-3 py-1.5 border border-gray-200 rounded-lg text-xs font-semibold text-gray-600 disabled:opacity-50 hover:bg-white transition-all"
               >
                 Prev
               </button>
-              <span className="px-2 text-[11px] font-bold text-gray-500">
+              <span className="px-2 text-[11px] font-semibold text-gray-500">
                 Page {page} of {totalPages || 1}
               </span>
               <button
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages || totalPages === 0}
-                className="px-3 py-1.5 border border-gray-200 rounded-lg text-xs font-bold text-gray-600 disabled:opacity-50 hover:bg-white transition-all"
+                className="px-3 py-1.5 border border-gray-200 rounded-lg text-xs font-semibold text-gray-600 disabled:opacity-50 hover:bg-white transition-all"
               >
                 Next
               </button>

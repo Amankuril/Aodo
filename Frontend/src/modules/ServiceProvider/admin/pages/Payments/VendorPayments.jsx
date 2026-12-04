@@ -184,7 +184,7 @@ const VendorPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Total Revenue</p>
-          <h3 className="text-2xl font-bold text-gray-900 mt-1">
+          <h3 className="text-2xl font-semibold text-gray-900 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -205,7 +205,7 @@ const VendorPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Total Payouts</p>
-          <h3 className="text-2xl font-bold text-red-600 mt-1">
+          <h3 className="text-2xl font-semibold text-red-600 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -226,7 +226,7 @@ const VendorPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Net Due</p>
-          <h3 className="text-2xl font-bold text-gray-900 mt-1">
+          <h3 className="text-2xl font-semibold text-gray-900 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -290,12 +290,12 @@ const VendorPayments = () => {
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Transaction ID</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Vendor</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Type</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Amount</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
+                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Transaction ID</th>
+                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Vendor</th>
+                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Type</th>
+                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Amount</th>
+                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Status</th>
+                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">

@@ -107,7 +107,7 @@ const WorkerJobs = () => {
                       </div>
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <h4 className="font-bold text-gray-900">{job.serviceId?.title || 'General Service'}</h4>
+                          <h4 className="font-semibold text-gray-900">{job.serviceId?.title || 'General Service'}</h4>
                           <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${getStatusStyle(job.status)}`}>
                             {job.status.toUpperCase()}
                           </span>
@@ -133,7 +133,7 @@ const WorkerJobs = () => {
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-2">
-                      <div className="text-lg font-bold text-gray-900">₹{job.finalAmount}</div>
+                      <div className="text-lg font-semibold text-gray-900">₹{job.finalAmount}</div>
                       {/* <button className="text-sm text-primary-600 font-semibold hover:underline">View Full Details</button> */}
                     </div>
                   </div>
