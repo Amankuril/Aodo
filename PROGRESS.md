@@ -3,6 +3,8 @@
 What was done, what was measured, what is open. Newest first. Lasting facts and how-tos are in `MEMORY.md`.
 Last updated: 2026-12-01 (see the top of the Log). Older entries are in `PROGRESS-ARCHIVE.md`.
 
+**5 Dec, Admin sign-in screens put back, uncommitted.** AdminAuthShell, AdminLogin, AdminForgotPassword and AdminSignup restored from 182e614 (split-screen design of 4 Dec); the Hungryman card version is dropped. esbuild PASS, not seen in a browser.
+
 **5 Dec, Admin sidebar headings like Hungryman, uncommitted, not seen in a browser.** New Food/utils/menuHeadings.js splits the single module section into headings (Food, Quick, Services, Master) at draw time; menu files and permissions untouched, item counts unchanged. Unlisted items fall under the last heading. Taxi sidebar keeps its own sections. esbuild/eslint PASS.
 
 **5 Dec, Admin sidebar menu in Hungryman format, uncommitted, not seen in a browser.** Every section shows its heading (Master too), bold white buttons, sub-items under them with dots, active item white highlight (replaces the SMSPro peach). Food/Quick/Master/Services and Taxi sidebars; bottom account block removed. esbuild/eslint PASS.

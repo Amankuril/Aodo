@@ -140,7 +140,7 @@ export default function AdminLogin() {
 
   return (
     <AdminAuthShell logo={logo} name={name}>
-      <h2 className="text-3xl font-extrabold leading-tight tracking-tight">Admin Entry</h2><div className="mb-4 mt-3 h-1 w-14 rounded-full bg-red-600" />
+      <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
       <p className="mt-2 text-sm text-neutral-500">Use your admin email and password</p>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
@@ -165,7 +165,7 @@ export default function AdminLogin() {
             <button
               type="button"
               onClick={() => navigate("/admin/forgot-password")}
-              className="text-sm text-neutral-500 transition-colors hover:text-red-600 disabled:opacity-50"
+              className="text-sm text-neutral-500 transition-colors hover:text-[#c2410c] disabled:opacity-50"
               disabled={isLoading}
             >
               Forgot password?

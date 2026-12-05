@@ -243,7 +243,7 @@ export default function AdminForgotPassword() {
       </button>
 
       <p className="font-mono text-xs text-neutral-400 tabular-nums">Step {step} of 3</p>
-      <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight">{titles[step - 1]}</h2>
+      <h2 className="mt-2 text-2xl font-semibold tracking-tight">{titles[step - 1]}</h2>
       <p className="mt-2 break-words text-sm text-neutral-500">{subtitles[step - 1]}</p>
 
       {step === 1 && (
@@ -291,7 +291,7 @@ export default function AdminForgotPassword() {
                   onKeyDown={(e) => handleOtpKeyDown(index, e)}
                   onPaste={index === 0 ? handleOtpPaste : undefined}
                   aria-label={`Digit ${index + 1}`}
-                  className="h-12 w-full min-w-0 rounded-lg border-neutral-300 bg-white px-0 text-center font-mono text-lg text-neutral-900 shadow-none focus-visible:border-neutral-500 focus-visible:ring-2 focus-visible:ring-[#dc2626]/20"
+                  className="h-12 w-full min-w-0 rounded-lg border-neutral-300 bg-white px-0 text-center font-mono text-lg text-neutral-900 shadow-none focus-visible:border-neutral-500 focus-visible:ring-2 focus-visible:ring-[#c2410c]/20"
                   disabled={isLoading}
                 />
               ))}
