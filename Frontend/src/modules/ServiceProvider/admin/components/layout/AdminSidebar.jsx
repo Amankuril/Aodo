@@ -30,7 +30,7 @@ import { useAdminAccess, hasPanel, canOpenPath, isRestricted } from "@food/utils
 import AdminModuleTabs from "@food/components/admin/AdminModuleTabs";
 import AdminSidebarBrand from "@food/components/admin/AdminSidebarBrand";
 import { useFeatureFlags } from "@/config/featureFlags";
-import { TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, MEDICAL_ADMIN_ENABLED } from "@/config/features";
+import { MEDICAL_ADMIN_ENABLED } from "@/config/features";
 
 // Icon mapping for menu items
 const iconMap = {
@@ -498,8 +498,8 @@ const AdminSidebar = ({ isOpen, onClose }) => {
           <AdminModuleTabs
             modules={[
               showPanel("food") && { key: "food", label: "Food", onClick: () => navigate("/admin/food") },
-              QUICK_COMMERCE_ADMIN_ENABLED && showPanel("quickCommerce") && { key: "quick", label: "Quick", onClick: () => navigate("/admin/quick-commerce") },
-              TAXI_ADMIN_ENABLED && showPanel("taxi") && { key: "taxi", label: "Taxi", onClick: () => navigate("/taxi/admin/dashboard") },
+              showPanel("quickCommerce") && { key: "quick", label: "Quick", onClick: () => navigate("/admin/quick-commerce") },
+              showPanel("taxi") && { key: "taxi", label: "Taxi", onClick: () => navigate("/taxi/admin/dashboard") },
               { key: "services", label: "Services", active: true, onClick: () => navigate("/admin/sp/dashboard") },
               MEDICAL_ADMIN_ENABLED && showPanel("medical") && { key: "medical", label: "Medical", onClick: () => navigate("/admin/medical") },
             ]}

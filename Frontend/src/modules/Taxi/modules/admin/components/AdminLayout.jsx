@@ -61,7 +61,7 @@ import { useAdminTheme } from "@food/components/admin/useAdminTheme";
 import AdminBrand from '../../../../Food/components/admin/AdminBrand';
 import AdminModuleTabs from '../../../../Food/components/admin/AdminModuleTabs';
 import AdminSidebarBrand from '../../../../Food/components/admin/AdminSidebarBrand';
-import { SERVICE_PROVIDER_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, MEDICAL_ADMIN_ENABLED } from "@/config/features";
+import { MEDICAL_ADMIN_ENABLED } from "@/config/features";
 import { useFeatureFlags } from "@/config/featureFlags";
 
 function cn(...inputs) {
@@ -1399,9 +1399,9 @@ const AdminLayout = () => {
                 <AdminModuleTabs
                   modules={[
                     showPanel("food") && { key: "food", label: "Food", onClick: () => navigate("/admin/food") },
-                    QUICK_COMMERCE_ADMIN_ENABLED && showPanel("quickCommerce") && { key: "quick", label: "Quick", onClick: () => navigate("/admin/quick-commerce") },
+                    showPanel("quickCommerce") && { key: "quick", label: "Quick", onClick: () => navigate("/admin/quick-commerce") },
                     { key: "taxi", label: "Taxi", active: true, onClick: () => navigate("/taxi/admin/dashboard") },
-                    SERVICE_PROVIDER_ENABLED && showPanel("serviceProvider") && { key: "services", label: "Services", onClick: () => navigate("/admin/sp/dashboard") },
+                    showPanel("serviceProvider") && { key: "services", label: "Services", onClick: () => navigate("/admin/sp/dashboard") },
                     MEDICAL_ADMIN_ENABLED && showPanel("medical") && { key: "medical", label: "Medical", onClick: () => navigate("/admin/medical") },
                   ]}
                   master={masterEntry ? { onClick: () => navigate(masterEntry) } : null}

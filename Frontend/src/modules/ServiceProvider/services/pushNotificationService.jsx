@@ -4,6 +4,7 @@
  */
 
 import { messaging, getToken, onMessage } from '../firebase';
+import { env } from '@/config/runtimeEnv';
 
 // The service-provider API base, matching services/api.js.
 //
@@ -14,7 +15,7 @@ import { messaging, getToken, onMessage } from '../firebase';
 const SP_API_BASE = import.meta.env.VITE_SP_API_BASE_URL || '/api/v1/sp';
 import { toast } from 'react-hot-toast';
 
-const VAPID_KEY = import.meta.env.VITE_FIREBASE_VAPID_KEY;
+const vapidKey = () => env('VITE_FIREBASE_VAPID_KEY');
 
 /**
  * Check if running on a mobile device (Mobile Browser, PWA, WebView, Flutter, React Native)
@@ -95,7 +96,7 @@ async function getFCMToken() {
 
     try {
       const token = await getToken(messaging, {
-        vapidKey: VAPID_KEY,
+        vapidKey: vapidKey(),
         serviceWorkerRegistration: registration
       });
       return token || null;
@@ -132,7 +133,7 @@ async function getFCMToken() {
 
         // 4. Retry getting token with clean state
         const retryToken = await getToken(messaging, {
-          vapidKey: VAPID_KEY,
+          vapidKey: vapidKey(),
           serviceWorkerRegistration: newRegistration
         });
         return retryToken || null;

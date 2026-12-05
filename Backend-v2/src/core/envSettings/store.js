@@ -23,7 +23,7 @@ export const EnvSettings = mongoose.models.EnvSettings || mongoose.model('EnvSet
 const CACHE_MS = 30_000;
 
 /** Panel names that the code reads under another name. */
-const ALIASES = {
+export const ALIASES = {
     FIREBASE_SERVICE_ACCOUNT: 'FIREBASE_SERVICE_ACCOUNT_JSON',
     VITE_FIREBASE_API_KEY: 'FIREBASE_API_KEY',
     VITE_FIREBASE_AUTH_DOMAIN: 'FIREBASE_AUTH_DOMAIN',
@@ -32,6 +32,8 @@ const ALIASES = {
     VITE_FIREBASE_MESSAGING_SENDER_ID: 'FIREBASE_MESSAGING_SENDER_ID',
     VITE_FIREBASE_APP_ID: 'FIREBASE_APP_ID',
     VITE_FIREBASE_MEASUREMENT_ID: 'FIREBASE_MEASUREMENT_ID',
+    VITE_FIREBASE_DATABASE_URL: 'FIREBASE_DATABASE_URL',
+    VITE_FIREBASE_VAPID_KEY: 'FIREBASE_VAPID_KEY',
 };
 
 const original = new Map(); // env name -> its value before the panel's was laid over it

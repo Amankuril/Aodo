@@ -2,20 +2,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { adminAPI } from "@food/api";
 import { dispatchAdminNotificationsUpdated } from "@food/hooks/useAdminNotifications";
+import { webPushConfig } from "@/config/runtimeEnv";
 
 const TOKEN_KEY = "fcm_web_registered_token_admin";
 
-const readConfig = () => ({
-  firebaseConfig: {
-    apiKey: String(import.meta.env.VITE_FIREBASE_API_KEY || "").trim(),
-    authDomain: String(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "").trim(),
-    projectId: String(import.meta.env.VITE_FIREBASE_PROJECT_ID || "").trim(),
-    storageBucket: String(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "").trim(),
-    messagingSenderId: String(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "").trim(),
-    appId: String(import.meta.env.VITE_FIREBASE_APP_ID || "").trim(),
-  },
-  vapidKey: String(import.meta.env.VITE_FIREBASE_VAPID_KEY || "").trim(),
-});
+const readConfig = webPushConfig;
 
 const isPushPossible = () => {
   if (typeof window === "undefined") return false;

@@ -23,7 +23,7 @@ import { safeSignatureEqual, hmacSha256Hex } from '../../platform/util/safeCompa
  * `allow` still checks the type the client SENT; a file that claims to be an image but cannot be decoded is refused.
  * PDFs are stored as they are.
  *
- * Storage is the local disk under UPLOAD_STORAGE_ROOT; the interface (put / signedUrl / readPrivate / remove) is what a
+ * Storage is the local disk under the fixed upload folder (config.upload.root, see platform/config/env.js); the interface (put / signedUrl / readPrivate / remove) is what a
  * cloud bucket would implement.
  */
 const SIGNATURES = [

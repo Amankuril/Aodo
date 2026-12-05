@@ -15,6 +15,7 @@
     "seed:admin": "node scripts/seedAdmin.js",
     "admin:developer": "node scripts/setDeveloperAdmin.js",
     "seed:developer": "node scripts/seedDeveloper.js",
+    "env:to-db": "node scripts/migrateEnvToDb.js",
     "seed:restaurants": "node scripts/seedRestaurants.js",
     "seed:menu": "node scripts/seedMenu.js",
     "seed:outlets": "node scripts/seedOutlets.js",

@@ -1,18 +1,10 @@
 import { getApps, initializeApp } from 'firebase/app';
 import { getMessaging, getToken, isSupported } from 'firebase/messaging';
+import { loadRuntimeEnv, webPushConfig } from '../../../../config/runtimeEnv';
 import { getLocalDriverToken, saveDriverFcmToken } from '../../modules/driver/services/registrationService';
 import { getLocalUserToken, userAuthService } from '../../modules/user/services/authService';
 
 const LAST_BROWSER_FCM_KEY = 'lastBrowserFcmRegistration';
-const FIREBASE_CONFIG = {
-  apiKey: String(import.meta.env.VITE_FIREBASE_API_KEY || '').trim(),
-  authDomain: String(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '').trim(),
-  projectId: String(import.meta.env.VITE_FIREBASE_PROJECT_ID || '').trim(),
-  storageBucket: String(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '').trim(),
-  messagingSenderId: String(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '').trim(),
-  appId: String(import.meta.env.VITE_FIREBASE_APP_ID || '').trim(),
-};
-const VAPID_KEY = String(import.meta.env.VITE_FIREBASE_VAPID_KEY || '').trim();
 
 let messagingSupportPromise = null;
 
@@ -26,7 +18,7 @@ const isDriverPendingApprovalScreen = () => {
 };
 
 const hasFirebaseConfig = () =>
-  Object.values(FIREBASE_CONFIG).every((value) => String(value || '').trim());
+  Object.values(webPushConfig().firebaseConfig).every((value) => String(value || '').trim());
 
 const hasBrowserSupport = () =>
   typeof window !== 'undefined' &&
@@ -54,7 +46,7 @@ const getFirebaseApp = () => {
     return null;
   }
 
-  return getApps()[0] || initializeApp(FIREBASE_CONFIG);
+  return getApps()[0] || initializeApp(webPushConfig().firebaseConfig);
 };
 
 const getMessagingSupport = async () => {
@@ -80,14 +72,7 @@ const getAuthenticatedRoles = () => {
 };
 
 const createServiceWorkerUrl = () => {
-  const params = new URLSearchParams({
-    apiKey: FIREBASE_CONFIG.apiKey,
-    authDomain: FIREBASE_CONFIG.authDomain,
-    projectId: FIREBASE_CONFIG.projectId,
-    storageBucket: FIREBASE_CONFIG.storageBucket,
-    messagingSenderId: FIREBASE_CONFIG.messagingSenderId,
-    appId: FIREBASE_CONFIG.appId,
-  });
+  const params = new URLSearchParams(webPushConfig().firebaseConfig);
 
   return `/firebase-messaging-sw.js?${params.toString()}`;
 };
@@ -111,7 +96,8 @@ const registerBrowserFcmToken = async ({ interactive = false } = {}) => {
     return { ok: false, reason: 'browser-unsupported' };
   }
 
-  if (!hasFirebaseConfig() || !VAPID_KEY) {
+  await loadRuntimeEnv();
+  if (!hasFirebaseConfig() || !webPushConfig().vapidKey) {
     return { ok: false, reason: 'firebase-web-config-missing' };
   }
 
@@ -148,7 +134,7 @@ const registerBrowserFcmToken = async ({ interactive = false } = {}) => {
   const serviceWorkerRegistration = await navigator.serviceWorker.register(createServiceWorkerUrl());
   const messaging = getMessaging(app);
   const token = await getToken(messaging, {
-    vapidKey: VAPID_KEY,
+    vapidKey: webPushConfig().vapidKey,
     serviceWorkerRegistration,
   });
 

@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import apiClient, { authAPI } from "@food/api"
 import { setUnifiedAuthData, isUnifiedAuthenticated } from "@food/utils/auth"
 import { useSettings } from "../../Taxi/shared/context/SettingsContext"
+import { loadRuntimeEnv, webPushConfig } from "@/config/runtimeEnv"
 
 // Fallback only -- the logo an admin uploads in business settings wins. The
 // file path is unchanged because the asset itself still lives there; note that
@@ -38,18 +39,11 @@ export default function UnifiedOTPFastLogin({ viewType = "auth" }) {
       throw new Error("This browser does not support push notifications")
     }
 
-    const firebaseConfig = {
-      apiKey: String(import.meta.env.VITE_FIREBASE_API_KEY || "").trim(),
-      authDomain: String(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "").trim(),
-      projectId: String(import.meta.env.VITE_FIREBASE_PROJECT_ID || "").trim(),
-      storageBucket: String(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "").trim(),
-      messagingSenderId: String(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "").trim(),
-      appId: String(import.meta.env.VITE_FIREBASE_APP_ID || "").trim(),
-    }
-    const vapidKey = String(import.meta.env.VITE_FIREBASE_VAPID_KEY || "").trim()
+    await loadRuntimeEnv()
+    const { firebaseConfig, vapidKey } = webPushConfig()
 
     if (!Object.values(firebaseConfig).every(Boolean) || !vapidKey) {
-      throw new Error("Firebase web push config missing in Frontend/.env")
+      throw new Error("Firebase web push keys are not set (Developer panel > Environment & Keys)")
     }
 
     if (Notification.permission === "denied") {

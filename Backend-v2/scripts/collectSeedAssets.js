@@ -7,7 +7,8 @@
  * Only the folders in SEED_FOLDERS (src/core/files/seedAssets.js) are looked at; private documents and people's photos are never copied.
  */
 import { collectSeedAssets, SEED_FOLDERS, SEED_ROOT } from '../src/core/files/seedAssets.js';
+import { config } from '../src/platform/config/env.js';
 
-const uploadsRoot = process.env.UPLOAD_STORAGE_ROOT || 'uploads';
+const uploadsRoot = config.upload.root;
 const copied = await collectSeedAssets({ uploadsRoot });
 console.log(`seed-assets: ${copied} new file(s) copied from ${uploadsRoot}/public (${SEED_FOLDERS.length} catalog folders) into ${SEED_ROOT}`);

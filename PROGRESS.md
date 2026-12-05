@@ -3,6 +3,16 @@
 What was done, what was measured, what is open. Newest first. Lasting facts and how-tos are in `MEMORY.md`.
 Last updated: 2026-12-01 (see the top of the Log). Older entries are in `PROGRESS-ARCHIVE.md`.
 
+**5 Dec, .env files are startup keys only, no comments.** The panel keys are gone from both .env files (backups .env.before-db), so the env:to-db run happened; saved values not read back by me. Removed FIREBASE_SERVICE_ACCOUNT_PATH (file not found): push needs the JSON pasted in the developer panel. .env.example files also comment-free.
+
+**5 Dec, env:to-db --clean added; keys NOT yet moved.** `npm run env:to-db -- --apply --clean` saves panel keys, then removes only the saved lines from both .env files (backup .env.before-db). Keys the admin panel holds with another value are neither copied nor removed. Added JWT secrets to the local Backend-v2/.env. 9/9 tests pass. Reading the real database was blocked by the permission classifier, so the user runs the command.
+
+**5 Dec, Upload folder fixed as in Hungryman, uncommitted.** development/test: Backend-v2/uploads; anything else (also NODE_ENV unset): /var/www/uploads. UPLOAD_STORAGE_ROOT is read only in the test run. Before deploying, existing server uploads must be moved or linked to /var/www/uploads. 72/72 platform and app tests pass; not deployed.
+
+**5 Dec, 12 env lines removed, uncommitted.** Dropped 9 from Backend-v2/.env and 3 VITE_ENABLE_* from Frontend/.env; code no longer needs them (dev OTP 1234 only with NODE_ENV=development). Quick/Taxi/Services now on by default on every build, switched off only by feature flags. 116/116 related backend tests pass; web files load on the dev server; no browser test.
+
+**5 Dec, Env setup works like Hungryman, uncommitted.** Web Firebase keys now come from the backend (`/env/public`, now also VAPID key and database URL; the web had ignored the unprefixed names). New `npm run env:to-db` (dry run by default) copies panel keys from both .env files into the database; NOT run on any real database. `Backend-v2/.env.example` is startup keys only; the real .env files are unchanged. 46/46 related backend tests pass; web files compile and load on the dev server; no browser test. Extra keys and panel keys with no code yet: to be decided later.
+
 **5 Dec, Developer sidebar top and search match the admin, uncommitted, not seen in a browser.** Uses AdminSidebarBrand (logo, divider, app name, Developer) and the admin logo source.
 
 **5 Dec, Locked Quick/Taxi/Services tabs: local fix.** Frontend/.env had no VITE_ENABLE_* lines; added the three (dev server picked them up). Server build settings not checked.

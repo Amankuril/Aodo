@@ -174,9 +174,7 @@ const OutletForm = lazy(() => import("@food/pages/admin/outlets/OutletForm"));
 const AdminLogin = lazy(() => import("@food/pages/admin/auth/AdminLogin"));
 const AdminSignup = lazy(() => import("@food/pages/admin/auth/AdminSignup"));
 const AdminForgotPassword = lazy(() => import("@food/pages/admin/auth/AdminForgotPassword"));
-import { SERVICE_PROVIDER_ENABLED } from "@/config/features";
-// The Services admin, on for sites that set VITE_ENABLE_SERVICE_PROVIDER
-// (config/features.js). Lazy, so a site with it off never downloads it.
+// The Services admin. Lazy, so it is only downloaded when opened.
 const SPAdminRoutes = lazy(() => import("@sp/admin/routes"));
 // One admin-accounts screen for every panel (food, quick commerce, taxi).
 // Stock per product size, per store (quick commerce only).
@@ -517,12 +515,9 @@ export default function AdminRouter() {
             </ProtectedRoute>
           }
         >
-          {/* SERVICE PROVIDER ADMIN -- per site, not per branch. On only where VITE_ENABLE_SERVICE_PROVIDER=true
-              (config/features.js); the Services tab in the panel switcher reads the same flag. Inside master's AdminLayout so it
+          {/* SERVICE PROVIDER ADMIN (switched off in the developer panel's feature flags). Inside master's AdminLayout so it
               gets the same sidebar (menu: utils/spSidebarMenu.js) as every other panel. */}
-          {SERVICE_PROVIDER_ENABLED && (
-            <Route path="sp/*" element={<ModuleGate module="serviceProvider"><SPAdminRoutes /></ModuleGate>} />
-          )}
+          <Route path="sp/*" element={<ModuleGate module="serviceProvider"><SPAdminRoutes /></ModuleGate>} />
 
           {/* Default Admin Redirect */}
           <Route path="/" element={<AdminLanding />} />

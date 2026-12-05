@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
 const blank = (v) => v === undefined || v === null || v === '';
@@ -60,17 +61,30 @@ const schema = z.object({
 
     REQUEST_JSON_LIMIT: z.string().default('25mb'),
     REQUEST_URLENCODED_LIMIT: z.string().default('25mb'),
-    UPLOAD_STORAGE_ROOT: z.string().default('uploads'),
     MAX_UPLOAD_MB: int(10, 1),
     MAX_UPLOAD_FILES: int(20, 1),
     // Where uploaded files are reachable from outside (a CDN or this server's /uploads). Empty: paths are served relative.
     UPLOAD_PUBLIC_BASE_URL: z.string().default(''),
 
-    // A fixed one-time code for local work (e.g. 1234), so no SMS provider is needed. Refused in production.
+    // The fixed one-time code for local work, so no SMS provider is needed. 1234 when NODE_ENV is set to development;
+    // set this only to use another. Refused in production.
     OTP_FIXED_CODE: z.string().regex(/^\d{4,6}$/).optional(),
 });
 
 const DEV_MONGODB_URI = 'mongodb://127.0.0.1:27017/superapp';
+// Only when NODE_ENV says development in so many words: a server that left NODE_ENV out never gets a known code.
+const DEV_OTP_CODE = '1234';
+
+// The upload folder is fixed, not an .env setting (as in Hungryman):
+//   NODE_ENV development / test  ->  Backend-v2/uploads
+//   anything else, also unset    ->  /var/www/uploads
+// Only the test run may point it elsewhere, so tests never write into the project.
+const LOCAL_UPLOADS = fileURLToPath(new URL('../../../uploads', import.meta.url));
+const uploadRootFrom = (source) => {
+    const mode = String(source.NODE_ENV || '').trim().toLowerCase();
+    if (mode === 'test' && source.UPLOAD_STORAGE_ROOT) return source.UPLOAD_STORAGE_ROOT;
+    return mode === 'development' || mode === 'test' ? LOCAL_UPLOADS : '/var/www/uploads';
+};
 
 const redisUrlFrom = (e) => {
     if (e.REDIS_URL) return e.REDIS_URL;
@@ -161,9 +175,9 @@ export const parseEnv = (source = process.env) => {
             keySecret: source.RAZORPAY_KEY_SECRET || '',
             webhookSecret: source.RAZORPAY_WEBHOOK_SECRET || '',
         }),
-        otp: Object.freeze({ fixedCode: isProd ? undefined : e.OTP_FIXED_CODE, relaxedLimits: e.NODE_ENV === 'development' && e.DISABLE_AUTH_LIMITS }),
+        otp: Object.freeze({ fixedCode: isProd ? undefined : e.OTP_FIXED_CODE || (source.NODE_ENV === 'development' ? DEV_OTP_CODE : undefined), relaxedLimits: e.NODE_ENV === 'development' && e.DISABLE_AUTH_LIMITS }),
         upload: Object.freeze({
-            root: e.UPLOAD_STORAGE_ROOT,
+            root: uploadRootFrom(source),
             maxMb: e.MAX_UPLOAD_MB,
             maxFiles: e.MAX_UPLOAD_FILES,
             publicBaseUrl: e.UPLOAD_PUBLIC_BASE_URL.replace(/\/$/, ''),

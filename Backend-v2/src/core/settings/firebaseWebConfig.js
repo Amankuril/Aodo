@@ -11,6 +11,8 @@ const KEYS = [
     'FIREBASE_MESSAGING_SENDER_ID',
     'FIREBASE_APP_ID',
     'FIREBASE_MEASUREMENT_ID',
+    'FIREBASE_DATABASE_URL',
+    'FIREBASE_VAPID_KEY', // the public half of the web push key pair
 ];
 
 export const firebaseWebConfig = (env = process.env) =>

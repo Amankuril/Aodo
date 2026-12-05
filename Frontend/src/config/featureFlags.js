@@ -1,6 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react"
 import apiClient from "@/services/api/axios"
-import { TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, SERVICE_PROVIDER_ENABLED } from "@/config/features"
 
 /**
  * Feature flags: which whole modules this deployment offers, set in the developer panel
@@ -9,8 +8,7 @@ import { TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, SERVICE_PROVIDER_ENAB
  *   { food, taxi, qc, services }   all true until switched off
  *
  * A module that is off is gone from the whole platform: its API answers 404, and the panel and the
- * site hide every way in. This is read at RUN time, unlike config/features.js (build time): a module
- * is shown only when both say yes (see adminModuleOn).
+ * site hide every way in. Read at RUN time, so no rebuild is needed.
  *
  * The last known flags are kept in localStorage so a reload does not flash a hidden module; they are
  * fetched fresh once per page load. Fails open: if the server cannot be reached, the stored (or all-on)
@@ -72,6 +70,9 @@ const subscribe = (fn) => {
 }
 const snapshot = () => state
 
+/** The flags as last known, for code outside a component. */
+export const getFeatureFlags = snapshot
+
 /** The current flags; fetched once per page load by the first component that asks. */
 export function useFeatureFlags() {
   const flags = useSyncExternalStore(subscribe, snapshot, snapshot)
@@ -99,15 +100,15 @@ export const moduleOn = (flags, key) => {
 }
 
 /**
- * Is an admin panel on? The runtime flag AND this build's switch (config/features.js).
+ * Is an admin panel on?
  *   module: food | taxi | quickCommerce | serviceProvider
  */
 export const adminModuleOn = (flags, module) => {
   switch (module) {
     case "food": return flags.food !== false
-    case "taxi": return TAXI_ADMIN_ENABLED && flags.taxi !== false
-    case "quickCommerce": return QUICK_COMMERCE_ADMIN_ENABLED && flags.qc !== false
-    case "serviceProvider": return SERVICE_PROVIDER_ENABLED && flags.services !== false
+    case "taxi": return flags.taxi !== false
+    case "quickCommerce": return flags.qc !== false
+    case "serviceProvider": return flags.services !== false
     default: return true
   }
 }

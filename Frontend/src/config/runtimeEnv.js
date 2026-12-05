@@ -56,7 +56,7 @@ export const loadRuntimeEnv = async () => {
 
             const merged = { ...buildTime };
             for (const key of Object.keys(buildTime)) {
-                const value = data[key];
+                const value = data[key] ?? data[key.replace(/^VITE_/, '')]; // the server names the Firebase keys without VITE_
                 if (value !== undefined && value !== null && String(value).trim() !== '') {
                     merged[key] = String(value).trim();
                 }
@@ -92,3 +92,9 @@ export const firebaseConfigFromEnv = () => ({
     appId: env('VITE_FIREBASE_APP_ID'),
     measurementId: env('VITE_FIREBASE_MEASUREMENT_ID'),
 });
+
+/** Web push: the Firebase web app config and the VAPID key, as in force now. */
+export const webPushConfig = () => {
+    const { apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId } = firebaseConfigFromEnv();
+    return { firebaseConfig: { apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId }, vapidKey: env('VITE_FIREBASE_VAPID_KEY') };
+};

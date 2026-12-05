@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import api from '../api/axiosInstance';
 import { BACKEND_ORIGIN } from '../api/runtimeConfig';
-import { TAXI_ADMIN_ENABLED } from '@/config/features';
+import { getFeatureFlags } from '@/config/featureFlags';
 
 let activeFaviconObjectUrl = '';
 const DEFAULT_ADMIN_THEME_COLOR = '#405189';
@@ -184,7 +184,7 @@ export const SettingsProvider = ({ children }) => {
   const fetchSettings = async () => {
     // These settings come from the Taxi backend. With Taxi switched off (and not on a /taxi page) the call can only
     // answer 404, on every page load of every other panel, so it is not made.
-    if (!TAXI_ADMIN_ENABLED && !window.location.pathname.startsWith('/taxi')) {
+    if (getFeatureFlags().taxi === false && !window.location.pathname.startsWith('/taxi')) {
       setLoading(false);
       return;
     }

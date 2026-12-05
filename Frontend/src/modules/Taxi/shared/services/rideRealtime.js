@@ -1,9 +1,11 @@
-const FIREBASE_DATABASE_URL = String(import.meta.env.VITE_FIREBASE_DATABASE_URL || '').trim().replace(/\/$/, '');
+import { env } from '../../../../config/runtimeEnv';
 
-export const HAS_FIREBASE_RIDE_DB = FIREBASE_DATABASE_URL.length > 0;
+const databaseUrl = () => String(env('VITE_FIREBASE_DATABASE_URL') || '').trim().replace(/\/$/, '');
+
+export const hasFirebaseRideDb = () => databaseUrl().length > 0;
 let firebaseRideAccessDenied = false;
 
-const rideUrl = (rideId) => `${FIREBASE_DATABASE_URL}/taxiRides/${encodeURIComponent(String(rideId))}.json`;
+const rideUrl = (rideId) => `${databaseUrl()}/taxiRides/${encodeURIComponent(String(rideId))}.json`;
 
 const toCoordsArray = (value, fallback = null) => {
   if (Array.isArray(value) && value.length >= 2) {
@@ -81,7 +83,7 @@ export const createRideRealtimeSnapshot = ({
 });
 
 const writeJson = async (rideId, method, payload) => {
-  if (!HAS_FIREBASE_RIDE_DB || !rideId || firebaseRideAccessDenied) {
+  if (!hasFirebaseRideDb() || !rideId || firebaseRideAccessDenied) {
     return null;
   }
 
@@ -122,7 +124,7 @@ export const pushDriverLocationRealtime = (rideId, location, extra = {}) =>
   });
 
 export const subscribeRideRealtime = (rideId, onValue, onError) => {
-  if (!HAS_FIREBASE_RIDE_DB || !rideId || firebaseRideAccessDenied || typeof EventSource === 'undefined') {
+  if (!hasFirebaseRideDb() || !rideId || firebaseRideAccessDenied || typeof EventSource === 'undefined') {
     return () => {};
   }
 

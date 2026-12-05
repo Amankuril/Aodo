@@ -80,7 +80,6 @@ import { getCachedSettings, loadBusinessSettings } from "@food/utils/businessSet
 import quickSpicyLogo from "@food/assets/super-app-logo.png"
 import { useSettings } from "../../../Taxi/shared/context/SettingsContext"
 import { useAdminAccess, filterMenuForAccess, hasPanel, isRestricted } from "@food/utils/adminAccess"
-import { SERVICE_PROVIDER_ENABLED, TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED } from "@/config/features"
 import { useFeatureFlags } from "@/config/featureFlags"
 /**
  * Which service tabs this admin may see.
@@ -386,18 +385,11 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
   const serviceAccess = isRestricted(access)
     ? {
         food: hasPanel(access, "food"),
-        taxi: TAXI_ADMIN_ENABLED && hasPanel(access, "taxi"),
-        serviceProvider: SERVICE_PROVIDER_ENABLED && hasPanel(access, "serviceProvider"),
-        quickCommerce: QUICK_COMMERCE_ADMIN_ENABLED && hasPanel(access, "quickCommerce"),
+        taxi: hasPanel(access, "taxi"),
+        serviceProvider: hasPanel(access, "serviceProvider"),
+        quickCommerce: hasPanel(access, "quickCommerce"),
       }
-    : {
-        ...storedAccess,
-        taxi: TAXI_ADMIN_ENABLED && storedAccess.taxi,
-        quickCommerce: QUICK_COMMERCE_ADMIN_ENABLED && storedAccess.quickCommerce,
-        // Off on a site that has not switched the module on, whatever the
-        // stored session says -- the tab would lead to a route that is absent.
-        serviceProvider: SERVICE_PROVIDER_ENABLED && storedAccess.serviceProvider !== false,
-      }
+    : { ...storedAccess, serviceProvider: storedAccess.serviceProvider !== false }
   const [searchQuery, setSearchQuery] = useState("")
   const [badges, setBadges] = useState({})
   // The four modules. A module switched off in Master > Feature flags is not shown at all; of the rest, only

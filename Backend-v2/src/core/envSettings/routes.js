@@ -26,7 +26,7 @@ import { readServerEnv, writeServerEnv } from './serverEnv.js';
 const ok = (res, data = null, message = 'OK', status = 200) => res.status(status).json({ success: true, message, data });
 
 /** What the admin panel saved before the keys moved here: still in force until a value is saved here. */
-const earlierSaved = async () => {
+export const earlierSaved = async () => {
     const [profile, third] = await Promise.all([
         PlatformProfile.findById('platform').select('+integrations.razorpay.keySecret +integrations.razorpay.webhookSecret +integrations.sms.apiKey +integrations.firebase.serviceAccount').lean(),
         ThirdPartySetting.findOne({ scope: 'default' }).lean(),

@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import { userAPI, restaurantAPI, deliveryAPI, adminAPI } from "@food/api";
 import { initializeApp, getApp, getApps } from "firebase/app";
+import { env, firebaseConfigFromEnv, loadRuntimeEnv } from "@/config/runtimeEnv";
 import fallbackNotificationSound from "@food/assets/audio/alert.mp3";
 
 const pushNotificationSoundPath = "/zomato_sms.mp3";
@@ -390,23 +391,17 @@ async function getFirebasePublicEnv() {
 
   publicEnvPromise = (async () => {
     try {
+      await loadRuntimeEnv();
+      const config = firebaseConfigFromEnv();
       return {
-        apiKey: sanitize(import.meta.env.VITE_FIREBASE_API_KEY) || DEFAULT_FIREBASE_CONFIG.apiKey,
-        authDomain: sanitize(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN) || DEFAULT_FIREBASE_CONFIG.authDomain,
-        projectId: sanitize(import.meta.env.VITE_FIREBASE_PROJECT_ID) || DEFAULT_FIREBASE_CONFIG.projectId,
-        appId: sanitize(import.meta.env.VITE_FIREBASE_APP_ID) || DEFAULT_FIREBASE_CONFIG.appId,
-        messagingSenderId:
-          sanitize(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID) || DEFAULT_FIREBASE_CONFIG.messagingSenderId,
-        storageBucket: sanitize(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET),
-        measurementId: sanitize(import.meta.env.VITE_FIREBASE_MEASUREMENT_ID),
-        vapidKey: sanitize(import.meta.env.VITE_FIREBASE_VAPID_KEY),
-      };
-    } catch {
-      return {
-        ...DEFAULT_FIREBASE_CONFIG,
-        storageBucket: sanitize(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET),
-        measurementId: sanitize(import.meta.env.VITE_FIREBASE_MEASUREMENT_ID),
-        vapidKey: sanitize(import.meta.env.VITE_FIREBASE_VAPID_KEY),
+        apiKey: sanitize(config.apiKey) || DEFAULT_FIREBASE_CONFIG.apiKey,
+        authDomain: sanitize(config.authDomain) || DEFAULT_FIREBASE_CONFIG.authDomain,
+        projectId: sanitize(config.projectId) || DEFAULT_FIREBASE_CONFIG.projectId,
+        appId: sanitize(config.appId) || DEFAULT_FIREBASE_CONFIG.appId,
+        messagingSenderId: sanitize(config.messagingSenderId) || DEFAULT_FIREBASE_CONFIG.messagingSenderId,
+        storageBucket: sanitize(config.storageBucket),
+        measurementId: sanitize(config.measurementId),
+        vapidKey: sanitize(env("VITE_FIREBASE_VAPID_KEY")),
       };
     } finally {
       publicEnvPromise = null;
