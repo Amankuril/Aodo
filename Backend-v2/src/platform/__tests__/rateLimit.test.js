@@ -4,6 +4,7 @@ import http from 'node:http';
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import { createRateLimiters, normaliseIp, identityKey, LazyRedisStore } from '../http/rateLimit.js';
+import { rateLimitFrom } from '../config/env.js';
 
 const SECRET = 'rate-limit-test-secret';
 const quiet = { info() {}, warn() {}, error() {}, debug() {} };
@@ -12,7 +13,7 @@ const verifyToken = (t) => jwt.verify(t, SECRET, { algorithms: ['HS256'] });
 
 const CONFIG = {
     isProd: true, nodeEnv: 'production', redis: { enabled: false },
-    rateLimit: { windowMinutes: 1, max: 3, userMax: 6, adminMax: 10, authWindowMinutes: 1, authMax: 2 },
+    rateLimit: { enabled: true, windowMinutes: 1, max: 3, devMax: 5, authWindowMinutes: 1, authMax: 2 },
 };
 
 const servers = [];
@@ -88,31 +89,19 @@ describe('the general limiter', () => {
         assert.equal((await hit(base, '/api/ping', { ip: '10.0.0.2' })).status, 200);
     });
 
-    test('a signed-in user has their OWN, larger bucket: one household on one Wi-Fi does not lock each other out', async () => {
+    test('a signed-in user or admin has their OWN bucket: one household on one Wi-Fi does not lock each other out', async () => {
         const base = await start();
-        const alice = sign({ userId: 'alice', role: 'USER' });
-        const bob = sign({ userId: 'bob', role: 'USER' });
-        const a = await many(7, () => hit(base, '/api/ping', { token: alice }));
-        assert.deepEqual(statuses(a), [200, 200, 200, 200, 200, 200, 429], 'alice gets 6, not the anonymous 3');
-        assert.equal((await hit(base, '/api/ping', { token: bob })).status, 200, 'bob is unaffected by alice on the same IP');
+        for (const claims of [{ userId: 'alice', role: 'USER' }, { userId: 'bob', role: 'USER' }, { userId: 'a1', role: 'ADMIN' }]) {
+            assert.deepEqual(statuses(await many(4, () => hit(base, '/api/ping', { token: sign(claims) }))), [200, 200, 200, 429], claims.userId);
+        }
         assert.equal((await hit(base, '/api/ping')).status, 200, 'and so is the anonymous bucket on that IP');
-    });
-
-    test('a verified admin gets the biggest bucket, per admin', async () => {
-        const base = await start();
-        const admin = sign({ userId: 'a1', role: 'ADMIN' });
-        const rs = await many(11, () => hit(base, '/api/ping', { token: admin }));
-        assert.equal(rs.filter((r) => r.status === 200).length, 10);
-        assert.equal((await hit(base, '/api/ping', { token: sign({ userId: 'a2', role: 'ADMIN' }) })).status, 200);
-        const sup = sign({ userId: 's1', role: 'SUPER_ADMIN' });
-        assert.equal((await many(11, () => hit(base, '/api/ping', { token: sup }))).filter((r) => r.status === 200).length, 10, 'a super admin is an admin');
     });
 
     test('a FORGED or expired token is never better than no token: it falls into the IP bucket', async () => {
         const base = await start();
         const forged = jwt.sign({ userId: 'x', role: 'ADMIN' }, 'not-the-secret');
         const rs = await many(5, () => hit(base, '/api/ping', { token: forged }));
-        assert.deepEqual(statuses(rs), [200, 200, 200, 429, 429], 'no admin bucket for a forged admin token');
+        assert.deepEqual(statuses(rs), [200, 200, 200, 429, 429], 'no own bucket for a forged token');
         const expired = jwt.sign({ userId: 'x', role: 'ADMIN' }, SECRET, { expiresIn: -10 });
         assert.equal((await many(4, () => hit(base, '/api/ping', { ip: '10.0.0.9', token: expired }))).at(-1).status, 429);
     });
@@ -163,6 +152,49 @@ describe('the specific limiters', () => {
         const rs = await many(121, () => hit(base, '/realtime', { user: 'rider1' }));
         assert.equal(rs.filter((r) => r.status === 200).length, 120);
         assert.equal((await hit(base, '/realtime', { user: 'rider2' })).status, 200);
+    });
+});
+
+describe('settings as in Hungryman', () => {
+    const withMoney = async (config, live) => {
+        const limiters = createRateLimiters({ config, getRedis: () => null, verifyToken, log: quiet, live });
+        const app = express();
+        app.use(express.json());
+        app.use('/api', limiters.apiRateLimiter);
+        app.get('/api/ping', (_req, res) => res.json({ ok: true }));
+        app.post('/auth/otp', limiters.authRateLimiter, (_req, res) => res.json({ ok: true }));
+        app.post('/money', limiters.moneyRateLimiter, (_req, res) => res.json({ ok: true }));
+        const server = http.createServer(app);
+        await new Promise((r) => server.listen(0, r));
+        servers.push(server);
+        return `http://127.0.0.1:${server.address().port}`;
+    };
+    const ok = (rs) => rs.filter((r) => r.status === 200).length;
+
+    test('RATE_LIMIT_ENABLED off stops the api and auth limits, not the money limit (20 per 10 min)', async () => {
+        const base = await withMoney({ ...CONFIG, rateLimit: { ...CONFIG.rateLimit, enabled: false } });
+        assert.equal(ok(await many(6, () => hit(base, '/api/ping'))), 6);
+        assert.equal(ok(await many(5, () => hit(base, '/auth/otp', { method: 'POST', body: { phone: '9' } }))), 5);
+        assert.equal(ok(await many(21, () => hit(base, '/money', { method: 'POST' }))), 20);
+    });
+
+    test('in development the development count applies', async () => {
+        const base = await withMoney({ ...CONFIG, nodeEnv: 'development' });
+        assert.equal(ok(await many(7, () => hit(base, '/api/ping'))), 5);
+    });
+
+    test('a saved change applies without a restart', async () => {
+        let saved = { ...CONFIG.rateLimit, max: 2 };
+        const base = await withMoney(CONFIG, () => saved);
+        assert.equal(ok(await many(3, () => hit(base, '/api/ping'))), 2);
+        saved = { ...saved, max: 10 };
+        assert.equal((await hit(base, '/api/ping')).status, 200);
+    });
+
+    test('defaults and the environment names', () => {
+        assert.deepEqual(rateLimitFrom({}), { enabled: true, windowMinutes: 15, max: 3500, devMax: 2000, authWindowMinutes: 15, authMax: 30 });
+        assert.equal(rateLimitFrom({ RATE_LIMIT_ENABLED: 'false', RATE_LIMIT_MAX: '9' }).enabled, false);
+        assert.equal(rateLimitFrom({ RATE_LIMIT_MAX: 'abc' }), null);
     });
 });
 

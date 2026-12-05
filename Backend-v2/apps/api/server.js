@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { config, parseEnv } from '../../src/platform/config/env.js';
+import { config, parseEnv, rateLimitFrom } from '../../src/platform/config/env.js';
 import { envSettings } from '../../src/core/envSettings/store.js';
 import { logger } from '../../src/platform/logger/logger.js';
 import { connectMongo, disconnectMongo } from '../../src/platform/db/mongo.js';
@@ -32,7 +32,10 @@ const main = async () => {
     let runtime = config;
     try { runtime = parseEnv(); } catch (err) { logger.error(`developer panel settings ignored at boot: ${err.message}`); }
 
-    const app = createApp({ modules, config: runtime });
+    // Rate limit settings saved in the developer panel apply without a restart (except the window lengths).
+    const liveRateLimit = () => { envSettings(); return rateLimitFrom(process.env); };
+
+    const app = createApp({ modules, config: runtime, liveRateLimit });
     const { registry } = app.locals;
     const server = http.createServer(app);
     // Node closes an idle connection after 5 s by default, but phones (OkHttp) keep and reuse theirs for minutes: the first request after

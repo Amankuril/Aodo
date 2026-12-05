@@ -20,6 +20,10 @@ import { logger } from '../logger/logger.js';
  * bucket per request and have no limit at all. A forged token falls through to the IP bucket, so it is
  * never better than sending none.
  *
+ * SETTINGS are Hungryman's: RATE_LIMIT_ENABLED, _WINDOW (15 min), _MAX (3500), _DEV_MAX (2000), AUTH_RATE_LIMIT_WINDOW / _MAX
+ * (15 min, 30; at least 100 in development) and a fixed money limit (20 per 10 min; 200 in development). The switch and the
+ * counts apply as soon as they are saved in the developer panel; a new window length needs a restart.
+ *
  * Limiters before authentication stay IP-keyed (the auth limiter also keys on the identifier being
  * targeted, so one NAT'd IP cannot lock out every real user behind it and one attacker cannot spray
  * across many numbers from a single IP).
@@ -112,21 +116,18 @@ const isWebhookPath = (req) => (req.originalUrl || req.url || '').includes('/pay
 
 /**
  * @param {object} deps
- * @param {object} deps.config           { isProd, rateLimit: { windowMinutes, max, authWindowMinutes, authMax, adminMax, userMax }, redis: { enabled } }
+ * @param {object} deps.config           { nodeEnv, rateLimit: { enabled, windowMinutes, max, devMax, authWindowMinutes, authMax }, redis: { enabled } }
  * @param {() => object|null} deps.getRedis
  * @param {(token: string) => object} deps.verifyToken   throws on an invalid token
+ * @param {() => object|null} [deps.live]   the settings in force now, asked on every request (null: the boot values)
  */
-export const createRateLimiters = ({ config, getRedis, verifyToken, log = logger }) => {
-    const dev = !config.isProd && config.nodeEnv !== 'test';
+export const createRateLimiters = ({ config, getRedis, verifyToken, log = logger, live = () => null }) => {
+    const dev = config.nodeEnv === 'development';
     const rl = config.rateLimit;
+    const now = () => live() || rl;
+    const off = () => now().enabled === false;
     const store = (prefix) => new LazyRedisStore({ prefix, getRedis, log, redisEnabled: config.redis.enabled });
     const base = { standardHeaders: true, legacyHeaders: false, passOnStoreError: true }; // a failing store fails OPEN, never 500s all traffic
-
-    // DISABLE_AUTH_LIMITS (development only, never production): no request is ever refused for being one too many.
-    if (rl.authDisabled) {
-        const open = (_req, _res, next) => next();
-        return Object.fromEntries(['apiRateLimiter', 'webhookRateLimiter', 'authRateLimiter', 'sensitiveActionRateLimiter', 'realtimeRateLimiter', 'registrationRateLimiter'].map((k) => [k, open]));
-    }
 
     /** The signature-checked identity on the request, or null. */
     const verifiedIdentity = (req) => {
@@ -141,26 +142,19 @@ export const createRateLimiters = ({ config, getRedis, verifyToken, log = logger
         }
     };
 
-    // An admin screen is dozens of calls and a whole office shares one public IP, so a verified admin gets
-    // their OWN, larger bucket. Not a hole: the identity is signature-checked, so the only way to get it is
-    // to genuinely be an admin, and each admin is still bounded. The same for every signed-in user (a rider
-    // polling every few seconds, a household on one Wi-Fi): only anonymous traffic is counted per IP.
+    // A whole office or household shares one public IP, so a verified user or admin gets their OWN bucket (the identity is
+    // signature-checked); only anonymous traffic is counted per IP.
     const general = rateLimit({
         ...base,
         windowMs: rl.windowMinutes * 60 * 1000,
-        limit: (req) => {
-            if (dev) return Math.max(rl.max, 2000);
-            if (req.rateLimitWho?.role === 'ADMIN' || req.rateLimitWho?.role === 'SUPER_ADMIN') return rl.adminMax;
-            if (req.rateLimitWho) return rl.userMax;
-            return rl.max;
-        },
+        limit: () => (dev ? now().devMax : now().max),
         store: store('rl:api:'),
         keyGenerator: (req) => {
             const who = req.rateLimitWho;
             if (!who) return normaliseIp(req.ip);
             return who.role === 'ADMIN' || who.role === 'SUPER_ADMIN' ? `admin:${who.id}` : `user:${who.role || 'user'}:${who.id}`;
         },
-        skip: isWebhookPath,
+        skip: (req) => off() || isWebhookPath(req),
         message: { success: false, message: 'Too many requests, please try again later.' },
     });
 
@@ -176,14 +170,14 @@ export const createRateLimiters = ({ config, getRedis, verifyToken, log = logger
 
         /** A backstop against a runaway retry loop, not authentication. */
         webhookRateLimiter: rateLimit({
-            ...base, windowMs: 60 * 1000, limit: 600, store: store('rl:webhook:'),
+            ...base, skip: off, windowMs: 60 * 1000, limit: 600, store: store('rl:webhook:'),
             keyGenerator: (req) => normaliseIp(req.ip),
             message: { success: false, message: 'Webhook rate limit exceeded.' },
         }),
 
         /** Auth routes (OTP, login, refresh). Pre-authentication: keyed by IP AND the identifier being targeted. */
         authRateLimiter: rateLimit({
-            ...base, windowMs: rl.authWindowMinutes * 60 * 1000, limit: dev ? Math.max(rl.authMax, 100) : rl.authMax, store: store('rl:auth:'),
+            ...base, skip: off, windowMs: rl.authWindowMinutes * 60 * 1000, limit: () => (dev ? Math.max(now().authMax, 100) : now().authMax), store: store('rl:auth:'),
             keyGenerator: (req) => {
                 const identifier = req.body?.phone || req.body?.email || req.body?.username || '';
                 return `${normaliseIp(req.ip)}|${String(identifier).trim().toLowerCase()}`;
@@ -192,24 +186,32 @@ export const createRateLimiters = ({ config, getRedis, verifyToken, log = logger
         }),
 
         /**
-         * Money-moving and abuse-prone actions the generic limiter is too loose for: order creation, payment
-         * verification, price calculation (a coupon-code oracle), wallet top-up. Behind authentication, so per
-         * user: 30 per 5 minutes is a sane per-account ceiling but a hard outage if shared across an office NAT.
+         * Endpoints that move money (wallet top-up, withdrawal, cash deposit), behind authentication so counted per user.
+         * Not switched off by RATE_LIMIT_ENABLED: a script hammering a payout endpoint is refused regardless.
+         */
+        moneyRateLimiter: rateLimit({
+            ...base, windowMs: 10 * 60 * 1000, limit: dev ? 200 : 20, store: store('rl:money:'), keyGenerator: identityKey,
+            message: { success: false, message: 'Too many payment requests. Please wait a few minutes and try again.' },
+        }),
+
+        /**
+         * Abuse-prone actions the generic limiter is too loose for: uploads, price calculation (a coupon-code oracle),
+         * accepting jobs, chat. Behind authentication, so per user: 30 per 5 minutes.
          */
         sensitiveActionRateLimiter: rateLimit({
-            ...base, windowMs: 5 * 60 * 1000, limit: dev ? 300 : 30, store: store('rl:sensitive:'), keyGenerator: identityKey,
+            ...base, skip: off, windowMs: 5 * 60 * 1000, limit: dev ? 300 : 30, store: store('rl:sensitive:'), keyGenerator: identityKey,
             message: { success: false, message: 'Too many attempts. Please slow down and try again in a few minutes.' },
         }),
 
         /** Driver location pings and order-status polling: every few seconds per session by design. */
         realtimeRateLimiter: rateLimit({
-            ...base, windowMs: 60 * 1000, limit: dev ? 1000 : 120, store: store('rl:realtime:'), keyGenerator: identityKey,
+            ...base, skip: off, windowMs: 60 * 1000, limit: dev ? 1000 : 120, store: store('rl:realtime:'), keyGenerator: identityKey,
             message: { success: false, message: 'Too many realtime updates. Please slow down.' },
         }),
 
         /** Restaurant / rider signup with files: rare for a real user, attractive for spam. Pre-auth, so IP only. */
         registrationRateLimiter: rateLimit({
-            ...base, windowMs: 60 * 60 * 1000, limit: dev ? 100 : 10, store: store('rl:register:'),
+            ...base, skip: off, windowMs: 60 * 60 * 1000, limit: dev ? 100 : 10, store: store('rl:register:'),
             keyGenerator: (req) => normaliseIp(req.ip),
             message: { success: false, message: 'Too many registration attempts. Please try again later.' },
         }),

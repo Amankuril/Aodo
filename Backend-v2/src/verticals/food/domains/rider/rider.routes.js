@@ -49,6 +49,7 @@ export const createRiderRouter = ({ limiters, account, money, qr, support, emerg
     const me = (req) => req.user.userId;
     const who = (req) => ({ role: ROLES.DELIVERY_PARTNER, userId: req.user.userId });
     const sensitive = limiters.sensitiveActionRateLimiter;
+    const moneyLimit = limiters.moneyRateLimiter || sensitive;
     const orderId = (req) => validateObjectId(req.params.id);
 
     // profile
@@ -71,9 +72,9 @@ export const createRiderRouter = ({ limiters, account, money, qr, support, emerg
 
     // money
     router.get('/wallet', asyncHandler(async (req, res) => send(res, 'Wallet fetched', await money.wallet(me(req), req.query))));
-    router.post('/wallet/withdraw', sensitive, idempotency({ implicitWindowMs: 10_000 }), asyncHandler(async (req, res) => send(res, 'Withdrawal requested', await money.withdraw(me(req), req.body), 201)));
-    router.post('/wallet/deposit/order', sensitive, asyncHandler(async (req, res) => send(res, 'Payment started', await money.depositOrder(me(req), req.body), 201)));
-    router.post('/wallet/deposit/verify', sensitive, asyncHandler(async (req, res) => send(res, 'Deposit recorded', await money.depositVerify(me(req), req.body))));
+    router.post('/wallet/withdraw', moneyLimit, idempotency({ implicitWindowMs: 10_000 }), asyncHandler(async (req, res) => send(res, 'Withdrawal requested', await money.withdraw(me(req), req.body), 201)));
+    router.post('/wallet/deposit/order', moneyLimit, asyncHandler(async (req, res) => send(res, 'Payment started', await money.depositOrder(me(req), req.body), 201)));
+    router.post('/wallet/deposit/verify', moneyLimit, asyncHandler(async (req, res) => send(res, 'Deposit recorded', await money.depositVerify(me(req), req.body))));
     router.get('/earnings', asyncHandler(async (req, res) => send(res, 'Earnings fetched', await money.earnings(me(req), req.query))));
     router.get('/trip-history', asyncHandler(async (req, res) => send(res, 'Trips fetched', await money.tripHistory(me(req), req.query))));
     router.get('/pocket-details', asyncHandler(async (req, res) => send(res, 'Pocket details fetched', await money.pocketDetails(me(req), req.query))));

@@ -3,6 +3,8 @@
 What was done, what was measured, what is open. Newest first. Lasting facts and how-tos are in `MEMORY.md`.
 Last updated: 2026-12-01 (see the top of the Log). Older entries are in `PROGRESS-ARCHIVE.md`.
 
+**5 Dec, Rate limiting as in Hungryman, uncommitted.** RATE_LIMIT_ENABLED/_WINDOW 15/_MAX 3500/_DEV_MAX 2000, AUTH 30 per 15 min (100+ in development), money limit 20 per 10 min (200 dev) on wallet top-up, withdraw and cash deposit routes. Switch and counts apply on save; windows need a restart. RATE_LIMIT_USER_MAX/ADMIN_MAX removed; limits are now on in development. Kept: verified-user keys, upload/realtime/registration/webhook limits, Redis store. 575/579 related tests; the 4 failures are the known qc.partner.work ones.
+
 **5 Dec, .env files are startup keys only, no comments.** The panel keys are gone from both .env files (backups .env.before-db), so the env:to-db run happened; saved values not read back by me. Removed FIREBASE_SERVICE_ACCOUNT_PATH (file not found): push needs the JSON pasted in the developer panel. .env.example files also comment-free.
 
 **5 Dec, env:to-db --clean added; keys NOT yet moved.** `npm run env:to-db -- --apply --clean` saves panel keys, then removes only the saved lines from both .env files (backup .env.before-db). Keys the admin panel holds with another value are neither copied nor removed. Added JWT secrets to the local Backend-v2/.env. 9/9 tests pass. Reading the real database was blocked by the permission classifier, so the user runs the command.

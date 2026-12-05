@@ -226,10 +226,10 @@ const FIELDS = {
   RATE_LIMIT_ENABLED: { label: "Rate limiting", type: "bool", defaultOn: true },
   RATE_LIMIT_WINDOW: { label: "API window (minutes)", type: "number", ph: "15", hint: "Default 15. Applies after a reload." },
   RATE_LIMIT_WINDOW_MS: { label: "API window (milliseconds)", type: "number", ph: "900000" },
-  RATE_LIMIT_MAX: { label: "API requests per window", type: "number", ph: "100", hint: "Not signed in, per IP. Default 100. Applies after a reload." },
-  RATE_LIMIT_DEV_MAX: { label: "API requests per window (development)", type: "number", ph: "2000", hint: "Default 2000. Used only when NODE_ENV=development." },
+  RATE_LIMIT_MAX: { label: "API requests per window", type: "number", ph: "3500", hint: "Per signed-in user, else per IP. Default 3500. Applies at once." },
+  RATE_LIMIT_DEV_MAX: { label: "API requests per window (development)", type: "number", ph: "2000", hint: "Default 2000. Used only when NODE_ENV=development. Applies at once." },
   AUTH_RATE_LIMIT_WINDOW: { label: "Login window (minutes)", type: "number", ph: "15", hint: "Default 15. Applies after a reload." },
-  AUTH_RATE_LIMIT_MAX: { label: "Login requests per window", type: "number", ph: "30", hint: "Default 30. Applies after a reload." },
+  AUTH_RATE_LIMIT_MAX: { label: "Login requests per window", type: "number", ph: "30", hint: "Default 30 (at least 100 in development). Applies at once." },
   BCRYPT_SALT_ROUNDS: { label: "Password hash rounds", type: "number", ph: "10", hint: "10–12 recommended. Higher is slower." },
   // Server (.env)
   NODE_ENV: { label: "Environment", type: "select", options: ["development", "production", "test"] },
@@ -259,7 +259,7 @@ const FIELD_DEFAULTS = {
   EMAIL_PORT: "587",
   PETPOOJA_SYNC_ENABLED: "false",
   // Security
-  RATE_LIMIT_ENABLED: "true", RATE_LIMIT_WINDOW: "15", RATE_LIMIT_MAX: "100",
+  RATE_LIMIT_ENABLED: "true", RATE_LIMIT_WINDOW: "15", RATE_LIMIT_MAX: "3500",
   AUTH_RATE_LIMIT_WINDOW: "15", AUTH_RATE_LIMIT_MAX: "30", BCRYPT_SALT_ROUNDS: "10",
   // Server (.env)
   NODE_ENV: "development", PORT: "5000",

@@ -40,10 +40,11 @@ const schema = z.object({
     JWT_REFRESH_SECRET: z.string().optional(),
     JWT_REFRESH_EXPIRES: z.string().default('7d'),
 
+    // Rate limiting, with Hungryman's settings and defaults (changed from the developer panel).
+    RATE_LIMIT_ENABLED: flag(true),
     RATE_LIMIT_WINDOW: int(15, 1), // minutes
-    RATE_LIMIT_MAX: int(100, 1), // anonymous requests per window, per IP
-    RATE_LIMIT_USER_MAX: int(3000, 1), // per signed-in user
-    RATE_LIMIT_ADMIN_MAX: int(5000, 1), // per signed-in admin
+    RATE_LIMIT_MAX: int(3500, 1), // requests per window: per signed-in user, else per IP
+    RATE_LIMIT_DEV_MAX: int(2000, 1), // the same in development
     AUTH_RATE_LIMIT_WINDOW: int(15, 1), // minutes
     AUTH_RATE_LIMIT_MAX: int(30, 1),
 
@@ -91,6 +92,21 @@ const redisUrlFrom = (e) => {
     if (!e.REDIS_HOST) return undefined;
     const auth = e.REDIS_PASSWORD ? `:${encodeURIComponent(e.REDIS_PASSWORD)}@` : '';
     return `redis://${auth}${e.REDIS_HOST}:${e.REDIS_PORT}`;
+};
+
+const rateLimitShape = (e) => ({
+    enabled: e.RATE_LIMIT_ENABLED,
+    windowMinutes: e.RATE_LIMIT_WINDOW,
+    max: e.RATE_LIMIT_MAX,
+    devMax: e.RATE_LIMIT_DEV_MAX,
+    authWindowMinutes: e.AUTH_RATE_LIMIT_WINDOW,
+    authMax: e.AUTH_RATE_LIMIT_MAX,
+});
+
+/** The rate limit settings as the environment holds them right now (the developer panel's keys are laid over it). Null if unreadable. */
+export const rateLimitFrom = (source = process.env) => {
+    const parsed = schema.pick({ RATE_LIMIT_ENABLED: true, RATE_LIMIT_WINDOW: true, RATE_LIMIT_MAX: true, RATE_LIMIT_DEV_MAX: true, AUTH_RATE_LIMIT_WINDOW: true, AUTH_RATE_LIMIT_MAX: true }).safeParse(source);
+    return parsed.success ? rateLimitShape(parsed.data) : null;
 };
 
 /**
@@ -153,13 +169,7 @@ export const parseEnv = (source = process.env) => {
             refreshExpiresIn: e.JWT_REFRESH_EXPIRES,
         }),
         rateLimit: Object.freeze({
-            windowMinutes: e.RATE_LIMIT_WINDOW,
-            max: e.RATE_LIMIT_MAX,
-            userMax: e.RATE_LIMIT_USER_MAX,
-            adminMax: e.RATE_LIMIT_ADMIN_MAX,
-            authWindowMinutes: e.AUTH_RATE_LIMIT_WINDOW,
-            authMax: e.AUTH_RATE_LIMIT_MAX,
-            authDisabled: e.NODE_ENV === 'development' && e.DISABLE_AUTH_LIMITS,
+            ...rateLimitShape(e),
         }),
         cors: Object.freeze({
             origins: e.CORS_ALLOWED_ORIGINS,

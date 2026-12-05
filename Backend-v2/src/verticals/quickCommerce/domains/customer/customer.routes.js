@@ -60,6 +60,7 @@ export const createCustomerAccountRouter = ({ limiters = {}, profile, wallet, ex
     const router = express.Router();
     const me = (req) => req.user.userId;
     const sensitive = limiters.sensitiveActionRateLimiter || ((_q, _r, n) => n());
+    const moneyLimit = limiters.moneyRateLimiter || sensitive;
 
     // The checkout chip list the admin manages (Delivery Instructions). Active options only, in the admin's order.
     router.get('/delivery-instructions', asyncHandler(async (_req, res) => sendResponse(res, 200, 'Delivery instructions fetched',
@@ -76,8 +77,8 @@ export const createCustomerAccountRouter = ({ limiters = {}, profile, wallet, ex
     router.use(['/wallet', '/cashback'], requireWalletOn(ApiError));
     router.get('/wallet', asyncHandler(async (req, res) => sendResponse(res, 200, 'Wallet fetched', { wallet: await wallet.wallet(me(req)) })));
     router.get('/wallet/transactions', asyncHandler(async (req, res) => sendResponse(res, 200, 'Transactions fetched', await wallet.transactions(me(req), { page: req.query.page, limit: req.query.limit }))));
-    router.post('/wallet/topup/order', sensitive, asyncHandler(async (req, res) => sendResponse(res, 200, 'Order created', await wallet.createOrder(me(req), req.body?.amount))));
-    router.post('/wallet/topup/verify', sensitive, asyncHandler(async (req, res) => {
+    router.post('/wallet/topup/order', moneyLimit, asyncHandler(async (req, res) => sendResponse(res, 200, 'Order created', await wallet.createOrder(me(req), req.body?.amount))));
+    router.post('/wallet/topup/verify', moneyLimit, asyncHandler(async (req, res) => {
         const r = await wallet.verify(me(req), req.body);
         return sendResponse(res, 200, r.duplicate ? 'Payment already verified' : 'Money added to wallet', { wallet: { balance: r.balance }, amount: r.amount, balance: r.balance, alreadyCredited: r.duplicate, ...(r.bonus ? { bonus: r.bonus } : {}) });
     }));

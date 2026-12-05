@@ -78,6 +78,7 @@ export const createPartnerRouter = ({ authenticate, limiters, account, menu, off
     const rid = (req) => req.user.userId;
     const who = (req) => ({ role: ROLES.RESTAURANT, userId: req.user.userId });
     const sensitive = limiters.sensitiveActionRateLimiter;
+    const moneyLimit = limiters.moneyRateLimiter || sensitive;
 
     // one owner, several outlets: list them, switch to one (a normal restaurant session for it), and a glance across all of them
     router.get('/outlets', asyncHandler(async (req, res) => send(res, 'Outlets fetched', await outlets.list(rid(req)))));
@@ -239,7 +240,7 @@ export const createPartnerRouter = ({ authenticate, limiters, account, menu, off
     router.get('/report', asyncHandler(async (req, res) => send(res, 'Report fetched', await finance.report(rid(req), req.query))));
     router.get('/earnings/daily', asyncHandler(async (req, res) => send(res, 'Earnings fetched', await finance.dailyEarnings(rid(req), req.query))));
     router.get('/withdrawals', asyncHandler(async (req, res) => send(res, 'Withdrawals fetched', await finance.withdrawals(rid(req), req.query))));
-    router.post('/withdraw', sensitive, idempotency({ implicitWindowMs: 10_000 }), asyncHandler(async (req, res) => send(res, 'Withdrawal requested', await finance.withdraw(rid(req), req.body), 201)));
+    router.post('/withdraw', moneyLimit, idempotency({ implicitWindowMs: 10_000 }), asyncHandler(async (req, res) => send(res, 'Withdrawal requested', await finance.withdraw(rid(req), req.body), 201)));
 
     // feedback and help
     router.get('/reviews', asyncHandler(async (req, res) => send(res, 'Reviews fetched', await finance.reviews(rid(req), req.query))));

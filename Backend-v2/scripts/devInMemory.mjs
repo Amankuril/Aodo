@@ -18,7 +18,7 @@ fs.writeFileSync(path.join(root, '.devmem-uri'), uri);
 
 Object.assign(process.env, {
     NODE_ENV: 'development', MONGODB_URI: uri, MONGODB_DB_NAME: 'devmem', REDIS_ENABLED: 'false', OTP_FIXED_CODE: '1234',
-    MOCK_PAYMENT_GATEWAY: process.env.DEV_REAL_RAZORPAY ? 'false' : 'true', DISABLE_AUTH_LIMITS: 'true', RATE_LIMIT_MAX: '100000',
+    MOCK_PAYMENT_GATEWAY: process.env.DEV_REAL_RAZORPAY ? 'false' : 'true', DISABLE_AUTH_LIMITS: 'true', RATE_LIMIT_ENABLED: 'false',
     MONGODB_CONNECT_TIMEOUT_MS: '60000', MONGODB_SERVER_SELECTION_TIMEOUT_MS: '60000',
 });
 process.env.PORT ||= '5055';

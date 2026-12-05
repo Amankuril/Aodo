@@ -35,14 +35,15 @@ export const createApp = ({
     rateLimit = true,
     beforeApi = null,
     featureGate = createFeatureGate(),
+    liveRateLimit,
 } = {}) => {
     // One auth instance for the whole app. The modules say how their accounts are looked up;
     // the instance is handed to any module whose mounts need a guard.
     const auth = createAuth({ config, resolvers: mergeAccountResolvers(modules) });
     const passThrough = (_req, _res, next) => next();
     const limiters = rateLimit
-        ? createRateLimiters({ config, getRedis, verifyToken: (t) => verifyAccessToken(t, config) })
-        : Object.fromEntries(['apiRateLimiter', 'webhookRateLimiter', 'authRateLimiter', 'sensitiveActionRateLimiter', 'realtimeRateLimiter', 'registrationRateLimiter'].map((k) => [k, passThrough]));
+        ? createRateLimiters({ config, getRedis, verifyToken: (t) => verifyAccessToken(t, config), live: liveRateLimit })
+        : Object.fromEntries(['apiRateLimiter', 'webhookRateLimiter', 'authRateLimiter', 'moneyRateLimiter', 'sensitiveActionRateLimiter', 'realtimeRateLimiter', 'registrationRateLimiter'].map((k) => [k, passThrough]));
     const registry = buildRegistry(modules, { auth, config, limiters });
     const app = express();
 

@@ -47,8 +47,9 @@ export const createDriverWalletRouter = ({ auth, limiters, wallet, payments }) =
     const r = express.Router();
     const signedIn = [auth.authenticate, requireRoles(ROLES.DRIVER)];
     r.get('/', ...signedIn, limiters.apiRateLimiter, asyncHandler(async (req, res) => ok(res, await wallet.view(uid(req), { page: req.query.page, limit: req.query.limit }), 'Wallet fetched')));
-    r.post('/top-up/razorpay/order', ...signedIn, limiters.sensitiveActionRateLimiter, asyncHandler(async (req, res) => ok(res, await payments.createTopupOrder({ driverId: uid(req), amount: req.body?.amount }), 'Order created')));
-    r.post('/top-up/razorpay/verify', ...signedIn, limiters.sensitiveActionRateLimiter, asyncHandler(async (req, res) => {
+    const moneyLimit = limiters.moneyRateLimiter || limiters.sensitiveActionRateLimiter;
+    r.post('/top-up/razorpay/order', ...signedIn, moneyLimit, asyncHandler(async (req, res) => ok(res, await payments.createTopupOrder({ driverId: uid(req), amount: req.body?.amount }), 'Order created')));
+    r.post('/top-up/razorpay/verify', ...signedIn, moneyLimit, asyncHandler(async (req, res) => {
         const out = await payments.verify({ owner: { driverId: uid(req) }, body: req.body });
         const row = await LedgerEntry.findOne({ account: 'taxi_driver', accountId: new mongoose.Types.ObjectId(uid(req)), kind: 'taxi.driver.topup', 'meta.paymentId': String(out.payment._id) }).lean();
         return ok(res, { duplicate: out.duplicate, wallet: (await wallet.view(uid(req), { limit: 1 })).wallet, transaction: row ? transactionView(row) : null }, out.duplicate ? 'Payment already verified' : 'Money added to wallet');

@@ -78,7 +78,8 @@ export const addWorkerJobRoutes = (router, { limiters, bookings, jobs, payments,
     // money
     router.get('/wallet', asyncHandler(async (req, res) => send(res, 'Wallet', await money.wallet(me(req)))));
     router.put('/bank', limiters.sensitiveActionRateLimiter, asyncHandler(async (req, res) => send(res, 'Bank details saved', await money.setBank(me(req), req.body))));
-    router.post('/withdrawals', limiters.sensitiveActionRateLimiter, asyncHandler(async (req, res) => send(res, 'Withdrawal requested', await money.withdraw(me(req), req.body), 201)));
+    const moneyLimit = limiters.moneyRateLimiter || limiters.sensitiveActionRateLimiter;
+    router.post('/withdrawals', moneyLimit, asyncHandler(async (req, res) => send(res, 'Withdrawal requested', await money.withdraw(me(req), req.body), 201)));
     router.delete('/jobs/:id/extras/:extraId', asyncHandler(async (req, res) => send(res, 'Extra taken back', await jobs.withdrawExtra(me(req), req.params.id, req.params.extraId))));
     return router;
 };

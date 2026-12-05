@@ -48,7 +48,7 @@ export const earlierSaved = async () => {
 
 const choices = { RAZORPAY_MODE: ['test', 'live'], SMS_PROVIDER: ['smsindiahub', 'smswala', 'msg91'] };
 const NUMBERS = /^(OTP_(EXPIRY|MAX|RATE)|RATE_LIMIT_(WINDOW|MAX|DEV)|AUTH_RATE|BCRYPT|EMAIL_PORT|OBD_(RETRY|DTMF|WAIT))/;
-const ONE_OR_MORE = /^(RATE_LIMIT_(WINDOW|MAX)|AUTH_RATE_LIMIT_)/;
+const ONE_OR_MORE = /^(RATE_LIMIT_(WINDOW|MAX|DEV_MAX)|AUTH_RATE_LIMIT_)/;
 
 const validate = (updates) => {
     if (!updates || typeof updates !== 'object' || Array.isArray(updates)) throw ApiError.badRequest('Send the keys to change');
