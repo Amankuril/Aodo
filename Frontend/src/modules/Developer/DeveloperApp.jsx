@@ -3,6 +3,7 @@ import { Navigate, Outlet, Route, Routes } from "react-router-dom"
 import { useSignedIn } from "./api"
 import DeveloperLayout from "./components/DeveloperLayout"
 import Accounts from "./pages/Accounts"
+import AppKeys from "./pages/AppKeys"
 import Dashboard from "./pages/Dashboard"
 import FeatureFlags from "./pages/FeatureFlags"
 import Keys from "./pages/Keys"
@@ -34,6 +35,7 @@ export default function DeveloperApp() {
           <Route index element={<Dashboard />} />
           <Route path="feature-flags" element={<FeatureFlags />} />
           <Route path="keys" element={<Keys />} />
+          <Route path="app-keys" element={<AppKeys />} />
           <Route path="accounts" element={<Accounts />} />
         </Route>
       </Route>

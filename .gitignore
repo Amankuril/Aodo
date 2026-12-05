@@ -2,12 +2,14 @@ config.bat
 node_modules
 
 # secrets and local env
-.env
-.env.*
 !.env.example
 *.keystore
 !debug.keystore
 *.jks
+# the upload keystores are kept in git; nothing else in that folder (never a password file)
+keystores/*
+!keystores/README.md
+!keystores/*.jks
 
 # local data, logs, builds
 Backend-v2/uploads/

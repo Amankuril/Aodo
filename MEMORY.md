@@ -307,3 +307,7 @@ Card = % OFF badge, name, rating (count), estimated time, price + cut MRP (UserA
 - The product rule is copied onto the order line at placement; refund money is reserved on `qc_orders.payment.refund` + `returnRefunds`, every money step keyed on the return id.
 - State (half done) and what is left: top of `PROGRESS.md`.
 - **Brand is Aodo (4 Dec 2026):** apps Aodo / Aodo Partner / Aodo Delivery, domain aodo.in. Logo source: launcher icons and splash images in each app, web `super-app-logo.png` (file names kept). Never rename the storage keys `SuperApp:*`/`SuperApp_*`, the `appzeto-pickup` QR prefix or the DLT SMS template text "powered by Appzeto": they are not UI and changing them breaks saved data or SMS. Person name in test/seed data: Aman Kuril (was Rehan).
+
+## Mobile app signing keys (2026-12-05)
+- Upload keystores go in repo `keystores/` (git tracks only `*.jks` and README there). User decided on keeping the .jks in git.
+- Passwords/aliases only in the developer panel (`/developer/app-keys`, `core/appVault/routes.js`, collection `app_vault`, encrypted with ENCRYPTION_KEY). Losing ENCRYPTION_KEY makes them unreadable.

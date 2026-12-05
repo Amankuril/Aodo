@@ -101,6 +101,9 @@ export const developerAPI = {
   getFeatureFlags: async () => data(await http.get("/feature-flags")),
   updateFeatureFlags: async (patch) => data(await http.patch("/feature-flags", patch)),
   accounts: async () => data(await http.get("/accounts")),
+  appKeys: async () => data(await http.get("/apps")),
+  saveAppKeys: async (app, body) => data(await http.put(`/apps/${app}`, body)),
+  appKeyHistory: async (app) => data(await http.get(`/apps/${app}/history`)),
 }
 
 /** Environment & Keys. These give the whole response, which is what the page reads. */

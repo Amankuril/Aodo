@@ -1,10 +1,10 @@
-import { Flag, KeyRound, LayoutDashboard, Users } from "lucide-react"
+import { Flag, KeyRound, LayoutDashboard, Smartphone, Users } from "lucide-react"
 
 /** The sidebar and the header search both read this. */
 export const MENU = [
   { items: [{ to: "/developer", label: "Dashboard", icon: LayoutDashboard, end: true }] },
   { section: "PLATFORM", items: [{ to: "/developer/feature-flags", label: "Feature Flags", icon: Flag }] },
-  { section: "CONFIGURATION", items: [{ to: "/developer/keys", label: "Environment & Keys", icon: KeyRound }] },
+  { section: "CONFIGURATION", items: [{ to: "/developer/keys", label: "Environment & Keys", icon: KeyRound }, { to: "/developer/app-keys", label: "Mobile App Keys", icon: Smartphone }] },
   { section: "ACCESS", items: [{ to: "/developer/accounts", label: "Developers", icon: Users }] },
 ]
 
