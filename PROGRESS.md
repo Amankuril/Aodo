@@ -3,6 +3,16 @@
 What was done, what was measured, what is open. Newest first. Lasting facts and how-tos are in `MEMORY.md`.
 Last updated: 2026-12-01 (see the top of the Log). Older entries are in `PROGRESS-ARCHIVE.md`.
 
+**5 Dec, Admin sidebar headings like Hungryman, uncommitted, not seen in a browser.** New Food/utils/menuHeadings.js splits the single module section into headings (Food, Quick, Services, Master) at draw time; menu files and permissions untouched, item counts unchanged. Unlisted items fall under the last heading. Taxi sidebar keeps its own sections. esbuild/eslint PASS.
+
+**5 Dec, Admin sidebar menu in Hungryman format, uncommitted, not seen in a browser.** Every section shows its heading (Master too), bold white buttons, sub-items under them with dots, active item white highlight (replaces the SMSPro peach). Food/Quick/Master/Services and Taxi sidebars; bottom account block removed. esbuild/eslint PASS.
+
+**5 Dec, Admin sidebar top row, uncommitted, not seen in a browser.** Logo, divider, app name over System admin / Sub-admin in all three admin sidebars (new Food/components/admin/AdminSidebarBrand.jsx); the separate name label under it removed. esbuild/eslint PASS.
+
+**5 Dec, SMSPro-style module switcher in every admin sidebar, uncommitted, not seen in a browser.** New `Food/components/admin/AdminModuleTabs.jsx` (one row of tabs Food/Quick/Taxi/Services, own colour when open, Master button below) used by Food/Quick/Master, Taxi and Service sidebars (Service gained the Master button). Sidebar menu, section labels, search and logo follow SMSPro (`D:ProjectsSMSPro`): active item peach with orange text. esbuild/eslint PASS.
+
+**5 Dec, Whole /admin restyled, uncommitted, not seen in a browser.** The 4 Dec page restyle commits (a5a7fab..2e2631d) reversed on 360 files (bug fixes and rebrand kept; `PlatformSettings.jsx` partly kept), Taxi and Service shells black with Hungryman header brand (`AdminBrand.jsx`), admin sign-in screens in the Hungryman card design.
+
 **5 Dec, Admin panel matched to Hungryman, uncommitted, not seen in a browser.** Food/Quick/Master shell: black 20rem sidebar, Hungryman header (logo + red name, round Search pill), `lg:ml-80`. `adminTheme.css` no longer remaps colours or font (Poppins and standard Tailwind again, in Taxi and Service admin too) and adds the 0.9 `admin-compact` text scale. `AdminHome.jsx` uses the Hungryman dashboard layout over the same API data (Processing card became All orders; Delivery net kept). Menus, module switcher, notifications, search unchanged. esbuild PASS, dev server compiles. Not done: Taxi/Service sidebars, maintenance toggle, hand-redesigned inner pages.
 
 **5 Dec, Developer panel redesigned like Hungryman admin, not seen in a browser, not deployed.** Black collapsible sidebar with menu search (mobile drawer), white header (brand, Ctrl+K page search, account menu), icon page headers, "Developer Entry" login, compact text only inside the panel (`Developer/developer.css`). Menu list: `Developer/menu.js`. esbuild bundle PASS. Full backend suite (before this UI work): 3876/3881; 4 fails in `qc.partner.work.http.test.js` (response nests `data.restaurant`; QC code and test untouched) and 1 realtime timeout that passes alone.

@@ -59,6 +59,8 @@ import { getCachedSettings, loadBusinessSettings, normalizeCompanyName } from "@
 import { refreshAdminAccess, useAdminAccess, hasPanel, isRestricted, canOpenPath } from "@food/utils/adminAccess";
 import { useAdminTheme } from "@food/components/admin/useAdminTheme";
 import AdminBrand from '../../../../Food/components/admin/AdminBrand';
+import AdminModuleTabs from '../../../../Food/components/admin/AdminModuleTabs';
+import AdminSidebarBrand from '../../../../Food/components/admin/AdminSidebarBrand';
 import { SERVICE_PROVIDER_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, MEDICAL_ADMIN_ENABLED } from "@/config/features";
 import { useFeatureFlags } from "@/config/featureFlags";
 
@@ -333,8 +335,7 @@ const SidebarBadge = ({ count, isActive = false }) => {
       // The default badge sits on either the light rail or the dark active pill, so
       // it drops the 50% alpha and goes solid: half-opacity orange under white text
       // was already thin on black and is unreadable on cream.
-      className={`ml-auto inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums ${isActive ? 'bg-[var(--sb-ink)] text-[var(--sb-surface)]' : 'bg-[var(--sb-accent-fill)] text-white'
-        }`}
+      className={`ml-auto inline-flex min-w-[1.5rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums bg-[var(--sb-accent-fill)] text-white`}
     >
       {count > 99 ? '99+' : count}
     </span>
@@ -456,7 +457,7 @@ const SidebarGroup = ({
                 {/* bg-current, so the bullet tracks the link's own colour: it needs to
                     be light on the dark active pill and dark at rest, and it renders
                     outside the className callback that knows which. */}
-                <div className={cn("h-1 w-1 shrink-0 rounded-full", "bg-current")} />
+                <div className={cn("h-1.5 w-1.5 shrink-0 rounded-full", "bg-current")} />
                 <span className="min-w-0 flex-1">{item.label}</span>
                 <SidebarBadge count={getSidebarItemCount(item, unreadCountsByPath)} />
               </NavLink>
@@ -507,7 +508,7 @@ const NestedGroup = ({
           {/* bg-current in both states now that the open chip is light -- the old
               white dot (and its dark:slate-900 twin, which would have fought it)
               existed only to show up against the black rail. */}
-          <div className={cn("h-1 w-1 shrink-0 rounded-full", "bg-current")} />
+          <div className={cn("h-1.5 w-1.5 shrink-0 rounded-full", "bg-current")} />
           <span className="truncate">{label}</span>
         </span>
         <span className="ml-3 flex items-center gap-2">
@@ -1347,7 +1348,7 @@ const AdminLayout = () => {
           '--sb-surface': '#000000',
           '--sb-surface-raised': '#171717',
           '--sb-border': 'rgba(64, 64, 64, 0.6)',
-          '--sb-hover': 'rgba(255, 255, 255, 0.05)',
+          '--sb-hover': '#111111',
           '--sb-ink': '#ffffff',
           '--sb-ink-soft': '#f5f5f5',
           '--sb-ink-faint': '#d4d4d4',
@@ -1367,25 +1368,7 @@ const AdminLayout = () => {
           <div className="shrink-0 px-3 py-3 border-b border-[var(--sb-border)] bg-[var(--sb-surface)]">
             <div className="flex items-center justify-between mb-3">
               {!isCollapsed && (
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-24 shrink-0 items-center justify-center">
-                    <img src={cachedLogo || settings?.logos?.admin || settings?.logos?.landing} alt={taxiTitle} className="h-10 w-24 object-contain" />
-                  </div>
-                  <div className="flex flex-col">
-                    <h3 className="text-[15px] font-semibold leading-tight text-[var(--sb-ink)] tracking-tight">
-                      {taxiTitle}
-                    </h3>
-                    <div className="mt-1 flex items-center gap-1.5">
-                      {/* emerald-600 rather than 500: the lighter shade was chosen to
-                          glow on a near-black rail and sits at roughly 2.3:1 on this
-                          one. The outward glow goes with it -- on a light ground it
-                          reads as a smudge rather than a light source. */}
-                      <span className="text-xs text-[var(--sb-ink-faint)]">
-                        {restrictedAdmin ? "Sub-admin" : "Admin"}
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                <AdminSidebarBrand logo={cachedLogo || settings?.logos?.admin || settings?.logos?.landing} name={taxiTitle} role={restrictedAdmin ? "Sub-admin" : "System admin"} />
               )}
               {isCollapsed && (
                 <div className="w-full flex items-center justify-center">
@@ -1410,95 +1393,19 @@ const AdminLayout = () => {
               </div>
             </div>
 
-            {/* Admin Panel Label */}
+            {/* Module switcher */}
             {!isCollapsed && (
-              <div className="mb-3">
-                <h2 className="text-left text-sm font-semibold uppercase tracking-wider text-neutral-300">
-                  Admin Panel
-                </h2>
-              </div>
-            )}
-
-            {/* Module Switcher Tabs */}
-            {!isCollapsed && (
-              <div className="mb-1 flex gap-0.5 rounded-lg border border-[var(--sb-border)] bg-[var(--sb-surface)] p-0.5">
-                {/* Master: the cross-module engine, same screens from every panel.
-                    Shown when this admin can open at least one of them, and it
-                    opens on the first one they may. */}
-                {masterEntry && <button
-                  type="button"
-                  onClick={() => navigate(masterEntry)}
-                  className={cn(
-                    "flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors",
-                    "text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)]"
-                  )}
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--sb-ink-faint)]" />
-                  Master
-                </button>}
-                {showPanel("food") && <button
-                  type="button"
-                  onClick={() => navigate("/admin/food")}
-                  className={cn(
-                    "flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors",
-                    "text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)]"
-                  )}
-                >
-                  <UtensilsCrossed className="w-3.5 h-3.5 text-[var(--sb-ink-faint)]" />
-                  Food
-                </button>}
-                <button
-                  type="button"
-                  onClick={() => navigate("/taxi/admin/dashboard")}
-                  className={cn(
-                    "flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors",
-                    // Was bg-white/text-black, which marked the current module only
-                    // because the strip behind it was dark. On a light strip that is
-                    // the least distinguishable fill available, so the active tab
-                    // inverts to the dark pill the rest of the rail uses for "current".
-                    "bg-[var(--sb-surface-raised)] text-[var(--sb-ink)] ring-1 ring-[var(--sb-border)]"
-                  )}
-                >
-                  <Truck className="w-3.5 h-3.5 text-[var(--sb-accent)]" />
-                  Taxi
-                </button>
-                {/* Services: per site (config/features.js), the same flag that
-                    gates the /admin/sp route. */}
-                {SERVICE_PROVIDER_ENABLED && showPanel("serviceProvider") && <button
-                  type="button"
-                  onClick={() => navigate("/admin/sp/dashboard")}
-                  className={cn(
-                    "flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors",
-                    "text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)]"
-                  )}
-                >
-                  <Wrench className="w-3.5 h-3.5 text-[var(--sb-ink-faint)]" />
-                  Services
-                </button>}
-                {QUICK_COMMERCE_ADMIN_ENABLED && showPanel("quickCommerce") && <button
-                  type="button"
-                  onClick={() => navigate("/admin/quick-commerce")}
-                  className={cn(
-                    "flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors",
-                    "text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)]"
-                  )}
-                >
-                  <ShoppingBasket className="w-3.5 h-3.5 text-[var(--sb-ink-faint)]" />
-                  Quick
-                </button>}
-                {/* Medical sits beside Quick in every panel's switcher; it was only
-                    added to the food one, so it vanished on the way here. */}
-                {MEDICAL_ADMIN_ENABLED && showPanel("medical") && <button
-                  type="button"
-                  onClick={() => navigate("/admin/medical")}
-                  className={cn(
-                    "flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors",
-                    "text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)]"
-                  )}
-                >
-                  <Pill className="w-3.5 h-3.5 text-[var(--sb-ink-faint)]" />
-                  Medical
-                </button>}
+              <div className="mb-1">
+                <AdminModuleTabs
+                  modules={[
+                    showPanel("food") && { key: "food", label: "Food", onClick: () => navigate("/admin/food") },
+                    QUICK_COMMERCE_ADMIN_ENABLED && showPanel("quickCommerce") && { key: "quick", label: "Quick", onClick: () => navigate("/admin/quick-commerce") },
+                    { key: "taxi", label: "Taxi", active: true, onClick: () => navigate("/taxi/admin/dashboard") },
+                    SERVICE_PROVIDER_ENABLED && showPanel("serviceProvider") && { key: "services", label: "Services", onClick: () => navigate("/admin/sp/dashboard") },
+                    MEDICAL_ADMIN_ENABLED && showPanel("medical") && { key: "medical", label: "Medical", onClick: () => navigate("/admin/medical") },
+                  ]}
+                  master={masterEntry ? { onClick: () => navigate(masterEntry) } : null}
+                />
               </div>
             )}
           </div>

@@ -61,6 +61,8 @@ import {
   Percent,
   ShieldCheck,
 } from "lucide-react"
+import AdminModuleTabs from "./AdminModuleTabs"
+import AdminSidebarBrand from "./AdminSidebarBrand"
 import { cn } from "@food/utils/utils"
 import { Input } from "@food/components/ui/input"
 
@@ -70,6 +72,7 @@ import { inMasterContext, rememberPanel } from "@food/utils/masterContext"
 import { taxiSidebarMenu } from "@food/utils/taxiSidebarMenu"
 import { qcSidebarMenu } from "@food/utils/qcSidebarMenu"
 import { spSidebarMenu } from "@food/utils/spSidebarMenu"
+import { withHeadings } from "@food/utils/menuHeadings"
 import { adminAPI } from "@food/api"
 import { svAdmin } from "@/modules/ServiceProvider/admin/home/api"
 import { rulesFor, VERTICAL } from "@food/utils/verticalVocabulary"
@@ -117,38 +120,6 @@ const MASTER_TONES = {}
 const DEFAULT_TONE = NEUTRAL_TONE
 /** Master's groups have their own colour; any other label (Food's sections and groups) gets a steady one from its name. */
 const toneForLabel = (label = "") => MASTER_TONES[label] || DEFAULT_TONE
-
-/** Who is signed in, at the foot of the rail. Reads the stored admin session; renders nothing without one. */
-function SidebarAccount() {
-  const admin = useMemo(() => {
-    try {
-      const raw = localStorage.getItem("admin_user") || sessionStorage.getItem("admin_user")
-      return raw ? JSON.parse(raw) : null
-    } catch {
-      return null
-    }
-  }, [])
-  if (!admin) return null
-  const name = admin.name || admin.fullName || admin.email || "Admin"
-  const role = admin.adminLevel === "platform_superadmin" ? "Super Admin" : admin.role || "Admin"
-  const initials = String(name).split(/\s+/).map((w) => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase()
-  return (
-    <div className="shrink-0 border-t border-[var(--sb-border)] bg-[var(--sb-surface)] px-3 py-3">
-      <Link
-        to="/admin/food/profile"
-        className="flex items-center gap-2.5 rounded-lg p-1.5 transition-colors duration-150 hover:bg-[var(--sb-hover)]"
-      >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--sb-active-bg)] text-xs font-medium text-[var(--sb-ink)]">
-          {initials || "A"}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-base font-bold text-[var(--sb-ink)]">{name}</span>
-          <span className="block truncate text-xs text-[var(--sb-ink-faint)]">{role}</span>
-        </span>
-      </Link>
-    </div>
-  )
-}
 
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
@@ -665,15 +636,16 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
 
 
   // Filter menu items based on search query
+  const headedMenu = useMemo(() => withHeadings(verticalMenu), [verticalMenu])
   const filteredMenuData = useMemo(() => {
     if (!searchQuery.trim()) {
-      return verticalMenu
+      return headedMenu
     }
 
     const query = searchQuery.toLowerCase().trim()
     const filtered = []
 
-    verticalMenu.forEach((item) => {
+    headedMenu.forEach((item) => {
       if (item.type === "link") {
         if (item.label.toLowerCase().includes(query)) {
           filtered.push(item)
@@ -711,7 +683,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
     })
 
     return filtered
-  }, [searchQuery, verticalMenu])
+  }, [searchQuery, headedMenu])
 
   // Auto-expand sections with matches when searching
   useEffect(() => {
@@ -834,7 +806,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             aria-current={on ? "page" : undefined}
             className={cn(
               "group flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors duration-150",
-              on ? "bg-[var(--sb-active-bg)]" : "hover:bg-[var(--sb-hover)]"
+              on ? "border border-white/15 bg-[var(--sb-active-bg)]" : "border border-transparent hover:bg-white/5"
             )}
             style={{ animationDelay: `${Math.min(Number(String(index).split("-").pop()) || 0, 12) * 0.03}s` }}
           >
@@ -846,7 +818,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             >
               <Icon aria-hidden="true" className="h-4 w-4" />
             </span>
-            <span className={cn("flex-1 truncate text-base font-bold", on ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)] group-hover:text-[var(--sb-ink)]")}>{item.label}</span>
+            <span className={cn("flex-1 truncate text-base font-bold", on ? "text-[var(--sb-active-ink)]" : "text-[var(--sb-ink-soft)] group-hover:text-[var(--sb-ink)]")}>{item.label}</span>
             {count > 0 && <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-white">{count > 99 ? "99+" : count}</span>}
           </Link>
         )
@@ -911,7 +883,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             <button
               onClick={() => toggleSection(sectionKey)}
               className={cn(
-                "w-full flex h-9 items-center justify-center px-2 rounded-lg transition-colors duration-150 text-sm font-medium",
+                "w-full flex h-9 items-center justify-center px-2 rounded-lg transition-colors duration-150 text-base font-bold",
                 "text-[var(--sb-ink)] hover:bg-[var(--sb-hover)]"
               )}
               title={item.label}
@@ -940,7 +912,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             aria-expanded={isExpanded}
             className={cn(
               "group w-full flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors duration-150",
-              groupActive ? "bg-[var(--sb-active-bg)]" : "hover:bg-[var(--sb-hover)]"
+              "hover:bg-[var(--sb-hover)]"
             )}
           >
             <span
@@ -987,7 +959,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                     className={cn(
                       "relative flex min-h-8 items-center gap-2 rounded-md px-3 py-1.5 text-base font-bold transition-colors duration-150",
                       active
-                        ? "bg-[var(--sb-active-bg)] text-[var(--sb-ink)]"
+                        ? "bg-[var(--sb-active-bg)] text-white"
                         : "text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)] hover:text-[var(--sb-ink)]"
                     )}
                   >
@@ -1044,7 +1016,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
  --sb-surface-raised: #171717;
  --sb-border: rgba(64, 64, 64, 0.6);
  --sb-border-strong: rgba(255, 255, 255, 0.2);
- --sb-hover: rgba(255, 255, 255, 0.05);
+ --sb-hover: #111111;
 
  --sb-ink: #ffffff;
  --sb-ink-soft: #f5f5f5;
@@ -1120,10 +1092,6 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
           scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
         }
 
-        .admin-sidebar-root nav a[aria-current="page"] {
-          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
-        }
-
         /*
          * Keyboard focus.
          *
@@ -1182,14 +1150,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         <div className="shrink-0 px-3 pt-3 pb-3 border-b border-[var(--sb-border)]">
           <div className={cn("flex items-center mb-3", isCollapsed ? "flex-col gap-2" : "justify-between")}>
             {!isCollapsed && (
-              <div className="flex h-12 w-24 shrink-0 items-center justify-center">
-                <img
-                  src={logoSrc}
-                  alt={displayTitle}
-                  className="h-10 w-24 object-contain"
-                  onError={handleLogoError}
-                />
-              </div>
+              <AdminSidebarBrand logo={logoSrc} name={displayTitle} role={isRestricted(access) ? "Sub-admin" : "System admin"} onError={handleLogoError} />
             )}
             {isCollapsed && (
               <div className="w-full flex items-center justify-center">
@@ -1227,96 +1188,13 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
 
           {!isCollapsed && (
             <div className="mb-3">
-              <h2 className="truncate text-left text-sm font-semibold uppercase tracking-wider text-neutral-300">{displayTitle}</h2>
-              <p className="text-xs text-neutral-400">{isRestricted(access) ? "Sub-admin" : "System admin"}</p>
-            </div>
-          )}
-
-          {/* Master on its own, then the four modules as small blocks. */}
-          {!isCollapsed && (
-            <div className="mb-3 space-y-3">
-              {/* Master: the cross-module panel. Shown when the admin can open at least
-                  one of its screens, and it opens on the first one they may -- an owner
-                  lands on Master Settings, a sub-admin with only the subadmins permission
-                  lands on Admin Accounts instead of a screen that would refuse them. */}
-              {masterItems.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate(
-                      (masterItems.find((item) => item.path.startsWith("/admin/master")) || masterItems[0]).path,
-                    )
-                  }
-                  aria-current={inMaster ? "page" : undefined}
-                  className={cn(
-                    "group flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[var(--sb-ink)] transition-colors duration-150",
-                    inMaster
-                      ? "bg-[var(--sb-surface-raised)] ring-1 ring-[var(--sb-border-strong)]"
-                      : "ring-1 ring-[var(--sb-border)] hover:bg-[var(--sb-hover)]"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150",
-                      inMaster ? "bg-[var(--sb-accent-fill)] text-white" : "bg-[var(--sb-active-bg)] text-[var(--sb-ink-soft)]"
-                    )}
-                  >
-                    <SlidersHorizontal className="h-4 w-4" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium leading-tight">Master</span>
-                    <span className="block text-xs leading-tight text-[var(--sb-ink-faint)]">
-                      All modules, one place
-                    </span>
-                  </span>
-                </button>
-              )}
-
-              {moduleTiles.length > 0 && (
-              <div>
-                <p className="mb-2 px-1 text-xs font-medium text-[var(--sb-ink-faint)]">Modules</p>
-                <div className={cn("grid gap-1.5", ["grid-cols-1", "grid-cols-2", "grid-cols-3", "grid-cols-4"][moduleTiles.length - 1])}>
-                  {moduleTiles.map((m) => {
-                    const Icon = m.icon
-                    return (
-                      <button
-                        key={m.key}
-                        type="button"
-                        disabled={!m.enabled}
-                        aria-disabled={!m.enabled}
-                        aria-label={m.enabled ? m.label : `${m.label}, not available yet`}
-                        title={m.enabled ? m.label : `${m.label} is not available yet`}
-                        onClick={() => m.enabled && navigate(m.to)}
-                        aria-current={m.active ? "page" : undefined}
-                        className={cn(
-                          "relative flex min-w-0 flex-col items-center gap-1.5 rounded-lg px-1 py-2 transition-colors duration-150",
-                          !m.enabled
-                            ? "cursor-not-allowed ring-1 ring-[var(--sb-border)] opacity-60"
-                            : m.active
-                              ? "bg-[var(--sb-surface-raised)] ring-1 ring-[var(--sb-border-strong)]"
-                              : "ring-1 ring-[var(--sb-border)] hover:bg-[var(--sb-hover)]"
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "flex h-4 w-4 items-center justify-center",
-                            !m.enabled
-                              ? "text-[var(--sb-ink-faint)]"
-                              : m.active
-                                ? "text-[var(--sb-accent)]"
-                                : "text-[var(--sb-ink-soft)]"
-                          )}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        <span className={cn("max-w-full truncate text-xs font-medium leading-none", m.active ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)]")}>{m.short}</span>
-                        {!m.enabled && <Lock aria-hidden="true" className="absolute right-1 top-1 h-3 w-3 text-[var(--sb-ink-faint)]" />}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-              )}
+              <AdminModuleTabs
+                modules={moduleTiles.map((m) => ({ key: m.key, label: m.short, active: m.active, disabled: !m.enabled, onClick: () => m.enabled && navigate(m.to) }))}
+                master={masterItems.length > 0 ? {
+                  active: inMaster,
+                  onClick: () => navigate((masterItems.find((item) => item.path.startsWith("/admin/master")) || masterItems[0]).path),
+                } : null}
+              />
             </div>
           )}
 
@@ -1330,7 +1208,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={cn(
-                  "w-full h-11 pl-9 bg-black border border-neutral-700 rounded-lg text-base font-bold text-white placeholder:text-neutral-300 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white/40 transition-colors duration-150 text-left",
+                  "w-full h-10 pl-9 bg-[#111111] border border-[#262626] rounded-lg text-sm text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white/40 transition-colors duration-150 text-left",
                   searchQuery ? "pr-9" : "pr-3"
                 )}
               />
@@ -1369,7 +1247,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                     )}
                     style={{ animationDelay: `${Math.min(index, 6) * 0.03}s` }}
                   >
-                    {!isCollapsed && !inMaster && multiSection && (
+                    {!isCollapsed && item.label && (
                       <div className="mb-2 px-3 py-2">
                         <span className="text-base font-semibold text-neutral-300">{item.label}</span>
                       </div>
@@ -1387,7 +1265,6 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         </nav>
         {/* Fades the list out at the bottom so it reads as scrollable without a scrollbar. */}
         <div aria-hidden="true" className="pointer-events-none relative z-10 -mt-6 h-6 shrink-0 bg-[var(--sb-surface)]" />
-        {!isCollapsed && <SidebarAccount />}
       </div>
     </>
   )

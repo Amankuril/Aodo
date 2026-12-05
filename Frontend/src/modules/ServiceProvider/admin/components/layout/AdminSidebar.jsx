@@ -26,7 +26,9 @@ import { getSettings } from "../../services/settingsService";
 import { getCachedSettings, loadBusinessSettings, normalizeCompanyName } from "@food/utils/businessSettings";
 import { useSettings } from "../../../../Taxi/shared/context/SettingsContext";
 import quickSpicyLogo from "@food/assets/super-app-logo.png";
-import { useAdminAccess, hasPanel } from "@food/utils/adminAccess";
+import { useAdminAccess, hasPanel, canOpenPath, isRestricted } from "@food/utils/adminAccess";
+import AdminModuleTabs from "@food/components/admin/AdminModuleTabs";
+import AdminSidebarBrand from "@food/components/admin/AdminSidebarBrand";
 import { useFeatureFlags } from "@/config/featureFlags";
 import { TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, MEDICAL_ADMIN_ENABLED } from "@/config/features";
 
@@ -133,6 +135,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
   const flags = useFeatureFlags();
   const flagFor = { food: flags.food, quickCommerce: flags.qc, medical: flags.qc, serviceProvider: flags.services, taxi: flags.taxi };
   const showPanel = (service) => flagFor[service] !== false && hasPanel(panelAccess, service);
+  const masterEntry = ["/admin/master/settings", "/admin/master/admins"].find((path) => canOpenPath(panelAccess, path)) || null;
   const [expandedItems, setExpandedItems] = useState({});
   const [isMobile, setIsMobile] = useState(false);
   const [adminUser, setAdminUser] = useState({ name: 'Admin', email: '', role: 'admin' });
@@ -363,7 +366,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
           className={`
             flex h-9 items-center gap-2.5 px-3 rounded-lg transition-colors cursor-pointer text-sm
             ${active
-              ? "bg-white/[0.08] text-white"
+              ? "bg-[#FFF3EB] font-semibold text-[#FF6A00]"
               : "text-[#f5f5f5] hover:text-white hover:bg-white/[0.05]"
             }
           `}
@@ -375,10 +378,10 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             }
           }}>
           <Icon
-            className={`h-4 w-4 flex-shrink-0 ${active ? "text-white" : "text-[#d4d4d4]"
+            className={`h-4 w-4 flex-shrink-0 ${active ? "text-[#FF6A00]" : "text-[#d4d4d4]"
               }`}
           />
-          <span className="flex-1 truncate text-base font-bold">{item.title}</span>
+          <span className="flex-1 truncate text-sm font-medium">{item.title}</span>
 
           {/* Badge Display */}
           {item.title === "Bookings" && counts.bookings > 0 && (
@@ -435,9 +438,9 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                         handleMenuItemClick(childRoute, item.title)
                       }
                       className={`
-                        flex min-h-8 cursor-pointer items-center justify-between rounded-md px-3 py-1.5 text-base font-bold transition-colors
+                        flex min-h-8 cursor-pointer items-center justify-between rounded-md px-3 py-1.5 text-sm font-medium transition-colors
                         ${isChildActive
-                          ? "bg-white/[0.08] font-medium text-white"
+                          ? "bg-[#FFF3EB] font-semibold text-[#FF6A00]"
                           : "text-[#d4d4d4] hover:bg-white/[0.05] hover:text-white"
                         }
                       `}>
@@ -472,30 +475,14 @@ const AdminSidebar = ({ isOpen, onClose }) => {
       {/* Header Section */}
       <div className="shrink-0 px-3 py-3 border-b border-white/[0.08] bg-[#000000]">
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-24 shrink-0 items-center justify-center">
-              <img
-                src={effectiveLogo}
-                alt={servicesTitle}
-                className="h-10 w-24 object-contain"
-                onError={(e) => {
-                  if (e.target.src !== quickSpicyLogo) {
-                    e.target.src = quickSpicyLogo;
-                  }
-                }}
-              />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <h3 className="truncate text-[15px] font-semibold leading-tight text-white">
-                {servicesTitle}
-              </h3>
-              <div className="mt-1 flex items-center gap-1.5">
-                <span className="text-xs text-[#d4d4d4]">
-                  {adminUser.role === 'super_admin' ? 'Super admin' : 'Admin'}
-                </span>
-              </div>
-            </div>
-          </div>
+          <AdminSidebarBrand
+            logo={effectiveLogo}
+            name={servicesTitle}
+            role={isRestricted(panelAccess) ? "Sub-admin" : "System admin"}
+            onError={(e) => {
+              if (e.target.src !== quickSpicyLogo) e.target.src = quickSpicyLogo;
+            }}
+          />
 
           {/* Close Button - Mobile Only */}
           <button
@@ -506,58 +493,18 @@ const AdminSidebar = ({ isOpen, onClose }) => {
           </button>
         </div>
 
-        {/* Admin Panel Label */}
-        <div className="mb-3">
-          <h2 className="text-left text-sm font-semibold uppercase tracking-wider text-neutral-300">
-            Admin Panel
-          </h2>
-        </div>
-
-        {/* Platform module switcher */}
-        <div className="mb-1 flex gap-0.5 rounded-lg border border-white/[0.08] bg-[#000000] p-0.5">
-          {showPanel("food") && (
-            <button
-              type="button"
-              onClick={() => navigate("/admin/food")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#d4d4d4] hover:text-white hover:bg-white/[0.05]">
-              <UtensilsCrossed className="w-3.5 h-3.5 text-[#d4d4d4]" />
-              Food
-            </button>
-          )}
-          {TAXI_ADMIN_ENABLED && showPanel("taxi") && (
-            <button
-              type="button"
-              onClick={() => navigate("/taxi/admin/dashboard")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#d4d4d4] hover:text-white hover:bg-white/[0.05]">
-              <Truck className="w-3.5 h-3.5 text-[#d4d4d4]" />
-              Taxi
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => navigate("/admin/sp/dashboard")}
-            className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors bg-[#171717] text-white ring-1 ring-white/[0.14]">
-            <Wrench className="w-3.5 h-3.5 text-white" />
-            Services
-          </button>
-          {QUICK_COMMERCE_ADMIN_ENABLED && showPanel("quickCommerce") && (
-            <button
-              type="button"
-              onClick={() => navigate("/admin/quick-commerce")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#d4d4d4] hover:text-white hover:bg-white/[0.05]">
-              <ShoppingBasket className="w-3.5 h-3.5 text-[#d4d4d4]" />
-              Quick
-            </button>
-          )}
-          {MEDICAL_ADMIN_ENABLED && showPanel("medical") && (
-            <button
-              type="button"
-              onClick={() => navigate("/admin/medical")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#d4d4d4] hover:text-white hover:bg-white/[0.05]">
-              <Pill className="w-3.5 h-3.5 text-[#d4d4d4]" />
-              Medical
-            </button>
-          )}
+        {/* Module switcher */}
+        <div className="mb-1">
+          <AdminModuleTabs
+            modules={[
+              showPanel("food") && { key: "food", label: "Food", onClick: () => navigate("/admin/food") },
+              QUICK_COMMERCE_ADMIN_ENABLED && showPanel("quickCommerce") && { key: "quick", label: "Quick", onClick: () => navigate("/admin/quick-commerce") },
+              TAXI_ADMIN_ENABLED && showPanel("taxi") && { key: "taxi", label: "Taxi", onClick: () => navigate("/taxi/admin/dashboard") },
+              { key: "services", label: "Services", active: true, onClick: () => navigate("/admin/sp/dashboard") },
+              MEDICAL_ADMIN_ENABLED && showPanel("medical") && { key: "medical", label: "Medical", onClick: () => navigate("/admin/medical") },
+            ]}
+            master={masterEntry ? { onClick: () => navigate(masterEntry) } : null}
+          />
         </div>
       </div>
 
