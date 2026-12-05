@@ -12,7 +12,7 @@ export default function ThemeSettings() {
         {/* Page Header */}
         <div className="mb-6">
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold text-slate-900">Change Theme For User App</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Change Theme For User App</h1>
             <Info className="w-5 h-5 text-slate-400" />
           </div>
         </div>

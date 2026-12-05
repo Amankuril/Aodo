@@ -224,7 +224,7 @@ const SupportTickets = () => {
                         <p className="text-xs text-gray-500">{ticket.userType}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusBadgeClass(ticket.status)}`}>
+                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${statusBadgeClass(ticket.status)}`}>
                           {ticket.status}
                         </span>
                       </td>
@@ -253,7 +253,7 @@ const SupportTickets = () => {
           ) : (
             <div className="space-y-4">
               <div>
-                <p className="text-xs font-medium text-gray-500">
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                   {selectedTicket.ticketCode}
                 </p>
                 <h3 className="mt-1 text-lg font-semibold text-gray-900">{selectedTicket.title}</h3>
@@ -283,7 +283,7 @@ const SupportTickets = () => {
               <div className="max-h-72 space-y-3 overflow-y-auto rounded-lg border border-gray-100 bg-gray-50 p-3">
                 {(selectedTicket.messages || []).map((message) => (
                   <div key={message.id} className="rounded-lg border border-gray-100 bg-white p-3">
-                    <p className="text-xs font-semibold capitalize text-gray-500">
+                    <p className="text-xs font-semibold uppercase text-gray-500">
                       {message.senderRole} • {message.senderName}
                     </p>
                     <p className="mt-1 text-sm text-gray-800">{message.message}</p>

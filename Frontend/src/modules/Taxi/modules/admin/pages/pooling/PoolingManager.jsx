@@ -24,7 +24,7 @@ import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 
 const inputClass =
   'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100/60';
-const labelClass = 'mb-2 block text-[12px] font-semibold text-slate-700';
+const labelClass = 'mb-2 block text-[12px] font-bold text-slate-700';
 const DAY_OPTIONS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const errorInputClass = 'border-rose-300 bg-rose-50/60 focus:border-rose-300 focus:ring-rose-100';
 const getInputClasses = (hasError = false) => `${inputClass} ${hasError ? errorInputClass : ''}`;
@@ -120,16 +120,16 @@ const BlueprintMini = ({ blueprint }) => {
 };
 
 const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove, errors = {} }) => (
-  <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col h-full">
+  <div className="rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm flex flex-col h-full">
     <div className="mb-6 flex items-start justify-between gap-4">
       <div>
-        <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+        <h3 className="text-lg font-black text-slate-900">{title}</h3>
         <p className="mt-1 text-xs font-medium text-slate-500 leading-relaxed">{helper}</p>
       </div>
       <button
         type="button"
         onClick={onAdd}
-        className="shrink-0 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 active:scale-95"
+        className="shrink-0 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 active:scale-95"
       >
         <Plus size={16} />
         Add
@@ -146,10 +146,10 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
         <div key={item.id} className="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 transition-all hover:bg-slate-50 hover:shadow-md">
           <div className="mb-5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-[11px] font-semibold text-white">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-[10px] font-black text-white">
                 {index + 1}
               </span>
-              <p className="text-[13px] font-medium text-slate-900">
+              <p className="text-[13px] font-black uppercase tracking-wider text-slate-900">
                 {title.slice(0, -1)} Detail
               </p>
             </div>
@@ -167,7 +167,7 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-xs font-medium text-slate-400">Point Name</label>
+                <label className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-slate-400">Point Name</label>
                 <input
                   value={item.name}
                   onChange={(event) => onChange(item.id, 'name', event.target.value)}
@@ -176,7 +176,7 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-xs font-medium text-slate-400">Address / Location</label>
+                <label className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-slate-400">Address / Location</label>
                 <input
                   value={item.address}
                   onChange={(event) => onChange(item.id, 'address', event.target.value)}
@@ -185,7 +185,7 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-400">Landmark</label>
+                <label className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-slate-400">Landmark</label>
                 <input
                   value={item.landmark}
                   onChange={(event) => onChange(item.id, 'landmark', event.target.value)}
@@ -194,7 +194,7 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-400">ETA (Min)</label>
+                <label className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-slate-400">ETA (Min)</label>
                 <div className="relative">
                   <input
                     type="number"
@@ -204,7 +204,7 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
                     placeholder="0"
                   />
                   <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
-                    <span className="text-[11px] font-semibold text-slate-400">Min</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Min</span>
                   </div>
                 </div>
               </div>
@@ -217,7 +217,7 @@ const StopEditor = ({ title, helper, items, stopType, onChange, onAdd, onRemove,
 
             {stopType === 'stop' ? (
               <div className="pt-2 border-t border-slate-200/60">
-                <label className="mb-1.5 block text-xs font-medium text-slate-400">Action At Stop</label>
+                <label className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-slate-400">Action At Stop</label>
                 <select
                   value={item.stopType}
                   onChange={(event) => onChange(item.id, 'stopType', event.target.value)}
@@ -614,7 +614,7 @@ const PoolingManager = ({ mode: propMode }) => {
           </div>
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-semibold text-slate-900">Pooling Routes</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Pooling Routes</h1>
               <p className="mt-1 text-sm text-slate-500">
                 Configure pooled ride destinations, boarding points, schedules, and approved vehicle layouts.
               </p>
@@ -633,34 +633,34 @@ const PoolingManager = ({ mode: propMode }) => {
         <div className="mb-6 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
                 <Route size={20} />
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-400">Routes</p>
-                <p className="text-2xl font-semibold text-slate-900">{routes.length}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Routes</p>
+                <p className="text-2xl font-bold text-slate-900">{routes.length}</p>
               </div>
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
                 <CheckCircle2 size={20} />
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-400">Active Routes</p>
-                <p className="text-2xl font-semibold text-slate-900">{activeRoutes}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Active Routes</p>
+                <p className="text-2xl font-bold text-slate-900">{activeRoutes}</p>
               </div>
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-sky-600">
                 <Car size={20} />
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-400">Pooling Vehicles</p>
-                <p className="text-2xl font-semibold text-slate-900">{vehicles.length}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Pooling Vehicles</p>
+                <p className="text-2xl font-bold text-slate-900">{vehicles.length}</p>
               </div>
             </div>
           </div>
@@ -674,22 +674,22 @@ const PoolingManager = ({ mode: propMode }) => {
 
         <div className="grid gap-5 xl:grid-cols-2">
           {loading ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-400">
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 text-sm text-slate-400">
               Loading pooling routes...
             </div>
           ) : routes.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-400">
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 text-sm text-slate-400">
               No pooling routes configured yet.
             </div>
           ) : (
             routes.map((item) => (
-              <div key={item.id || item._id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div key={item.id || item._id} className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="text-lg font-semibold text-slate-900">{item.routeName}</p>
+                      <p className="text-lg font-black text-slate-900">{item.routeName}</p>
                       {item.routeCode ? (
-                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">
                           {item.routeCode}
                         </span>
                       ) : null}
@@ -699,7 +699,7 @@ const PoolingManager = ({ mode: propMode }) => {
                     </p>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-medium   ${
+                    className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${
                       item.status === 'active'
                         ? 'bg-emerald-50 text-emerald-700'
                         : item.status === 'paused'
@@ -713,32 +713,32 @@ const PoolingManager = ({ mode: propMode }) => {
 
                 <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
                   <div className="rounded-2xl bg-slate-50 px-3 py-3">
-                    <p className="text-xs font-medium text-slate-400">Fare</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">Rs {item.farePerSeat || 0}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Fare</p>
+                    <p className="mt-1 text-sm font-black text-slate-900">Rs {item.farePerSeat || 0}</p>
                   </div>
                   <div className="rounded-2xl bg-slate-50 px-3 py-3">
-                    <p className="text-xs font-medium text-slate-400">Pickup</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">{item.pickupPoints?.length || 0}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Pickup</p>
+                    <p className="mt-1 text-sm font-black text-slate-900">{item.pickupPoints?.length || 0}</p>
                   </div>
                   <div className="rounded-2xl bg-slate-50 px-3 py-3">
-                    <p className="text-xs font-medium text-slate-400">Stops</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">{item.stops?.length || 0}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Stops</p>
+                    <p className="mt-1 text-sm font-black text-slate-900">{item.stops?.length || 0}</p>
                   </div>
                   <div className="rounded-2xl bg-slate-50 px-3 py-3">
-                    <p className="text-xs font-medium text-slate-400">Vehicles</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">{item.assignedVehicles?.length || 0}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Vehicles</p>
+                    <p className="mt-1 text-sm font-black text-slate-900">{item.assignedVehicles?.length || 0}</p>
                   </div>
                 </div>
 
                 <div className="mt-5">
-                  <p className="text-xs font-medium text-slate-400">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
                     Assigned Pooling Vehicles
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {(item.assignedVehicles || []).map((vehicle) => (
                       <span
                         key={vehicle.id}
-                        className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700"
+                        className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-bold text-sky-700"
                       >
                         {vehicle.name} · {vehicle.capacity || countBlueprintSeats(vehicle.blueprint)} seats
                       </span>
@@ -754,7 +754,7 @@ const PoolingManager = ({ mode: propMode }) => {
                     <button
                       type="button"
                       onClick={() => navigate(`/taxi/admin/pooling/edit/${item.id || item._id}`)}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
                     >
                       <Edit2 size={14} />
                       Edit
@@ -762,7 +762,7 @@ const PoolingManager = ({ mode: propMode }) => {
                     <button
                       type="button"
                       onClick={() => handleDelete(item.id || item._id)}
-                      className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
+                      className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-bold text-rose-600 transition hover:bg-rose-50"
                     >
                       <Trash2 size={14} />
                       Delete
@@ -789,12 +789,12 @@ const PoolingManager = ({ mode: propMode }) => {
           Back to Pooling Routes
         </button>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
-          <div className="border-b border-slate-100 px-6 py-6 text-white lg:px-8 bg-slate-900">
+        <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
+          <div className="border-b border-slate-100 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-900 px-6 py-6 text-white lg:px-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-medium text-indigo-200">Pooling Planner</p>
-                <h1 className="mt-2 text-2xl font-semibold">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-indigo-200">Pooling Planner</p>
+                <h1 className="mt-2 text-2xl font-black">
                   {id ? 'Edit Pooling Route' : 'Create Pooling Route'}
                 </h1>
                 <p className="mt-2 max-w-3xl text-sm font-medium text-indigo-100/90">
@@ -802,9 +802,9 @@ const PoolingManager = ({ mode: propMode }) => {
                   schedules, and vehicle layouts that are approved for pooling.
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/15 bg-white px-4 py-3">
-                <p className="text-xs font-medium text-indigo-100">Selected Vehicles</p>
-                <p className="mt-1 text-2xl font-semibold text-white">{selectedVehicles.length}</p>
+              <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-100">Selected Vehicles</p>
+                <p className="mt-1 text-2xl font-black text-white">{selectedVehicles.length}</p>
               </div>
             </div>
           </div>
@@ -816,9 +816,9 @@ const PoolingManager = ({ mode: propMode }) => {
           ) : null}
 
           <div className="grid gap-6 p-6 lg:grid-cols-2 lg:p-8">
-            <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
-              <p className="text-xs font-medium text-indigo-500">Section 1</p>
-              <h2 className="mt-1 text-lg font-semibold text-slate-900">Route Identity</h2>
+            <div className="lg:col-span-2 rounded-[24px] border border-slate-200 bg-slate-50/70 px-5 py-4">
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 1</p>
+              <h2 className="mt-1 text-lg font-black text-slate-900">Route Identity</h2>
               <p className="mt-1 text-sm font-medium text-slate-500">
                 Define the pooling route name, the destination flow, and the basic description so admins know exactly what this pooled service is for.
               </p>
@@ -884,9 +884,9 @@ const PoolingManager = ({ mode: propMode }) => {
               />
             </div>
 
-            <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
-              <p className="text-xs font-medium text-indigo-500">Section 2</p>
-              <h2 className="mt-1 text-lg font-semibold text-slate-900">Pickup, Stops, And Drop</h2>
+            <div className="lg:col-span-2 rounded-[24px] border border-slate-200 bg-slate-50/70 px-5 py-4">
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 2</p>
+              <h2 className="mt-1 text-lg font-black text-slate-900">Pickup, Stops, And Drop</h2>
               <p className="mt-1 text-sm font-medium text-slate-500">
                 Configure where the pooled ride boards riders, which middle stops are allowed, and where the trip drops riders.
               </p>
@@ -937,9 +937,9 @@ const PoolingManager = ({ mode: propMode }) => {
               />
             </div>
 
-            <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
-              <p className="text-xs font-medium text-indigo-500">Section 3</p>
-              <h2 className="mt-1 text-lg font-semibold text-slate-900">Pooling Vehicles And Layout</h2>
+            <div className="lg:col-span-2 rounded-[24px] border border-slate-200 bg-slate-50/70 px-5 py-4">
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 3</p>
+              <h2 className="mt-1 text-lg font-black text-slate-900">Pooling Vehicles And Layout</h2>
               <p className="mt-1 text-sm font-medium text-slate-500">
                 Choose which rental vehicles are allowed for this route. Their saved seat blueprint becomes the pooling layout for that vehicle.
               </p>
@@ -947,7 +947,7 @@ const PoolingManager = ({ mode: propMode }) => {
 
             <div className="lg:col-span-2 grid gap-4 xl:grid-cols-3">
               {vehicles.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-sm text-slate-500 xl:col-span-3">
+                <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-sm text-slate-500 xl:col-span-3">
                   No pooling-enabled rental vehicles found. Turn on pooling in rental vehicles first.
                 </div>
               ) : (
@@ -959,9 +959,9 @@ const PoolingManager = ({ mode: propMode }) => {
                       key={vehicleId}
                       type="button"
                       onClick={() => toggleVehicle(vehicleId)}
-                      className={`rounded-2xl border p-4 text-left transition-all ${
+                      className={`rounded-[28px] border p-4 text-left transition-all ${
                         selected
-                          ? 'border-slate-300 bg-slate-50 shadow-[0_12px_35px_rgba(14,165,233,0.12)]'
+                          ? 'border-sky-300 bg-sky-50 shadow-[0_12px_35px_rgba(14,165,233,0.12)]'
                           : 'border-slate-200 bg-white hover:border-slate-300'
                       }`}
                     >
@@ -975,13 +975,13 @@ const PoolingManager = ({ mode: propMode }) => {
                             )}
                           </div>
                           <div>
-                            <p className="text-sm font-semibold text-slate-900">{vehicle.name}</p>
+                            <p className="text-sm font-black text-slate-900">{vehicle.name}</p>
                             <p className="text-xs font-semibold text-slate-500">{vehicle.vehicleCategory || 'Vehicle'}</p>
                           </div>
                         </div>
                         <span
-                          className={`rounded-full px-2.5 py-1 text-xs font-medium   ${
-                            selected ? 'bg-slate-500 text-white' : 'bg-slate-100 text-slate-500'
+                          className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
+                            selected ? 'bg-sky-500 text-white' : 'bg-slate-100 text-slate-500'
                           }`}
                         >
                           {selected ? 'Selected' : 'Available'}
@@ -990,19 +990,19 @@ const PoolingManager = ({ mode: propMode }) => {
 
                       <div className="mt-4 grid grid-cols-2 gap-3">
                         <div className="rounded-2xl bg-white px-3 py-3">
-                          <p className="text-xs font-medium text-slate-400">Seats</p>
-                          <p className="mt-1 text-sm font-semibold text-slate-900">
+                          <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Seats</p>
+                          <p className="mt-1 text-sm font-black text-slate-900">
                             {vehicle.capacity || countBlueprintSeats(vehicle.blueprint)}
                           </p>
                         </div>
                         <div className="rounded-2xl bg-white px-3 py-3">
-                          <p className="text-xs font-medium text-slate-400">Bags</p>
-                          <p className="mt-1 text-sm font-semibold text-slate-900">{vehicle.luggageCapacity || 0}</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Bags</p>
+                          <p className="mt-1 text-sm font-black text-slate-900">{vehicle.luggageCapacity || 0}</p>
                         </div>
                       </div>
 
                       <div className="mt-4">
-                        <p className="mb-2 text-xs font-medium text-slate-400">Seat Blueprint</p>
+                        <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-400">Seat Blueprint</p>
                         <BlueprintMini blueprint={vehicle.blueprint} />
                       </div>
                     </button>
@@ -1011,18 +1011,18 @@ const PoolingManager = ({ mode: propMode }) => {
               )}
             </div>
 
-            <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-5 py-4">
-              <p className="text-xs font-medium text-indigo-500">Section 4</p>
-              <h2 className="mt-1 text-lg font-semibold text-slate-900">Schedule, Fare, And Rules</h2>
+            <div className="lg:col-span-2 rounded-[24px] border border-slate-200 bg-slate-50/70 px-5 py-4">
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 4</p>
+              <h2 className="mt-1 text-lg font-black text-slate-900">Schedule, Fare, And Rules</h2>
               <p className="mt-1 text-sm font-medium text-slate-500">
                 Set departure timings, per-seat pricing, booking limits, and the operating rules for the pooled route.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+            <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-semibold text-slate-900">Schedules</h3>
+                  <h3 className="text-base font-black text-slate-900">Schedules</h3>
                   <p className="mt-1 text-xs font-medium text-slate-500">
                     Add one or more departure plans for this pooling route.
                   </p>
@@ -1030,7 +1030,7 @@ const PoolingManager = ({ mode: propMode }) => {
                 <button
                   type="button"
                   onClick={addSchedule}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100"
                 >
                   <Plus size={14} />
                   Add Schedule
@@ -1041,7 +1041,7 @@ const PoolingManager = ({ mode: propMode }) => {
                 {formData.schedules.map((schedule) => (
                   <div key={schedule.id} className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
                     <div className="mb-4 flex items-center justify-between gap-3">
-                      <p className="text-sm font-semibold text-slate-900">{schedule.label || 'New Schedule'}</p>
+                      <p className="text-sm font-black text-slate-900">{schedule.label || 'New Schedule'}</p>
                       {formData.schedules.length > 1 ? (
                         <button
                           type="button"
@@ -1091,7 +1091,7 @@ const PoolingManager = ({ mode: propMode }) => {
                             key={`${schedule.id}-${day}`}
                             type="button"
                             onClick={() => toggleScheduleDay(schedule.id, day)}
-                            className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition ${
+                            className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
                               active
                                 ? 'bg-slate-900 text-white'
                                 : 'border border-slate-200 bg-white text-slate-500'
@@ -1108,8 +1108,8 @@ const PoolingManager = ({ mode: propMode }) => {
             </div>
 
             <div className="space-y-6">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h3 className="text-base font-semibold text-slate-900">Fare Setup</h3>
+              <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm">
+                <h3 className="text-base font-black text-slate-900">Fare Setup</h3>
                 <p className="mt-1 text-xs font-medium text-slate-500">
                   These values control how riders are priced and how many seats they can reserve at once.
                 </p>
@@ -1158,8 +1158,8 @@ const PoolingManager = ({ mode: propMode }) => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h3 className="text-base font-semibold text-slate-900">Pooling Rules</h3>
+              <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm">
+                <h3 className="text-base font-black text-slate-900">Pooling Rules</h3>
                 <p className="mt-1 text-xs font-medium text-slate-500">
                   Switch on the operating rules you want this pooled route to follow.
                 </p>
@@ -1195,15 +1195,15 @@ const PoolingManager = ({ mode: propMode }) => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-indigo-100 p-5 shadow-sm bg-indigo-50">
-                <p className="text-xs font-medium text-slate-400">Live Summary</p>
+              <div className="rounded-[28px] border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-slate-50 p-5 shadow-sm">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Live Summary</p>
                 <div className="mt-4 space-y-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-indigo-600 shadow-sm">
                       <Route size={20} />
                     </div>
                     <div>
-                      <p className="text-lg font-semibold text-slate-900">{formData.routeName || 'Pooling Route'}</p>
+                      <p className="text-lg font-black text-slate-900">{formData.routeName || 'Pooling Route'}</p>
                       <p className="text-sm font-semibold text-slate-500">
                         {formData.originLabel || 'Origin'} to {formData.destinationLabel || 'Destination'}
                       </p>
@@ -1214,30 +1214,30 @@ const PoolingManager = ({ mode: propMode }) => {
                     <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
                       <div className="flex items-center gap-2 text-slate-500">
                         <IndianRupee size={15} />
-                        <span className="text-xs font-medium">Seat Fare</span>
+                        <span className="text-[11px] font-bold uppercase tracking-wide">Seat Fare</span>
                       </div>
-                      <p className="mt-1 text-lg font-semibold text-slate-900">Rs {formData.farePerSeat}</p>
+                      <p className="mt-1 text-lg font-black text-slate-900">Rs {formData.farePerSeat}</p>
                     </div>
                     <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
                       <div className="flex items-center gap-2 text-slate-500">
                         <Users size={15} />
-                        <span className="text-xs font-medium">Vehicles</span>
+                        <span className="text-[11px] font-bold uppercase tracking-wide">Vehicles</span>
                       </div>
-                      <p className="mt-1 text-lg font-semibold text-slate-900">{selectedVehicles.length}</p>
+                      <p className="mt-1 text-lg font-black text-slate-900">{selectedVehicles.length}</p>
                     </div>
                     <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
                       <div className="flex items-center gap-2 text-slate-500">
                         <MapPin size={15} />
-                        <span className="text-xs font-medium">Pickups</span>
+                        <span className="text-[11px] font-bold uppercase tracking-wide">Pickups</span>
                       </div>
-                      <p className="mt-1 text-lg font-semibold text-slate-900">{formData.pickupPoints.length}</p>
+                      <p className="mt-1 text-lg font-black text-slate-900">{formData.pickupPoints.length}</p>
                     </div>
                     <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
                       <div className="flex items-center gap-2 text-slate-500">
                         <CalendarDays size={15} />
-                        <span className="text-xs font-medium">Schedules</span>
+                        <span className="text-[11px] font-bold uppercase tracking-wide">Schedules</span>
                       </div>
-                      <p className="mt-1 text-lg font-semibold text-slate-900">{formData.schedules.length}</p>
+                      <p className="mt-1 text-lg font-black text-slate-900">{formData.schedules.length}</p>
                     </div>
                   </div>
                 </div>
@@ -1248,8 +1248,8 @@ const PoolingManager = ({ mode: propMode }) => {
           <div className="grid grid-cols-1 gap-4 border-t border-slate-100 bg-slate-50/50 p-6 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="space-y-3">
               <div>
-                <p className="text-xs font-medium text-indigo-500">Section 5</p>
-                <h2 className="mt-1 text-lg font-semibold text-slate-900">Publishing</h2>
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-500">Section 5</p>
+                <h2 className="mt-1 text-lg font-black text-slate-900">Publishing</h2>
                 <p className="mt-1 text-sm font-medium text-slate-500">
                   Decide whether this pooling route is active right away or should stay in draft while the route plan is still being prepared.
                 </p>

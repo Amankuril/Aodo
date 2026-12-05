@@ -127,7 +127,7 @@ const UserImportCreate = () => {
       <form onSubmit={submitImport} className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="bg-white rounded-xl border border-gray-200 p-6">
           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-            <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+            <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
               <UploadCloud size={18} />
             </div>
             <div>
@@ -176,7 +176,7 @@ const UserImportCreate = () => {
             {selectedFile && (
               <div className="flex items-center justify-between gap-4 rounded-lg border border-gray-200 bg-white px-4 py-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                     <FileText size={18} />
                   </div>
                   <div className="min-w-0">

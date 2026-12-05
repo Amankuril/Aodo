@@ -131,7 +131,7 @@ function LevelControl({ value, onChange, canWrite, label }) {
               ? o.v === "none"
                 ? "bg-white text-neutral-700 shadow-sm"
                 : o.v === "read"
-                  ? "bg-white text-slate-700 shadow-sm"
+                  ? "bg-white text-sky-700 shadow-sm"
                   : "bg-white text-emerald-700 shadow-sm"
               : "text-neutral-500 hover:text-neutral-800"
           }`}
@@ -164,7 +164,7 @@ function ZonePicker({ title, zones, value, onChange, note }) {
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-medium text-neutral-500">{title}</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">{title}</h3>
         {!all && (
           <button type="button" className="text-xs font-medium text-neutral-600 underline" onClick={() => onChange([])}>
             All zones
@@ -347,7 +347,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
 
         <div className="flex-1 space-y-7 overflow-y-auto px-6 py-5">
           <section className="space-y-3">
-            <h3 className="text-xs font-medium text-neutral-500">Details</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Details</h3>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="space-y-1 text-sm">
                 <span className="font-medium text-neutral-800">Name</span>
@@ -385,7 +385,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
           </section>
 
           <section className="space-y-3">
-            <h3 className="text-xs font-medium text-neutral-500">Access level</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Access level</h3>
             <div className={`grid gap-2 ${meta.roles.length === 3 ? "sm:grid-cols-3" : meta.roles.length === 2 ? "sm:grid-cols-2" : ""}`}>
               {meta.roles.map((r) => {
                 const RoleIcon = (ROLE_META[r.key] || ROLE_META.custom).Icon
@@ -411,7 +411,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
 
           {form.role !== "owner" && (
             <section className="space-y-3">
-              <h3 className="text-xs font-medium text-neutral-500">Panels</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Panels</h3>
               <div className="flex flex-wrap gap-2">
                 {shownServices.map((s) => {
                   const on = form.servicesAccess.includes(s.key)
@@ -435,7 +435,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
           {needsLocations && (
             <section className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-medium text-neutral-500">Taxi service locations</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">Taxi service locations</h3>
                 {meta.serviceLocations.length > 1 && (
                   <button
                     type="button"
@@ -509,7 +509,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
             <section className="space-y-3">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-xs font-medium text-neutral-500">What they can do</h3>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">What they can do</h3>
                   <p className="mt-0.5 text-xs text-neutral-500">
                     {chosen.length
                       ? `${chosen.length} section${chosen.length === 1 ? "" : "s"}: ${manageCount} to manage, ${chosen.length - manageCount} view only.`
@@ -534,7 +534,7 @@ function AdminForm({ meta, editing, onClose, onSaved }) {
                     <span className="text-sm font-semibold text-neutral-800">{g.group}</span>
                     <div className="flex gap-3 text-xs">
                       <button type="button" className="text-neutral-500 hover:text-neutral-900" onClick={() => setGroup(g, "none")}>None</button>
-                      <button type="button" className="text-slate-700 hover:text-slate-900" onClick={() => setGroup(g, "read")}>View all</button>
+                      <button type="button" className="text-sky-700 hover:text-sky-900" onClick={() => setGroup(g, "read")}>View all</button>
                       <button type="button" className="text-emerald-700 hover:text-emerald-900" onClick={() => setGroup(g, "write")}>Manage all</button>
                     </div>
                   </div>
@@ -795,7 +795,7 @@ export default function AdminAccounts() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-sm">
                 <thead>
-                  <tr className="border-b border-neutral-200 text-left text-xs text-neutral-500">
+                  <tr className="border-b border-neutral-200 text-left text-xs uppercase tracking-wider text-neutral-500">
                     <th className="px-4 py-3 font-medium">Admin</th>
                     <th className="px-4 py-3 font-medium">Access</th>
                     <th className="px-4 py-3 font-medium">Panels</th>
@@ -812,7 +812,7 @@ export default function AdminAccounts() {
                       <tr key={r.id} className={r.isActive ? "" : "bg-neutral-50 text-neutral-500"}>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-xs font-medium text-neutral-700">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-xs font-semibold text-neutral-700">
                               {initials(r.name, r.email)}
                             </span>
                             <div className="min-w-0">

@@ -35,7 +35,7 @@ const iconOptions = [
 ]
 
 const colorOptions = [
-  { value: 'text-slate-600 dark:text-slate-400', label: 'Pink', bg: 'bg-slate-100 dark:bg-slate-900/30' },
+  { value: 'text-pink-600 dark:text-pink-400', label: 'Pink', bg: 'bg-pink-100 dark:bg-pink-900/30' },
   { value: 'text-blue-600 dark:text-blue-400', label: 'Blue', bg: 'bg-blue-100 dark:bg-blue-900/30' },
   { value: 'text-green-600 dark:text-green-400', label: 'Green', bg: 'bg-green-100 dark:bg-green-900/30' },
   { value: 'text-accent-orange dark:text-primary-orange/80', label: 'Orange', bg: 'bg-primary-orange/10 dark:bg-accent-orange/50/30' },
@@ -113,8 +113,8 @@ export default function AboutUs() {
           icon: 'Heart',
           title: '',
           description: '',
-          color: 'text-slate-600 dark:text-slate-400',
-          bgColor: 'bg-slate-100 dark:bg-slate-900/30',
+          color: 'text-pink-600 dark:text-pink-400',
+          bgColor: 'bg-pink-100 dark:bg-pink-900/30',
           order: prev.features.length
         }
       ]
@@ -187,7 +187,7 @@ export default function AboutUs() {
     <div className="h-full overflow-y-auto bg-slate-50 p-4 lg:p-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold text-slate-900">About Us</h1>
+          <h1 className="text-2xl font-bold text-slate-900">About Us</h1>
           <p className="text-sm text-slate-600 mt-1">Manage your About page content</p>
         </div>
 

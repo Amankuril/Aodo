@@ -91,7 +91,7 @@ export default function DeliverySupportTickets() {
       })
 
       if (response?.data?.success) {
-        toast.success("Ticket updated")
+        toast.success("Ticket updated successfully!")
         const updatedTicket =
           response?.data?.data?.ticket ||
           response?.data?.ticket ||
@@ -124,7 +124,7 @@ export default function DeliverySupportTickets() {
       })
 
       if (response?.data?.success) {
-        toast.success("Ticket status updated")
+        toast.success("Ticket status updated!")
         await fetchTickets()
         await fetchStats()
       }
@@ -190,7 +190,7 @@ export default function DeliverySupportTickets() {
           <div className="flex items-center gap-3 mb-6">
             <MessageSquare className="w-6 h-6 text-slate-600" />
             <div>
-              <h1 className="text-2xl font-semibold text-slate-900">Delivery Support Tickets</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Delivery Support Tickets</h1>
               <p className="text-sm text-slate-600 mt-1">
                 Manage and respond to support tickets from delivery partners
               </p>
@@ -201,23 +201,23 @@ export default function DeliverySupportTickets() {
           {stats && (
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
               <div className="bg-slate-50 rounded-lg p-4 text-center">
-                <p className="text-2xl font-semibold text-slate-900">{stats.total}</p>
+                <p className="text-2xl font-bold text-slate-900">{stats.total}</p>
                 <p className="text-xs text-slate-600 mt-1">Total</p>
               </div>
               <div className="bg-primary-orange/5 rounded-lg p-4 text-center">
-                <p className="text-2xl font-semibold text-accent-orange/90">{stats.open}</p>
+                <p className="text-2xl font-bold text-accent-orange/90">{stats.open}</p>
                 <p className="text-xs text-accent-orange mt-1">Open</p>
               </div>
               <div className="bg-blue-50 rounded-lg p-4 text-center">
-                <p className="text-2xl font-semibold text-blue-700">{stats.inProgress}</p>
+                <p className="text-2xl font-bold text-blue-700">{stats.inProgress}</p>
                 <p className="text-xs text-blue-600 mt-1">In Progress</p>
               </div>
               <div className="bg-green-50 rounded-lg p-4 text-center">
-                <p className="text-2xl font-semibold text-green-700">{stats.resolved}</p>
+                <p className="text-2xl font-bold text-green-700">{stats.resolved}</p>
                 <p className="text-xs text-green-600 mt-1">Resolved</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-4 text-center">
-                <p className="text-2xl font-semibold text-gray-700">{stats.closed}</p>
+                <p className="text-2xl font-bold text-gray-700">{stats.closed}</p>
                 <p className="text-xs text-gray-600 mt-1">Closed</p>
               </div>
             </div>
@@ -364,7 +364,7 @@ export default function DeliverySupportTickets() {
                   {/* Ticket ID */}
                   {selectedTicket.ticketId && (
                     <div>
-                      <p className="text-xs font-medium text-gray-500 mb-2">Ticket ID</p>
+                      <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wide">Ticket ID</p>
                       <div className="bg-gray-200 text-gray-800 px-4 py-2.5 rounded-lg inline-block">
                         <p className="text-base font-mono font-semibold">
                           #{selectedTicket.ticketId}
@@ -375,13 +375,13 @@ export default function DeliverySupportTickets() {
 
                   {/* Subject */}
                   <div>
-                    <p className="text-xs font-medium text-gray-500 mb-2">Subject</p>
+                    <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wide">Subject</p>
                     <p className="text-base text-gray-900 font-semibold">{selectedTicket.subject}</p>
                   </div>
 
                   {/* Description / Issue */}
                   <div>
-                    <p className="text-xs font-medium text-gray-500 mb-2">Description / Issue</p>
+                    <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wide">Description / Issue</p>
                     <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 max-h-64 overflow-y-auto">
                       <p className="text-sm text-gray-900 whitespace-pre-wrap leading-relaxed">
                         {selectedTicket.description}
@@ -392,24 +392,24 @@ export default function DeliverySupportTickets() {
                   {/* Status, Priority, Category */}
                   <div className="grid grid-cols-3 gap-4">
                     <div>
-                      <p className="text-xs font-medium text-gray-500 mb-2">Status</p>
-                      <span className={`inline-block px-4 py-2 rounded-full text-xs font-medium ${getStatusColor(selectedTicket.status)}`}>
+                      <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wide">Status</p>
+                      <span className={`inline-block px-4 py-2 rounded-full text-xs font-semibold ${getStatusColor(selectedTicket.status)}`}>
                         {selectedTicket.status.charAt(0).toUpperCase() + selectedTicket.status.slice(1).replace('_', ' ')}
                       </span>
                     </div>
                     <div>
-                      <p className="text-xs font-medium text-gray-500 mb-2">Priority</p>
+                      <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wide">Priority</p>
                       <p className="text-sm text-gray-900 capitalize font-semibold">{selectedTicket.priority}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-medium text-gray-500 mb-2">Category</p>
+                      <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wide">Category</p>
                       <p className="text-sm text-gray-900 capitalize font-semibold">{selectedTicket.category}</p>
                     </div>
                   </div>
 
                   {/* Created Date */}
                   <div>
-                    <p className="text-xs font-medium text-gray-500 mb-1">Created</p>
+                    <p className="text-xs font-medium text-gray-500 mb-1 uppercase tracking-wide">Created</p>
                     <p className="text-sm text-gray-900">{formatDateTime(selectedTicket.createdAt)}</p>
                   </div>
                 </div>
@@ -423,16 +423,16 @@ export default function DeliverySupportTickets() {
                 </div>
                 <div className="pl-4 space-y-3">
                   <div>
-                    <p className="text-xs font-medium text-gray-500 mb-1">Name</p>
+                    <p className="text-xs font-medium text-gray-500 mb-1 uppercase tracking-wide">Name</p>
                     <p className="text-sm text-gray-900 font-semibold">{selectedTicket.deliveryPartner?.name || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-gray-500 mb-1">Phone Number</p>
+                    <p className="text-xs font-medium text-gray-500 mb-1 uppercase tracking-wide">Phone Number</p>
                     <p className="text-sm text-gray-900">{selectedTicket.deliveryPartner?.phone || 'N/A'}</p>
                   </div>
                   {selectedTicket.deliveryPartner?._id && (
                     <div>
-                      <p className="text-xs font-medium text-gray-500 mb-1">ID</p>
+                      <p className="text-xs font-medium text-gray-500 mb-1 uppercase tracking-wide">ID</p>
                       <p className="text-sm text-gray-900">DP-{String(selectedTicket.deliveryPartner._id).slice(-8).toUpperCase()}</p>
                     </div>
                   )}

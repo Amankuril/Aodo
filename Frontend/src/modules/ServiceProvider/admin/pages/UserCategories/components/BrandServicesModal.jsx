@@ -134,7 +134,7 @@ const BrandServicesModal = ({ isOpen, onClose, brand }) => {
       <div className="space-y-6">
         {/* Form */}
         <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
-          <h3 className="text-sm font-medium text-gray-700 mb-3">
+          <h3 className="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">
             {editingId ? 'Edit Service' : 'Add New Service'}
           </h3>
           <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
@@ -195,10 +195,10 @@ const BrandServicesModal = ({ isOpen, onClose, brand }) => {
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">Title</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">Price</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">GST</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500">Actions</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase">Title</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase">Price</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase">GST</th>
+                <th className="px-4 py-3 text-right text-xs font-bold text-gray-500 uppercase">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">

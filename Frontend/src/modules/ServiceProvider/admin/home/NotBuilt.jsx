@@ -19,7 +19,7 @@ export default function NotBuilt({ kind }) {
         <p className="text-sm text-slate-500 mt-1">The home-services backend does not have this feature yet, so there is nothing to show here.</p>
         {page.plan.length ? (
           <div className="text-left mt-5">
-            <p className="text-xs font-medium text-slate-500 mb-2">Planned</p>
+            <p className="text-xs font-medium text-slate-500 mb-2">PLANNED</p>
             <ul className="text-sm text-slate-700 list-disc pl-5 space-y-1">{page.plan.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
         ) : null}

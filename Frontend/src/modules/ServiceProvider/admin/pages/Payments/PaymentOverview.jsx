@@ -115,7 +115,7 @@ const PaymentOverview = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'completed': return 'bg-green-100 text-green-700';
-      case 'pending': return 'bg-amber-100 text-amber-700';
+      case 'pending': return 'bg-yellow-100 text-yellow-700';
       case 'failed': return 'bg-red-100 text-red-700';
       case 'refunded': return 'bg-purple-100 text-purple-700';
       default: return 'bg-gray-100 text-gray-700';
@@ -174,30 +174,30 @@ const PaymentOverview = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
           <div>
-            <p className="text-gray-500 text-xs font-medium">Total Revenue</p>
-            <h3 className="text-2xl font-semibold text-gray-800 mt-1">{formatCurrency(stats.totalRevenue)}</h3>
+            <p className="text-gray-500 text-xs font-medium uppercase tracking-wider">Total Revenue</p>
+            <h3 className="text-2xl font-bold text-gray-800 mt-1">{formatCurrency(stats.totalRevenue)}</h3>
           </div>
-          <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+          <div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
             <FiDollarSign className="w-5 h-5" />
           </div>
         </div>
 
         <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
           <div>
-            <p className="text-gray-500 text-xs font-medium">Total Refunds</p>
-            <h3 className="text-2xl font-semibold text-gray-800 mt-1">{formatCurrency(stats.totalRefunds)}</h3>
+            <p className="text-gray-500 text-xs font-medium uppercase tracking-wider">Total Refunds</p>
+            <h3 className="text-2xl font-bold text-gray-800 mt-1">{formatCurrency(stats.totalRefunds)}</h3>
           </div>
-          <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+          <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600">
             <FiTrendingDown className="w-5 h-5" />
           </div>
         </div>
 
         <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
           <div>
-            <p className="text-gray-500 text-xs font-medium">Net Revenue</p>
-            <h3 className="text-2xl font-semibold text-gray-800 mt-1">{formatCurrency(stats.netRevenue)}</h3>
+            <p className="text-gray-500 text-xs font-medium uppercase tracking-wider">Net Revenue</p>
+            <h3 className="text-2xl font-bold text-gray-800 mt-1">{formatCurrency(stats.netRevenue)}</h3>
           </div>
-          <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+          <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
             <FiTrendingUp className="w-5 h-5" />
           </div>
         </div>
@@ -259,13 +259,13 @@ const PaymentOverview = () => {
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
-                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Transaction ID</th>
-                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">User / Entity</th>
-                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Type</th>
-                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Amount</th>
-                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Status</th>
-                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Date</th>
-                <th className="py-3 px-4 text-left text-xs font-medium text-gray-500">Ref ID</th>
+                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Transaction ID</th>
+                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User / Entity</th>
+                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Type</th>
+                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Amount</th>
+                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
+                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Ref ID</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -296,9 +296,9 @@ const PaymentOverview = () => {
                           <span className="text-sm font-medium text-gray-800">
                             {tx.userId?.name || tx.vendorId?.businessName || tx.vendorId?.name || tx.workerId?.name || 'Unknown'}
                           </span>
-                          {tx.userId && <span className="text-[11px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">User</span>}
-                          {tx.vendorId && <span className="text-[11px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">Vendor</span>}
-                          {tx.workerId && <span className="text-[11px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-medium">Worker</span>}
+                          {tx.userId && <span className="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">User</span>}
+                          {tx.vendorId && <span className="text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">Vendor</span>}
+                          {tx.workerId && <span className="text-[10px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-medium">Worker</span>}
                         </div>
                         <span className="text-xs text-gray-400">
                           {tx.userId?.email || tx.vendorId?.email || tx.workerId?.email || ''}

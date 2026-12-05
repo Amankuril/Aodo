@@ -170,11 +170,11 @@ export default function BasicCampaign() {
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
               <Megaphone className="w-5 h-5 text-white" />
             </div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-semibold text-slate-900">Basic Campaign</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Basic Campaign</h1>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredCampaigns.length}
               </span>
@@ -241,7 +241,7 @@ export default function BasicCampaign() {
             <Filter className="w-4 h-4" />
             <span>Filter</span>
             {activeFiltersCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
                 {activeFiltersCount}
               </span>
             )}
@@ -263,7 +263,7 @@ export default function BasicCampaign() {
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 {visibleColumns.si && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>SI</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -271,7 +271,7 @@ export default function BasicCampaign() {
                   </th>
                 )}
                 {visibleColumns.title && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Title</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -279,7 +279,7 @@ export default function BasicCampaign() {
                   </th>
                 )}
                 {visibleColumns.dateDuration && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Date Duration</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -287,7 +287,7 @@ export default function BasicCampaign() {
                   </th>
                 )}
                 {visibleColumns.timeDuration && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Time Duration</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -295,7 +295,7 @@ export default function BasicCampaign() {
                   </th>
                 )}
                 {visibleColumns.status && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Status</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -303,7 +303,7 @@ export default function BasicCampaign() {
                   </th>
                 )}
                 {visibleColumns.actions && (
-                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     Action
                   </th>
                 )}

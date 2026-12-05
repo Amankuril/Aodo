@@ -77,8 +77,8 @@ export default function AddFund() {
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center"><Wallet className="w-5 h-5 text-white" /></div>
-            <h1 className="text-2xl font-semibold text-slate-900">Add Fund</h1>
+            <div className="w-10 h-10 rounded-lg bg-green-500 flex items-center justify-center"><Wallet className="w-5 h-5 text-white" /></div>
+            <h1 className="text-2xl font-bold text-slate-900">Add Fund</h1>
           </div>
           <p className="text-sm text-slate-500 mb-6">Adds money to a customer's wallet, paid by the platform. At most ₹{MAX_RUPEES} at a time.</p>
           <form onSubmit={submit} className="space-y-6">
@@ -124,12 +124,12 @@ export default function AddFund() {
         </div>
 
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <h2 className="text-lg font-semibold text-slate-900 mb-4">Recent funds</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Recent funds</h2>
           {funds.length === 0 ? <p className="text-sm text-slate-500">No funds added yet</p> : (
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
-                  <tr>{["Customer", "Amount", "Reason", "Date"].map((h) => <th key={h} className="px-4 py-3 text-left text-xs font-medium text-slate-700">{h}</th>)}</tr>
+                  <tr>{["Customer", "Amount", "Reason", "Date"].map((h) => <th key={h} className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">{h}</th>)}</tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {funds.map((f) => (

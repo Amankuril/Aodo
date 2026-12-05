@@ -139,7 +139,7 @@ export default function CashLimitSettlement() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
             <Receipt className="w-5 h-5 text-emerald-600" />
-            <h1 className="text-2xl font-semibold text-slate-900">Cash limit settlement</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Cash limit settlement</h1>
           </div>
           <p className="text-sm text-slate-600 mt-1">
             Deposit (cash limit settlement) transactions from delivery boys. Amount is added to available limit and deducted from cash in hand.
@@ -147,7 +147,7 @@ export default function CashLimitSettlement() {
         </div>
 
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-          <h2 className="text-xl font-semibold text-slate-900 mb-1">Record cash deposit</h2>
+          <h2 className="text-xl font-bold text-slate-900 mb-1">Record cash deposit</h2>
           <p className="text-sm text-slate-600 mb-4">A rider hands cash in: pick the rider and write down the amount. It is taken off their cash in hand.</p>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
             <label className="text-sm font-medium text-slate-700">
@@ -223,7 +223,7 @@ export default function CashLimitSettlement() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-semibold text-slate-900">Transactions</h2>
+              <h2 className="text-xl font-bold text-slate-900">Transactions</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {total}
               </span>
@@ -250,13 +250,13 @@ export default function CashLimitSettlement() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">#</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Date</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Delivery</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">ID</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Amount</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Status</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Razorpay</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">#</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Date</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Delivery</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">ID</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Amount</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Status</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Razorpay</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">

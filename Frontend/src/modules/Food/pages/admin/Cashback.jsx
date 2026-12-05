@@ -125,7 +125,7 @@ export default function Cashback() {
             <div className="w-10 h-10 rounded-lg bg-primary-orange/50 flex items-center justify-center">
               <RefreshCw className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-semibold text-slate-900">{editingId ? "Edit Cashback Offer" : "Create Cashback Offer"}</h1>
+            <h1 className="text-2xl font-bold text-slate-900">{editingId ? "Edit Cashback Offer" : "Create Cashback Offer"}</h1>
           </div>
           <p className="text-sm text-slate-500 mb-6">Paid into the customer's wallet once, when the order is delivered. If several offers are live, the newest one applies.</p>
 
@@ -186,7 +186,7 @@ export default function Cashback() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-3">
-              <h2 className="text-xl font-semibold text-slate-900">Cashback Offers</h2>
+              <h2 className="text-xl font-bold text-slate-900">Cashback Offers</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">{filtered.length}</span>
             </div>
             <div className="flex items-center gap-3">
@@ -207,7 +207,7 @@ export default function Cashback() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {["SI", "Title", "Cashback", "Min order", "Per customer", "Duration", "Paid", "Status", "Action"].map((h) => (
-                    <th key={h} className="px-4 py-3 text-left text-xs font-medium text-slate-700">{h}</th>
+                    <th key={h} className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -219,7 +219,7 @@ export default function Cashback() {
                 ) : filtered.map((o, i) => (
                   <tr key={o.id} className="hover:bg-slate-50">
                     <td className="px-4 py-3 text-sm text-slate-700">{i + 1}</td>
-                    <td className="px-4 py-3 text-sm font-medium text-slate-900">{o.title}{o.firstOrderOnly && <span className="ml-2 text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700">First order</span>}</td>
+                    <td className="px-4 py-3 text-sm font-medium text-slate-900">{o.title}{o.firstOrderOnly && <span className="ml-2 text-[10px] px-2 py-0.5 rounded bg-blue-50 text-blue-700">First order</span>}</td>
                     <td className="px-4 py-3 text-sm text-slate-700">{o.cashbackType === "percentage" ? `${o.cashbackValue}%${o.maxCashback ? ` (max ₹${o.maxCashback})` : ""}` : `₹${o.cashbackValue}`}</td>
                     <td className="px-4 py-3 text-sm text-slate-700">₹{o.minOrderValue || 0}</td>
                     <td className="px-4 py-3 text-sm text-slate-700">{o.perUserLimit ? `${o.perUserLimit} time(s)` : "No limit"}</td>

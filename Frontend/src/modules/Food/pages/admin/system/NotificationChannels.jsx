@@ -60,8 +60,8 @@ export default function NotificationChannels() {
       <div className="max-w-6xl mx-auto">
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center"><Bell className="w-5 h-5 text-white" /></div>
-            <h1 className="text-2xl font-semibold text-slate-900">Notification Channels</h1>
+            <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center"><Bell className="w-5 h-5 text-white" /></div>
+            <h1 className="text-2xl font-bold text-slate-900">Notification Channels</h1>
           </div>
           <div className="flex items-start gap-2 text-sm text-slate-600 bg-blue-50 border border-blue-100 rounded-lg p-3">
             <Info className="w-4 h-4 mt-0.5 text-blue-600 shrink-0" />
@@ -78,7 +78,7 @@ export default function NotificationChannels() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
-                <tr>{["Topic", "Push notification", "SMS", "Mail"].map((h) => <th key={h} className="px-4 py-3 text-left text-xs font-medium text-slate-700">{h}</th>)}</tr>
+                <tr>{["Topic", "Push notification", "SMS", "Mail"].map((h) => <th key={h} className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">{h}</th>)}</tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {loading ? (

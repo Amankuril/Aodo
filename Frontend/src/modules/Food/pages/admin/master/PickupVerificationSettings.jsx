@@ -62,7 +62,7 @@ function MethodPicker({ value, onChange, disabled }) {
             <span className="min-w-0">
               <span className="flex items-center gap-2 text-sm font-semibold text-neutral-900">
                 {title}
-                <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600">{tag}</span>
+                <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-neutral-600">{tag}</span>
               </span>
               <span className="mt-0.5 block text-xs text-neutral-500">{text}</span>
             </span>
@@ -231,7 +231,7 @@ export default function PickupVerificationSettings() {
   return (
     <div className="mx-auto max-w-4xl space-y-5">
       <div>
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-neutral-900">
+        <h1 className="flex items-center gap-2 text-xl font-bold text-neutral-900">
           <ShieldCheck className="h-5 w-5" /> Pickup Verification
         </h1>
         <p className="mt-1 text-sm text-neutral-500">Choose how delivery partners confirm they collected the right order from the restaurant or store.</p>
@@ -328,7 +328,7 @@ export default function PickupVerificationSettings() {
                   <div className="min-w-0">
                     <p className="flex items-center gap-1.5 text-sm font-medium text-neutral-900">
                       <Store className="h-3.5 w-3.5 text-neutral-400" /> {r.restaurantName || `Restaurant ${r.scopeId.slice(-6)}`}
-                      {r.module && <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-600">{MODULE_LABEL[r.module] || r.module}</span>}
+                      {r.module && <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] text-neutral-600">{MODULE_LABEL[r.module] || r.module}</span>}
                     </p>
                     <p className="text-sm text-neutral-600">{summary(r.value)}</p>
                     <Meta row={r} />

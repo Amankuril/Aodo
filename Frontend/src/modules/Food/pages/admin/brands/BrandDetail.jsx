@@ -158,7 +158,7 @@ function MenuCopyDialog({ brand, outlets, onClose }) {
         <div className="space-y-3">
           <p className="text-sm text-slate-600">From <b>{nameOf(result.from)}</b> ({result.sourceDishes} approved dishes):</p>
           <table className="w-full text-sm">
-            <thead className="text-left text-xs capitalize text-slate-500"><tr><th className="py-1">Outlet</th><th>Copied</th><th>Updated</th><th>Already there</th><th>Add-ons</th></tr></thead>
+            <thead className="text-left text-xs uppercase text-slate-500"><tr><th className="py-1">Outlet</th><th>Copied</th><th>Updated</th><th>Already there</th><th>Add-ons</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {result.targets.map((t) => (
                 <tr key={t.restaurantId}><td className="py-1.5 font-medium">{nameOf(t.restaurantId)}</td><td>{t.copied}</td><td>{t.updated}</td><td>{t.skipped}</td><td>{t.addonsCopied}</td></tr>
@@ -321,7 +321,7 @@ export default function BrandDetail() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-semibold text-slate-900">{brand.name}</h1>
-              <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${brand.status === "active" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{brand.status === "active" ? "Active" : "Inactive"}</span>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${brand.status === "active" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{brand.status === "active" ? "Active" : "Inactive"}</span>
             </div>
             <p className="text-sm text-slate-500">{[brand.ownerName, brand.ownerPhone, brand.ownerEmail].filter(Boolean).join(" · ") || "No owner details"}</p>
           </div>
@@ -338,7 +338,7 @@ export default function BrandDetail() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         {[["Outlets", t.outlets], ["Open now", t.open], ["Orders (all time)", t.orders], ["Revenue (30 days)", inr(t.revenue30)], ["Revenue (all time)", inr(t.revenue)]].map(([label, value]) => (
           <div key={label} className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-            <p className="text-xs font-medium text-slate-500">{label}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
             <p className="mt-1 text-xl font-semibold text-slate-900">{value ?? 0}</p>
           </div>
         ))}
@@ -364,7 +364,7 @@ export default function BrandDetail() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
+              <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
                   <th className="px-4 py-3"><input type="checkbox" checked={allChecked} onChange={(e) => setSelected(e.target.checked ? outlets.map((o) => o.id) : [])} aria-label="Select all outlets" /></th>
                   <th className="px-4 py-3">Outlet</th>
@@ -386,9 +386,9 @@ export default function BrandDetail() {
                     </td>
                     <td className="px-4 py-3 text-slate-600">{[o.area, o.city].filter(Boolean).join(", ") || "—"}<div className="text-xs text-slate-400">{o.zone}</div></td>
                     <td className="px-4 py-3">
-                      {o.status !== "approved" ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 capitalize">{o.status}</span>
-                        : o.isAcceptingOrders ? <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">Open</span>
-                          : <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">Closed</span>}
+                      {o.status !== "approved" ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 capitalize">{o.status}</span>
+                        : o.isAcceptingOrders ? <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">Open</span>
+                          : <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Closed</span>}
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums">{o.orders}<div className="text-xs text-slate-400">{o.orders30} in 30d</div></td>
                     <td className="px-4 py-3 text-right tabular-nums">{inr(o.revenue30)}</td>
@@ -420,7 +420,7 @@ export default function BrandDetail() {
           <p className="py-10 text-center text-sm text-slate-500">No outlets to compare.</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
+            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
               <tr><th className="px-4 py-3">Outlet</th><th className="px-4 py-3 text-right">Orders</th><th className="px-4 py-3 text-right">Delivered</th><th className="px-4 py-3 text-right">Cancelled</th><th className="px-4 py-3 text-right">Revenue</th><th className="px-4 py-3 text-right">Avg order</th><th className="px-4 py-3 text-right">Rating</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

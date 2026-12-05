@@ -33,9 +33,9 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
     return (
       <div className="bg-white rounded-xl shadow-sm border border-slate-200">
         <div className="flex flex-col items-center justify-center py-20">
-          <div className="w-32 h-32 rounded-2xl flex items-center justify-center mb-6 shadow-inner" bg-slate-100>
+          <div className="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-6 shadow-inner">
             <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-md">
-              <span className="text-5xl text-primary-orange/50 font-semibold">!</span>
+              <span className="text-5xl text-primary-orange/50 font-bold">!</span>
             </div>
           </div>
           <p className="text-lg font-semibold text-slate-700 mb-1">No Data Found</p>
@@ -52,7 +52,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
               {visibleColumns.si && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>SI</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -60,7 +60,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.orderId && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Order ID</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -68,7 +68,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.userInfo && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>User Name & Number</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -76,7 +76,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.restaurantName && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Restaurant Name</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -84,7 +84,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.deliveryBoy && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Delivery Boy Name & Number</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -92,7 +92,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.status && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Status</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -100,7 +100,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                 </th>
               )}
               {visibleColumns.actions && (
-                <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   Actions
                 </th>
               )}
@@ -155,7 +155,7 @@ export default function OrderDetectDeliveryTable({ orders, visibleColumns, onVie
                         </div>
                       </div>
                     ) : (
-                      <span className="text-sm text-slate-400">Not assigned</span>
+                      <span className="text-sm text-slate-400 italic">Not assigned</span>
                     )}
                   </td>
                 )}

@@ -62,13 +62,13 @@ const OwnerReport = () => {
         <div className="flex items-center gap-2 text-xs text-gray-400 mb-3 font-medium">
           <span>Owner Report</span>
           <ChevronRight size={14} className="opacity-50" />
-          <span className="text-gray-600 font-semibold">Owner Report</span>
+          <span className="text-gray-600 font-semibold italic">Owner Report</span>
         </div>
         <div className="flex items-center justify-between border-b border-gray-100 pb-5">
-          <h1 className="text-2xl font-semibold text-[#334155] tracking-tight">Owner Report</h1>
+          <h1 className="text-2xl font-bold text-[#334155] tracking-tight uppercase">Owner Report</h1>
           <button 
             onClick={() => window.history.back()}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm active:scale-95"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm active:scale-95"
           >
             <ArrowLeft size={16} strokeWidth={2.5} /> Back
           </button>
@@ -191,10 +191,10 @@ const OwnerReport = () => {
             <button 
               onClick={handleDownload}
               disabled={!isFormValid || isDownloading}
-              className={`flex items-center gap-3 px-8 py-3.5 rounded-xl text-[15px] font-semibold tracking-wide transition-all active:scale-95 shadow-lg ${
+              className={`flex items-center gap-3 px-8 py-3.5 rounded-xl text-[15px] font-bold tracking-wide transition-all active:scale-95 shadow-lg ${
                 (!isFormValid || isDownloading)
                 ? 'bg-gray-100 text-gray-400 cursor-not-allowed shadow-none'
-                : 'bg-[#4338CA] text-white hover:bg-[#3730A3] '
+                : 'bg-[#4338CA] text-white hover:bg-[#3730A3] shadow-indigo-200'
               }`}
             >
               {isDownloading ? (

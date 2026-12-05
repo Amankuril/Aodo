@@ -31,14 +31,14 @@ const VendorPayments = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 rounded-2xl text-white shadow-lg bg-blue-600">
+        <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-6 rounded-2xl text-white shadow-lg shadow-blue-200">
           <div className="flex justify-between items-start mb-4">
             <div className="p-2 bg-white/20 rounded-lg">
               <FiDollarSign className="w-6 h-6" />
             </div>
-            <span className="text-xs font-semibold bg-white/20 px-2 py-1 rounded">Total Platform Balance</span>
+            <span className="text-xs font-bold bg-white/20 px-2 py-1 rounded">Total Platform Balance</span>
           </div>
-          <h3 className="text-3xl font-semibold mb-1">
+          <h3 className="text-3xl font-bold mb-1">
             ₹{vendors.reduce((acc, v) => acc + (v.wallet?.balance || 0), 0).toLocaleString()}
           </h3>
           <p className="text-blue-100 text-sm">Across {vendors.length} vendors</p>
@@ -51,7 +51,7 @@ const VendorPayments = () => {
             </div>
             <span className="text-sm font-medium text-gray-500">Total Vendor Earnings</span>
           </div>
-          <div className="text-2xl font-semibold text-gray-900">
+          <div className="text-2xl font-bold text-gray-900">
             ₹{vendors.reduce((acc, v) => acc + (v.wallet?.totalEarnings || 0), 0).toLocaleString()}
           </div>
         </div>
@@ -63,7 +63,7 @@ const VendorPayments = () => {
             </div>
             <span className="text-sm font-medium text-gray-500">Total Pending Payouts</span>
           </div>
-          <div className="text-2xl font-semibold text-gray-900">
+          <div className="text-2xl font-bold text-gray-900">
             ₹{vendors.reduce((acc, v) => acc + (v.wallet?.balance > 0 ? v.wallet.balance : 0), 0).toLocaleString()}
           </div>
         </div>
@@ -84,11 +84,11 @@ const VendorPayments = () => {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Vendor</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Current Balance</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Total Earnings</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Status</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Action</th>
+                  <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Vendor</th>
+                  <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Current Balance</th>
+                  <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Total Earnings</th>
+                  <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -96,25 +96,25 @@ const VendorPayments = () => {
                   <tr key={vendor._id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-gray-900">{vendor.businessName || vendor.name}</span>
+                        <span className="text-sm font-bold text-gray-900">{vendor.businessName || vendor.name}</span>
                         <span className="text-xs text-gray-500">{vendor.phone}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-sm font-semibold text-gray-900">₹{vendor.wallet?.balance?.toLocaleString() || 0}</span>
+                      <span className="text-sm font-bold text-gray-900">₹{vendor.wallet?.balance?.toLocaleString() || 0}</span>
                     </td>
                     <td className="px-6 py-4">
                       <span className="text-sm text-gray-600">₹{vendor.wallet?.totalEarnings?.toLocaleString() || 0}</span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`px-2 py-1 rounded-full text-[11px] font-semibold capitalize ${vendor.approvalStatus === 'approved' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
+                      <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase ${vendor.approvalStatus === 'approved' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
                         }`}>
                         {vendor.approvalStatus}
                       </span>
                     </td>
                     <td className="px-6 py-4">
                       <button
-                        className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${vendor.wallet?.balance > 0
+                        className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${vendor.wallet?.balance > 0
                             ? 'bg-blue-600 text-white hover:bg-blue-700'
                             : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                           }`}

@@ -15,14 +15,14 @@ import { getUnifiedAdminToken } from '../../services/adminSession';
 
 import { describeApiError } from '../../../../shared/utils/apiError';
 const FormSection = ({ title, subTitle, icon: Icon, children }) => (
-  <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-700">
+  <div className="bg-white rounded-[40px] border border-gray-100 shadow-sm overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-700">
     <div className="px-10 py-8 border-b border-gray-50 flex items-center gap-6 bg-gray-50/30">
-      <div className="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center">
+      <div className="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-100">
         <Icon size={28} />
       </div>
       <div>
-        <h3 className="text-[17px] font-semibold text-gray-950 capitalize tracking-tight leading-none mb-1">{title}</h3>
-        <p className="text-xs font-medium text-gray-400">{subTitle}</p>
+        <h3 className="text-[17px] font-black text-gray-950 uppercase tracking-tight leading-none mb-1">{title}</h3>
+        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">{subTitle}</p>
       </div>
     </div>
     <div className="p-10 space-y-8">
@@ -34,14 +34,14 @@ const FormSection = ({ title, subTitle, icon: Icon, children }) => (
 const InputWrapper = ({ label, description, children, required }) => (
   <div className="space-y-3">
     <label className="flex items-center gap-2">
-      <span className="text-[12px] font-medium text-gray-950">{label}</span>
-      {required && <span className="text-rose-500 font-semibold">*</span>}
+      <span className="text-[12px] font-black text-gray-950 uppercase tracking-widest">{label}</span>
+      {required && <span className="text-rose-500 font-black">*</span>}
     </label>
     {children}
     {description && (
       <div className="flex items-start gap-2 px-1">
         <Info size={14} className="text-indigo-400 mt-0.5 shrink-0" />
-        <p className="text-[11px] font-semibold text-gray-400 capitalize tracking-tight leading-relaxed">{description}</p>
+        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-tight leading-relaxed">{description}</p>
       </div>
     )}
   </div>
@@ -132,14 +132,14 @@ const ReferralSettings = () => {
       {/* HEADER */}
       <div className="flex items-end justify-between border-b border-gray-100 pb-8">
         <div>
-          <h1 className="text-6xl font-semibold tracking-tighter text-gray-950 mb-3 leading-none">Rewards<span className="text-indigo-600">.</span></h1>
-          <div className="flex items-center gap-3 text-[12px] font-semibold text-gray-400">
-            <span className="bg-indigo-950 text-white px-3 py-1 rounded-full text-xs">Policy Config</span>
+          <h1 className="text-6xl font-black tracking-tighter text-gray-950 mb-3 uppercase leading-none">Rewards<span className="text-indigo-600">.</span></h1>
+          <div className="flex items-center gap-3 text-[12px] font-black text-gray-400">
+            <span className="bg-indigo-950 text-white px-3 py-1 rounded-full uppercase tracking-widest text-[10px]">Policy Config</span>
             <ChevronRight size={14} />
-            <span className="text-xs">Viral Growth Parameters</span>
+            <span className="uppercase tracking-widest text-[10px]">Viral Growth Parameters</span>
           </div>
         </div>
-        <div className="flex bg-gray-100 p-1.5 rounded-2xl transition-all">
+        <div className="flex bg-gray-100 p-1.5 rounded-[20px] transition-all">
           {[
             { id: 'user', icon: User, label: 'Riders' },
             { id: 'driver', icon: Truck, label: 'Drivers' }
@@ -147,7 +147,7 @@ const ReferralSettings = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-3 px-6 py-3 rounded-2xl text-xs font-medium transition-all ${activeTab === tab.id ? 'bg-white text-indigo-600 shadow-xl scale-105' : 'text-gray-400 hover:text-gray-600'}`}
+              className={`flex items-center gap-3 px-6 py-3 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all ${activeTab === tab.id ? 'bg-white text-indigo-600 shadow-xl scale-105' : 'text-gray-400 hover:text-gray-600'}`}
             >
               <tab.icon size={16} /> {tab.label}
             </button>
@@ -157,10 +157,10 @@ const ReferralSettings = () => {
 
       {/* SUCCESS BANNER */}
       {success && (
-        <div className="bg-emerald-500 text-white p-6 rounded-2xl flex items-center justify-between animate-in slide-in-from-top-4 duration-500 shadow-xl">
+        <div className="bg-emerald-500 text-white p-6 rounded-[32px] flex items-center justify-between animate-in slide-in-from-top-4 duration-500 shadow-xl shadow-emerald-100">
            <div className="flex items-center gap-4">
               <CheckCircle2 size={24} />
-              <p className="text-[12px] font-medium">Configuration Comitted Successfully to Mainnet</p>
+              <p className="text-[12px] font-black uppercase tracking-widest">Configuration Comitted Successfully to Mainnet</p>
            </div>
         </div>
       )}
@@ -180,12 +180,12 @@ const ReferralSettings = () => {
               </InputWrapper>
               <InputWrapper label="Referral Amount (Flat ₹)" description="Base reward per successful activation." required>
                 <div className="relative group">
-                  <span className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors font-semibold">₹</span>
+                  <span className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors font-black">₹</span>
                   <input 
                     type="number" 
                     value={userSettings.referral_commission_amount_for_user}
                     onChange={(e) => setUserSettings({...userSettings, referral_commission_amount_for_user: e.target.value})}
-                    className="w-full pl-12 pr-6 py-5 bg-gray-50 border-none rounded-2xl text-[15px] font-semibold text-gray-950 focus:bg-white focus:ring-2 focus:ring-indigo-50 outline-none transition-all shadow-inner"
+                    className="w-full pl-12 pr-6 py-5 bg-gray-50 border-none rounded-3xl text-[15px] font-black text-gray-950 focus:bg-white focus:ring-4 focus:ring-indigo-50 outline-none transition-all shadow-inner"
                   />
                 </div>
               </InputWrapper>
@@ -193,18 +193,18 @@ const ReferralSettings = () => {
                 <select 
                   value={userSettings.referral_type}
                   onChange={(e) => setUserSettings({...userSettings, referral_type: e.target.value})}
-                  className="w-full px-6 py-5 bg-gray-50 border-none rounded-2xl text-[13px] font-semibold text-gray-950 focus:bg-white focus:ring-2 focus:ring-indigo-50 outline-none transition-all shadow-inner appearance-none capitalize"
+                  className="w-full px-6 py-5 bg-gray-50 border-none rounded-3xl text-[13px] font-black text-gray-950 focus:bg-white focus:ring-4 focus:ring-indigo-50 outline-none transition-all shadow-inner appearance-none uppercase"
                 >
                   <option value="instant">Instant Activation</option>
                   <option value="milestone">Milestone Based</option>
                 </select>
               </InputWrapper>
-              <div className="p-8 bg-indigo-50/50 rounded-2xl border border-indigo-50 space-y-4">
+              <div className="p-8 bg-indigo-50/50 rounded-[32px] border border-indigo-50 space-y-4">
                  <div className="flex items-center gap-3">
                     <ShieldCheck className="text-indigo-600" size={20} />
-                    <span className="text-[12px] font-medium text-indigo-950">Global Constraints</span>
+                    <span className="text-[12px] font-black uppercase text-indigo-950 tracking-widest">Global Constraints</span>
                  </div>
-                 <p className="text-[11px] font-semibold text-indigo-400 capitalize tracking-tight leading-relaxed">
+                 <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-tight leading-relaxed">
                    User referral policies are subject to regional fraud detection algorithms. Max referral limit per user is currently set to 50 active nodes.
                  </p>
               </div>
@@ -212,7 +212,7 @@ const ReferralSettings = () => {
             <button 
               onClick={() => handleUpdate('user')}
               disabled={saving}
-              className="w-full py-6 bg-indigo-950 text-white rounded-2xl text-[13px] font-medium hover:bg-gray-900 transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-[0.98]"
+              className="w-full py-6 bg-indigo-950 text-white rounded-[32px] text-[13px] font-black uppercase tracking-[0.3em] hover:bg-gray-900 transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-[0.98]"
             >
               {saving ? <Loader2 className="animate-spin" /> : <Save size={20} />}
               Commit Policy Changes
@@ -235,14 +235,14 @@ const ReferralSettings = () => {
                     type="number" 
                     value={driverSettings.referral_commission_amount_for_user}
                     onChange={(e) => setDriverSettings({...driverSettings, referral_commission_amount_for_user: e.target.value})}
-                    className="w-full px-6 py-5 bg-gray-50 border-none rounded-2xl text-[15px] font-semibold text-gray-950 focus:bg-white focus:ring-2 focus:ring-indigo-50 outline-none transition-all shadow-inner"
+                    className="w-full px-6 py-5 bg-gray-50 border-none rounded-3xl text-[15px] font-black text-gray-950 focus:bg-white focus:ring-4 focus:ring-indigo-50 outline-none transition-all shadow-inner"
                   />
                 </InputWrapper>
              </div>
              <button 
               onClick={() => handleUpdate('driver')}
               disabled={saving}
-              className="w-full py-6 bg-gray-950 text-white rounded-2xl text-[13px] font-medium transition-all shadow-2xl flex items-center justify-center gap-3"
+              className="w-full py-6 bg-gray-950 text-white rounded-[32px] text-[13px] font-black uppercase tracking-[0.3em] transition-all shadow-2xl flex items-center justify-center gap-3"
             >
               {saving ? <Loader2 className="animate-spin" /> : <Save size={20} />}
               Update Fleet Incentives

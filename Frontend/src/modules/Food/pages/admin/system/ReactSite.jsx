@@ -13,7 +13,7 @@ export default function ReactSite() {
   const handleSave = (e) => {
     e.preventDefault()
     debugLog("Saving React Site:", { reactLicenseCode, reactDomain })
-    alert("React Site settings saved")
+    alert("React Site settings saved successfully!")
   }
 
   return (
@@ -23,7 +23,7 @@ export default function ReactSite() {
         <div className="mb-3">
           <div className="flex items-center gap-2">
             <Monitor className="w-5 h-5 text-slate-600" />
-            <h1 className="text-lg font-semibold text-slate-900">React Site Setup</h1>
+            <h1 className="text-lg font-bold text-slate-900">React Site Setup</h1>
           </div>
         </div>
 

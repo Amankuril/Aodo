@@ -125,7 +125,7 @@ export default function RestaurantComplaints() {
   const getStatusIcon = (status) => {
     switch (status) {
       case 'pending':
-        return <Clock className="w-4 h-4 text-amber-600" />
+        return <Clock className="w-4 h-4 text-yellow-600" />
       case 'in_progress':
         return <AlertCircle className="w-4 h-4 text-blue-600" />
       case 'resolved':
@@ -140,7 +140,7 @@ export default function RestaurantComplaints() {
   const getStatusColor = (status) => {
     switch (status) {
       case 'pending':
-        return 'bg-amber-100 text-amber-800'
+        return 'bg-yellow-100 text-yellow-800'
       case 'in_progress':
         return 'bg-blue-100 text-blue-800'
       case 'resolved':
@@ -155,7 +155,7 @@ export default function RestaurantComplaints() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Restaurant Complaints</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Restaurant Complaints</h1>
         <p className="text-sm text-gray-500 mt-1">Manage and track customer complaints</p>
       </div>
 

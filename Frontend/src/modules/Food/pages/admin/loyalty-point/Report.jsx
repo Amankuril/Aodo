@@ -144,7 +144,7 @@ export default function Report() {
   return (
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-2xl font-semibold text-slate-900 mb-6">Customer Loyalty Point Report</h1>
+        <h1 className="text-2xl font-bold text-slate-900 mb-6">Customer Loyalty Point Report</h1>
 
         {/* Filter Options */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
@@ -211,7 +211,7 @@ export default function Report() {
                 <Filter className="w-4 h-4" />
                 Filter
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -222,34 +222,34 @@ export default function Report() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <div className="rounded-xl shadow-sm border border-green-200 p-6 bg-green-50">
+          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl shadow-sm border border-green-200 p-6">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-green-800">Debit</h3>
               <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center">
                 <TrendingUp className="w-5 h-5 text-green-700" />
               </div>
             </div>
-            <p className="text-2xl font-semibold text-green-900">{totalDebit.toFixed(3)}</p>
+            <p className="text-2xl font-bold text-green-900">{totalDebit.toFixed(3)}</p>
           </div>
 
-          <div className="rounded-xl shadow-sm border border-red-200 p-6 bg-red-50">
+          <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl shadow-sm border border-red-200 p-6">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-red-800">Credit</h3>
               <div className="w-10 h-10 rounded-lg bg-red-200 flex items-center justify-center">
                 <Wallet className="w-5 h-5 text-red-700" />
               </div>
             </div>
-            <p className="text-2xl font-semibold text-red-900">{totalCredit.toFixed(3)}</p>
+            <p className="text-2xl font-bold text-red-900">{totalCredit.toFixed(3)}</p>
           </div>
 
-          <div className="rounded-xl shadow-sm border border-blue-200 p-6 bg-blue-50">
+          <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl shadow-sm border border-blue-200 p-6">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-blue-800">Balance</h3>
               <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center">
                 <Utensils className="w-5 h-5 text-blue-700" />
               </div>
             </div>
-            <p className="text-2xl font-semibold text-blue-900">{balance}</p>
+            <p className="text-2xl font-bold text-blue-900">{balance}</p>
           </div>
         </div>
 
@@ -277,7 +277,7 @@ export default function Report() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-semibold">Export</span>
+                    <span className="text-black font-bold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>
@@ -317,31 +317,31 @@ export default function Report() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {visibleColumns.si && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>
                   )}
                   {visibleColumns.transactionId && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Transaction Id</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Transaction Id</th>
                   )}
                   {visibleColumns.customer && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Customer</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Customer</th>
                   )}
                   {visibleColumns.credit && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Credit</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Credit</th>
                   )}
                   {visibleColumns.debit && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Debit</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Debit</th>
                   )}
                   {visibleColumns.balance && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Balance</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Balance</th>
                   )}
                   {visibleColumns.transactionType && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Transaction Type</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Transaction Type</th>
                   )}
                   {visibleColumns.reference && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Reference</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Reference</th>
                   )}
                   {visibleColumns.createdAt && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Created At</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Created At</th>
                   )}
                 </tr>
               </thead>

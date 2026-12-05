@@ -86,7 +86,7 @@ const ReviewsPage = () => {
         {[1, 2, 3, 4, 5].map((star) => (
           <FiStar
             key={star}
-            className={`w-4 h-4 ${star <= rating ? 'text-amber-400 fill-amber-400' : 'text-gray-300'
+            className={`w-4 h-4 ${star <= rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
               }`}
           />
         ))}
@@ -100,15 +100,15 @@ const ReviewsPage = () => {
       {stats && (
         <div className="flex justify-end gap-3 overflow-x-auto pb-2 md:pb-0">
           <div className="bg-white p-3 rounded-xl shadow-sm border border-gray-200 min-w-[120px]">
-            <p className="text-xs text-gray-500 font-medium">Avg Rating</p>
+            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Avg Rating</p>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-xl font-semibold text-gray-900">{stats.averageRating?.toFixed(1)}</span>
-              <FiStar className="text-amber-400 fill-amber-400 w-4 h-4" />
+              <span className="text-xl font-bold text-gray-900">{stats.averageRating?.toFixed(1)}</span>
+              <FiStar className="text-yellow-400 fill-yellow-400 w-4 h-4" />
             </div>
           </div>
           <div className="bg-white p-3 rounded-xl shadow-sm border border-gray-200 min-w-[120px]">
-            <p className="text-xs text-gray-500 font-medium">Total Reviews</p>
-            <p className="text-xl font-semibold text-gray-900 mt-0.5">{stats.totalReviews}</p>
+            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Total Reviews</p>
+            <p className="text-xl font-bold text-gray-900 mt-0.5">{stats.totalReviews}</p>
           </div>
         </div>
       )}
@@ -117,7 +117,7 @@ const ReviewsPage = () => {
       <CardShell className="bg-white p-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex-1 min-w-[180px]">
-            <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Rating</label>
+            <label className="block text-xs font-bold text-gray-700 mb-1 ml-1">Rating</label>
             <select
               value={filters.rating}
               onChange={(e) => setFilters({ ...filters, rating: e.target.value, page: 1 })}
@@ -133,7 +133,7 @@ const ReviewsPage = () => {
           </div>
 
           <div className="flex-1 min-w-[180px]">
-            <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Status</label>
+            <label className="block text-xs font-bold text-gray-700 mb-1 ml-1">Status</label>
             <select
               value={filters.status}
               onChange={(e) => setFilters({ ...filters, status: e.target.value, page: 1 })}
@@ -153,11 +153,11 @@ const ReviewsPage = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-gray-50/80 border-b border-gray-200">
-                <th className="px-4 py-3 text-xs font-medium text-gray-600">Customer</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-600">Feedback</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-600">Entity</th>
-                {/* <th className="px-4 py-3 text-xs font-medium text-gray-600">Status</th> */}
-                {/* <th className="px-4 py-3 text-xs font-medium text-gray-600">Actions</th> */}
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-600 uppercase tracking-wider">Customer</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-600 uppercase tracking-wider">Feedback</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-600 uppercase tracking-wider">Entity</th>
+                {/* <th className="px-4 py-3 text-[10px] font-bold text-gray-600 uppercase tracking-wider">Status</th> */}
+                {/* <th className="px-4 py-3 text-[10px] font-bold text-gray-600 uppercase tracking-wider">Actions</th> */}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -180,12 +180,12 @@ const ReviewsPage = () => {
                   <tr key={review._id} className="hover:bg-gray-50/50 transition-colors">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-primary-50 flex items-center justify-center text-primary-600 text-xs font-medium border border-primary-100">
+                        <div className="w-8 h-8 rounded-full bg-primary-50 flex items-center justify-center text-primary-600 text-xs font-bold border border-primary-100">
                           {review.userId?.name?.charAt(0) || <FiUser />}
                         </div>
                         <div>
-                          <p className="font-semibold text-gray-900 text-sm">{review.userId?.name || 'Deleted User'}</p>
-                          <p className="text-[11px] text-gray-500 font-medium">{review.userId?.phone}</p>
+                          <p className="font-bold text-gray-900 text-sm">{review.userId?.name || 'Deleted User'}</p>
+                          <p className="text-[10px] text-gray-500 font-medium">{review.userId?.phone}</p>
                         </div>
                       </div>
                     </td>
@@ -193,7 +193,7 @@ const ReviewsPage = () => {
                       <div className="space-y-1">
                         {renderStars(review.rating)}
                         <p className="text-slate-700 text-xs leading-snug line-clamp-2">{review.review}</p>
-                        <p className="text-[11px] font-semibold text-slate-400 capitalize tracking-tight">
+                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-tight">
                           {new Date(review.createdAt).toLocaleDateString(undefined, {
                             year: 'numeric',
                             month: 'short',
@@ -205,29 +205,29 @@ const ReviewsPage = () => {
                     <td className="px-4 py-3">
                       <div className="space-y-1">
                         {review.vendorId ? (
-                          <div className="flex items-center gap-1.5 text-[11px]">
+                          <div className="flex items-center gap-1.5 text-[10px]">
                             <FiBriefcase className="text-slate-400 w-3 h-3" />
-                            <span className="font-semibold text-slate-700">{review.vendorId.businessName}</span>
+                            <span className="font-bold text-slate-700">{review.vendorId.businessName}</span>
                           </div>
                         ) : review.workerId ? (
-                          <div className="flex items-center gap-1.5 text-[11px]">
+                          <div className="flex items-center gap-1.5 text-[10px]">
                             <FiUser className="text-slate-400 w-3 h-3" />
-                            <span className="font-semibold text-slate-700">{review.workerId.name} (Worker)</span>
+                            <span className="font-bold text-slate-700">{review.workerId.name} (Worker)</span>
                           </div>
                         ) : (
-                          <div className="flex items-center gap-1.5 text-[11px]">
+                          <div className="flex items-center gap-1.5 text-[10px]">
                             <FiBriefcase className="text-slate-400 w-3 h-3" />
-                            <span className="font-semibold text-slate-700">N/A</span>
+                            <span className="font-bold text-slate-700">N/A</span>
                           </div>
                         )}
-                        <div className="flex items-center gap-1.5 text-[11px]">
+                        <div className="flex items-center gap-1.5 text-[10px]">
                           <FiBox className="text-slate-400 w-3 h-3" />
                           <span className="text-slate-600">{review.serviceId?.title || 'N/A'}</span>
                         </div>
                       </div>
                     </td>
                     {/* <td className="px-4 py-3">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium   ${review.status === 'active'
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${review.status === 'active'
                         ? 'bg-green-100 text-green-700 border border-green-200'
                         : 'bg-amber-100 text-amber-700 border border-amber-200'
                         }`}>
@@ -276,21 +276,21 @@ const ReviewsPage = () => {
         {/* Pagination */}
         {!loading && pagination.pages > 1 && (
           <div className="px-4 py-3 bg-slate-50/50 border-t border-slate-200 flex items-center justify-between">
-            <p className="text-[11px] font-semibold text-slate-500 capitalize tracking-tight">
+            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-tight">
               Page {pagination.page} of {pagination.pages}
             </p>
             <div className="flex gap-1.5">
               <button
                 disabled={pagination.page === 1}
                 onClick={() => setFilters({ ...filters, page: pagination.page - 1 })}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-600 disabled:opacity-40 hover:bg-slate-50 transition-all shadow-sm"
+                className="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-600 disabled:opacity-40 hover:bg-slate-50 transition-all shadow-sm"
               >
                 Previous
               </button>
               <button
                 disabled={pagination.page === pagination.pages}
                 onClick={() => setFilters({ ...filters, page: pagination.page + 1 })}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary-600 text-white disabled:opacity-40 hover:bg-primary-700 transition-all shadow-sm"
+                className="px-3 py-1.5 text-xs font-bold rounded-lg bg-primary-600 text-white disabled:opacity-40 hover:bg-primary-700 transition-all shadow-sm"
               >
                 Next
               </button>

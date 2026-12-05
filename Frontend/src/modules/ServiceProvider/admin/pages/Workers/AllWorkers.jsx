@@ -83,7 +83,7 @@ const AllWorkers = () => {
         setWorkers(prev => prev.map(w =>
           w.id === workerId ? { ...w, approvalStatus: 'approved' } : w
         ));
-        toast.success('Worker approved');
+        toast.success('Worker approved successfully!');
       } else {
         toast.error(response.message || 'Failed to approve worker');
       }
@@ -188,13 +188,13 @@ const AllWorkers = () => {
 
   const getStatusBadge = (status) => {
     const styles = {
-      pending: 'bg-amber-100 text-amber-800 border-amber-300',
+      pending: 'bg-yellow-100 text-yellow-800 border-yellow-300',
       approved: 'bg-green-100 text-green-800 border-green-300',
       rejected: 'bg-red-100 text-red-800 border-red-300'
     };
 
     return (
-      <span className={`px-3 py-1 rounded-full text-xs font-medium border ${styles[status] || styles.pending}`}>
+      <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${styles[status] || styles.pending}`}>
         {status.charAt(0).toUpperCase() + status.slice(1)}
       </span>
     );
@@ -213,17 +213,17 @@ const AllWorkers = () => {
       >
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3">
-            <div className="text-xs font-medium text-amber-700 mb-1">Pending</div>
-            <div className="text-xl font-semibold text-amber-900">{pendingCount}</div>
+          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-3">
+            <div className="text-[10px] font-bold text-yellow-700 uppercase tracking-wider mb-1">Pending</div>
+            <div className="text-xl font-bold text-yellow-900">{pendingCount}</div>
           </div>
           <div className="bg-green-50 border border-green-200 rounded-xl p-3">
-            <div className="text-xs font-medium text-green-700 mb-1">Approved</div>
-            <div className="text-xl font-semibold text-green-900">{approvedCount}</div>
+            <div className="text-[10px] font-bold text-green-700 uppercase tracking-wider mb-1">Approved</div>
+            <div className="text-xl font-bold text-green-900">{approvedCount}</div>
           </div>
           <div className="bg-red-50 border border-red-200 rounded-xl p-3">
-            <div className="text-xs font-medium text-red-700 mb-1">Rejected</div>
-            <div className="text-xl font-semibold text-red-900">{rejectedCount}</div>
+            <div className="text-[10px] font-bold text-red-700 uppercase tracking-wider mb-1">Rejected</div>
+            <div className="text-xl font-bold text-red-900">{rejectedCount}</div>
           </div>
         </div>
 
@@ -244,7 +244,7 @@ const AllWorkers = () => {
               <button
                 key={status}
                 onClick={() => setFilterStatus(status)}
-                className={`px-3 py-2 rounded-lg text-xs font-semibold capitalize transition-all whitespace-nowrap ${filterStatus === status
+                className={`px-3 py-2 rounded-lg text-xs font-bold capitalize transition-all whitespace-nowrap ${filterStatus === status
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
@@ -261,11 +261,11 @@ const AllWorkers = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-gray-100 bg-gray-50/50">
-                  <th className="px-4 py-3 text-xs font-medium text-gray-500">Worker Details</th>
-                  <th className="px-4 py-3 text-xs font-medium text-gray-500">Category</th>
-                  <th className="px-4 py-3 text-xs font-medium text-gray-500">Status</th>
-                  <th className="px-4 py-3 text-xs font-medium text-gray-500">Subscription</th>
-                  <th className="px-4 py-3 text-xs font-medium text-gray-500">Actions</th>
+                  <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Worker Details</th>
+                  <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Category</th>
+                  <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                  <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Subscription</th>
+                  <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -282,30 +282,30 @@ const AllWorkers = () => {
                     <tr key={worker.id} className="hover:bg-gray-50 transition-colors">
                       <td className="px-4 py-3">
                         <div>
-                          <p className="font-semibold text-gray-900 text-xs">{worker.name}</p>
-                          <p className="text-[11px] text-gray-500">{worker.phone}</p>
-                          <p className="text-[11px] text-gray-400">{worker.email}</p>
+                          <p className="font-bold text-gray-900 text-xs">{worker.name}</p>
+                          <p className="text-[10px] text-gray-500">{worker.phone}</p>
+                          <p className="text-[10px] text-gray-400">{worker.email}</p>
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap gap-1">
                           {worker.serviceCategory && worker.serviceCategory !== 'N/A' ? (
                             worker.serviceCategory.split(', ').map((cat, idx) => (
-                              <span key={idx} className="text-xs text-blue-600 font-medium bg-blue-50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                              <span key={idx} className="text-[11px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
                                 {cat}
                               </span>
                             ))
                           ) : (
-                            <span className="text-xs text-blue-600 font-medium bg-blue-50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                            <span className="text-[11px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
                               N/A
                             </span>
                           )}
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium border ${worker.approvalStatus === 'approved' ? 'bg-green-50 text-green-700 border-green-100' :
+                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider border ${worker.approvalStatus === 'approved' ? 'bg-green-50 text-green-700 border-green-100' :
                           worker.approvalStatus === 'rejected' ? 'bg-red-50 text-red-700 border-red-100' :
-                            'bg-amber-50 text-amber-700 border-amber-100'
+                            'bg-yellow-50 text-yellow-700 border-yellow-100'
                           }`}>
                           {worker.approvalStatus}
                         </span>
@@ -313,11 +313,11 @@ const AllWorkers = () => {
                       <td className="px-4 py-3">
                         {worker.subscription?.isActive ? (
                           <div className="flex flex-col">
-                            <span className="text-[11px] font-semibold text-purple-700">{worker.subscription.planName}</span>
-                            <span className="text-[11px] text-gray-500">Exp: {new Date(worker.subscription.expiryDate).toLocaleDateString()}</span>
+                            <span className="text-[10px] font-bold text-purple-700">{worker.subscription.planName}</span>
+                            <span className="text-[9px] text-gray-500">Exp: {new Date(worker.subscription.expiryDate).toLocaleDateString()}</span>
                           </div>
                         ) : (
-                          <span className="text-xs font-medium text-gray-400 bg-gray-50 px-2 py-0.5 rounded-full border border-gray-100">
+                          <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider bg-gray-50 px-2 py-0.5 rounded-full border border-gray-100">
                             No Plan
                           </span>
                         )}
@@ -440,35 +440,35 @@ const AllWorkers = () => {
 
             {/* Subscription Info */}
             <div className="p-4 bg-purple-50 rounded-xl border border-purple-100">
-              <h4 className="text-sm font-semibold text-purple-900 mb-3 flex items-center gap-2">
+              <h4 className="text-sm font-bold text-purple-900 mb-3 flex items-center gap-2">
                 <FiDollarSign className="w-4 h-4" />
                 Subscription Info
               </h4>
               {selectedWorker.subscription?.isActive ? (
                 <div className="grid grid-cols-2 gap-y-3 gap-x-6">
                   <div>
-                    <label className="block text-[11px] font-semibold text-purple-600 mb-0.5">Active Plan</label>
-                    <div className="text-sm font-semibold text-gray-900">{selectedWorker.subscription.planName}</div>
+                    <label className="block text-[10px] uppercase font-bold text-purple-600 mb-0.5">Active Plan</label>
+                    <div className="text-sm font-bold text-gray-900">{selectedWorker.subscription.planName}</div>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-purple-600 mb-0.5">Expiry Date</label>
-                    <div className="text-sm font-semibold text-red-600">
+                    <label className="block text-[10px] uppercase font-bold text-purple-600 mb-0.5">Expiry Date</label>
+                    <div className="text-sm font-bold text-red-600">
                       {new Date(selectedWorker.subscription.expiryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-purple-600 mb-0.5">Started On</label>
+                    <label className="block text-[10px] uppercase font-bold text-purple-600 mb-0.5">Started On</label>
                     <div className="text-sm text-gray-700">
                       {new Date(selectedWorker.subscription.startDate).toLocaleDateString()}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-purple-600 mb-0.5">Duration</label>
+                    <label className="block text-[10px] uppercase font-bold text-purple-600 mb-0.5">Duration</label>
                     <div className="text-sm text-gray-700">{selectedWorker.subscription.durationDays} Days</div>
                   </div>
                 </div>
               ) : (
-                <div className="text-sm text-purple-700">No active subscription found for this worker.</div>
+                <div className="text-sm text-purple-700 italic">No active subscription found for this worker.</div>
               )}
             </div>
 

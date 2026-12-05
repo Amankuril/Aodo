@@ -79,7 +79,7 @@ const BookingReport = () => {
     );
   }
 
-  const COLORS = ['#c2410c', '#10B981', '#F59E0B', '#EF4444', '#6366F1'];
+  const COLORS = ['#2874F0', '#10B981', '#F59E0B', '#EF4444', '#6366F1'];
 
   return (
     <div className="space-y-4">
@@ -98,7 +98,7 @@ const BookingReport = () => {
         {/* Status Distribution */}
         <CardShell className="bg-white p-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-base font-semibold flex items-center gap-2">
+            <h3 className="text-base font-bold flex items-center gap-2">
               <FiPieChart className="text-primary-600" />
               Booking Status Distribution
             </h3>
@@ -133,7 +133,7 @@ const BookingReport = () => {
         {/* Service Distribution */}
         <CardShell className="bg-white p-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-base font-semibold flex items-center gap-2">
+            <h3 className="text-base font-bold flex items-center gap-2">
               <FiBarChart2 className="text-amber-600" />
               Bookings by Service
             </h3>
@@ -148,7 +148,7 @@ const BookingReport = () => {
                 <XAxis dataKey="_id" axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 10 }} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 11 }} />
                 <Tooltip cursor={{ fill: 'transparent' }} />
-                <Bar dataKey="count" fill="#c2410c" radius={[4, 4, 0, 0]}>
+                <Bar dataKey="count" fill="#2874F0" radius={[4, 4, 0, 0]}>
                   {data?.serviceDistribution?.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
@@ -161,7 +161,7 @@ const BookingReport = () => {
         {/* Monthly Trends */}
         <CardShell className="bg-white lg:col-span-2 p-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-base font-semibold flex items-center gap-2">
+            <h3 className="text-base font-bold flex items-center gap-2">
               <FiShoppingBag className="text-indigo-600" />
               Monthly Booking Trends
             </h3>

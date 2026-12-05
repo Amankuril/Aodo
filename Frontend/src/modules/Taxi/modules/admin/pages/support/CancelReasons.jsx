@@ -139,7 +139,7 @@ const CancelReasons = () => {
       <div className="grid gap-6 xl:grid-cols-[380px_1fr]">
         <form onSubmit={submitForm} className="rounded-xl border border-gray-200 bg-white p-6">
           <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
               <Plus size={18} />
             </div>
             <div>
@@ -251,7 +251,7 @@ const CancelReasons = () => {
                         <button
                           type="button"
                           onClick={() => toggleActive(row)}
-                          className={`rounded-full px-3 py-1 text-xs font-medium ${
+                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
                             row.active
                               ? 'bg-emerald-50 text-emerald-600'
                               : 'bg-gray-100 text-gray-500'

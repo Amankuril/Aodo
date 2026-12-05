@@ -66,7 +66,7 @@ export default function OrderHelpRequests() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Order help requests</h1>
+          <h1 className="text-xl font-bold text-slate-900">Order help requests</h1>
           <p className="text-sm text-slate-500">Riders who asked to be released from an order they accepted. {openCount ? `${openCount} open.` : "Nothing open."}</p>
         </div>
         <button type="button" onClick={load} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">

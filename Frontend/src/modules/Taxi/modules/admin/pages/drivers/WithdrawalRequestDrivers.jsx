@@ -192,7 +192,7 @@ const WithdrawalRequestDrivers = () => {
                       Rs {Number(item.pending_amount || 0).toFixed(2)}
                     </td>
                     <td className="px-6 py-4 text-sm">
-                      <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
+                      <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
                         item.status === 'completed' ? 'bg-emerald-50 text-emerald-700' :
                         item.status === 'cancelled' ? 'bg-rose-50 text-rose-700' :
                         'bg-amber-50 text-amber-700'

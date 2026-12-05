@@ -82,7 +82,7 @@ export default function JoinUsPageSetup() {
   const handleSubmit = (e) => {
     e.preventDefault()
     debugLog("Form submitted:", { activeTab, customFields })
-    alert("Join Request Form Setup saved")
+    alert("Join Request Form Setup saved successfully!")
   }
 
   const handleReset = () => {
@@ -122,7 +122,7 @@ export default function JoinUsPageSetup() {
       <div className="w-full mx-auto max-w-7xl">
         {/* Page Title */}
         <div className="mb-3">
-          <h1 className="text-lg font-semibold text-slate-900">New Join Request Form Setup</h1>
+          <h1 className="text-lg font-bold text-slate-900">New Join Request Form Setup</h1>
         </div>
 
         {/* Tabs */}
@@ -281,7 +281,7 @@ export default function JoinUsPageSetup() {
                               onChange={() => handleFileFormatChange(field.id, "docs")}
                               className="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500"
                             />
-                            <label className="text-xs text-slate-700">Docs</label>
+                            <label className="text-xs text-slate-700">DOCS</label>
                           </div>
                         </div>
                       </div>

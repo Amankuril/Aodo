@@ -102,7 +102,7 @@ const UserReferralSettings = () => {
     );
   }
 
-  const labelClass = "block text-xs font-medium text-gray-500 mb-1.5  ";
+  const labelClass = "block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wider";
   const inputClass = "w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors";
 
   const isConditional = settings.type?.includes('conditional');
@@ -117,7 +117,7 @@ const UserReferralSettings = () => {
           <span className="text-gray-700">User Referral Settings</span>
         </div>
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold text-gray-900 tracking-tight">User Referral Settings</h1>
+          <h1 className="text-xl font-semibold text-gray-900 uppercase tracking-tight">User Referral Settings</h1>
           <button 
             onClick={() => navigate(-1)}
             className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
@@ -133,11 +133,11 @@ const UserReferralSettings = () => {
           {/* Main Toggle Section */}
           <div className="p-6 border-b border-gray-100 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+              <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                 <UserCheck size={20} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-gray-900">User Referral Earnings Setup</h3>
+                <h3 className="text-sm font-bold text-gray-900 uppercase">User Referral Earnings Setup</h3>
                 <p className="text-xs text-gray-400 mt-0.5 font-medium">Invite others to use our app with your unique referral code and earn exciting rewards!</p>
               </div>
             </div>
@@ -175,11 +175,11 @@ const UserReferralSettings = () => {
             {/* Referral Info Card Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
               <div className="bg-white rounded-xl border border-dashed border-gray-200 p-6 flex items-center gap-5 transition-all hover:border-indigo-200">
-                <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shadow-sm">
                   <Share2 size={24} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-900">User Share the code To Refer User</h4>
+                  <h4 className="text-sm font-bold text-gray-900">User Share the code To Refer User</h4>
                   <p className="text-xs text-gray-500 mt-1 leading-relaxed">Offer a reward to Users for each referral when they share their code.</p>
                 </div>
               </div>
@@ -223,7 +223,7 @@ const UserReferralSettings = () => {
             <button
               onClick={handleUpdate}
               disabled={saving}
-              className="w-fit flex items-center gap-2 px-6 py-2.5 bg-indigo-900 text-white text-xs font-medium rounded-lg hover:bg-indigo-800 transition-colors shadow-sm disabled:opacity-50"
+              className="w-fit flex items-center gap-2 px-6 py-2.5 bg-indigo-900 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-indigo-800 transition-colors shadow-sm disabled:opacity-50"
             >
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
               Update Referral Settings
@@ -234,7 +234,7 @@ const UserReferralSettings = () => {
                 <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
                   <ChevronRight size={12} className="rotate-45" />
                 </div>
-                <span className="text-xs font-semibold tracking-tight">Referral settings updated successfully</span>
+                <span className="text-xs font-bold uppercase tracking-tight">Referral settings updated successfully</span>
                 <button onClick={() => setShowSuccess(false)} className="ml-auto text-emerald-400 hover:text-emerald-600">
                   <span className="text-lg">×</span>
                 </button>

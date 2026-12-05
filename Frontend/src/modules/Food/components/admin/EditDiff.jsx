@@ -13,7 +13,7 @@ const show = (v) => (v === null || v === undefined || v === "" ? "(empty)" : Str
 
 function Thumbs({ urls, after }) {
   const list = Array.isArray(urls) ? urls.filter(Boolean) : []
-  if (list.length === 0) return <span className="text-xs text-gray-400">(none)</span>
+  if (list.length === 0) return <span className="text-xs italic text-gray-400">(none)</span>
   return (
     <span className="flex flex-wrap gap-1">
       {list.map((src, i) => (
@@ -46,7 +46,7 @@ export function EditDiff({ edits }) {
             <>
               <span className="text-gray-400 line-through">{show(e.before)}</span>
               <span className="mx-1 text-gray-400">→</span>
-              <span className="font-semibold text-emerald-700">{show(e.after)}</span>
+              <span className="font-bold text-emerald-700">{show(e.after)}</span>
             </>
           )}
         </div>

@@ -249,12 +249,14 @@ export default function AdminSignup() {
   }
 
   return (
-    <div className="min-h-screen relative" bg-neutral-50>
+    <div className="min-h-screen bg-linear-to-br from-neutral-50 via-gray-100 to-white relative">
       <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-neutral-900/5 blur-3xl" />
+        <div className="absolute right-[-80px] bottom-[-80px] h-72 w-72 rounded-full bg-gray-700/5 blur-3xl" />
       </div>
 
       <div className="flex min-h-screen items-center justify-center px-4 py-12">
-        <Card className="w-full max-w-lg bg-white border-neutral-200 shadow-2xl">
+        <Card className="w-full max-w-lg bg-white/90 backdrop-blur border-neutral-200 shadow-2xl">
           <CardHeader className="pb-4">
             <div className="flex w-full items-center gap-4 sm:gap-5">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-neutral-200 overflow-hidden p-1.5 shadow-sm">
@@ -266,7 +268,7 @@ export default function AdminSignup() {
                     loading="eager"
                   />
                 ) : (
-                  <div className="text-xl font-semibold text-gray-900">
+                  <div className="text-xl font-bold text-gray-900">
                     {(companyName || "QD").substring(0, 2).toUpperCase()}
                   </div>
                 )}

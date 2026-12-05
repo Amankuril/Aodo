@@ -432,12 +432,12 @@ const CategoriesPage = ({ catalog, setCatalog, selectedCity }) => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                backgroundColor: '#c2410c',
+                backgroundColor: '#2874F0',
                 border: 'none',
                 cursor: 'pointer'
               }}
               onMouseEnter={(e) => e.target.style.backgroundColor = '#1e5fd4'}
-              onMouseLeave={(e) => e.target.style.backgroundColor = '#c2410c'}
+              onMouseLeave={(e) => e.target.style.backgroundColor = '#2874F0'}
             >
               <FiPlus className="w-4 h-4" style={{ display: 'block', color: '#ffffff' }} />
               <span>Add Category</span>
@@ -451,12 +451,12 @@ const CategoriesPage = ({ catalog, setCatalog, selectedCity }) => {
             <table className="w-full">
               <thead>
                 <tr className="border-b-2 border-gray-200">
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 w-12">#</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 w-20">Icon</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Name</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Slug</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Badge</th>
-                  <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700 w-20">
+                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700 w-12">#</th>
+                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700 w-20">Icon</th>
+                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Name</th>
+                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Slug</th>
+                  <th className="text-left py-3 px-4 text-sm font-bold text-gray-700">Badge</th>
+                  <th className="text-center py-3 px-4 text-sm font-bold text-gray-700 w-20">
                     Order
                     <button
                       onClick={() => setShowReorderModal(true)}
@@ -466,8 +466,8 @@ const CategoriesPage = ({ catalog, setCatalog, selectedCity }) => {
                       <FiMove className="w-3 h-3 inline" />
                     </button>
                   </th>
-                  <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700 w-32">Status</th>
-                  <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700 w-32">Actions</th>
+                  <th className="text-center py-3 px-4 text-sm font-bold text-gray-700 w-32">Status</th>
+                  <th className="text-center py-3 px-4 text-sm font-bold text-gray-700 w-32">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -484,7 +484,7 @@ const CategoriesPage = ({ catalog, setCatalog, selectedCity }) => {
                       )}
                     </td>
                     <td className="py-4 px-4">
-                      <div className="font-semibold text-gray-900">{c.title || "Untitled"}</div>
+                      <div className="font-bold text-gray-900">{c.title || "Untitled"}</div>
                     </td>
                     <td className="py-4 px-4">
                       <div className="text-sm text-gray-600">{c.slug || "—"}</div>
@@ -518,7 +518,7 @@ const CategoriesPage = ({ catalog, setCatalog, selectedCity }) => {
                       </div>
                     </td>
                     <td className="py-4 px-4 text-center">
-                      <span className={`inline-block px-3 py-1 text-xs font-semibold rounded ${c.showOnHome !== false ? "bg-green-500 text-white" : "bg-gray-300 text-gray-700"}`}>
+                      <span className={`inline-block px-3 py-1 text-xs font-bold rounded ${c.showOnHome !== false ? "bg-green-500 text-white" : "bg-gray-300 text-gray-700"}`}>
                         {c.showOnHome !== false ? "VISIBLE" : "HIDDEN"}
                       </span>
                     </td>
@@ -558,7 +558,7 @@ const CategoriesPage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-semibold text-gray-900 mb-2">Title</label>
+            <label className="block text-base font-bold text-gray-900 mb-2">Title</label>
             <input
               value={form.title}
               onChange={(e) => {
@@ -570,7 +570,7 @@ const CategoriesPage = ({ catalog, setCatalog, selectedCity }) => {
             />
           </div>
           <div>
-            <label className="block text-base font-semibold text-gray-900 mb-2">Home Icon</label>
+            <label className="block text-base font-bold text-gray-900 mb-2">Home Icon</label>
             <div className="space-y-3">
               <input
                 type="file"

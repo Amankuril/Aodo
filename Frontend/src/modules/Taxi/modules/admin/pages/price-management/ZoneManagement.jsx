@@ -868,7 +868,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
 
             <div className="bg-white rounded-xl border border-gray-200 p-6 flex items-center justify-between shadow-sm">
                <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${enablePeakZoneGlobal ? 'bg-slate-100 text-slate-500' : 'bg-gray-50 text-gray-300'}`}>
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${enablePeakZoneGlobal ? 'bg-amber-50 text-amber-600' : 'bg-gray-50 text-gray-300'}`}>
                      <Zap size={20} />
                   </div>
                   <div>
@@ -920,7 +920,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                           <td className="px-6 py-4 whitespace-nowrap text-xs font-semibold text-gray-400">{(idx + 1).toString().padStart(2, '0')}</td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center gap-3">
-                              <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 shadow-sm border border-indigo-100/50 transition-transform">
+                              <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 shadow-sm border border-indigo-100/50 transition-transform">
                                 <Target size={16} />
                               </div>
                               <span className="font-semibold text-gray-900">{zone.name || zone.zone_name}</span>
@@ -990,7 +990,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
               <div className="xl:col-span-4 space-y-6">
                 <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                      <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+                      <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                         <Tag size={18} />
                       </div>
                       <div>

@@ -364,7 +364,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             flex h-9 items-center gap-2.5 px-3 rounded-lg transition-colors cursor-pointer text-sm
             ${active
               ? "bg-white/[0.08] text-white"
-              : "text-[#b4b4b4] hover:text-white hover:bg-white/[0.05]"
+              : "text-[#f5f5f5] hover:text-white hover:bg-white/[0.05]"
             }
           `}
           onClick={() => {
@@ -375,29 +375,29 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             }
           }}>
           <Icon
-            className={`h-4 w-4 flex-shrink-0 ${active ? "text-[#f07a3e]" : "text-[#8f8f8f]"
+            className={`h-4 w-4 flex-shrink-0 ${active ? "text-white" : "text-[#d4d4d4]"
               }`}
           />
-          <span className="flex-1 truncate text-sm font-medium">{item.title}</span>
+          <span className="flex-1 truncate text-base font-bold">{item.title}</span>
 
           {/* Badge Display */}
           {item.title === "Bookings" && counts.bookings > 0 && (
-            <span className="mr-1 rounded-full bg-[#c2410c] px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white">
+            <span className="mr-1 rounded-full bg-orange-500 px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white">
               {counts.bookings > 99 ? '99+' : counts.bookings}
             </span>
           )}
           {item.title === "Vendors" && counts.vendors > 0 && (
-            <span className="mr-1 rounded-full bg-[#c2410c] px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white">
+            <span className="mr-1 rounded-full bg-orange-500 px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white">
               {counts.vendors > 99 ? '99+' : counts.vendors}
             </span>
           )}
           {item.title === "Settlements" && (counts.withdrawals + counts.pendingSettlements) > 0 && (
-            <span className="mr-1 rounded-full bg-[#c2410c] px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white">
+            <span className="mr-1 rounded-full bg-orange-500 px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white">
               {(counts.withdrawals + counts.pendingSettlements) > 99 ? '99+' : (counts.withdrawals + counts.pendingSettlements)}
             </span>
           )}
           {item.title === "Scrap Items" && counts.scraps > 0 && (
-            <span className="mr-1 rounded-full bg-[#c2410c] px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white">
+            <span className="mr-1 rounded-full bg-orange-500 px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white">
               {counts.scraps > 99 ? '99+' : counts.scraps}
             </span>
           )}
@@ -406,7 +406,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.2 }}>
-              <ChevronDown className="h-3.5 w-3.5 text-[#8f8f8f]" />
+              <ChevronDown className="h-3.5 w-3.5 text-[#d4d4d4]" />
             </motion.div>
           )}
         </div>
@@ -435,20 +435,20 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                         handleMenuItemClick(childRoute, item.title)
                       }
                       className={`
-                        flex h-8 cursor-pointer items-center justify-between rounded-lg px-3 text-[13px] transition-colors
+                        flex min-h-8 cursor-pointer items-center justify-between rounded-md px-3 py-1.5 text-base font-bold transition-colors
                         ${isChildActive
                           ? "bg-white/[0.08] font-medium text-white"
-                          : "text-[#8f8f8f] hover:bg-white/[0.05] hover:text-white"
+                          : "text-[#d4d4d4] hover:bg-white/[0.05] hover:text-white"
                         }
                       `}>
                       <span>{child}</span>
                       {item.title === "Settlements" && child === "Pending" && counts.pendingSettlements > 0 && (
-                        <span className="rounded-full bg-[#c2410c] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-white">
+                        <span className="rounded-full bg-orange-500 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-white">
                           {counts.pendingSettlements}
                         </span>
                       )}
                       {item.title === "Settlements" && child === "Withdrawals" && counts.withdrawals > 0 && (
-                        <span className="rounded-full bg-[#c2410c] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-white">
+                        <span className="rounded-full bg-orange-500 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-white">
                           {counts.withdrawals}
                         </span>
                       )}
@@ -468,16 +468,16 @@ const AdminSidebar = ({ isOpen, onClose }) => {
 
   // Sidebar content
   const sidebarContent = (
-    <div className="h-full w-full flex flex-col bg-[#171717] border-r border-white/[0.08] overflow-hidden">
+    <div className="h-full w-full flex flex-col bg-[#000000] border-r border-white/[0.08] overflow-hidden">
       {/* Header Section */}
-      <div className="shrink-0 px-3 py-3 border-b border-white/[0.08] bg-[#171717]">
+      <div className="shrink-0 px-3 py-3 border-b border-white/[0.08] bg-[#000000]">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white p-1">
+            <div className="flex h-12 w-24 shrink-0 items-center justify-center">
               <img
                 src={effectiveLogo}
                 alt={servicesTitle}
-                className="h-9 w-9 object-contain"
+                className="h-10 w-24 object-contain"
                 onError={(e) => {
                   if (e.target.src !== quickSpicyLogo) {
                     e.target.src = quickSpicyLogo;
@@ -490,7 +490,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                 {servicesTitle}
               </h3>
               <div className="mt-1 flex items-center gap-1.5">
-                <span className="text-xs text-[#8f8f8f]">
+                <span className="text-xs text-[#d4d4d4]">
                   {adminUser.role === 'super_admin' ? 'Super admin' : 'Admin'}
                 </span>
               </div>
@@ -500,7 +500,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
           {/* Close Button - Mobile Only */}
           <button
             onClick={onClose}
-            className="p-1.5 hover:bg-white/[0.05] rounded-lg transition-colors flex-shrink-0 lg:hidden text-[#8f8f8f] hover:text-white"
+            className="p-1.5 hover:bg-white/[0.05] rounded-lg transition-colors flex-shrink-0 lg:hidden text-[#d4d4d4] hover:text-white"
             aria-label="Close sidebar">
             <FiX className="text-xl" />
           </button>
@@ -508,19 +508,19 @@ const AdminSidebar = ({ isOpen, onClose }) => {
 
         {/* Admin Panel Label */}
         <div className="mb-3">
-          <h2 className="text-sm font-medium text-[#b4b4b4] text-left">
-            Admin panel
+          <h2 className="text-left text-sm font-semibold uppercase tracking-wider text-neutral-300">
+            Admin Panel
           </h2>
         </div>
 
         {/* Platform module switcher */}
-        <div className="mb-1 flex gap-0.5 rounded-lg border border-white/[0.08] bg-[#171717] p-0.5">
+        <div className="mb-1 flex gap-0.5 rounded-lg border border-white/[0.08] bg-[#000000] p-0.5">
           {showPanel("food") && (
             <button
               type="button"
               onClick={() => navigate("/admin/food")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#8f8f8f] hover:text-white hover:bg-white/[0.05]">
-              <UtensilsCrossed className="w-3.5 h-3.5 text-[#8f8f8f]" />
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#d4d4d4] hover:text-white hover:bg-white/[0.05]">
+              <UtensilsCrossed className="w-3.5 h-3.5 text-[#d4d4d4]" />
               Food
             </button>
           )}
@@ -528,24 +528,24 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => navigate("/taxi/admin/dashboard")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#8f8f8f] hover:text-white hover:bg-white/[0.05]">
-              <Truck className="w-3.5 h-3.5 text-[#8f8f8f]" />
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#d4d4d4] hover:text-white hover:bg-white/[0.05]">
+              <Truck className="w-3.5 h-3.5 text-[#d4d4d4]" />
               Taxi
             </button>
           )}
           <button
             type="button"
             onClick={() => navigate("/admin/sp/dashboard")}
-            className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors bg-[#232323] text-white ring-1 ring-white/[0.14]">
-            <Wrench className="w-3.5 h-3.5 text-[#f07a3e]" />
+            className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors bg-[#171717] text-white ring-1 ring-white/[0.14]">
+            <Wrench className="w-3.5 h-3.5 text-white" />
             Services
           </button>
           {QUICK_COMMERCE_ADMIN_ENABLED && showPanel("quickCommerce") && (
             <button
               type="button"
               onClick={() => navigate("/admin/quick-commerce")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#8f8f8f] hover:text-white hover:bg-white/[0.05]">
-              <ShoppingBasket className="w-3.5 h-3.5 text-[#8f8f8f]" />
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#d4d4d4] hover:text-white hover:bg-white/[0.05]">
+              <ShoppingBasket className="w-3.5 h-3.5 text-[#d4d4d4]" />
               Quick
             </button>
           )}
@@ -553,8 +553,8 @@ const AdminSidebar = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => navigate("/admin/medical")}
-              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#8f8f8f] hover:text-white hover:bg-white/[0.05]">
-              <Pill className="w-3.5 h-3.5 text-[#8f8f8f]" />
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] leading-none font-medium rounded-md transition-colors text-[#d4d4d4] hover:text-white hover:bg-white/[0.05]">
+              <Pill className="w-3.5 h-3.5 text-[#d4d4d4]" />
               Medical
             </button>
           )}

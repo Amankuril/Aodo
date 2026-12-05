@@ -12,11 +12,11 @@ import toast from 'react-hot-toast';
 const InputField = ({ label, name, value, onChange, placeholder, type = "text", helpLink }) => (
   <div className="space-y-1.5 w-full">
     <div className="flex items-center justify-between">
-       <label className="text-[13px] font-semibold text-slate-700 block ml-0.5">
+       <label className="text-[13px] font-bold text-slate-700 block ml-0.5">
          {label}
        </label>
        {helpLink && (
-         <button className="text-emerald-500 text-[11px] font-semibold hover:underline flex items-center gap-1">
+         <button className="text-emerald-500 text-[11px] font-bold hover:underline flex items-center gap-1">
             How It Works <Info size={12} />
          </button>
        )}
@@ -58,7 +58,7 @@ const TransportRideSettings = () => {
     try {
       setSaving(true);
       await api.patch('/admin/general-settings/transport-ride', { settings });
-      toast.success('Transport settings updated');
+      toast.success('Transport settings updated successfully!');
     } catch (err) {
       console.error('Update error:', err);
       toast.error('Failed to save changes');
@@ -76,7 +76,7 @@ const TransportRideSettings = () => {
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
-          <p className="text-xs font-medium text-slate-400">Syncing Transport Engine...</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest italic tracking-wider">Syncing Transport Engine...</p>
         </div>
       </div>
     );
@@ -107,7 +107,7 @@ const TransportRideSettings = () => {
               {/* Left Column */}
               <div className="space-y-8">
                  <div className="space-y-1.5">
-                    <label className="text-[13px] font-semibold text-slate-700 block ml-0.5">Trip Dispatch Type</label>
+                    <label className="text-[13px] font-bold text-slate-700 block ml-0.5">Trip Dispatch Type</label>
                     <select 
                      value={settings.trip_dispatch_type || '1'} 
                      onChange={(e) => handleChange('trip_dispatch_type', e.target.value)}
@@ -177,7 +177,7 @@ const TransportRideSettings = () => {
               <div className="space-y-8">
                  <div className="flex items-center justify-between gap-6 rounded-xl border border-slate-200 p-4">
                     <div>
-                      <p className="text-[13px] font-semibold text-slate-700">Allow drivers from a nearby zone</p>
+                      <p className="text-[13px] font-bold text-slate-700">Allow drivers from a nearby zone</p>
                       <p className="mt-1 text-[12px] text-slate-500">
                         On: a driver just across a zone line can get the ride if he is the nearest. The pickup itself must still be inside a service zone. Off: only drivers inside the pickup's own zone.
                       </p>
@@ -217,7 +217,7 @@ const TransportRideSettings = () => {
                  />
                  <div className="flex items-center justify-between gap-6 rounded-xl border border-slate-200 p-4">
                     <div>
-                      <p className="text-[13px] font-semibold text-slate-700">Offer another ride type when none is found</p>
+                      <p className="text-[13px] font-bold text-slate-700">Offer another ride type when none is found</p>
                       <p className="mt-1 text-[12px] text-slate-500">
                         If no driver of the ride type the passenger chose can be found, the app offers the types that have a driver nearby (for example "Auto: 3 min away, Rs 58"). Nothing changes unless the passenger agrees; then the same ride is priced again for that type and the search starts again. A promo code does not carry over.
                       </p>
@@ -242,7 +242,7 @@ const TransportRideSettings = () => {
                  />
                  <div className="flex items-center justify-between gap-6 rounded-xl border border-slate-200 p-4">
                     <div>
-                      <p className="text-[13px] font-semibold text-slate-700">Rank nearby drivers by road arrival time</p>
+                      <p className="text-[13px] font-bold text-slate-700">Rank nearby drivers by road arrival time</p>
                       <p className="mt-1 text-[12px] text-slate-500">
                         Among the nearest drivers, the one who can reach the pickup soonest by road is asked first, using Google Maps (one request per search step). Needs the Google Maps server key in Map API settings; without it, or if Google does not answer, the nearest by distance goes first.
                       </p>
@@ -306,7 +306,7 @@ const TransportRideSettings = () => {
                  />
 
                <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-100 rounded-xl mt-12">
-                   <span className="text-[14px] font-semibold text-slate-700">Can Round the Bill Values?</span>
+                   <span className="text-[14px] font-bold text-slate-700">Can Round the Bill Values?</span>
                    <button
                      onClick={() => handleChange('can_round_the_bill_values', settings.can_round_the_bill_values === "1" ? "0" : "1")}
                      className={`w-11 h-6 rounded-full relative transition-all duration-300 ${
@@ -324,7 +324,7 @@ const TransportRideSettings = () => {
               <button 
                 onClick={handleUpdate}
                 disabled={saving}
-                className="bg-[#405189] text-white px-8 py-3 rounded-lg text-[13px] font-semibold shadow-xl flex items-center gap-3 hover:bg-[#344475] active:scale-95 transition-all disabled:opacity-50"
+                className="bg-[#405189] text-white px-8 py-3 rounded-lg text-[13px] font-bold shadow-xl flex items-center gap-3 hover:bg-[#344475] active:scale-95 transition-all disabled:opacity-50"
               >
                 {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 Update
@@ -336,7 +336,7 @@ const TransportRideSettings = () => {
       {/* Floating Scroll Top */}
       <button
          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-         className="fixed bottom-10 right-10 bg-primary-orange/50 text-white w-12 h-12 rounded-xl flex items-center justify-center shadow-2xl hover:bg-accent-orange transition-all z-50 active:translate-y-0"
+         className="fixed bottom-10 right-10 bg-primary-orange/50 text-white w-12 h-12 rounded-xl flex items-center justify-center shadow-2xl hover:bg-accent-orange transition-all z-50 hover:-translate-y-2 active:translate-y-0"
       >
          <ChevronUp size={24} />
       </button>

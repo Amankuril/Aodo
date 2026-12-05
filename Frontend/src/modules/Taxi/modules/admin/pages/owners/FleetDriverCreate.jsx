@@ -146,7 +146,7 @@ const FleetDriverCreate = () => {
   if (isLoading) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 text-slate-400">
-        <Loader2 size={34} className="animate-spin text-emerald-500" />
+        <Loader2 size={34} className="animate-spin text-teal-500" />
         <p className="text-sm font-semibold">Preparing fleet driver form...</p>
       </div>
     );
@@ -313,7 +313,7 @@ const FleetDriverCreate = () => {
 
           <div className="mt-6 max-w-md">
             <label className={labelClass}>Profile</label>
-            <label className="flex h-40 cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-gray-300 bg-white text-sm font-semibold text-slate-400 transition-colors hover:border-emerald-400 hover:text-emerald-500">
+            <label className="flex h-40 cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-gray-300 bg-white text-sm font-semibold text-slate-400 transition-colors hover:border-teal-400 hover:text-teal-500">
               <Upload size={26} className="mb-2" />
               <span>{profileName || 'Upload Profile'}</span>
               <input type="file" accept="image/*" onChange={handleProfileChange} className="hidden" />
@@ -341,7 +341,7 @@ const FleetDriverCreate = () => {
 
         <button
           type="button"
-          className="absolute right-2 top-48 flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-slate-900"
+          className="absolute right-2 top-48 flex h-14 w-14 items-center justify-center rounded-full bg-teal-500 text-white shadow-xl transition-colors hover:bg-teal-600"
         >
           <Menu size={24} />
         </button>

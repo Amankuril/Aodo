@@ -12,7 +12,7 @@ const debugError = (...args) => {}
 
 
 const statsCards = [
-  { id: 1, label: "Total Subscribed User", value: 3, bg: "bg-slate-50" },
+  { id: 1, label: "Total Subscribed User", value: 3, bg: "bg-sky-50" },
   { id: 2, label: "Active Subscriptions", value: 0, bg: "bg-emerald-50" },
   { id: 3, label: "Expired Subscription", value: 3, bg: "bg-rose-50" },
   { id: 4, label: "Expiring Soon", value: 0, bg: "bg-amber-50" },
@@ -124,7 +124,7 @@ export default function SubscriberList() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-xl lg:text-2xl font-semibold text-slate-900 flex items-center gap-2">
+        <h1 className="text-xl lg:text-2xl font-bold text-slate-900 flex items-center gap-2">
           <span role="img" aria-label="subscribed">
             ??
           </span>
@@ -135,7 +135,7 @@ export default function SubscriberList() {
           <select className="pl-3 pr-8 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none">
             <option value="all-zones">{zoneFilter}</option>
           </select>
-          <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none">
+          <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none">
             ?
           </span>
         </div>
@@ -156,7 +156,7 @@ export default function SubscriberList() {
                 <span className="text-lg">??</span>
               </div>
             </div>
-            <p className="text-2xl font-semibold text-slate-900">{card.value}</p>
+            <p className="text-2xl font-bold text-slate-900">{card.value}</p>
           </div>
         ))}
       </div>
@@ -166,11 +166,11 @@ export default function SubscriberList() {
         <div className="flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-200">
           <div className="flex-1 px-5 py-3 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 text-slate-700">
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-50 text-slate-600 text-lg">
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-sky-50 text-sky-600 text-lg">
                 ?
               </span>
               <div>
-                <p className="font-semibold">Total transactions</p>
+                <p className="font-semibold">TOTAL TRANSACTIONS</p>
                 <p className="text-[11px] text-slate-500">5</p>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function SubscriberList() {
                 ??
               </span>
               <div>
-                <p className="font-semibold">Total earning</p>
+                <p className="font-semibold">TOTAL EARNING</p>
                 <p className="text-[11px] text-emerald-600 font-semibold">
                   $ 4,795.00
                 </p>
@@ -196,7 +196,7 @@ export default function SubscriberList() {
                 ??
               </span>
               <div>
-                <p className="font-semibold">Earned this month</p>
+                <p className="font-semibold">EARNED THIS MONTH</p>
                 <p className="text-[11px] text-slate-500">$ 0.00</p>
               </div>
             </div>
@@ -211,7 +211,7 @@ export default function SubscriberList() {
             <h2 className="text-sm font-semibold text-slate-900">
               Restaurant List
             </h2>
-            <span className="inline-flex items-center justify-center min-w-[24px] h-6 text-xs font-medium rounded-full bg-slate-100 text-slate-700">
+            <span className="inline-flex items-center justify-center min-w-[24px] h-6 text-xs font-semibold rounded-full bg-slate-100 text-slate-700">
               3
             </span>
           </div>
@@ -221,7 +221,7 @@ export default function SubscriberList() {
               <select className="pl-3 pr-8 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none">
                 <option>All</option>
               </select>
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none">
+              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none">
                 ?
               </span>
             </div>
@@ -241,7 +241,7 @@ export default function SubscriberList() {
               <DropdownMenuTrigger asChild>
                 <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                   <Download className="w-4 h-4" />
-                  <span className="text-black font-semibold">Export</span>
+                  <span className="text-black font-bold">Export</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
               </DropdownMenuTrigger>
@@ -281,7 +281,7 @@ export default function SubscriberList() {
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 {visibleColumns.si && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>SI</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -289,7 +289,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.restaurantInfo && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Restaurant Info</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -297,7 +297,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.packageName && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Current Package Name</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -305,7 +305,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.price && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Package Price</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -313,7 +313,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.expDate && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Exp Date</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -321,7 +321,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.subscriptionUsed && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Total Subscription Used</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -329,7 +329,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.isTrial && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Is Trial</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -337,7 +337,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.isCancel && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Is Cancel</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -345,7 +345,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.status && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Status</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -353,7 +353,7 @@ export default function SubscriberList() {
                   </th>
                 )}
                 {visibleColumns.actions && (
-                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
+                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                 )}
               </tr>
             </thead>

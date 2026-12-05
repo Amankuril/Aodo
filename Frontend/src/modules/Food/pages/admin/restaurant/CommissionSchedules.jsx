@@ -20,7 +20,7 @@ const STATES = [
 ]
 const BADGE = {
   active: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  upcoming: "bg-slate-50 text-slate-700 ring-slate-200",
+  upcoming: "bg-sky-50 text-sky-700 ring-sky-200",
   expired: "bg-slate-100 text-slate-600 ring-slate-200",
   paused: "bg-amber-50 text-amber-700 ring-amber-200",
 }
@@ -165,7 +165,7 @@ export default function CommissionSchedules() {
             <CalendarClock className="h-5 w-5 text-slate-700" />
           </div>
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Commission Schedules</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Commission Schedules</h1>
             <p className="text-sm text-slate-500">A commission rate for a period: a festive week, a launch offer, a new deal. Orders use the rate in force when they were placed.</p>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default function CommissionSchedules() {
                 key={s.id || "all"}
                 type="button"
                 onClick={() => setStateFilter(s.id)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${stateFilter === s.id ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${stateFilter === s.id ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
               >
                 {s.label}{s.id && counts[s.id] ? ` (${counts[s.id]})` : ""}
               </button>
@@ -203,7 +203,7 @@ export default function CommissionSchedules() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Schedule</th>
                   <th className="px-4 py-3 font-semibold">Applies to</th>
@@ -229,7 +229,7 @@ export default function CommissionSchedules() {
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-600">{fmt(s.startsAt)}<br />to {fmt(s.endsAt)}</td>
                     <td className="px-4 py-3">
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${BADGE[s.state] || BADGE.expired}`}>{s.state}</span>
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${BADGE[s.state] || BADGE.expired}`}>{s.state}</span>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-1">
@@ -272,7 +272,7 @@ export default function CommissionSchedules() {
         </div>
         {explain.result && (
           <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-800">
-            {explain.result.restaurantName} pays <span className="font-semibold">{rateText(explain.result.rate)}</span> on food, from {SOURCE_TEXT[explain.result.rate.source] || explain.result.rate.source}
+            {explain.result.restaurantName} pays <span className="font-bold">{rateText(explain.result.rate)}</span> on food, from {SOURCE_TEXT[explain.result.rate.source] || explain.result.rate.source}
             {explain.result.rate.label ? ` (${explain.result.rate.label})` : ""}.
           </p>
         )}

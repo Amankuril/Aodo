@@ -146,7 +146,7 @@ const Roles = () => {
                   <td className="px-6 py-4 text-sm text-gray-500 max-w-xs">{role.description || '—'}</td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <button className="p-1.5 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors" title="Permissions">
+                      <button className="p-1.5 text-gray-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors" title="Permissions">
                         <UserCheck size={15} />
                       </button>
                       <button className="p-1.5 text-gray-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors">

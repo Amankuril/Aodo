@@ -132,7 +132,7 @@ export default function Combos() {
     <div className="space-y-4 p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Combos</h1>
+          <h1 className="text-xl font-bold text-slate-900">Combos</h1>
           <p className="text-sm text-slate-500">Dishes of one restaurant sold together at one price. New and edited combos wait for your approval.</p>
         </div>
         <button type="button" onClick={load} aria-label="Refresh" className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50">
@@ -171,7 +171,7 @@ export default function Combos() {
       ) : (
         <Card className="overflow-x-auto border border-slate-200">
           <table className="min-w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
+            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="w-8 px-2 py-2" /><th className="px-4 py-2">Combo</th><th className="px-4 py-2">Restaurant</th><th className="px-4 py-2">Includes</th>
                 <th className="px-4 py-2">Price</th><th className="px-4 py-2">Status</th><th className="px-4 py-2">Created</th><th className="px-4 py-2 text-right">Actions</th>
@@ -243,7 +243,7 @@ export default function Combos() {
                         <td colSpan={7} className="px-4 py-3">
                           {c.description && <p className="mb-2 text-sm text-slate-600">{c.description}</p>}
                           <table className="text-sm">
-                            <thead className="text-left text-xs capitalize text-slate-500"><tr><th className="pr-6 py-1">Dish</th><th className="pr-6 py-1">Variant</th><th className="pr-6 py-1">Qty</th><th className="py-1">Normal price each</th></tr></thead>
+                            <thead className="text-left text-xs uppercase text-slate-500"><tr><th className="pr-6 py-1">Dish</th><th className="pr-6 py-1">Variant</th><th className="pr-6 py-1">Qty</th><th className="py-1">Normal price each</th></tr></thead>
                             <tbody>
                               {(c.components || []).map((x, i) => (
                                 <tr key={i}><td className="pr-6 py-1 text-slate-800">{x.name}</td><td className="pr-6 py-1 text-slate-500">{x.variantName || "—"}</td><td className="pr-6 py-1">{x.quantity}</td><td className="py-1">{money(x.listUnitPrice)}</td></tr>

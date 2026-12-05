@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import AdminBrand from '@food/components/admin/AdminBrand';
 import { FiMenu, FiBell, FiLogOut } from 'react-icons/fi';
 import { useLocation, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
@@ -151,7 +152,7 @@ const AdminHeader = ({ onMenuClick }) => {
       // lg:left-80 must match the sidebar's w-80 (AdminSidebar) and the content's
       // lg:ml-80 (AdminLayout). It was 278px, so on desktop this fixed header drew
       // over the right 42px of the sidebar's top and clipped the brand block.
-      className="bg-white fixed top-0 left-0 right-0 z-30 lg:left-80 border-b border-gray-200"
+      className="bg-white fixed top-0 left-0 right-0 z-30 lg:left-80 border-b border-neutral-200 shadow-sm"
       style={{
         paddingTop: 'env(safe-area-inset-top, 0px)',
       }}
@@ -165,7 +166,8 @@ const AdminHeader = ({ onMenuClick }) => {
             className="lg:hidden text-gray-700"
             icon={FiMenu}
           />
-          <div>
+          <AdminBrand to="/admin/sp/dashboard" />
+          <div className="min-w-0 border-l border-neutral-200 pl-3">
             <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
             <p className="mt-0.5 text-xs text-gray-500">{description}</p>
           </div>
@@ -183,7 +185,7 @@ const AdminHeader = ({ onMenuClick }) => {
               icon={FiBell}
             />
             {unreadCount > 0 && (
-              <span className="absolute top-1 right-1 min-w-4 h-4 px-1 bg-[#c2410c] rounded-full font-mono text-[11px] text-white flex items-center justify-center">
+              <span className="absolute top-1 right-1 min-w-4 h-4 px-1 bg-[#c2410c] rounded-full font-mono text-[10px] text-white flex items-center justify-center">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}

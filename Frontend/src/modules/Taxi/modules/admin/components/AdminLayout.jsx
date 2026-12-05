@@ -58,6 +58,7 @@ import quickSpicyLogo from "@food/assets/super-app-logo.png";
 import { getCachedSettings, loadBusinessSettings, normalizeCompanyName } from "@food/utils/businessSettings";
 import { refreshAdminAccess, useAdminAccess, hasPanel, isRestricted, canOpenPath } from "@food/utils/adminAccess";
 import { useAdminTheme } from "@food/components/admin/useAdminTheme";
+import AdminBrand from '../../../../Food/components/admin/AdminBrand';
 import { SERVICE_PROVIDER_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, MEDICAL_ADMIN_ENABLED } from "@/config/features";
 import { useFeatureFlags } from "@/config/featureFlags";
 
@@ -346,18 +347,18 @@ const SidebarItem = ({ icon, label, path, isCollapsed, sidebarTextColor, unreadC
     end
     className={({ isActive }) =>
       cn(
-        "group relative flex h-9 items-center gap-2.5 rounded-lg px-3 transition-colors [&[aria-current=page]>svg]:text-[var(--sb-accent)]",
+        "group relative flex h-9 items-center gap-2.5 rounded-lg border px-3 transition-colors [&[aria-current=page]>svg]:text-[var(--sb-accent)]",
         // The current page inverts to a dark pill -- the strongest mark in the rail,
         // and the same one the Food panel uses. Hover is a flat warm tint and resting
         // is transparent, so the three states stay clearly ranked.
         isActive
-          ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)]"
-          : "text-[var(--sb-ink-soft)] hover:text-[var(--sb-ink)] hover:bg-[var(--sb-hover)]"
+          ? "border-white/15 bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)]"
+          : "border-transparent text-[var(--sb-ink-soft)] hover:text-[var(--sb-ink)] hover:bg-[var(--sb-hover)]"
       )
     }
   >
     {React.createElement(icon, { size: 16, strokeWidth: 1.5, className: 'shrink-0' })}
-    {!isCollapsed && <span className="min-w-0 flex-1 truncate text-sm font-medium">{label}</span>}
+    {!isCollapsed && <span className="min-w-0 flex-1 truncate text-base font-bold">{label}</span>}
     {!isCollapsed && (
       <SidebarBadge count={unreadCount} />
     )}
@@ -412,7 +413,7 @@ const SidebarGroup = ({
             strokeWidth: 1.5,
             className: cn('shrink-0', isActive && 'text-[var(--sb-accent)]'),
           })}
-          {!isCollapsed && <span className="truncate text-sm font-medium">{label}</span>}
+          {!isCollapsed && <span className="truncate text-base font-bold">{label}</span>}
         </div>
         {!isCollapsed && (
           <div className="ml-3 flex items-center gap-2">
@@ -445,7 +446,7 @@ const SidebarGroup = ({
                 end
                 className={({ isActive: childActive }) =>
                   cn(
-                    "flex h-8 items-center gap-2.5 rounded-lg px-3 text-[13px] transition-colors",
+                    "flex min-h-8 items-center gap-2.5 rounded-md px-3 py-1.5 text-base font-bold transition-colors",
                     childActive
                       ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)] font-medium"
                       : "text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink)] hover:bg-[var(--sb-hover)]"
@@ -524,7 +525,7 @@ const NestedGroup = ({
               end
               className={({ isActive: childActive }) =>
                 cn(
-                  "flex h-8 items-center gap-2.5 rounded-lg px-3 text-[13px] transition-colors",
+                  "flex min-h-8 items-center gap-2.5 rounded-md px-3 py-1.5 text-base font-bold transition-colors",
                   childActive
                     ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)] font-medium"
                     : "text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink)] hover:bg-[var(--sb-hover)]"
@@ -1252,7 +1253,7 @@ const AdminLayout = () => {
 
     socketService.on('new_sos', (data) => {
       console.log('SOS ALERT RECEIVED:', data);
-      alert(`SOS: driver ${data.driver_name} needs help`);
+      alert(`SOS ALERT: Driver ${data.driver_name} is in trouble!`);
     });
 
     socketService.on('new_driver_registration', (data) => {
@@ -1304,7 +1305,7 @@ const AdminLayout = () => {
         setChatUnreadCount((current) => current + 1);
         toast(nextItem.body, {
           duration: 4500,
-          className: 'font-medium text-[13px] rounded-2xl shadow-xl border border-slate-50 bg-white dark:bg-slate-900',
+          className: 'font-medium text-[13px] rounded-2xl shadow-xl border border-sky-50 bg-white dark:bg-slate-900',
         });
       }
     };
@@ -1342,19 +1343,18 @@ const AdminLayout = () => {
         // The active state inverts to a dark pill. On a light ground a lightly tinted
         // fill is easy to miss, and this rail has a lot of destinations to scan.
         style={{
-          // Same charcoal palette as the Food rail (AdminSidebar.jsx): the current page is a
-          // surface step with its icon in the ember accent, not a pill.
-          '--sb-surface': '#171717',
-          '--sb-surface-raised': '#232323',
-          '--sb-border': 'rgba(255, 255, 255, 0.08)',
+          // Same black palette as the Food rail (AdminSidebar.jsx).
+          '--sb-surface': '#000000',
+          '--sb-surface-raised': '#171717',
+          '--sb-border': 'rgba(64, 64, 64, 0.6)',
           '--sb-hover': 'rgba(255, 255, 255, 0.05)',
-          '--sb-ink': '#fafafa',
-          '--sb-ink-soft': '#b4b4b4',
-          '--sb-ink-faint': '#8f8f8f',
-          '--sb-active-bg': 'rgba(255, 255, 255, 0.08)',
+          '--sb-ink': '#ffffff',
+          '--sb-ink-soft': '#f5f5f5',
+          '--sb-ink-faint': '#d4d4d4',
+          '--sb-active-bg': 'rgba(255, 255, 255, 0.1)',
           '--sb-active-ink': '#ffffff',
-          '--sb-accent': '#f07a3e',
-          '--sb-accent-fill': '#c2410c',
+          '--sb-accent': '#ffffff',
+          '--sb-accent-fill': '#f97316',
         }}
         className={cn(
           "relative z-50 flex h-screen flex-col overflow-hidden transition-all duration-300 ease-in-out bg-[var(--sb-surface)] border-r border-[var(--sb-border)]",
@@ -1364,12 +1364,12 @@ const AdminLayout = () => {
       >
         <div className="flex h-full flex-col">
           {/* Header with Logo and Brand */}
-          <div className="shrink-0 px-3 py-3 border-b border-[var(--sb-border)] bg-[var(--sb-surface-raised)]">
+          <div className="shrink-0 px-3 py-3 border-b border-[var(--sb-border)] bg-[var(--sb-surface)]">
             <div className="flex items-center justify-between mb-3">
               {!isCollapsed && (
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white p-1 ring-1 ring-[var(--sb-border)]">
-                    <img src={cachedLogo || settings?.logos?.admin || settings?.logos?.landing} alt={taxiTitle} className="h-9 w-9 object-contain" />
+                  <div className="flex h-12 w-24 shrink-0 items-center justify-center">
+                    <img src={cachedLogo || settings?.logos?.admin || settings?.logos?.landing} alt={taxiTitle} className="h-10 w-24 object-contain" />
                   </div>
                   <div className="flex flex-col">
                     <h3 className="text-[15px] font-semibold leading-tight text-[var(--sb-ink)] tracking-tight">
@@ -1389,7 +1389,7 @@ const AdminLayout = () => {
               )}
               {isCollapsed && (
                 <div className="w-full flex items-center justify-center">
-                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center ring-1 ring-[var(--sb-border)]">
+                  <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center ring-1 ring-white/10">
                     <img src={cachedLogo || settings?.logos?.admin || settings?.logos?.landing} alt={taxiTitle} className="w-8 h-8 object-contain" />
                   </div>
                 </div>
@@ -1413,8 +1413,8 @@ const AdminLayout = () => {
             {/* Admin Panel Label */}
             {!isCollapsed && (
               <div className="mb-3">
-                <h2 className="text-sm font-medium text-[var(--sb-ink-soft)] text-left">
-                  Admin panel
+                <h2 className="text-left text-sm font-semibold uppercase tracking-wider text-neutral-300">
+                  Admin Panel
                 </h2>
               </div>
             )}
@@ -1503,12 +1503,12 @@ const AdminLayout = () => {
             )}
           </div>
 
-          <nav className="mt-0 flex-1 space-y-6 overflow-y-auto px-3 pb-12 pt-4">
+          <nav className="mt-0 flex-1 space-y-4 overflow-y-auto px-3 pb-12 pt-3 [scrollbar-color:rgba(255,255,255,0.25)_transparent]">
             {sidebarSections.map((section) => (
-              <div key={section.title} className="space-y-1">
+              <div key={section.title} className="space-y-1 border-neutral-800/60 [&:not(:first-child)]:border-t [&:not(:first-child)]:pt-4">
                 {!isCollapsed && (
-                  <div className="mb-2 px-3">
-                    <span className="text-xs text-[var(--sb-ink-faint)]">
+                  <div className="mb-2 px-3 py-2">
+                    <span className="text-base font-semibold text-neutral-300">
                       {section.title}
                     </span>
                   </div>
@@ -1543,9 +1543,11 @@ const AdminLayout = () => {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-neutral-50 dark:bg-slate-950">
-        <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-neutral-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6">
-          <div className="flex items-center gap-3">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-neutral-100 dark:bg-slate-950">
+        <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-neutral-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 shadow-sm">
+          <div className="flex min-w-0 items-center gap-3">
+            <AdminBrand to="/taxi/admin/dashboard" />
+            <span className="h-6 w-px bg-neutral-200" />
             <h2 className="text-[15px] font-semibold text-neutral-900 dark:text-neutral-200">{pageTitle}</h2>
           </div>
 
@@ -1666,7 +1668,7 @@ const AdminLayout = () => {
                             >
                               <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
-                                  <p className="truncate text-sm font-medium text-slate-900">
+                                  <p className="truncate text-base font-bold text-slate-900">
                                     {item.requestId} · {item.userName}
                                   </p>
                                   <p className="mt-1 truncate text-xs text-slate-500">
@@ -1726,7 +1728,7 @@ const AdminLayout = () => {
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
-                                <p className="truncate text-sm font-medium text-slate-900">
+                                <p className="truncate text-base font-bold text-slate-900">
                                   {item.booking_reference || 'Booking'} · {item.customer_name || 'Customer'}
                                 </p>
                                 <p className="mt-1 truncate text-xs text-slate-500">
@@ -1784,10 +1786,10 @@ const AdminLayout = () => {
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
-                                <p className="truncate text-sm font-medium text-slate-900">{item.title}</p>
+                                <p className="truncate text-base font-bold text-slate-900">{item.title}</p>
                                 <p className="mt-1 truncate text-xs text-slate-500">{item.body}</p>
                               </div>
-                              <span className="shrink-0 rounded-full bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700">
+                              <span className="shrink-0 rounded-full bg-sky-50 px-2 py-1 text-xs font-medium text-sky-700">
                                 {item.senderRole}
                               </span>
                             </div>
@@ -1950,7 +1952,7 @@ const AdminLayout = () => {
                           className="flex w-full items-center justify-between gap-4 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 text-left transition-all hover:border-indigo-200 hover:bg-indigo-50/50"
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-slate-900">{entry.label}</p>
+                            <p className="truncate text-base font-bold text-slate-900">{entry.label}</p>
                             <p className="mt-1 truncate text-xs text-slate-500">
                               {[...entry.trail, entry.path].join(' • ')}
                             </p>

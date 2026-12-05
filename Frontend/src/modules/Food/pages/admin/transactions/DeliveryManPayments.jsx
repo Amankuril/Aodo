@@ -148,7 +148,7 @@ export default function DeliveryManPayments() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-6">
             <Camera className="w-5 h-5 text-blue-600" />
-            <h1 className="text-2xl font-semibold text-slate-900">Provide Delivery Man Earning</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Provide Delivery Man Earning</h1>
           </div>
 
           <form onSubmit={handleSubmit}>
@@ -246,7 +246,7 @@ export default function DeliveryManPayments() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
               <FileText className="w-5 h-5 text-blue-600" />
-              <h2 className="text-xl font-semibold text-slate-900">Distribute DM Earning Table</h2>
+              <h2 className="text-xl font-bold text-slate-900">Distribute DM Earning Table</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredPayments.length}
               </span>
@@ -303,18 +303,18 @@ export default function DeliveryManPayments() {
             <table className="w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  {visibleColumns.si && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  {visibleColumns.si && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>SI</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
                     </div>
                   </th>}
-                  {visibleColumns.name && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Name</th>}
-                  {visibleColumns.receivedAt && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Received At</th>}
-                  {visibleColumns.amount && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Amount</th>}
-                  {visibleColumns.method && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Method</th>}
-                  {visibleColumns.reference && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Reference</th>}
-                  {visibleColumns.actions && <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>}
+                  {visibleColumns.name && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Name</th>}
+                  {visibleColumns.receivedAt && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Received At</th>}
+                  {visibleColumns.amount && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Amount</th>}
+                  {visibleColumns.method && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Method</th>}
+                  {visibleColumns.reference && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Reference</th>}
+                  {visibleColumns.actions && <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>}
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">
@@ -382,7 +382,7 @@ export default function DeliveryManPayments() {
               </DialogTitle>
             </DialogHeader>
             <div className="px-6 pb-6">
-              <p className="text-sm text-slate-700">Earning provided</p>
+              <p className="text-sm text-slate-700">Earning provided successfully!</p>
             </div>
             <DialogFooter className="px-6 pb-6">
               <button
@@ -404,15 +404,15 @@ export default function DeliveryManPayments() {
             {selectedPayment && (
               <div className="px-6 pb-6 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-500">Name</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Name</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedPayment.name}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500">Received At</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Received At</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedPayment.receivedAt}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500">Amount</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Amount</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">
                     $ {selectedPayment.amount.toLocaleString("en-US", {
                       minimumFractionDigits: 2,
@@ -421,11 +421,11 @@ export default function DeliveryManPayments() {
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500">Method</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Method</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedPayment.method}</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500">Reference</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Reference</label>
                   <p className="text-sm font-medium text-slate-900 mt-1">{selectedPayment.reference}</p>
                 </div>
               </div>

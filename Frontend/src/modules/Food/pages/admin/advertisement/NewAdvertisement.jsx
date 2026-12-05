@@ -198,7 +198,7 @@ export default function NewAdvertisement() {
           {/* Main Form Section */}
           <div className="lg:col-span-2">
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <h1 className="text-2xl font-semibold text-slate-900 mb-6">Create Advertisement</h1>
+              <h1 className="text-2xl font-bold text-slate-900 mb-6">Create Advertisement</h1>
 
               {/* Language Tabs */}
               <div className="flex items-center gap-2 border-b border-slate-200 mb-6">
@@ -490,7 +490,7 @@ export default function NewAdvertisement() {
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sticky top-6">
               <h2 className="text-lg font-semibold text-slate-900 mb-4">Advertisement Preview</h2>
               <div className="border-2 border-slate-200 rounded-lg overflow-hidden">
-                <div className="relative " bg-slate-50 style={{ aspectRatio: "2/1" }}>
+                <div className="relative bg-gradient-to-br from-slate-50 to-slate-100" style={{ aspectRatio: "2/1" }}>
                   {/* Cover Image Area */}
                   <div className="absolute inset-0">
                     {coverPreview ? (
@@ -537,7 +537,7 @@ export default function NewAdvertisement() {
                       </button>
                     </div>
                     
-                    <div className="bg-white rounded-lg p-3">
+                    <div className="bg-white/90 backdrop-blur-sm rounded-lg p-3">
                       <h3 className="text-sm font-semibold text-slate-900 mb-1">
                         {formData.title || "Title"}
                       </h3>
@@ -546,7 +546,7 @@ export default function NewAdvertisement() {
                       </p>
                       {formData.showRatings && (
                         <div className="flex items-center gap-1">
-                          <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                          <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                           <span className="text-xs font-medium text-slate-900">4.7 (25+)</span>
                         </div>
                       )}
@@ -565,13 +565,14 @@ export default function NewAdvertisement() {
           <div className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <div className="relative">
-                                <div className="relative bg-emerald-500 rounded-full p-4">
+                <div className="absolute inset-0 bg-emerald-100 rounded-full animate-ping opacity-75"></div>
+                <div className="relative bg-emerald-500 rounded-full p-4">
                   <CheckCircle2 className="w-12 h-12 text-white" />
                 </div>
               </div>
             </div>
             <DialogHeader>
-              <DialogTitle className="text-2xl font-semibold text-slate-900 mb-2">
+              <DialogTitle className="text-2xl font-bold text-slate-900 mb-2">
                 Advertisement Created Successfully!
               </DialogTitle>
               <DialogDescription className="text-sm text-slate-600">

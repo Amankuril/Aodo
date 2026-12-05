@@ -131,7 +131,7 @@ const Services = () => {
       <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
         <div className="flex items-center gap-2 mb-3">
           <FiSettings className="w-4 h-4 text-gray-600" />
-          <h2 className="text-base font-semibold text-gray-800">Service Mode</h2>
+          <h2 className="text-base font-bold text-gray-800">Service Mode</h2>
         </div>
         <div className="flex gap-4">
           <button
@@ -161,7 +161,7 @@ const Services = () => {
       <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
         <div className="flex items-center gap-2 mb-3">
           <FiTag className="w-4 h-4 text-gray-600" />
-          <h2 className="text-base font-semibold text-gray-800">
+          <h2 className="text-base font-bold text-gray-800">
             {editingCategory ? 'Edit Category' : 'Add New Category'}
           </h2>
         </div>
@@ -239,7 +239,7 @@ const Services = () => {
       <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
         <div className="flex items-center gap-2 mb-3">
           <FiGrid className="w-4 h-4 text-gray-600" />
-          <h2 className="text-base font-semibold text-gray-800">Categories ({categories.length})</h2>
+          <h2 className="text-base font-bold text-gray-800">Categories ({categories.length})</h2>
         </div>
 
         {categories.length === 0 ? (

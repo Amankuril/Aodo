@@ -100,7 +100,7 @@ const UserPayments = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'completed': return 'bg-green-100 text-green-700 border-green-200';
-      case 'pending': return 'bg-amber-100 text-amber-700 border-amber-200';
+      case 'pending': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
       case 'failed': return 'bg-red-100 text-red-700 border-red-200';
       case 'cancelled': return 'bg-gray-100 text-gray-700 border-gray-200';
       default: return 'bg-blue-100 text-blue-700 border-blue-200';
@@ -154,7 +154,7 @@ const UserPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Total Revenue</p>
-          <h3 className="text-2xl font-semibold text-gray-900 mt-1">
+          <h3 className="text-2xl font-bold text-gray-900 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -175,7 +175,7 @@ const UserPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Total Refunds</p>
-          <h3 className="text-2xl font-semibold text-red-600 mt-1">
+          <h3 className="text-2xl font-bold text-red-600 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -196,7 +196,7 @@ const UserPayments = () => {
             </div>
           </div>
           <p className="text-gray-500 text-sm font-medium">Net Revenue</p>
-          <h3 className="text-2xl font-semibold text-gray-900 mt-1">
+          <h3 className="text-2xl font-bold text-gray-900 mt-1">
             {loading ? (
               <div className="h-8 w-24 bg-gray-100 animate-pulse rounded"></div>
             ) : (
@@ -271,14 +271,14 @@ const UserPayments = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50/50 border-b border-gray-100">
-                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Transaction ID</th>
-                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Booking ID</th>
-                  <th className="px-6 py-4 text-xs font-medium text-gray-500">User / Entity</th>
-                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Amount</th>
-                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Type</th>
-                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Payment Method</th>
-                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Status</th>
-                  <th className="px-6 py-4 text-xs font-medium text-gray-500">Date</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Transaction ID</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Booking ID</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">User / Entity</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Amount</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Type</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Payment Method</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -301,9 +301,9 @@ const UserPayments = () => {
                           <span className="text-sm font-medium text-gray-900">
                             {tx.userId?.name || tx.bookingId?.userId?.name || tx.vendorId?.businessName || tx.vendorId?.name || tx.workerId?.name || 'Guest'}
                           </span>
-                          {(tx.userId || tx.bookingId?.userId) && <span className="text-[11px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">User</span>}
-                          {tx.vendorId && <span className="text-[11px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">Vendor</span>}
-                          {tx.workerId && <span className="text-[11px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-medium">Worker</span>}
+                          {(tx.userId || tx.bookingId?.userId) && <span className="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-medium">User</span>}
+                          {tx.vendorId && <span className="text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-medium">Vendor</span>}
+                          {tx.workerId && <span className="text-[10px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-medium">Worker</span>}
                         </div>
                         <span className="text-xs text-gray-500">
                           {tx.userId?.email || tx.vendorId?.email || tx.workerId?.email || ''}
@@ -311,13 +311,13 @@ const UserPayments = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`text-sm font-semibold ${getTypeColor(tx.type)}`}>
+                      <span className={`text-sm font-bold ${getTypeColor(tx.type)}`}>
                         {tx.type === 'credit' ? '+ ' : tx.type === 'debit' ? '- ' : ''}
                         {formatCurrency(tx.amount)}
                       </span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-600 border border-blue-100">
+                      <span className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-600 border border-blue-100">
                         {tx.type}
                       </span>
                     </td>

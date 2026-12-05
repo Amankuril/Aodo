@@ -267,7 +267,7 @@ export default function BulkOrderSettings() {
   return (
     <div className="mx-auto max-w-4xl space-y-5 p-4 sm:p-6">
       <header>
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-neutral-900"><Boxes className="h-5 w-5" /> Bulk orders</h1>
+        <h1 className="flex items-center gap-2 text-xl font-bold text-neutral-900"><Boxes className="h-5 w-5" /> Bulk orders</h1>
         <p className="mt-1 text-sm text-neutral-600">
           Decide when a big order counts as bulk and how it is handled: whether the store must approve it, how deep a seller's bulk discount may go, and which vehicles carry it.
           Bulk orders are off until you switch them on. Today they work for Quick Commerce; Food does not use these rules yet.

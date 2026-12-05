@@ -142,7 +142,7 @@ const SettlementManagement = () => {
       setActionLoading(true);
       const res = await adminSettlementService.approveSettlement(selectedItem._id);
       if (res.success) {
-        toast.success('Settlement approved');
+        toast.success('Settlement approved!');
         loadData();
         closeModals();
       } else {
@@ -428,9 +428,9 @@ const SettlementManagement = () => {
           title: 'Approved Requests',
           value: approvedCount,
           icon: FiCheck,
-          color: 'text-emerald-600',
-          bg: 'bg-emerald-50',
-          border: 'border-emerald-100'
+          color: 'text-teal-600',
+          bg: 'bg-teal-50',
+          border: 'border-teal-100'
         },
         {
           title: 'Rejected Requests',
@@ -486,8 +486,8 @@ const SettlementManagement = () => {
           <div key={index} className={`bg-white rounded-xl p-4 shadow-sm border hover:shadow-md transition-all ${card.border}`}>
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-xs font-medium text-gray-400 mb-1">{card.title}</p>
-                <h3 className="text-2xl font-semibold text-gray-800 tracking-tight">{card.value}</h3>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">{card.title}</p>
+                <h3 className="text-2xl font-black text-gray-800 tracking-tight">{card.value}</h3>
               </div>
               <div className={`p-3 rounded-xl ${card.bg} ${card.color}`}>
                 <card.icon className="w-5 h-5" />
@@ -525,13 +525,13 @@ const SettlementManagement = () => {
             <div className="flex justify-between items-start gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-semibold text-gray-900">{providerObj.name || `Unknown ${providerLabel}`}</h3>
+                  <h3 className="font-bold text-gray-900">{providerObj.name || `Unknown ${providerLabel}`}</h3>
                   {!isWorkerMode && <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">{providerObj.businessName}</span>}
                 </div>
 
                 <div className="flex items-center gap-2 mb-2">
-                  <p className="text-2xl font-semibold text-blue-600">₹{settlement.amount?.toLocaleString()}</p>
-                  <span className="px-2 py-0.5 bg-blue-50 text-blue-600 text-[11px] font-semibold capitalize rounded">{settlement.paymentMethod}</span>
+                  <p className="text-2xl font-bold text-blue-600">₹{settlement.amount?.toLocaleString()}</p>
+                  <span className="px-2 py-0.5 bg-blue-50 text-blue-600 text-[10px] font-bold uppercase rounded">{settlement.paymentMethod}</span>
                 </div>
 
                 {settlement.paymentReference && (
@@ -554,13 +554,13 @@ const SettlementManagement = () => {
                 )}
                 <button
                   onClick={() => openApproveSettlement(settlement)}
-                  className="px-4 py-2 bg-green-600 text-white rounded-lg text-xs font-semibold capitalize hover:bg-green-700 shadow-sm transition-all"
+                  className="px-4 py-2 bg-green-600 text-white rounded-lg text-xs font-bold uppercase hover:bg-green-700 shadow-sm transition-all"
                 >
                   Approve
                 </button>
                 <button
                   onClick={() => openRejectSettlement(settlement)}
-                  className="px-4 py-2 bg-white border border-red-200 text-red-600 rounded-lg text-xs font-semibold capitalize hover:bg-red-50 transition-all"
+                  className="px-4 py-2 bg-white border border-red-200 text-red-600 rounded-lg text-xs font-bold uppercase hover:bg-red-50 transition-all"
                 >
                   Reject
                 </button>
@@ -568,7 +568,7 @@ const SettlementManagement = () => {
             </div>
             {settlement.vendorNotes && (
               <div className="mt-3 pt-3 border-t border-gray-50">
-                <p className="text-xs text-gray-500">"{settlement.vendorNotes}"</p>
+                <p className="text-xs text-gray-500 italic">"{settlement.vendorNotes}"</p>
               </div>
             )}
           </div>
@@ -588,10 +588,10 @@ const SettlementManagement = () => {
         <table className="w-full text-left border-collapse min-w-[800px]">
           <thead>
             <tr className="border-b border-gray-200 bg-gray-50">
-              <th className="px-6 py-4 text-xs font-medium text-gray-500">{providerLabel} Details</th>
-              <th className="px-6 py-4 text-xs font-medium text-gray-500 text-right">Cash Limit Status</th>
-              <th className="px-6 py-4 text-xs font-medium text-gray-500 text-right">Amount Due</th>
-              <th className="px-6 py-4 text-xs font-medium text-gray-500 text-right">Actions</th>
+              <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">{providerLabel} Details</th>
+              <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Cash Limit Status</th>
+              <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Amount Due</th>
+              <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -599,11 +599,11 @@ const SettlementManagement = () => {
               <tr key={vendor._id} className="hover:bg-gray-50/50 transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${vendor.isBlocked ? 'bg-slate-900' : 'bg-slate-900'}`}>
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${vendor.isBlocked ? 'bg-red-500' : 'bg-blue-600'}`}>
                       {vendor.name.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900 text-sm">{vendor.name}</p>
+                      <p className="font-bold text-gray-900 text-sm">{vendor.name}</p>
                       <p className="text-xs text-gray-500">{vendor.businessName} • {vendor.phone}</p>
                     </div>
                   </div>
@@ -619,11 +619,11 @@ const SettlementManagement = () => {
                         style={{ width: `${Math.min((vendor.amountDue / vendor.cashLimit) * 100, 100)}%` }}
                       />
                     </div>
-                    {vendor.isBlocked && <span className="text-xs text-red-600 font-medium mt-1">Blocked</span>}
+                    {vendor.isBlocked && <span className="text-[10px] text-red-600 font-bold mt-1 uppercase tracking-wide">Blocked</span>}
                   </div>
                 </td>
                 <td className="px-6 py-4 text-right">
-                  <span className="font-semibold text-red-600 text-base">
+                  <span className="font-bold text-red-600 text-base">
                     ₹{vendor.amountDue?.toLocaleString() || 0}
                   </span>
                 </td>
@@ -646,14 +646,14 @@ const SettlementManagement = () => {
                     {vendor.isBlocked ? (
                       <button
                         onClick={() => openUnblockVendor(vendor)}
-                        className="px-3 py-1.5 bg-orange-100 text-orange-700 rounded-lg text-xs font-semibold capitalize hover:bg-orange-200 transition-colors"
+                        className="px-3 py-1.5 bg-orange-100 text-orange-700 rounded-lg text-xs font-bold uppercase hover:bg-orange-200 transition-colors"
                       >
                         Unblock
                       </button>
                     ) : (
                       <button
                         onClick={() => openBlockVendor(vendor)}
-                        className="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-xs font-semibold capitalize hover:bg-red-100 transition-colors"
+                        className="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-xs font-bold uppercase hover:bg-red-100 transition-colors"
                       >
                         Block
                       </button>
@@ -688,14 +688,14 @@ const SettlementManagement = () => {
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${settlement.status === 'approved' ? 'bg-slate-100 text-slate-500' :
-                  settlement.status === 'rejected' ? 'bg-slate-100 text-slate-500' :
-                    'bg-slate-100 text-slate-500'
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${settlement.status === 'approved' ? 'bg-green-100 text-green-600' :
+                  settlement.status === 'rejected' ? 'bg-red-100 text-red-600' :
+                    'bg-orange-100 text-orange-600'
                   }`}>
                   {settlement.status === 'approved' ? <FiCheck /> : settlement.status === 'rejected' ? <FiX /> : <FiClock />}
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-900">
+                  <h4 className="text-sm font-bold text-gray-900">
                     {settlement.type === 'withdrawal' ? (
                       <>Payout to {providerObj.name || 'Unknown'} <span className="font-normal text-gray-500">of</span> ₹{settlement.amount?.toLocaleString()}</>
                     ) : (
@@ -706,7 +706,7 @@ const SettlementManagement = () => {
                 </div>
               </div>
               <div className="text-right">
-                <span className={`px-3 py-1 rounded-full text-xs font-medium   ${settlement.status === 'approved' ? 'bg-green-50 text-green-700' :
+                <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${settlement.status === 'approved' ? 'bg-green-50 text-green-700' :
                   settlement.status === 'rejected' ? 'bg-red-50 text-red-700' :
                     'bg-orange-50 text-orange-700'
                   }`}>
@@ -737,11 +737,11 @@ const SettlementManagement = () => {
           <div key={request._id} className="bg-white rounded-xl p-5 shadow-sm border border-gray-200 hover:border-green-200 transition-all group">
             <div className="flex justify-between items-start mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center font-semibold text-lg">
+                <div className="w-12 h-12 rounded-full bg-green-50 text-green-600 flex items-center justify-center font-bold text-lg">
                   {providerObj.name?.charAt(0)}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">{providerObj.name}</h3>
+                  <h3 className="font-bold text-gray-900">{providerObj.name}</h3>
                   <div className="text-xs text-gray-500 flex flex-col mt-0.5">
                     {!isWorkerMode && providerObj.businessName && <span>{providerObj.businessName}</span>}
                     {providerObj.phone && <span>{providerObj.phone}</span>}
@@ -749,8 +749,8 @@ const SettlementManagement = () => {
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-3xl font-semibold text-green-600">₹{request.amount?.toLocaleString()}</p>
-                <p className="text-xs text-gray-400 font-medium mt-1">Requested Amount</p>
+                <p className="text-3xl font-bold text-green-600">₹{request.amount?.toLocaleString()}</p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold mt-1">Requested Amount</p>
               </div>
             </div>
 
@@ -759,7 +759,7 @@ const SettlementManagement = () => {
                 <span className="text-gray-500">
                   {isWorkerMode ? 'Available Balance' : 'Available Earnings'}
                 </span>
-                <span className="font-semibold text-gray-700">
+                <span className="font-bold text-gray-700">
                   ₹{isWorkerMode 
                     ? (providerObj.wallet?.balance?.toLocaleString() || 0)
                     : (providerObj.wallet?.earnings?.toLocaleString() || 0)}
@@ -771,7 +771,7 @@ const SettlementManagement = () => {
               </div>
               {request.bankDetails && (
                 <div className="pt-2 border-t border-gray-200 mt-2">
-                  <p className="text-xs font-semibold text-gray-400 mb-1">Bank Details</p>
+                  <p className="text-xs font-bold text-gray-400 uppercase mb-1">Bank Details</p>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
                     {Object.entries(request.bankDetails).map(([key, val]) => (
                       <div key={key}>
@@ -786,19 +786,19 @@ const SettlementManagement = () => {
             <div className="flex gap-2">
               <button
                 onClick={() => openApproveWithdrawal(request)}
-                className="flex-1 py-2.5 bg-green-600 text-white rounded-lg font-semibold text-sm shadow-sm hover:bg-green-700 hover:shadow transform active:scale-95 transition-all"
+                className="flex-1 py-2.5 bg-green-600 text-white rounded-lg font-bold text-sm shadow-sm hover:bg-green-700 hover:shadow transform active:scale-95 transition-all"
               >
                 Approve & Pay
               </button>
               <button
                 onClick={() => openRejectWithdrawal(request)}
-                className="flex-1 py-2.5 bg-white border border-red-200 text-red-600 rounded-lg font-semibold text-sm hover:bg-red-50 active:scale-95 transition-all"
+                className="flex-1 py-2.5 bg-white border border-red-200 text-red-600 rounded-lg font-bold text-sm hover:bg-red-50 active:scale-95 transition-all"
               >
                 Reject
               </button>
             </div>
             {request.adminNotes && (
-              <p className="mt-3 text-xs text-gray-500 text-center">"{request.adminNotes}"</p>
+              <p className="mt-3 text-xs text-gray-500 italic text-center">"{request.adminNotes}"</p>
             )}
           </div>
         )})}
@@ -855,7 +855,7 @@ const SettlementManagement = () => {
         <div className="space-y-4">
           <p className="text-gray-600">
             Are you sure you want to approve this settlement of
-            <span className="font-semibold text-gray-900 mx-1">₹{selectedItem?.amount?.toLocaleString()}</span>
+            <span className="font-bold text-gray-900 mx-1">₹{selectedItem?.amount?.toLocaleString()}</span>
             from {selectedItem?.[providerIdField]?.name}?
           </p>
           <div className="flex justify-end gap-3 mt-6">
@@ -909,7 +909,7 @@ const SettlementManagement = () => {
       >
         <div className="space-y-4">
           <p className="text-gray-600">
-            Blocking <span className="font-semibold">{selectedItem?.name}</span> will prevent them from accepting new cash jobs.
+            Blocking <span className="font-bold">{selectedItem?.name}</span> will prevent them from accepting new cash jobs.
           </p>
           <textarea
             value={modalInput}
@@ -940,7 +940,7 @@ const SettlementManagement = () => {
       >
         <div className="space-y-4">
           <p className="text-gray-600">
-            Are you sure you want to unblock <span className="font-semibold text-gray-900">{selectedItem?.name}</span>?
+            Are you sure you want to unblock <span className="font-bold text-gray-900">{selectedItem?.name}</span>?
             Their cash limit and blocking status will be reset.
           </p>
           <div className="flex justify-end gap-3 mt-6">
@@ -966,7 +966,7 @@ const SettlementManagement = () => {
         <div className="space-y-4">
           <p className="text-gray-600">Set a new cash collection limit for {selectedItem?.name}.</p>
           <div className="relative">
-            <span className="absolute left-3 top-3 text-gray-500 font-semibold">₹</span>
+            <span className="absolute left-3 top-3 text-gray-500 font-bold">₹</span>
             <input
               type="number"
               value={modalInput}
@@ -995,11 +995,11 @@ const SettlementManagement = () => {
       >
         <div className="space-y-5">
           <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100">
-            <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm bg-slate-900">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white font-black text-sm">
               {selectedItem?.[providerIdField]?.name?.charAt(0) || providerLabel.charAt(0)}
             </div>
             <div>
-              <p className="font-semibold text-gray-900 text-sm">{selectedItem?.[providerIdField]?.name}</p>
+              <p className="font-bold text-gray-900 text-sm">{selectedItem?.[providerIdField]?.name}</p>
               {!isWorkerMode && <p className="text-xs text-gray-500">{selectedItem?.[providerIdField]?.businessName}</p>}
             </div>
           </div>
@@ -1007,8 +1007,8 @@ const SettlementManagement = () => {
           {/* Payout Amount */}
           <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
             <div className="flex justify-between items-center">
-              <span className="font-semibold text-gray-800">Payout Amount</span>
-              <span className="text-xl font-semibold text-green-600">
+              <span className="font-bold text-gray-800">Payout Amount</span>
+              <span className="text-xl font-black text-green-600">
                 ₹{selectedItem?.amount?.toLocaleString()}
               </span>
             </div>

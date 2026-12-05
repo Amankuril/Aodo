@@ -111,7 +111,7 @@ export default function MonetizationMode() {
 
   return (
     <div className="p-6 max-w-4xl">
-      <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Monetization Mode</h1>
+      <h1 className="text-2xl font-black text-slate-900 tracking-tight">Monetization Mode</h1>
       <p className="mt-1 text-sm text-slate-600">
         How the platform earns from restaurants. This applies to every restaurant at once.
       </p>
@@ -122,7 +122,7 @@ export default function MonetizationMode() {
         </div>
       ) : loadFailed ? (
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <div className="flex items-center gap-2 font-semibold text-amber-900">
+          <div className="flex items-center gap-2 font-bold text-amber-900">
             <AlertTriangle className="h-5 w-5" />
             Could not read the current billing mode
           </div>
@@ -136,7 +136,7 @@ export default function MonetizationMode() {
               setLoading(true)
               load()
             }}
-            className="mt-4 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 rounded-lg bg-amber-600 px-4 py-2 text-sm font-bold text-white"
           >
             Retry
           </button>
@@ -160,9 +160,9 @@ export default function MonetizationMode() {
                 >
                   <div className="flex items-center gap-2">
                     <Icon className={`h-5 w-5 ${active ? "text-indigo-600" : "text-slate-400"}`} />
-                    <span className="font-semibold text-slate-900">{label}</span>
+                    <span className="font-bold text-slate-900">{label}</span>
                     {active && (
-                      <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-[11px] font-semibold text-white">
+                      <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-[11px] font-bold text-white">
                         <Check className="h-3 w-3" /> Active
                       </span>
                     )}
@@ -214,7 +214,7 @@ export default function MonetizationMode() {
               type="button"
               onClick={apply}
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               Switch to {pendingMode?.label}

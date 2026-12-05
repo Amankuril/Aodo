@@ -291,7 +291,7 @@ export default function DeliverymanBonus() {
 
           <div className="flex items-center gap-3 mb-6">
             <Wallet className="w-5 h-5 text-blue-600" />
-            <h1 className="text-2xl font-semibold text-slate-900">Bonus</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Bonus</h1>
           </div>
 
           <form onSubmit={handleSubmit}>
@@ -368,7 +368,7 @@ export default function DeliverymanBonus() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-semibold text-slate-900">Transactions</h2>
+              <h2 className="text-xl font-bold text-slate-900">Transactions</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredTransactions.length}
               </span>
@@ -389,7 +389,7 @@ export default function DeliverymanBonus() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-semibold">Export</span>
+                    <span className="text-black font-bold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>
@@ -417,12 +417,12 @@ export default function DeliverymanBonus() {
             </div>
           ) : filteredTransactions.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20">
-              <div className="w-32 h-32 rounded-2xl flex items-center justify-center mb-6 shadow-inner relative" bg-slate-100>
+              <div className="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-6 shadow-inner relative">
                 <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-md">
                   <div className="relative">
                     <Folder className="w-12 h-12 text-slate-400" />
                     <div className="absolute -top-1 -right-1 w-6 h-6 bg-primary-orange/50 rounded-full flex items-center justify-center z-10">
-                      <span className="text-white text-xs font-semibold">!</span>
+                      <span className="text-white text-xs font-bold">!</span>
                     </div>
                   </div>
                 </div>
@@ -434,13 +434,13 @@ export default function DeliverymanBonus() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    {visibleColumns.si && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>}
-                    {visibleColumns.transactionId && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Transaction Id</th>}
-                    {visibleColumns.deliveryBoyId && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Delivery Boy ID</th>}
-                    {visibleColumns.deliveryman && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">DeliveryMan</th>}
-                    {visibleColumns.bonus && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Bonus</th>}
-                    {visibleColumns.reference && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Reference</th>}
-                    {visibleColumns.createdAt && <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Created At</th>}
+                    {visibleColumns.si && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>}
+                    {visibleColumns.transactionId && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Transaction Id</th>}
+                    {visibleColumns.deliveryBoyId && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Delivery Boy ID</th>}
+                    {visibleColumns.deliveryman && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">DeliveryMan</th>}
+                    {visibleColumns.bonus && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Bonus</th>}
+                    {visibleColumns.reference && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Reference</th>}
+                    {visibleColumns.createdAt && <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Created At</th>}
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">
@@ -489,7 +489,7 @@ export default function DeliverymanBonus() {
       <Dialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog}>
         <DialogContent aria-describedby={undefined} className="max-w-md bg-white p-0 opacity-0 data-[state=open]:opacity-100 data-[state=closed]:opacity-0 transition-opacity duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:scale-100 data-[state=closed]:scale-100">
           <DialogHeader className="px-6 pt-6 pb-4">
-            <DialogTitle className="text-green-700">Done</DialogTitle>
+            <DialogTitle className="text-green-600">Success!</DialogTitle>
           </DialogHeader>
           <div className="px-6 pb-6">
             <p className="text-sm text-slate-700">

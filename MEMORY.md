@@ -5,7 +5,7 @@ No passwords, keys or tokens in this file. Last updated: 2026-11-26 (Home servic
 
 ## Admin look (2026-12-04)
 - One theme for Food, Quick, Master, Taxi and Service admin: `Frontend/src/modules/Food/components/admin/adminTheme.css`, turned on by `useAdminTheme()` (same folder) in all three admin layouts; scoped to `body.aodo-admin` so the customer site is untouched.
-- Graphite neutrals with a charcoal `#171717` sidebar, one ember accent `#c2410c` (Tailwind indigo/violet/purple/blue resolve to it inside the admin), Inter + JetBrains Mono, weights 400-600, sentence case, thin scrollbars. New admin UI should use these, not new colours.
+- Admin look follows the Hungryman admin (`D:\Hungryman`), asked 5 Dec 2026, replacing the graphite/ember theme: black sidebar, white header, Poppins, standard Tailwind colours, 0.9 text scale (`admin-compact`).
 
 ## Aodo release signing (2026-12-04)
 Upload keystores live in `~/aodo-keystores/` (not in git); passwords in `~/.gradle/gradle.properties` as `AODO_USER_*`, `AODO_DRIVER_*`, `AODO_PARTNER_*`. Each app's `build.gradle` signs release with them if present, else with `debug.keystore`. Back these up: losing the upload key blocks Play updates until Google resets it. Firebase project is `aodo-0011`; Android packages `in.aodo.user`, `in.aodo.driver`, `in.aodo.partner`. Backend service account: `Backend-v2/.secrets/firebase-service-account.json` (a service account saved in admin Master settings overrides it). The `UPLOAD_*` keys without the AODO_ prefix belong to older projects; Aodo does not use them.

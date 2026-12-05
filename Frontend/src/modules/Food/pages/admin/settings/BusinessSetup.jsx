@@ -151,7 +151,7 @@ export default function BusinessSetup() {
       {/* Page header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
         <div>
-          <h1 className="text-xl lg:text-2xl font-semibold text-slate-900">Business setup</h1>
+          <h1 className="text-xl lg:text-2xl font-bold text-slate-900">Business setup</h1>
           <p className="text-xs lg:text-sm text-slate-500 mt-1">
             Manage your company information, general configuration and business rules.
           </p>
@@ -234,7 +234,7 @@ export default function BusinessSetup() {
                       <option value="+91">+91 (IN)</option>
                     </select>
                     <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                    <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none">
+                    <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none">
                       ?
                     </span>
                   </div>

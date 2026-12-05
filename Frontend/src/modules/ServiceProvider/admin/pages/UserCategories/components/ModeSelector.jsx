@@ -9,7 +9,7 @@ const ModeSelector = ({ mode, onChange }) => (
         : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"
         }`}
     >
-      <div className="font-semibold text-base mb-1">Single Service</div>
+      <div className="font-bold text-base mb-1">Single Service</div>
       <div className="text-sm text-gray-600">Show one category on the home screen</div>
     </button>
     <button
@@ -19,7 +19,7 @@ const ModeSelector = ({ mode, onChange }) => (
         : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"
         }`}
     >
-      <div className="font-semibold text-base mb-1">Multi Service</div>
+      <div className="font-bold text-base mb-1">Multi Service</div>
       <div className="text-sm text-gray-600">Show multiple categories on the home screen</div>
     </button>
   </div>

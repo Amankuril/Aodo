@@ -403,7 +403,7 @@ export default function Banners() {
       const response = await api.patch(`/food/showcase-items/${id}/status`, { isActive: !currentStatus }, getAuthConfig())
       if (response.data?.success) {
         setBanners(prev => prev.map(b => b._id === id ? { ...b, isActive: !currentStatus } : b))
-        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully`)
+        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
         setTimeout(() => setSuccess(null), 3000)
       }
     } catch (err) {
@@ -418,7 +418,7 @@ export default function Banners() {
       const response = await api.delete(`/food/showcase-items/${id}`, getAuthConfig())
       if (response.data?.success) {
         setBanners(prev => prev.filter(b => b._id !== id))
-        setSuccess("Banner deleted")
+        setSuccess("Banner deleted successfully!")
         setTimeout(() => setSuccess(null), 3000)
       }
     } catch (err) {
@@ -472,7 +472,7 @@ export default function Banners() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-6">
           <div className="flex items-center gap-2 mb-3">
             <ImageIcon className="w-4 h-4 text-slate-500" />
-            <h2 className="text-sm font-medium text-slate-700">App Section</h2>
+            <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wider">App Section</h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {HERO_BANNER_MODULES.map((m) => {
@@ -495,7 +495,7 @@ export default function Banners() {
                     }`}
                 >
                   {m.label}
-                  <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-semibold ${isActive ? "bg-blue-500 text-white" : "bg-slate-100 text-slate-600"
+                  <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${isActive ? "bg-blue-500 text-white" : "bg-slate-100 text-slate-600"
                     }`}>
                     {count}
                   </span>
@@ -513,7 +513,7 @@ export default function Banners() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <Plus className="w-5 h-5 text-blue-600" />
-            <h1 className="text-2xl font-semibold text-slate-900">
+            <h1 className="text-2xl font-bold text-slate-900">
               {editingBannerId ? `Edit Banner — ${activeModuleLabel}` : `Add New Banner — ${activeModuleLabel}`}
             </h1>
           </div>
@@ -765,7 +765,7 @@ export default function Banners() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-semibold text-slate-900">{activeModuleLabel} Banners</h2>
+              <h2 className="text-xl font-bold text-slate-900">{activeModuleLabel} Banners</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredBanners.length}
               </span>
@@ -816,16 +816,16 @@ export default function Banners() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Banner Info</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Banner Info</th>
                     {isFoodSection && (
                       <>
-                        <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Zone</th>
-                        <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Banner Type</th>
+                        <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Zone</th>
+                        <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Banner Type</th>
                       </>
                     )}
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Status</th>
-                    <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Status</th>
+                    <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">

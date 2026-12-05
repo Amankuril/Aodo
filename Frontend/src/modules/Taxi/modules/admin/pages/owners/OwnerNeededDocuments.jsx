@@ -117,11 +117,11 @@ const OwnerNeededDocuments = () => {
               <table className="w-full text-left">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Name</th>
-                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Document Type</th>
-                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Has Expiry Date</th>
-                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Status</th>
-                    <th className="px-3 py-4 text-sm font-semibold text-gray-950">Action</th>
+                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Name</th>
+                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Document Type</th>
+                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Has Expiry Date</th>
+                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Status</th>
+                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
@@ -129,7 +129,7 @@ const OwnerNeededDocuments = () => {
                     <tr>
                       <td colSpan="5" className="px-3 py-24 text-center">
                         <div className="flex flex-col items-center gap-4 text-slate-400">
-                          <Loader2 size={34} className="animate-spin text-emerald-500" />
+                          <Loader2 size={34} className="animate-spin text-teal-500" />
                           <p className="text-sm font-semibold">Loading documents...</p>
                         </div>
                       </td>
@@ -151,7 +151,7 @@ const OwnerNeededDocuments = () => {
                         <td className="px-3 py-5 text-sm text-gray-950">{doc?.has_expiry_date ? 'Yes' : 'No'}</td>
                         <td className="px-3 py-5">
                           <span
-                            className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
+                            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
                               doc?.active === false ? 'bg-gray-100 text-gray-700' : 'bg-emerald-50 text-emerald-700'
                             }`}
                           >

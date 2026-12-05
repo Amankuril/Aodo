@@ -30,7 +30,7 @@ const ScopeBadgeList = ({ items = [], emptyLabel }) => {
       {items.map((item) => (
         <span
           key={item._id || item.id}
-          className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700"
+          className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-blue-700"
         >
           {item.name || item.zoneName || item}
         </span>
@@ -127,7 +127,7 @@ export default function FoodSubadmins() {
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <Loader2 size={30} className="animate-spin text-blue-600" />
-          <p className="text-xs font-medium text-slate-400">Loading administrators</p>
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-400">Loading administrators</p>
         </div>
       </div>
     );
@@ -139,12 +139,12 @@ export default function FoodSubadmins() {
         {/* Header Section */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-400">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-slate-400">
               <span>Home Section</span>
               <ChevronRight size={12} />
               <span className="text-slate-700">Admin Management</span>
             </div>
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-950">Administrators</h1>
+            <h1 className="text-3xl font-black tracking-tight text-slate-950">Administrators</h1>
             <p className="mt-1 text-sm font-semibold text-slate-500">
               Manage Food and Taxi admins, assign Food zones, and control what each can open.
             </p>
@@ -153,7 +153,7 @@ export default function FoodSubadmins() {
           <button
             type="button"
             onClick={() => navigate('/admin/food/management/admins/create')}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-blue-700"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3.5 text-sm font-black text-white shadow-lg shadow-blue-200 transition-all hover:bg-blue-700 hover:shadow-blue-300"
           >
             <Plus size={18} />
             Create Subadmin
@@ -163,24 +163,24 @@ export default function FoodSubadmins() {
         {/* Stats Blocks */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-            <span className="text-xs font-medium text-slate-400">Superadmins</span>
+            <span className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">Superadmins</span>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-3xl font-semibold text-slate-900">{stats.superadmins}</span>
-              <span className="text-xs font-semibold text-slate-400">accounts</span>
+              <span className="text-3xl font-black text-slate-900">{stats.superadmins}</span>
+              <span className="text-xs font-bold text-slate-400">accounts</span>
             </div>
           </div>
           <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-            <span className="text-xs font-medium text-slate-400">Subadmins</span>
+            <span className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">Subadmins</span>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-3xl font-semibold text-slate-900">{stats.subadmins}</span>
-              <span className="text-xs font-semibold text-slate-400">delegated access</span>
+              <span className="text-3xl font-black text-slate-900">{stats.subadmins}</span>
+              <span className="text-xs font-bold text-slate-400">delegated access</span>
             </div>
           </div>
           <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-            <span className="text-xs font-medium text-slate-400">Active Status</span>
+            <span className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">Active Status</span>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-3xl font-semibold text-emerald-600">{stats.activeAdmins}</span>
-              <span className="text-xs font-semibold text-slate-400">online / authorized</span>
+              <span className="text-3xl font-black text-emerald-600">{stats.activeAdmins}</span>
+              <span className="text-xs font-bold text-slate-400">online / authorized</span>
             </div>
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function FoodSubadmins() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 text-slate-400">
                 <FileSearch size={22} />
               </div>
-              <h3 className="mt-4 text-sm font-semibold text-slate-900">No administrators found</h3>
+              <h3 className="mt-4 text-sm font-black text-slate-900">No administrators found</h3>
               <p className="mt-1 text-xs font-semibold text-slate-400">
                 Try searching for another keyword or create a new subadmin account.
               </p>
@@ -215,7 +215,7 @@ export default function FoodSubadmins() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-slate-100 bg-slate-50/75 text-xs font-medium text-slate-400">
+                  <tr className="border-b border-slate-100 bg-slate-50/75 text-xs font-black uppercase tracking-[0.18em] text-slate-400">
                     <th className="px-6 py-4">Account Profile</th>
                     <th className="px-6 py-4">Security Level</th>
                     <th className="px-6 py-4">Panels</th>
@@ -239,11 +239,11 @@ export default function FoodSubadmins() {
                       <tr key={id} className="hover:bg-slate-50/50">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 font-semibold text-slate-700">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 font-bold text-slate-700">
                               {(item.name || 'A').charAt(0).toUpperCase()}
                             </div>
                             <div>
-                              <div className="text-sm font-semibold text-slate-900">{item.name}</div>
+                              <div className="text-sm font-bold text-slate-900">{item.name}</div>
                               <div className="text-xs font-semibold text-slate-400">{item.email}</div>
                               {item.phone && <div className="text-xs text-slate-400">{item.phone}</div>}
                             </div>
@@ -251,12 +251,12 @@ export default function FoodSubadmins() {
                         </td>
                         <td className="px-6 py-4">
                           {isSuper ? (
-                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${levelMeta.tone}`}>
+                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold ${levelMeta.tone}`}>
                               <Crown size={12} />
                               {levelMeta.label}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">
                               <Shield size={12} />
                               Subadmin
                             </span>
@@ -267,7 +267,7 @@ export default function FoodSubadmins() {
                             {panels.filter((service) => moduleOn(flags, service)).map((service) => (
                               <span
                                 key={service}
-                                className={`rounded-full px-2.5 py-1 text-xs font-medium ${service === 'taxi' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'}`}
+                                className={`rounded-full px-2.5 py-1 text-[11px] font-black uppercase tracking-wide ${service === 'taxi' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'}`}
                               >
                                 {SERVICE_LABELS[service] || service}
                               </span>
@@ -276,16 +276,16 @@ export default function FoodSubadmins() {
                         </td>
                         <td className="px-6 py-4">
                           {isSuper ? (
-                            <span className="text-xs font-semibold text-slate-400">{item.adminLevel === 'taxi_superadmin' ? 'Not zone-limited' : 'All zones (Global)'}</span>
+                            <span className="text-xs font-bold text-slate-400">{item.adminLevel === 'taxi_superadmin' ? 'Not zone-limited' : 'All zones (Global)'}</span>
                           ) : taxiOnly ? (
-                            <span className="text-xs font-semibold text-slate-400">Not zone-limited (Taxi)</span>
+                            <span className="text-xs font-bold text-slate-400">Not zone-limited (Taxi)</span>
                           ) : (
                             <ScopeBadgeList items={item.food_zone_ids} emptyLabel="No zones assigned" />
                           )}
                         </td>
                         <td className="px-6 py-4">
                           {isSuper ? (
-                            <span className="text-xs font-semibold text-slate-400">{item.adminLevel === 'taxi_superadmin' ? 'All Taxi sections' : 'Unrestricted'}</span>
+                            <span className="text-xs font-bold text-slate-400">{item.adminLevel === 'taxi_superadmin' ? 'All Taxi sections' : 'Unrestricted'}</span>
                           ) : (
                             <div className="space-y-2">
                               {(foodPermissions.length > 0 || taxiSections.length === 0) && (
@@ -296,7 +296,7 @@ export default function FoodSubadmins() {
                                   {taxiSections.map((label) => (
                                     <span
                                       key={label}
-                                      className="rounded-full border border-amber-100 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700"
+                                      className="rounded-full border border-amber-100 bg-amber-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-amber-700"
                                     >
                                       {label}
                                     </span>
@@ -321,7 +321,7 @@ export default function FoodSubadmins() {
                                 type="button"
                                 disabled={isDeleting}
                                 onClick={() => handleDelete(item)}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-100 bg-white text-slate-500 transition-all hover:bg-slate-100 hover:text-slate-500 disabled:opacity-50"
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-100 bg-white text-red-600 transition-all hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
                               >
                                 {isDeleting ? (
                                   <Loader2 size={15} className="animate-spin" />

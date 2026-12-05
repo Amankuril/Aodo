@@ -349,7 +349,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
       <CardShell icon={FiPackage}>
         {/* Top: Category Filter Only */}
         <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
-          <label className="block text-sm font-semibold text-gray-700 mb-2">Filter by Category</label>
+          <label className="block text-sm font-bold text-gray-700 mb-2">Filter by Category</label>
           <div className="flex gap-2 items-center">
             <div className="relative flex-1">
               <select
@@ -394,12 +394,12 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
                     {brand.iconUrl ? (
                       <img src={toAssetUrl(brand.iconUrl)} className="w-8 h-8 rounded-md object-contain bg-white border border-gray-100" />
                     ) : (
-                      <div className="w-8 h-8 rounded-md bg-gray-100 flex items-center justify-center text-xs text-gray-400 font-semibold">
+                      <div className="w-8 h-8 rounded-md bg-gray-100 flex items-center justify-center text-xs text-gray-400 font-bold">
                         {brand.title.charAt(0)}
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
-                      <div className={`font-semibold text-sm truncate ${activeBrandId === brand.id ? 'text-blue-700' : 'text-gray-800'}`}>
+                      <div className={`font-bold text-sm truncate ${activeBrandId === brand.id ? 'text-blue-700' : 'text-gray-800'}`}>
                         {brand.title}
                       </div>
                       <div className="text-xs text-gray-400 truncate" title={
@@ -437,7 +437,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
             <CardShell icon={FiPackage}>
               <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6 border-b border-gray-100 pb-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
                     {activeBrand.iconUrl && <img src={toAssetUrl(activeBrand.iconUrl)} className="w-6 h-6 object-contain" />}
                     {activeBrand.title}
                   </h3>
@@ -475,7 +475,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
               ) : displayedServices.length === 0 ? (
                 <div className="text-center py-12 bg-gray-50 rounded-xl border border-dashed border-gray-300">
                   <FiPackage className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                  <p className="text-gray-500 font-semibold">No services found for {activeBrand.title}</p>
+                  <p className="text-gray-500 font-bold">No services found for {activeBrand.title}</p>
                   <button onClick={() => setIsModalOpen(true)} className="mt-2 text-primary-600 hover:underline text-sm font-semibold">
                     Add the first service
                   </button>
@@ -491,12 +491,12 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
                       <div key={service.id || service._id} className="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow relative group">
                         <div className="flex justify-between items-start mb-2">
                           <div>
-                            <h4 className="font-semibold text-gray-900 pr-6">{service.title}</h4>
-                            <span className="text-[11px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded mr-2 mt-1 inline-block">
+                            <h4 className="font-bold text-gray-900 pr-6">{service.title}</h4>
+                            <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded mr-2 mt-1 inline-block">
                               {catTitle}
                             </span>
                           </div>
-                          <span className="bg-green-50 text-green-700 text-[11px] px-2 py-0.5 rounded font-semibold border border-green-100 whitespace-nowrap">
+                          <span className="bg-green-50 text-green-700 text-[10px] px-2 py-0.5 rounded font-bold border border-green-100 whitespace-nowrap">
                             {service.gstPercentage}% GST
                           </span>
                         </div>
@@ -509,12 +509,12 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
                           {service.discountPrice && (
                             <div className="flex justify-between items-baseline">
                               <span className="text-xs text-gray-500">Discounted</span>
-                              <span className="font-semibold text-primary-600">₹{service.discountPrice}</span>
+                              <span className="font-bold text-primary-600">₹{service.discountPrice}</span>
                             </div>
                           )}
                         </div>
 
-                        <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white p-1 rounded-lg shadow-sm">
+                        <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 p-1 rounded-lg backdrop-blur-sm shadow-sm">
                           <button onClick={() => handleEdit(service)} className="p-1.5 text-blue-600 hover:bg-blue-50 rounded">
                             <FiEdit2 className="w-3.5 h-3.5" />
                           </button>
@@ -543,7 +543,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
       >
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">Category</label>
+            <label className="block text-sm font-bold text-gray-700 mb-1">Category</label>
             <select
               value={form.categoryId}
               onChange={e => setForm({ ...form, categoryId: e.target.value })}
@@ -574,7 +574,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">Service Title</label>
+            <label className="block text-sm font-bold text-gray-700 mb-1">Service Title</label>
             <input
               value={form.title}
               onChange={e => setForm({ ...form, title: e.target.value })}
@@ -586,7 +586,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1">Base Price (₹)</label>
+              <label className="block text-sm font-bold text-gray-700 mb-1">Base Price (₹)</label>
               <input
                 type="number"
                 value={form.basePrice}
@@ -598,7 +598,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1">GST (%)</label>
+              <label className="block text-sm font-bold text-gray-700 mb-1">GST (%)</label>
               <input
                 type="number"
                 value={form.gstPercentage}
@@ -611,7 +611,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
               />
             </div>
             <div className="col-span-2">
-              <label className="block text-sm font-semibold text-gray-700 mb-1">Pricing Unit (Optional)</label>
+              <label className="block text-sm font-bold text-gray-700 mb-1">Pricing Unit (Optional)</label>
               <input
                 value={form.pricingUnit}
                 onChange={e => setForm({ ...form, pricingUnit: e.target.value })}
@@ -623,7 +623,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
 
           {/* 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">Discount Price (Optional)</label>
+            <label className="block text-sm font-bold text-gray-700 mb-1">Discount Price (Optional)</label>
             <input
               type="number"
               value={form.discountPrice}
@@ -645,7 +645,7 @@ const ServicesPage = ({ catalog, setCatalog, selectedCity }) => {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-50"
+              className="px-6 py-2 bg-primary-600 text-white font-bold rounded-lg hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-50"
             >
               {saving ? "Saving..." : "Save Service"}
             </button>

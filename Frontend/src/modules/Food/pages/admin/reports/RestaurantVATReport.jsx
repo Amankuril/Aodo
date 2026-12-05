@@ -120,7 +120,7 @@ export default function RestaurantVATReport() {
       <div className="w-full max-w-full">
         {/* Page Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-          <h1 className="text-2xl font-semibold text-slate-900">Restaurant Tax Report</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Restaurant Tax Report</h1>
         </div>
 
         {/* Filter Section */}
@@ -182,7 +182,7 @@ export default function RestaurantVATReport() {
                 <Filter className="w-4 h-4" />
                 Filter
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -197,12 +197,12 @@ export default function RestaurantVATReport() {
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div className="flex-1">
-                <p className="text-sm font-semibold text-slate-900 mb-1">Total Orders</p>
+                <p className="text-sm font-bold text-slate-900 mb-1">Total Orders</p>
                 <p className="text-xs text-slate-600 mb-2">Total Orders</p>
-                <p className="text-3xl font-semibold text-blue-600">{stats.totalOrders}</p>
+                <p className="text-3xl font-bold text-blue-600">{stats.totalOrders}</p>
                 <p className="text-lg font-semibold text-blue-600 mt-1">{stats.totalOrders}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
                 <ClipboardList className="w-7 h-7 text-blue-600" />
               </div>
             </div>
@@ -212,13 +212,13 @@ export default function RestaurantVATReport() {
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div className="flex-1">
-                <p className="text-sm font-semibold text-slate-900 mb-1">Total Order Amount</p>
+                <p className="text-sm font-bold text-slate-900 mb-1">Total Order Amount</p>
                 <p className="text-xs text-slate-600 mb-2">Total Order Amount</p>
-                <p className="text-3xl font-semibold text-green-600">{stats.totalOrderAmount}</p>
+                <p className="text-3xl font-bold text-green-600">{stats.totalOrderAmount}</p>
                 <p className="text-lg font-semibold text-green-600 mt-1">{stats.totalOrderAmount}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
-                <DollarSign className="w-7 h-7 text-amber-600" />
+              <div className="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center flex-shrink-0">
+                <DollarSign className="w-7 h-7 text-yellow-600" />
               </div>
             </div>
           </div>
@@ -227,12 +227,12 @@ export default function RestaurantVATReport() {
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div className="flex-1">
-                <p className="text-sm font-semibold text-slate-900 mb-1">Total Tax Amount</p>
+                <p className="text-sm font-bold text-slate-900 mb-1">Total Tax Amount</p>
                 <p className="text-xs text-slate-600 mb-2">Total Tax Amount</p>
-                <p className="text-3xl font-semibold text-red-600">{stats.totalTaxAmount}</p>
+                <p className="text-3xl font-bold text-red-600">{stats.totalTaxAmount}</p>
                 <p className="text-lg font-semibold text-red-600 mt-1">{stats.totalTaxAmount}</p>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0">
                 <FileText className="w-7 h-7 text-purple-600" />
               </div>
             </div>
@@ -242,7 +242,7 @@ export default function RestaurantVATReport() {
         {/* All Restaurant Taxes Section */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <h2 className="text-xl font-semibold text-slate-900">All Restaurant Taxes</h2>
+            <h2 className="text-xl font-bold text-slate-900">All Restaurant Taxes</h2>
 
             <div className="flex items-center gap-3">
               <div className="relative flex-1 sm:flex-initial min-w-[200px]">
@@ -260,7 +260,7 @@ export default function RestaurantVATReport() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-semibold">Export</span>
+                    <span className="text-black font-bold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>
@@ -311,22 +311,22 @@ export default function RestaurantVATReport() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       SI
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       Restaurant Info
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       Total Order
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       Total Order Amount
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                    <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       Tax Amount
                     </th>
-                    <th className="px-4 py-3 text-center text-xs font-medium text-slate-700">
+                    <th className="px-4 py-3 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       Action
                     </th>
                   </tr>

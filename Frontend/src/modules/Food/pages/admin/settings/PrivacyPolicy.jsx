@@ -104,7 +104,7 @@ export default function PrivacyPolicy() {
         {/* Page Header */}
         <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Privacy Policy</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Privacy Policy</h1>
             <p className="text-sm text-slate-600 mt-1">Manage your Privacy Policy content</p>
           </div>
           <div className="flex bg-slate-100 p-1 rounded-lg">

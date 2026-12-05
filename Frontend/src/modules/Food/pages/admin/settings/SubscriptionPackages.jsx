@@ -78,7 +78,7 @@ export default function SubscriptionPackages() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-xl lg:text-2xl font-semibold text-slate-900 flex items-center gap-2">
+        <h1 className="text-xl lg:text-2xl font-bold text-slate-900 flex items-center gap-2">
           <span role="img" aria-label="subscription">
             ??
           </span>
@@ -107,7 +107,7 @@ export default function SubscriptionPackages() {
                   key={label}
                   type="button"
                   onClick={() => setActiveFilter(label)}
-                  className={`px-3 py-1 rounded-full font-medium border text-xs transition-all ${
+                  className={`px-3 py-1 rounded-full font-semibold border text-xs transition-all ${
                     active
                       ? "bg-blue-600 text-white border-blue-600"
                       : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -125,7 +125,7 @@ export default function SubscriptionPackages() {
             title="Basic"
             amount="$ 399.00"
             previous="$ 399.00"
-            bgColor="bg-slate-50"
+            bgColor="bg-sky-50"
           />
           <OverviewCard
             title="Standard"
@@ -137,7 +137,7 @@ export default function SubscriptionPackages() {
             title="Pro"
             amount="$ 3,597.00"
             previous="$ 3,597.00"
-            bgColor="bg-slate-50"
+            bgColor="bg-sky-50"
           />
         </div>
       </div>
@@ -163,7 +163,7 @@ export default function SubscriptionPackages() {
               <DropdownMenuTrigger asChild>
                 <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                   <Download className="w-4 h-4" />
-                  <span className="text-black font-semibold">Export</span>
+                  <span className="text-black font-bold">Export</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
               </DropdownMenuTrigger>
@@ -207,7 +207,7 @@ export default function SubscriptionPackages() {
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 {visibleColumns.si && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>SI</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -215,7 +215,7 @@ export default function SubscriptionPackages() {
                   </th>
                 )}
                 {visibleColumns.name && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Package Name</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -223,7 +223,7 @@ export default function SubscriptionPackages() {
                   </th>
                 )}
                 {visibleColumns.pricing && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Pricing</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -231,7 +231,7 @@ export default function SubscriptionPackages() {
                   </th>
                 )}
                 {visibleColumns.duration && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Duration</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -239,7 +239,7 @@ export default function SubscriptionPackages() {
                   </th>
                 )}
                 {visibleColumns.subscribers && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Current Subscriber</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -247,7 +247,7 @@ export default function SubscriptionPackages() {
                   </th>
                 )}
                 {visibleColumns.status && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Status</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -255,7 +255,7 @@ export default function SubscriptionPackages() {
                   </th>
                 )}
                 {visibleColumns.actions && (
-                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Actions</th>
+                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Actions</th>
                 )}
               </tr>
             </thead>
@@ -387,7 +387,7 @@ function OverviewCard({ title, amount, previous, bgColor }) {
         </span>
       </div>
       <p className="text-sm font-semibold text-slate-700 mb-1">{title}</p>
-      <p className="text-2xl font-semibold text-slate-700 mb-1">{amount}</p>
+      <p className="text-2xl font-bold text-sky-700 mb-1">{amount}</p>
       <p className="text-sm font-semibold line-through text-slate-400">
         {previous}
       </p>

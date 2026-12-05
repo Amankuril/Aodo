@@ -93,7 +93,7 @@ export default function PackagingCharges() {
           <Package className="h-5 w-5 text-slate-700" />
         </div>
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Packaging Charges</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Packaging Charges</h1>
           <p className="text-sm text-slate-500">
             Choose who charges for packaging and how much.
           </p>

@@ -387,7 +387,7 @@ export default function Customers() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-semibold text-slate-900">Customer list</h2>
+              <h2 className="text-xl font-bold text-slate-900">Customer list</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredCustomers.length}
               </span>
@@ -409,7 +409,7 @@ export default function Customers() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-semibold">Export</span>
+                    <span className="text-black font-bold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>
@@ -438,14 +438,14 @@ export default function Customers() {
             <table className="w-full min-w-[980px]">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Sl</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Name</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Contact Information</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Total Order</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Total Order Amount</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Joining Date</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Active/Inactive</th>
-                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Actions</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Sl</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Name</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Contact Information</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Total Order</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Total Order Amount</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Joining Date</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Active/Inactive</th>
+                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">
@@ -542,7 +542,7 @@ export default function Customers() {
       <Dialog open={showUserDetails} onOpenChange={setShowUserDetails}>
         <DialogContent aria-describedby={undefined} className="max-w-2xl max-h-[85vh] overflow-y-auto mx-auto p-0 gap-0">
           <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-200">
-            <DialogTitle className="pr-12 text-xl font-semibold text-slate-900">User Details</DialogTitle>
+            <DialogTitle className="pr-12 text-xl font-bold text-slate-900">User Details</DialogTitle>
           </DialogHeader>
 
           {loadingDetails ? (
@@ -563,20 +563,20 @@ export default function Customers() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <h3 className="text-lg font-semibold text-slate-900">{userDetails.name}</h3>
+                      <h3 className="text-lg font-bold text-slate-900">{userDetails.name}</h3>
                       {userDetails.isActive ? (
-                        <span className="px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 flex items-center gap-1">
+                        <span className="px-2 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 flex items-center gap-1">
                           <CheckCircle className="w-3 h-3" />
                           Active
                         </span>
                       ) : (
-                        <span className="px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700 flex items-center gap-1">
+                        <span className="px-2 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700 flex items-center gap-1">
                           <XCircle className="w-3 h-3" />
                           Inactive
                         </span>
                       )}
                       {userDetails.isBlockedFromCOD && (
-                        <span className="px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700 flex items-center gap-1">
+                        <span className="px-2 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 flex items-center gap-1">
                           COD Blocked
                         </span>
                       )}
@@ -609,14 +609,14 @@ export default function Customers() {
                     <Package className="w-4 h-4 text-blue-600" />
                     <span className="text-xs font-semibold text-slate-700">Total Orders</span>
                   </div>
-                  <p className="text-xl font-semibold text-blue-600">{userDetails.totalOrders || 0}</p>
+                  <p className="text-xl font-bold text-blue-600">{userDetails.totalOrders || 0}</p>
                 </div>
                 <div className="bg-green-50 rounded-lg p-3">
                   <div className="flex items-center gap-2 mb-1">
                     <IndianRupee className="w-4 h-4 text-green-600" />
                     <span className="text-xs font-semibold text-slate-700">Total Spent</span>
                   </div>
-                  <p className="text-xl font-semibold text-green-600">
+                  <p className="text-xl font-bold text-green-600">
                     {"\u20B9"}{(userDetails.totalOrderAmount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </p>
                 </div>
@@ -625,14 +625,14 @@ export default function Customers() {
                     <CalendarIcon className="w-4 h-4 text-purple-600" />
                     <span className="text-xs font-semibold text-slate-700">Member Since</span>
                   </div>
-                  <p className="text-base font-semibold text-purple-600">{formatDateTime(userDetails.joiningDate)}</p>
+                  <p className="text-base font-bold text-purple-600">{formatDateTime(userDetails.joiningDate)}</p>
                 </div>
               </div>
 
               {/* Addresses Section */}
               {userDetails.addresses && userDetails.addresses.length > 0 && (
                 <div>
-                  <h4 className="text-base font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
                     <MapPin className="w-4 h-4" />
                     Addresses
                   </h4>
@@ -642,7 +642,7 @@ export default function Customers() {
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-sm font-semibold text-slate-700">{address.label || 'Address'}</span>
                           {address.isDefault && (
-                            <span className="px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">
+                            <span className="px-2 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
                               Default
                             </span>
                           )}
@@ -663,7 +663,7 @@ export default function Customers() {
               {/* Recent Orders Section */}
               {userDetails.orders && userDetails.orders.length > 0 && (
                 <div>
-                  <h4 className="text-base font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
                     <Package className="w-4 h-4" />
                     Recent Orders
                   </h4>
@@ -729,7 +729,7 @@ export default function Customers() {
                       toast.error("Failed to update COD block status");
                     }
                   }}
-                  className={`px-4 py-2.5 rounded-lg text-xs font-semibold transition-all ${
+                  className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
                     userDetails.isBlockedFromCOD
                       ? "bg-amber-600 hover:bg-amber-700 text-white"
                       : "bg-slate-700 hover:bg-slate-800 text-white"

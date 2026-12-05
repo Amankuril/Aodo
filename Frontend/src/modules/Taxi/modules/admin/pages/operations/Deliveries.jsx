@@ -13,7 +13,7 @@ const STATUS_STYLES = {
 
 const PAYMENT_STYLES = {
   CASH: 'bg-[#17b8a6] text-white',
-  ONLINE: 'bg-[#c2410c] text-white',
+  ONLINE: 'bg-[#4f46e5] text-white',
 };
 
 const unwrapResults = (response) => {
@@ -74,7 +74,7 @@ const Deliveries = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 font-['Inter',system-ui,sans-serif]">
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_10px_32px_rgba(17,24,39,0.05)]">
+      <div className="overflow-hidden rounded-[22px] border border-gray-200 bg-white shadow-[0_10px_32px_rgba(17,24,39,0.05)]">
         <div className="border-b border-gray-200 px-5 py-5 lg:px-6">
           <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-3 text-sm text-gray-500">
@@ -193,15 +193,15 @@ const Deliveries = () => {
                   <td className="border-b border-gray-200 px-4 py-5 text-[13px] font-medium text-gray-900">
                     <div>{row.parcel?.senderName || '-'} {row.parcel?.senderMobile ? `(${row.parcel.senderMobile})` : ''}</div>
                     <div className="text-gray-500">to {row.parcel?.receiverName || '-'} {row.parcel?.receiverMobile ? `(${row.parcel.receiverMobile})` : ''}</div>
-                    {row.parcel?.payer === 'receiver' ? <div className="mt-1 text-[11px] font-semibold text-[#f26a4b]">Receiver pays on delivery</div> : null}
+                    {row.parcel?.payer === 'receiver' ? <div className="mt-1 text-[11px] font-bold uppercase text-[#f26a4b]">Receiver pays on delivery</div> : null}
                   </td>
                   <td className="border-b border-gray-200 px-4 py-5">
-                    <span className={`inline-flex rounded-md px-3 py-1 text-[11px] font-semibold capitalize leading-none ${STATUS_STYLES[row.tripStatus] || 'bg-gray-200 text-gray-700'}`}>
+                    <span className={`inline-flex rounded-md px-3 py-1 text-[11px] font-bold uppercase leading-none ${STATUS_STYLES[row.tripStatus] || 'bg-gray-200 text-gray-700'}`}>
                       {String(row.tripStatus || '').replace('_', ' ')}
                     </span>
                   </td>
                   <td className="border-b border-gray-200 px-4 py-5">
-                    <span className={`inline-flex rounded-md px-3 py-1 text-[11px] font-semibold capitalize leading-none ${PAYMENT_STYLES[row.paymentOption] || 'bg-gray-200 text-gray-700'}`}>
+                    <span className={`inline-flex rounded-md px-3 py-1 text-[11px] font-bold uppercase leading-none ${PAYMENT_STYLES[row.paymentOption] || 'bg-gray-200 text-gray-700'}`}>
                       {row.paymentOption}
                     </span>
                   </td>

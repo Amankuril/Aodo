@@ -490,7 +490,7 @@ export default function DeliveryEarnings() {
                       <div className="overflow-x-auto">
                         <table className="w-full min-w-[680px] text-sm">
                           <thead>
-                            <tr className="text-left text-xs font-medium text-neutral-500">
+                            <tr className="text-left text-xs font-medium uppercase tracking-wide text-neutral-500">
                               <th className="pb-1 pr-2" colSpan={2}>Distance (km)</th>
                               <th className="pb-1 pr-2" colSpan={2}>Customer pays</th>
                               <th className="pb-1 pr-2" colSpan={2}>Rider earns</th>
@@ -562,7 +562,7 @@ export default function DeliveryEarnings() {
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[520px] text-sm tabular-nums">
                         <thead>
-                          <tr className="border-b border-neutral-200 text-left text-xs font-medium text-neutral-500">
+                          <tr className="border-b border-neutral-200 text-left text-xs font-medium uppercase tracking-wide text-neutral-500">
                             <th className="pb-2 pr-2">Trip</th>
                             <th className="pb-2 pr-2">Customer pays</th>
                             <th className="pb-2 pr-2">Rider earns</th>

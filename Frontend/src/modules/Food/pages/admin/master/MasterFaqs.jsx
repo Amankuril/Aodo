@@ -38,8 +38,9 @@ const normalise = (d = {}) => ({
 function ContactCard({ icon: Icon, accent, label, type, value, onChange, placeholder }) {
   const t = tone(accent)
   return (
-    <label className="group relative flex cursor-text items-center gap-3.5 overflow-hidden rounded-xl bg-white p-4 ring-1 ring-slate-900/[0.08] transition-colors focus-within:ring-2 focus-within:ring-indigo-600/40">
-      <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${t.tile}`}>
+    <label className="group relative flex cursor-text items-center gap-3.5 overflow-hidden rounded-2xl bg-white p-4 shadow-lg shadow-slate-900/5 ring-1 ring-slate-900/5 transition-all focus-within:ring-2 focus-within:ring-indigo-400">
+      <span aria-hidden="true" className={`pointer-events-none absolute -right-7 -top-7 h-24 w-24 rounded-full bg-gradient-to-br opacity-[0.13] ${t.tile}`} />
+      <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md ${t.tile} ${t.glow}`}>
         <Icon className="h-5 w-5" />
       </span>
       <span className="relative min-w-0 flex-1">
@@ -202,7 +203,7 @@ export default function MasterFaqs() {
     >
       {denied ? (
         <div className={`${panelCls} flex items-center gap-4 p-6`}>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
             <Lock className="h-6 w-6" />
           </span>
           <p className="text-sm text-slate-600">You do not have access to edit Help content.</p>
@@ -230,9 +231,9 @@ export default function MasterFaqs() {
                         setConfirm(null)
                       }}
                       aria-current={isActive ? "true" : undefined}
-                      className={`flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-all ${isActive ? "bg-slate-100" : "hover:bg-slate-50"} ${bad ? "!ring-2 !ring-red-400" : ""}`}
+                      className={`flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-all ${isActive ? "bg-gradient-to-r from-amber-50 to-white shadow-sm ring-1 ring-amber-200" : "hover:bg-slate-50"} ${bad ? "!ring-2 !ring-red-400" : ""}`}
                     >
-                      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all ${isActive ? "bg-white text-indigo-700 ring-1 ring-slate-200" : "bg-slate-100 text-slate-500"}`}>
+                      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all ${isActive ? "bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-amber-500/30" : "bg-slate-100 text-slate-500"}`}>
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -258,7 +259,7 @@ export default function MasterFaqs() {
               {!cat ? (
                 <Panel className="flex flex-col items-center gap-3 px-6 py-16 text-center">
                   <span className="relative flex h-20 w-20 items-center justify-center">
-                    <span aria-hidden="true" className="absolute inset-0 rounded-2xl opacity-10 bg-amber-400" />
+                    <span aria-hidden="true" className="absolute inset-0 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 opacity-10" />
                     <span aria-hidden="true" className="absolute inset-2 rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5" />
                     <FolderOpen className="relative h-8 w-8 text-amber-600" />
                   </span>
@@ -268,17 +269,17 @@ export default function MasterFaqs() {
               ) : (
                 <>
                   <Panel className="flex flex-wrap items-center gap-4 p-5">
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg bg-amber-400">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/30">
                       <CatIcon className="h-7 w-7" />
                     </span>
                     <div className="min-w-[12rem] flex-1">
-                      <span className="text-xs font-medium text-slate-400">Category name</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Category name</span>
                       <input
                         value={cat.title}
                         onChange={(e) => patchCat(catIndex, { title: e.target.value })}
                         placeholder="e.g. Payments"
                         aria-label="Category name"
-                        className={`mt-0.5 block w-full rounded-lg border-b-2 bg-transparent px-1 py-0.5 text-xl font-semibold tracking-tight text-slate-900 transition-colors placeholder:font-normal placeholder:text-slate-300 focus:border-indigo-500 focus:outline-none ${showErrors && !cat.title.trim() ? "border-red-400" : "border-transparent hover:border-slate-200"}`}
+                        className={`mt-0.5 block w-full rounded-lg border-b-2 bg-transparent px-1 py-0.5 text-xl font-bold tracking-tight text-slate-900 transition-colors placeholder:font-normal placeholder:text-slate-300 focus:border-indigo-500 focus:outline-none ${showErrors && !cat.title.trim() ? "border-red-400" : "border-transparent hover:border-slate-200"}`}
                       />
                     </div>
                     <div className="inline-flex gap-1 rounded-xl bg-slate-100/80 p-1" role="group" aria-label="Icon">
@@ -302,9 +303,9 @@ export default function MasterFaqs() {
                     const badA = showErrors && !f.answer.trim()
                     return (
                       <Panel key={j} className="overflow-hidden">
-                        <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-3 bg-amber-50/70">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-medium text-white shadow-sm bg-amber-400">{j + 1}</span>
-                          <span className="text-xs font-medium text-slate-500">FAQ</span>
+                        <div className="flex items-center gap-3 border-b border-slate-100 bg-gradient-to-r from-amber-50/70 to-white px-5 py-3">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-xs font-bold text-white shadow-sm shadow-amber-500/30">{j + 1}</span>
+                          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">FAQ</span>
                           <span className="ml-auto flex items-center gap-1">
                             <Btn variant="ghost" size="sm" disabled={j === 0} onClick={() => moveFaq(j, -1)} aria-label="Move up">
                               <ChevronUp className="h-4 w-4" />
@@ -320,7 +321,7 @@ export default function MasterFaqs() {
                         <div className="space-y-4 p-5">
                           <div>
                             <div className="mb-1.5 flex items-center justify-between">
-                              <label className="text-xs font-medium text-slate-400">Question</label>
+                              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">Question</label>
                               <span className="text-[11px] tabular-nums text-slate-400">
                                 {f.question.length}/{Q_MAX}
                               </span>
@@ -329,7 +330,7 @@ export default function MasterFaqs() {
                           </div>
                           <div>
                             <div className="mb-1.5 flex items-center justify-between">
-                              <label className="text-xs font-medium text-slate-400">Answer</label>
+                              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">Answer</label>
                               <span className="text-[11px] tabular-nums text-slate-400">
                                 {f.answer.length}/{A_MAX}
                               </span>
@@ -345,7 +346,7 @@ export default function MasterFaqs() {
                   <button
                     type="button"
                     onClick={addFaq}
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-white/60 py-5 text-sm font-semibold text-slate-600 transition-all hover:border-amber-400 hover:bg-amber-50 hover:text-amber-700"
+                    className="flex w-full items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-slate-300 bg-white/60 py-5 text-sm font-semibold text-slate-600 transition-all hover:border-amber-400 hover:bg-amber-50 hover:text-amber-700"
                   >
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-amber-100">
                       <Plus className="h-4 w-4" />
@@ -358,11 +359,12 @@ export default function MasterFaqs() {
           </div>
 
           {dirty && (
-            <div className="sticky bottom-4 z-20 flex flex-wrap items-center gap-3 rounded-2xl bg-white px-5 py-3.5 shadow-2xl shadow-slate-900/20 ring-1 ring-indigo-200">
+            <div className="sticky bottom-4 z-20 flex flex-wrap items-center gap-3 rounded-2xl bg-white/95 px-5 py-3.5 shadow-2xl shadow-slate-900/20 ring-1 ring-indigo-200 backdrop-blur">
               <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" />
               </span>
-              <p className="min-w-0 flex-1 text-sm font-medium text-slate-700">You have unsaved changes{showErrors && problems.length ? ` ${problems[0]}.` : ""}</p>
+              <p className="min-w-0 flex-1 text-sm font-medium text-slate-700">You have unsaved changes.{showErrors && problems.length ? ` ${problems[0]}.` : ""}</p>
               <Btn onClick={discard} disabled={saving}>
                 <Undo2 className="h-4 w-4" /> Discard
               </Btn>

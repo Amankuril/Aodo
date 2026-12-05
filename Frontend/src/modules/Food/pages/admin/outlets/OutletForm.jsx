@@ -303,7 +303,7 @@ export default function OutletForm() {
       <div className="mx-auto max-w-4xl space-y-5 pb-24">
         <div>
           <Link to={LIST} className="inline-flex items-center gap-1 text-sm text-slate-600 hover:underline"><ArrowLeft className="h-4 w-4" /> Outlets</Link>
-          <h1 className="mt-1 text-2xl font-semibold text-slate-900">{editing ? "Edit outlet" : "Add outlet"}</h1>
+          <h1 className="mt-1 text-2xl font-bold text-slate-900">{editing ? "Edit outlet" : "Add outlet"}</h1>
         </div>
 
         <Section title="Outlet">

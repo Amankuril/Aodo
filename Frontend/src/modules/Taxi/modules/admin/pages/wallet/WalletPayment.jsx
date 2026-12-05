@@ -136,7 +136,7 @@ const WalletPayment = () => {
         <div className="space-y-6 lg:col-span-5">
           <div className="rounded-xl border border-gray-200 bg-white p-6">
             <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                 <Search size={18} />
               </div>
               <div>
@@ -215,7 +215,7 @@ const WalletPayment = () => {
                         onClick={() => handleSelectEntity(item)}
                         className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left hover:bg-gray-50"
                       >
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-700">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
                           {(item.name || item.owner_name || '?')[0].toUpperCase()}
                         </div>
                         <div className="min-w-0 flex-1">
@@ -291,7 +291,7 @@ const WalletPayment = () => {
             <div className="rounded-xl border border-gray-200 bg-white p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium text-gray-500">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                     Current Balance
                   </p>
                   <h3 className="mt-2 text-3xl font-semibold text-gray-900">
@@ -301,12 +301,12 @@ const WalletPayment = () => {
                     })}
                   </h3>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                   <Wallet size={18} />
                 </div>
               </div>
               <div className="mt-4 flex items-center gap-3 rounded-lg bg-gray-50 p-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 text-xs font-medium text-gray-700">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 text-xs font-semibold text-gray-700">
                     {(selectedEntity.name || selectedEntity.owner_name || '?')[0].toUpperCase()}
                   </div>
                 <div>
@@ -356,8 +356,8 @@ const WalletPayment = () => {
                       <div
                         className={`flex h-10 w-10 items-center justify-center rounded-lg ${
                           tx.type === 'credit'
-                            ? 'bg-slate-100 text-slate-500'
-                            : 'bg-slate-100 text-slate-500'
+                            ? 'bg-emerald-50 text-emerald-600'
+                            : 'bg-rose-50 text-rose-600'
                         }`}
                       >
                         {tx.type === 'credit' ? <ArrowUpRight size={18} /> : <ArrowDownLeft size={18} />}
@@ -383,7 +383,7 @@ const WalletPayment = () => {
                       >
                         {tx.type === 'credit' ? '+' : '-'} INR {Number(tx.amount || 0).toLocaleString('en-IN')}
                       </p>
-                      <p className="mt-0.5 text-[11px] capitalize text-gray-400">{tx.type}</p>
+                      <p className="mt-0.5 text-[11px] uppercase text-gray-400">{tx.type}</p>
                     </div>
                   </div>
                 ))}

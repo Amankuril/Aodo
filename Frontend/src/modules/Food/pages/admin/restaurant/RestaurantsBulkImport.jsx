@@ -119,7 +119,7 @@ export default function RestaurantsBulkImport() {
             <FileSpreadsheet className="w-5 h-5 text-emerald-600" />
           </div>
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Bulk Import</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Bulk Import</h1>
             <p className="text-sm text-slate-500 mt-1">Import restaurants in bulk from a spreadsheet</p>
           </div>
         </div>
@@ -129,8 +129,8 @@ export default function RestaurantsBulkImport() {
         <div className="flex items-start gap-6">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-lg">1</div>
-              <h2 className="text-xl font-semibold text-slate-900">Download the sheet</h2>
+              <div className="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-lg">1</div>
+              <h2 className="text-xl font-bold text-slate-900">Download the sheet</h2>
             </div>
             <div className="space-y-2 text-sm text-slate-600 ml-14 mb-6">
               <p>• Download the empty template and fill one restaurant per row. The first row is an example.</p>
@@ -162,8 +162,8 @@ export default function RestaurantsBulkImport() {
 
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-lg">2</div>
-          <h2 className="text-xl font-semibold text-slate-900">Upload, check, import</h2>
+          <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-lg">2</div>
+          <h2 className="text-xl font-bold text-slate-900">Upload, check, import</h2>
         </div>
 
         <div className="mb-6">
@@ -197,7 +197,7 @@ export default function RestaurantsBulkImport() {
             {failures.length > 0 && (
               <div className="max-h-72 overflow-auto">
                 <table className="min-w-full text-sm">
-                  <thead className="bg-white text-left text-xs font-medium text-slate-500">
+                  <thead className="bg-white text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                     <tr><th className="px-4 py-2">Sheet row</th><th className="px-4 py-2">Restaurant</th><th className="px-4 py-2">Problem</th></tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">

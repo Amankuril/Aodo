@@ -246,10 +246,10 @@ const DriverList = ({ mode = 'approved' }) => {
       <div className="bg-white rounded-xl border border-gray-200 overflow-visible">
         <div className="p-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <button className="w-10 h-10 bg-slate-900 text-white rounded-lg flex items-center justify-center shadow-sm">
+            <button className="w-10 h-10 bg-teal-500 text-white rounded-lg flex items-center justify-center shadow-sm">
               <List size={18} />
             </button>
-            <button className="w-10 h-10 bg-gray-100 text-gray-400 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-all">
+            <button className="w-10 h-10 bg-gray-100 text-gray-400 rounded-lg flex items-center justify-center hover:bg-indigo-50 transition-all">
               <LayoutGrid size={18} />
             </button>
             <div className="flex items-center gap-2 text-xs text-gray-500 ml-4">
@@ -270,7 +270,7 @@ const DriverList = ({ mode = 'approved' }) => {
             <button className="w-10 h-10 rounded-full border border-gray-200 bg-white text-gray-400 flex items-center justify-center shadow-sm">
               <Search size={16} />
             </button>
-            <button className="bg-primary-orange/50 text-white px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 shadow-sm">
+            <button className="bg-primary-orange/50 text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 shadow-sm uppercase tracking-wide">
               <Filter size={14} /> Filters
             </button>
             <div className="relative">
@@ -479,7 +479,7 @@ const DriverList = ({ mode = 'approved' }) => {
                     onChange={(e) => setPasswordModal(prev => ({ ...prev, password: e.target.value }))}
                   />
                 </div>
-                <p className="text-[11px] text-gray-400 mt-1.5">Minimum 8 characters required.</p>
+                <p className="text-[10px] text-gray-400 mt-1.5">Minimum 8 characters required.</p>
               </div>
 
               <button 

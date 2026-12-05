@@ -20,9 +20,9 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
     return (
       <div className="bg-white rounded-xl shadow-sm border border-slate-200">
         <div className="flex flex-col items-center justify-center py-20">
-          <div className="w-32 h-32 rounded-2xl flex items-center justify-center mb-6 shadow-inner" bg-slate-100>
+          <div className="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-6 shadow-inner">
             <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-md">
-              <span className="text-5xl text-primary-orange/50 font-semibold">!</span>
+              <span className="text-5xl text-primary-orange/50 font-bold">!</span>
             </div>
           </div>
           <p className="text-lg font-semibold text-slate-700 mb-1">No Data Found</p>
@@ -39,7 +39,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
               {visibleColumns.sl && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Sl</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -47,7 +47,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
                 </th>
               )}
               {visibleColumns.order && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Order</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -55,7 +55,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
                 </th>
               )}
               {visibleColumns.date && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Date</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -63,7 +63,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
                 </th>
               )}
               {visibleColumns.customer && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Customer</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -71,7 +71,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
                 </th>
               )}
               {visibleColumns.restaurant && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Restaurant</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -79,7 +79,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
                 </th>
               )}
               {visibleColumns.total && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Total Amount</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -87,7 +87,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
                 </th>
               )}
               {visibleColumns.status && (
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   <div className="flex items-center gap-2">
                     <span>Order Status</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -95,7 +95,7 @@ export default function DispatchOrdersTable({ orders, visibleColumns, onViewOrde
                 </th>
               )}
               {visibleColumns.actions && (
-                <th className="px-6 py-4 text-right text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-right text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   Actions
                 </th>
               )}

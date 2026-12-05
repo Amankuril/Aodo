@@ -72,7 +72,7 @@ export default function WithdrawMethod() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6 relative">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-semibold text-slate-900">Withdraw Method List</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Withdraw Method List</h1>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {filteredMethods.length}
               </span>
@@ -109,7 +109,7 @@ export default function WithdrawMethod() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {visibleColumns.si && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>SI</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -117,7 +117,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.paymentMethodName && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>Payment Method Name</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -125,7 +125,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.methodFields && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>Method Fields</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -133,7 +133,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.activeStatus && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>Active Status</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -141,7 +141,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.defaultMethod && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>Default Method</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -149,7 +149,7 @@ export default function WithdrawMethod() {
                     </th>
                   )}
                   {visibleColumns.actions && (
-                    <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
+                    <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                   )}
                 </tr>
               </thead>

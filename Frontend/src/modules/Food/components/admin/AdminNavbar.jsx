@@ -467,7 +467,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200/80">
+      <header className="sticky top-0 z-40 shrink-0 bg-white border-b border-neutral-200 shadow-sm">
         <div className="flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 h-16">
           
           {/* Left Section: Mobile Menu & Breadcrumbs / Context */}
@@ -481,44 +481,25 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
               <Menu className="w-5 h-5" />
             </button>
 
-            {/* Mobile Brand (When Sidebar is Hidden) */}
-            <div className="flex lg:hidden items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center p-1 overflow-hidden shrink-0">
+            {/* Logo and company name */}
+            <button type="button" onClick={() => navigate("/admin/food")} className="flex min-w-0 items-center">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white sm:h-12 sm:w-12">
                 <img
                   src={companyLogoUrl}
                   alt={companyName}
-                  className="w-full h-full object-contain"
+                  className="h-9 w-9 object-contain sm:h-10 sm:w-10"
                   onError={(e) => {
                     e.currentTarget.src = quickSpicyLogo;
                   }}
                 />
-              </div>
-              <span className="text-sm font-semibold text-slate-900 truncate max-w-[110px] sm:max-w-[160px]">
+              </span>
+              <span className="ml-1 hidden max-w-40 truncate text-xl font-extrabold tracking-tight text-red-600 sm:block">
                 {companyName}
               </span>
-            </div>
-
-            {/* Desktop Brand (Only when sidebar is collapsed to 80px) */}
-            {isSidebarCollapsed && (
-              <div className="hidden lg:flex items-center gap-2.5 pr-3 border-r border-slate-200">
-                <div className="h-8 w-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center p-1 overflow-hidden">
-                  <img
-                    src={companyLogoUrl}
-                    alt={companyName}
-                    className="w-full h-full object-contain"
-                    onError={(e) => {
-                      e.currentTarget.src = quickSpicyLogo;
-                    }}
-                  />
-                </div>
-                <span className="text-sm font-semibold text-slate-900">
-                  {companyName}
-                </span>
-              </div>
-            )}
+            </button>
 
             {/* Desktop Context & Breadcrumb Navigation */}
-            <div className="hidden lg:flex items-center gap-2 min-w-0">
+            <div className="hidden xl:flex items-center gap-2 min-w-0 border-l border-neutral-200 pl-3">
               {/* Module Pill */}
               <div
                 className={`inline-flex h-7 items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium border shrink-0 ${module.badgeColor}`}
@@ -542,16 +523,16 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Universal search (Ctrl + K)"
-              className="group flex items-center justify-between w-full h-9 px-3 rounded-lg bg-slate-100 hover:bg-slate-200/60 text-slate-500 border border-transparent transition-colors duration-150 cursor-pointer"
+              className="group flex items-center justify-between w-full h-10 px-4 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 border border-neutral-200 transition-colors duration-150 cursor-pointer"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Search className="w-4 h-4 text-slate-500 shrink-0" />
                 <span className="text-[13px] text-slate-500 truncate">
-                  Search orders, customers, restaurants
+                  Search
                 </span>
               </div>
               <kbd className="hidden sm:inline-flex items-center gap-0.5 h-5 px-1.5 text-[11px] font-mono text-slate-500 bg-white border border-slate-200 rounded shrink-0">
-                <span className="text-[11px] leading-none">⌘</span>K
+                Ctrl+K
               </kbd>
             </button>
           </div>
@@ -587,7 +568,7 @@ export default function AdminNavbar({ onMenuClick, isSidebarCollapsed = false })
               <PopoverTrigger asChild>
                 <button
                   type="button"
-                  className="relative h-9 w-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-[background-color,color,transform] duration-150 active:scale-[0.97]"
+                  className="relative h-10 w-10 rounded-full border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-[background-color,color,transform] duration-150 active:scale-[0.97]"
                   aria-label={notificationCount > 0 ? `${notificationCount} unread notifications` : "Notifications"}
                 >
                   <Bell className="w-4 h-4" />

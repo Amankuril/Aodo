@@ -389,10 +389,10 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           {!embedded && (<>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
               <UtensilsCrossed className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-semibold text-slate-900">New Restaurant Join Request</h1>
+            <h1 className="text-2xl font-bold text-slate-900">New Restaurant Join Request</h1>
           </div>
 
           {/* Tabs */}
@@ -459,37 +459,37 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
             <table className="w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>SL</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Restaurant Info</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Owner Info</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Zone</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Status</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
+                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">
@@ -618,11 +618,11 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
                     <Filter className="w-5 h-5 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-900">Filter Requests</h3>
+                    <h3 className="text-lg font-bold text-slate-900">Filter Requests</h3>
                     <p className="text-xs text-slate-500">Apply filters to refine your search</p>
                   </div>
                 </div>
@@ -706,7 +706,7 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
       {docReject && (
         <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] flex items-center justify-center p-4" onClick={() => !docBusy && setDocReject(null)}>
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-lg font-semibold text-slate-900">Reject {docReject.label}</h3>
+            <h3 className="text-lg font-bold text-slate-900">Reject {docReject.label}</h3>
             <p className="text-sm text-slate-600 mt-1">
               The partner will see this reason and send only this document again. The other documents stay as they are.
             </p>
@@ -742,11 +742,11 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <div className="p-6">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
                   <Check className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900">Approve Restaurant Request</h3>
+                  <h3 className="text-lg font-bold text-slate-900">Approve Restaurant Request</h3>
                   <p className="text-sm text-slate-600">{selectedRequest.restaurantName}</p>
                 </div>
               </div>
@@ -792,11 +792,11 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <div className="p-6">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
                   <X className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900">Reject Restaurant Request</h3>
+                  <h3 className="text-lg font-bold text-slate-900">Reject Restaurant Request</h3>
                   <p className="text-sm text-slate-600">{selectedRequest.restaurantName}</p>
                 </div>
               </div>
@@ -862,10 +862,10 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
             {/* Panel Header */}
             <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-5 flex items-center justify-between z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
                   <UtensilsCrossed className="w-5 h-5 text-blue-600" />
                 </div>
-                <h2 className="text-xl font-semibold text-slate-900">Restaurant Details - {selectedRequest.restaurantName || "N/A"}</h2>
+                <h2 className="text-xl font-bold text-slate-900">Restaurant Details - {selectedRequest.restaurantName || "N/A"}</h2>
               </div>
               <button
                 onClick={closeDetailsModal}
@@ -924,13 +924,13 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                       />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-2xl font-semibold text-slate-900 mb-2">
+                      <h3 className="text-2xl font-bold text-slate-900 mb-2">
                         {r?.restaurantName || r?.name || "N/A"}
                       </h3>
                       <div className="flex items-center gap-4 flex-wrap">
                         {r?.rating != null && (
                           <div className="flex items-center gap-1">
-                            <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                            <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                             <span className="text-sm font-medium text-slate-700">
                               {Number(r.rating).toFixed(1)} ({(r.totalRatings || 0)} reviews)
                             </span>
@@ -1057,8 +1057,8 @@ export default function JoiningRequest({ forcedTab = null, embedded = false } = 
                         })()}
                         {r?.pureVegRestaurant != null && (
                           <div className="flex items-center gap-3">
-                            <span className={`px-3 py-1 rounded-full text-xs font-medium ${r.pureVegRestaurant ? "bg-green-100 text-green-700" : "bg-primary-orange/10 text-accent-orange/90"}`}>
-                              <span className="inline-flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${r.pureVegRestaurant ? "bg-green-600" : "bg-amber-500"}`} />{r.pureVegRestaurant ? "Pure veg" : "Mixed menu"}</span>
+                            <span className={`px-3 py-1 rounded-full text-xs font-semibold ${r.pureVegRestaurant ? "bg-green-100 text-green-700" : "bg-primary-orange/10 text-accent-orange/90"}`}>
+                              {r.pureVegRestaurant ? "🟢 Pure Veg" : "🟠 Mixed Menu"}
                             </span>
                           </div>
                         )}

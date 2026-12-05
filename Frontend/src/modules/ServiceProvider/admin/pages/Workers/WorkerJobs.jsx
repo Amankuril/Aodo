@@ -40,7 +40,7 @@ const WorkerJobs = () => {
 
   const getStatusStyle = (status) => {
     const styles = {
-      pending: 'bg-amber-100 text-amber-800',
+      pending: 'bg-yellow-100 text-yellow-800',
       confirmed: 'bg-blue-100 text-blue-800',
       ongoing: 'bg-purple-100 text-purple-800',
       completed: 'bg-green-100 text-green-800',
@@ -107,8 +107,8 @@ const WorkerJobs = () => {
                       </div>
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <h4 className="font-semibold text-gray-900">{job.serviceId?.title || 'General Service'}</h4>
-                          <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${getStatusStyle(job.status)}`}>
+                          <h4 className="font-bold text-gray-900">{job.serviceId?.title || 'General Service'}</h4>
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${getStatusStyle(job.status)}`}>
                             {job.status.toUpperCase()}
                           </span>
                         </div>
@@ -133,7 +133,7 @@ const WorkerJobs = () => {
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-2">
-                      <div className="text-lg font-semibold text-gray-900">₹{job.finalAmount}</div>
+                      <div className="text-lg font-bold text-gray-900">₹{job.finalAmount}</div>
                       {/* <button className="text-sm text-primary-600 font-semibold hover:underline">View Full Details</button> */}
                     </div>
                   </div>

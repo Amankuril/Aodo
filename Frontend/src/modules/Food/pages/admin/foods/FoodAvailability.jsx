@@ -115,7 +115,7 @@ export default function FoodAvailability() {
     <div className="p-4 lg:p-6">
       <div className="max-w-7xl mx-auto">
         <div className="mb-5">
-          <h1 className="text-2xl font-semibold text-slate-900">Dish Availability</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Dish Availability</h1>
           <p className="text-sm text-slate-500 mt-1">Switch a dish off to stop customers ordering it, and on again when it is back. Changes apply at once.</p>
         </div>
 
@@ -171,7 +171,7 @@ export default function FoodAvailability() {
             <div className={`overflow-x-auto ${loading ? "opacity-60" : ""}`}>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs text-slate-500 border-b border-slate-100">
+                  <tr className="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-100">
                     <th className="px-4 py-3 font-semibold">Dish</th>
                     <th className="px-4 py-3 font-semibold">Restaurant</th>
                     <th className="px-4 py-3 font-semibold hidden md:table-cell">Category</th>

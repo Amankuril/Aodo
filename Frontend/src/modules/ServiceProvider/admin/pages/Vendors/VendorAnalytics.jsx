@@ -73,8 +73,8 @@ const VendorAnalytics = () => {
               <FiUsers className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 font-medium">Total Vendors</p>
-              <h3 className="text-lg font-semibold text-gray-900">{data.totalVendors}</h3>
+              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Total Vendors</p>
+              <h3 className="text-lg font-bold text-gray-900">{data.totalVendors}</h3>
             </div>
           </div>
         </div>
@@ -84,19 +84,19 @@ const VendorAnalytics = () => {
               <FiBriefcase className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 font-medium">Total Bookings</p>
-              <h3 className="text-lg font-semibold text-gray-900">{data.totalBookings}</h3>
+              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Total Bookings</p>
+              <h3 className="text-lg font-bold text-gray-900">{data.totalBookings}</h3>
             </div>
           </div>
         </div>
         <div className="bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
+            <div className="p-2 bg-yellow-50 rounded-lg text-yellow-600">
               <FiTrendingUp className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 font-medium">Growth</p>
-              <h3 className="text-lg font-semibold text-gray-900">{data.growth || '12.5%'}</h3>
+              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Growth</p>
+              <h3 className="text-lg font-bold text-gray-900">{data.growth || '12.5%'}</h3>
             </div>
           </div>
         </div>
@@ -106,8 +106,8 @@ const VendorAnalytics = () => {
               <FiActivity className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 font-medium">Active Rate</p>
-              <h3 className="text-lg font-semibold text-gray-900">{Math.round((data.statusDistribution.find(s => s._id === 'approved')?.count / data.totalVendors) * 100)}%</h3>
+              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Active Rate</p>
+              <h3 className="text-lg font-bold text-gray-900">{Math.round((data.statusDistribution.find(s => s._id === 'approved')?.count / data.totalVendors) * 100)}%</h3>
             </div>
           </div>
         </div>

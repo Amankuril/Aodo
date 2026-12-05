@@ -62,11 +62,11 @@ export default function AdminLayout() {
   }, [sidebarOpen])
 
   return (
-    <div className="h-screen bg-slate-100 flex overflow-hidden">
+    <div className="h-[100dvh] bg-neutral-200 flex overflow-hidden">
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-gray-900/50 z-40 lg:hidden"
+          className="fixed inset-0 bg-gray-900/50 z-[60] lg:hidden"
           onClick={closeSidebar}
         />
       )}
@@ -80,8 +80,8 @@ export default function AdminLayout() {
 
       {/* Main Content Area */}
       <div className={`
-        flex-1 flex min-h-0 flex-col min-w-0
-        ${isSidebarCollapsed ? 'lg:ml-20 lg:[--admin-sidebar:5rem]' : 'lg:ml-64 lg:[--admin-sidebar:16rem]'}
+        flex-1 flex min-h-0 flex-col min-w-0 transition-[margin] duration-300 ease-in-out
+        ${isSidebarCollapsed ? 'lg:ml-20 lg:[--admin-sidebar:5rem]' : 'lg:ml-80 lg:[--admin-sidebar:20rem]'}
       `}>
         {/* Top Navbar */}
         <AdminNavbar onMenuClick={toggleSidebar} isSidebarCollapsed={isSidebarCollapsed} />
@@ -94,7 +94,7 @@ export default function AdminLayout() {
         )}
 
         {/* Page Content */}
-        <main className="flex-1 min-h-0 w-full max-w-full overflow-x-hidden overflow-y-auto bg-slate-50">
+        <main className="flex-1 min-h-0 w-full max-w-full overflow-x-hidden overflow-y-auto bg-neutral-100">
           <AdminPageGate>
             {/* Keyed by path so each page mounts fresh, as it did when the artificial skeleton swapped it out. */}
             <Suspense key={location.pathname} fallback={<RouteLoadingBar />}>

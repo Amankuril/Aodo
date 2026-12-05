@@ -21,10 +21,17 @@ const TABS = [
 const PAGE_SIZE = 10
 const STAR_LEVELS = [5, 4, 3, 2, 1]
 // Full class names, so Tailwind can see them.
-const EDGE = { 5: "bg-emerald-500", 4: "bg-emerald-500", 3: "bg-amber-400", 2: "bg-orange-500", 1: "bg-red-500" }
+const FILL = {
+  5: "from-emerald-400 to-emerald-500",
+  4: "from-lime-400 to-lime-500",
+  3: "from-amber-300 to-amber-400",
+  2: "from-orange-400 to-orange-500",
+  1: "from-red-400 to-red-500",
+}
+const EDGE = { 5: "bg-emerald-500", 4: "bg-lime-500", 3: "bg-amber-400", 2: "bg-orange-500", 1: "bg-red-500" }
 const MOOD = {
   5: { label: "Loved it", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
-  4: { label: "Good", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
+  4: { label: "Good", cls: "bg-lime-50 text-lime-700 ring-lime-200" },
   3: { label: "Okay", cls: "bg-amber-50 text-amber-700 ring-amber-200" },
   2: { label: "Poor", cls: "bg-orange-50 text-orange-700 ring-orange-200" },
   1: { label: "Bad", cls: "bg-red-50 text-red-700 ring-red-200" },
@@ -33,7 +40,7 @@ const MOOD = {
 const dataOf = (res) => res?.data?.data || res?.data || {}
 const verdict = (avg) => {
   if (avg >= 4.5) return { label: "Excellent", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" }
-  if (avg >= 4) return { label: "Very good", cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" }
+  if (avg >= 4) return { label: "Very good", cls: "bg-lime-50 text-lime-700 ring-lime-200" }
   if (avg >= 3) return { label: "Average", cls: "bg-amber-50 text-amber-700 ring-amber-200" }
   return { label: "Needs work", cls: "bg-red-50 text-red-700 ring-red-200" }
 }
@@ -135,7 +142,7 @@ export default function MasterReviews() {
 
       {isDenied ? (
         <div className={`${panelCls} flex items-center gap-4 p-6`}>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
             <Lock className="h-6 w-6" />
           </span>
           <p className="text-sm text-slate-600">You do not have access to {tab.noun} reviews.</p>
@@ -148,7 +155,7 @@ export default function MasterReviews() {
           ) : (
             <Panel className="p-6 lg:sticky lg:top-24">
               <div className="flex items-end gap-4">
-                <span className="text-6xl font-semibold leading-none tracking-tight tabular-nums text-slate-900">{all ? avg.toFixed(1) : "–"}</span>
+                <span className="bg-gradient-to-br from-amber-500 to-orange-600 bg-clip-text text-6xl font-extrabold leading-none tracking-tight text-transparent tabular-nums">{all ? avg.toFixed(1) : "–"}</span>
                 <span className="pb-1.5">
                   <Stars value={Math.round(avg)} size="h-4 w-4" />
                   <span className="mt-1 block text-xs text-slate-500">
@@ -176,15 +183,15 @@ export default function MasterReviews() {
                       }}
                       className={`group flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-all ${active ? "bg-amber-50 ring-2 ring-amber-400" : "hover:bg-slate-50"}`}
                     >
-                      <span className="flex w-9 shrink-0 items-center gap-1 text-xs font-semibold text-slate-700">
+                      <span className="flex w-9 shrink-0 items-center gap-1 text-xs font-bold text-slate-700">
                         {n}
                         <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                       </span>
                       <span className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100">
-                        <span className={`block h-full rounded-full bg-slate-400 transition-[width] duration-500`} style={{ width: `${pct}%` }} />
+                        <span className={`block h-full rounded-full bg-gradient-to-r transition-all duration-700 ${FILL[n]}`} style={{ width: `${pct}%` }} />
                       </span>
                       <span className="w-14 shrink-0 text-right text-xs tabular-nums">
-                        <b className="font-semibold text-slate-800">{dist[n]}</b> <span className="text-slate-400">{pct}%</span>
+                        <b className="font-bold text-slate-800">{dist[n]}</b> <span className="text-slate-400">{pct}%</span>
                       </span>
                     </button>
                   )
@@ -200,7 +207,7 @@ export default function MasterReviews() {
               count={total}
               right={
                 rating ? (
-                  <button type="button" onClick={() => setRating("")} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-amber-200 hover:bg-amber-100">
+                  <button type="button" onClick={() => setRating("")} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-200 hover:bg-amber-100">
                     {rating} star only <X className="h-3 w-3" />
                   </button>
                 ) : null
@@ -235,7 +242,7 @@ export default function MasterReviews() {
                           </div>
                           <div className="relative rounded-2xl rounded-tl-md bg-slate-50 px-4 py-3.5">
                             <Quote aria-hidden="true" className="absolute right-3 top-3 h-5 w-5 text-slate-200" />
-                            {r.comment ? <p className="whitespace-pre-wrap pr-6 text-sm leading-relaxed text-slate-700">{r.comment}</p> : <p className="text-sm text-slate-400">Rated without a comment.</p>}
+                            {r.comment ? <p className="whitespace-pre-wrap pr-6 text-sm leading-relaxed text-slate-700">{r.comment}</p> : <p className="text-sm italic text-slate-400">Rated without a comment.</p>}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             {r.subject && (

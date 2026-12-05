@@ -577,11 +577,11 @@ export default function DeliveryBoyViewMap() {
             <ArrowLeft className="w-5 h-5 text-slate-600" />
           </button>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-purple-500 flex items-center justify-center">
               <Bike className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold text-slate-900">Delivery Boy View</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Delivery Boy View</h1>
               <p className="text-sm text-slate-600">View zones and online delivery boys on map</p>
             </div>
           </div>

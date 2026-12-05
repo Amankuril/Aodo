@@ -132,7 +132,7 @@ export default function OfflinePaymentSetup() {
             <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center">
               <Briefcase className="w-3.5 h-3.5 text-white" />
             </div>
-            <h1 className="text-lg font-semibold text-slate-900">Offline Payment Method Setup</h1>
+            <h1 className="text-lg font-bold text-slate-900">Offline Payment Method Setup</h1>
           </div>
         </div>
 
@@ -172,7 +172,7 @@ export default function OfflinePaymentSetup() {
               <DropdownMenuTrigger asChild>
                 <button className="px-4 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1 transition-all">
                   <Download className="w-3.5 h-3.5" />
-                  <span className="font-semibold">Export</span>
+                  <span className="font-bold">Export</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
               </DropdownMenuTrigger>
@@ -215,7 +215,7 @@ export default function OfflinePaymentSetup() {
           <div className="mb-4">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-slate-700">Payment Methods</span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
                 {filteredMethods.length}
               </span>
             </div>
@@ -225,7 +225,7 @@ export default function OfflinePaymentSetup() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {visibleColumns.sl && (
-                    <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
+                    <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>SL</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -233,7 +233,7 @@ export default function OfflinePaymentSetup() {
                     </th>
                   )}
                   {visibleColumns.name && (
-                    <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
+                    <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>Payment Method Name</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -241,7 +241,7 @@ export default function OfflinePaymentSetup() {
                     </th>
                   )}
                   {visibleColumns.paymentInfo && (
-                    <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
+                    <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>Payment Info</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -249,7 +249,7 @@ export default function OfflinePaymentSetup() {
                     </th>
                   )}
                   {visibleColumns.requiredInfo && (
-                    <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
+                    <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>Required Info From Customer</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -257,7 +257,7 @@ export default function OfflinePaymentSetup() {
                     </th>
                   )}
                   {visibleColumns.status && (
-                    <th className="px-3 py-2 text-left text-xs font-medium text-slate-700">
+                    <th className="px-3 py-2 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <span>Status</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -265,7 +265,7 @@ export default function OfflinePaymentSetup() {
                     </th>
                   )}
                   {visibleColumns.actions && (
-                    <th className="px-3 py-2 text-center text-xs font-medium text-slate-700">Action</th>
+                    <th className="px-3 py-2 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                   )}
                 </tr>
               </thead>

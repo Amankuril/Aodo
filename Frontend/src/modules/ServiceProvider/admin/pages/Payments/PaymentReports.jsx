@@ -58,11 +58,11 @@ const ReportCard = ({ title, description, icon: Icon, color, status, onGenerate,
       btn: 'text-red-600 hover:text-red-800'
     },
     teal: {
-      bg: 'bg-emerald-50',
-      text: 'text-emerald-600',
-      hover: 'hover:border-emerald-500',
-      hoverBg: 'group-hover:bg-emerald-100',
-      btn: 'text-emerald-600 hover:text-emerald-800'
+      bg: 'bg-teal-50',
+      text: 'text-teal-600',
+      hover: 'hover:border-teal-500',
+      hoverBg: 'group-hover:bg-teal-100',
+      btn: 'text-teal-600 hover:text-teal-800'
     }
   };
 
@@ -74,7 +74,7 @@ const ReportCard = ({ title, description, icon: Icon, color, status, onGenerate,
         <div className={`p-3 ${classes.bg} ${classes.text} rounded-xl ${classes.hoverBg} transition-colors`}>
           <Icon className="w-6 h-6" />
         </div>
-        <span className={`${status === 'available' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'} text-xs px-2.5 py-1 rounded-full font-medium`}>
+        <span className={`${status === 'available' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'} text-xs px-2.5 py-1 rounded-full font-medium`}>
           {status === 'available' ? 'Ready' : 'Beta'}
         </span>
       </div>
@@ -98,12 +98,22 @@ const ReportCard = ({ title, description, icon: Icon, color, status, onGenerate,
 
 // Stats Card Component
 const StatsCard = ({ title, value, subtitle, icon: Icon, color, trend }) => {
+  const colorMap = {
+    blue: 'from-blue-500 to-blue-600',
+    green: 'from-green-500 to-green-600',
+    purple: 'from-purple-500 to-purple-600',
+    orange: 'from-orange-500 to-orange-600',
+    red: 'from-red-500 to-red-600',
+    teal: 'from-teal-500 to-teal-600',
+    indigo: 'from-indigo-500 to-indigo-600',
+    emerald: 'from-emerald-500 to-emerald-600'
+  };
 
   return (
-    <div className="bg-white rounded-xl p-5 border border-gray-200">
+    <div className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex items-center justify-between mb-3">
-        <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center">
-          <Icon className="w-5 h-5 text-slate-500" strokeWidth={1.5} />
+        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${colorMap[color] || 'from-gray-500 to-gray-600'} flex items-center justify-center`}>
+          <Icon className="w-5 h-5 text-white" />
         </div>
         {trend && (
           <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${trend > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
@@ -111,7 +121,7 @@ const StatsCard = ({ title, value, subtitle, icon: Icon, color, trend }) => {
           </span>
         )}
       </div>
-      <p className="text-2xl font-semibold text-gray-900">{value}</p>
+      <p className="text-2xl font-bold text-gray-900">{value}</p>
       <p className="text-sm text-gray-500 mt-1">{title}</p>
       {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
     </div>
@@ -143,7 +153,7 @@ const DataTable = ({ data, columns, loading }) => {
         <thead>
           <tr className="bg-gray-50 border-b border-gray-200">
             {columns.map((col, idx) => (
-              <th key={idx} className="px-4 py-3 text-left text-xs font-medium text-gray-600">
+              <th key={idx} className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 {col.header}
               </th>
             ))}
@@ -308,7 +318,7 @@ const PaymentReports = () => {
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
 
-      toast.success('Report downloaded');
+      toast.success('Report downloaded successfully!');
     } catch (error) {
       console.error('Download failed:', error);
       toast.error('Failed to download report');
@@ -370,7 +380,7 @@ const PaymentReports = () => {
             key: 'bookingStatus', header: 'Status', render: (val) => (
               <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${val === 'COMPLETED' ? 'bg-green-100 text-green-700' :
                 val === 'CANCELLED' ? 'bg-red-100 text-red-700' :
-                  'bg-amber-100 text-amber-700'
+                  'bg-yellow-100 text-yellow-700'
                 }`}>{val}</span>
             )
           }
@@ -403,7 +413,7 @@ const PaymentReports = () => {
           { key: 'totalCashCollected', header: 'Cash Collected', render: (val) => `₹${(val || 0).toLocaleString('en-IN')}` },
           {
             key: 'walletBalance', header: 'Wallet Balance', render: (val) => (
-              <span className={val < 0 ? 'text-red-500 font-semibold' : 'text-green-600'}>
+              <span className={val < 0 ? 'text-red-500 font-bold' : 'text-green-600'}>
                 {val < 0 ? '-' : ''}₹{Math.abs(val || 0).toLocaleString('en-IN')}
               </span>
             )
@@ -411,7 +421,7 @@ const PaymentReports = () => {
           { key: 'outstandingDues', header: 'Liability', render: (val) => `₹${(val || 0).toLocaleString('en-IN')}` },
           {
             key: 'riskLevel', header: 'Risk', render: (val) => (
-              <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${val === 'HIGH' ? 'bg-red-100 text-red-700' :
+              <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${val === 'HIGH' ? 'bg-red-100 text-red-700' :
                 val === 'MEDIUM' ? 'bg-orange-100 text-orange-700' :
                   'bg-green-100 text-green-700'
                 }`}>{val}</span>
@@ -569,8 +579,8 @@ const PaymentReports = () => {
               {activeReport === 'gst' && (
                 <>
                   <div><span className="text-gray-500">Taxable Value:</span> <span className="font-semibold">₹{(reportSummary.totalTaxableValue || 0).toLocaleString('en-IN')}</span></div>
-                  <div><span className="text-gray-500">Cgst:</span> <span className="font-semibold">₹{(reportSummary.totalCGST || 0).toLocaleString('en-IN')}</span></div>
-                  <div><span className="text-gray-500">Sgst:</span> <span className="font-semibold">₹{(reportSummary.totalSGST || 0).toLocaleString('en-IN')}</span></div>
+                  <div><span className="text-gray-500">CGST:</span> <span className="font-semibold">₹{(reportSummary.totalCGST || 0).toLocaleString('en-IN')}</span></div>
+                  <div><span className="text-gray-500">SGST:</span> <span className="font-semibold">₹{(reportSummary.totalSGST || 0).toLocaleString('en-IN')}</span></div>
                   <div><span className="text-gray-500">Total Tax:</span> <span className="font-semibold text-green-600">₹{(reportSummary.totalTax || 0).toLocaleString('en-IN')}</span></div>
                 </>
               )}
@@ -584,8 +594,8 @@ const PaymentReports = () => {
               {activeReport === 'cod' && (
                 <div className="flex gap-8 items-center w-full">
                   <div className="p-3 bg-green-50 rounded-lg border border-green-100">
-                    <span className="block text-gray-500 text-xs font-medium">Total Cash Collected</span>
-                    <span className="block text-2xl font-semibold text-gray-800 mt-1">₹{(reportSummary.totalCashCollected || 0).toLocaleString('en-IN')}</span>
+                    <span className="block text-gray-500 text-xs uppercase font-bold tracking-wide">Total Cash Collected</span>
+                    <span className="block text-2xl font-bold text-gray-800 mt-1">₹{(reportSummary.totalCashCollected || 0).toLocaleString('en-IN')}</span>
                   </div>
                   <div>
                     <span className="text-gray-500 block text-xs">Outstanding Dues</span>
@@ -638,7 +648,7 @@ const PaymentReports = () => {
           <div className="text-sm">
             <p className="font-semibold text-amber-800">Indian Tax Compliance Notes</p>
             <ul className="mt-2 text-amber-700 space-y-1">
-              <li>• <strong>Gstr-1</strong>: Monthly sales return to be filed by the 11th of the following month.</li>
+              <li>• <strong>GSTR-1</strong>: Monthly sales return to be filed by the 11th of the following month.</li>
               <li>• <strong>TDS u/s 194-O</strong>: 1% TDS on vendor gross sales (if annual sales exceed ₹5 Lakhs). Deposit by 7th of next month.</li>
               <li>• <strong>HSN/SAC Code 9988</strong>: Used for "Other Professional, Technical and Business Services".</li>
               <li>• This report is for reference. Please consult your CA for official filing.</li>

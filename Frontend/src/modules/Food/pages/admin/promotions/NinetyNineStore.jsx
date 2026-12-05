@@ -72,7 +72,7 @@ export default function NinetyNineStore() {
             <div className="flex items-center gap-3">
                 <Tag className="w-6 h-6 text-emerald-600" />
                 <div>
-                    <h1 className="text-xl font-semibold text-slate-900">99 Store</h1>
+                    <h1 className="text-xl font-bold text-slate-900">99 Store</h1>
                     <p className="text-sm text-slate-500">
                         The price point the value shelf runs at. Dishes at or under this price, approved and marked for
                         the shelf, appear on it in the customer app.

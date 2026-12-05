@@ -257,19 +257,19 @@ function RiderRow({ rider, busy, disabled, onSelect }) {
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-sm font-semibold text-slate-900 truncate">{rider.name || "Unnamed rider"}</span>
             <span
-              className={`inline-flex px-1.5 py-0.5 rounded text-[11px] font-semibold ${
+              className={`inline-flex px-1.5 py-0.5 rounded text-[10px] font-semibold ${
                 rider.online ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
               }`}
             >
               {rider.online ? "Online" : "Offline"}
             </span>
             {rider.onTrip && (
-              <span className="inline-flex px-1.5 py-0.5 rounded text-[11px] font-semibold bg-blue-100 text-blue-700">
+              <span className="inline-flex px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-100 text-blue-700">
                 On trip
               </span>
             )}
             {rider.isAssigned && (
-              <span className="inline-flex px-1.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-600 text-white">
+              <span className="inline-flex px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-600 text-white">
                 Assigned
               </span>
             )}

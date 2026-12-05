@@ -197,7 +197,7 @@ export default function AddRestaurant() {
       const response = await adminAPI.createRestaurant(payload)
       const data = response?.data?.data ?? response?.data
       if (response?.data?.success === false || !data) throw new Error(response?.data?.message || `Failed to create ${noun}`)
-      toast.success(`${Noun} created`)
+      toast.success(`${Noun} created successfully!`)
       setShowSuccessDialog(true)
       // A food restaurant is not visible to customers until its outlet is set: open it on the Edit page, where the outlet card is.
       const newId = data?.restaurant?._id || data?.restaurant?.id
@@ -349,11 +349,11 @@ export default function AddRestaurant() {
       <header className="bg-white border-b border-slate-200">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 pt-5 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/25">
               <Building2 className="h-5 w-5 text-white" />
             </div>
             <div>
-              <div className="text-lg font-semibold tracking-tight text-slate-900">Add New {Noun}</div>
+              <div className="text-lg font-bold tracking-tight text-slate-900">Add New {Noun}</div>
               <div className="text-xs text-slate-500">Step {step} of {STEPS.length}: {STEPS[step - 1].title}</div>
             </div>
           </div>
@@ -367,8 +367,8 @@ export default function AddRestaurant() {
                 <li key={s.title} className="flex flex-1 items-center last:flex-none">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-medium transition ${
-                        done ? "bg-slate-900 text-white" : active ? "bg-slate-900 text-white ring-4 ring-indigo-600/15" : "bg-slate-200 text-slate-500"
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition ${
+                        done ? "bg-emerald-500 text-white" : active ? "bg-indigo-600 text-white ring-4 ring-indigo-600/15" : "bg-slate-200 text-slate-500"
                       }`}
                     >
                       {done ? <CheckCircle2 className="h-4 w-4" /> : n}
@@ -393,7 +393,7 @@ export default function AddRestaurant() {
             Back
           </Button>
           {submitError && <div className="min-w-0 flex-1 truncate text-xs font-medium text-rose-600" title={submitError}>{submitError}</div>}
-          <Button onClick={handleNext} disabled={isSubmitting} className="rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white shadow-lg hover:bg-indigo-700">
+          <Button onClick={handleNext} disabled={isSubmitting} className="rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:bg-indigo-700">
             {step === STEPS.length ? (isSubmitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Creating... </> : `Create ${Noun}`) : "Continue"}
           </Button>
         </div>
@@ -404,13 +404,14 @@ export default function AddRestaurant() {
           <div className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <div className="relative">
-                                <div className="relative bg-emerald-500 rounded-full p-4">
+                <div className="absolute inset-0 bg-emerald-100 rounded-full animate-ping opacity-75"></div>
+                <div className="relative bg-emerald-500 rounded-full p-4">
                   <CheckCircle2 className="w-12 h-12 text-white" />
                 </div>
               </div>
             </div>
             <DialogHeader>
-              <DialogTitle className="text-2xl font-semibold text-slate-900 mb-2">{Noun} created</DialogTitle>
+              <DialogTitle className="text-2xl font-bold text-slate-900 mb-2">{Noun} Created Successfully!</DialogTitle>
               <DialogDescription className="text-sm text-slate-600">
                 {isQuickCommerce ? "Open it from the list to add its address, location and timings." : "Next: set its outlet (address, zone, timings, cuisines) on the page that opens."}
               </DialogDescription>

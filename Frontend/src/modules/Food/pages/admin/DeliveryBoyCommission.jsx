@@ -431,7 +431,7 @@ export default function DeliveryBoyCommission() {
             <div className="flex items-center gap-3">
               <IndianRupee className="w-5 h-5 text-slate-600" />
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-semibold text-slate-900">Delivery Boy Commission</h1>
+                <h1 className="text-2xl font-bold text-slate-900">Delivery Boy Commission</h1>
                 <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                   {filteredCommissions.length}
                 </span>
@@ -489,25 +489,25 @@ export default function DeliveryBoyCommission() {
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
                   {visibleColumns.si && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">SI</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">SI</th>
                   )}
                   {visibleColumns.name && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Name</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Name</th>
                   )}
                   {visibleColumns.distanceSlab && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Distance Slab (km)</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Distance Slab (km)</th>
                   )}
                   {visibleColumns.commissionPerKm && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Amount Per/Km (₹)</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Amount Per/Km (₹)</th>
                   )}
                   {visibleColumns.basePayout && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Base Payout (₹)</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Base Payout (₹)</th>
                   )}
                   {visibleColumns.status && (
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Status</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Status</th>
                   )}
                   {visibleColumns.actions && (
-                    <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
+                    <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                   )}
                 </tr>
               </thead>

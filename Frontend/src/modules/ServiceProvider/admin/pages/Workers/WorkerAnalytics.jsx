@@ -40,17 +40,17 @@ const WorkerAnalytics = () => {
     );
   }
 
-  const COLORS = ['#10B981', '#EF4444', '#F59E0B', '#c2410c', '#6366F1'];
+  const COLORS = ['#10B981', '#EF4444', '#F59E0B', '#2874F0', '#6366F1'];
 
   return (
     <div className="space-y-4">
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <CardShell className="text-white border-none p-3.5 bg-blue-500">
+        <CardShell className="bg-gradient-to-br from-blue-500 to-blue-600 text-white border-none p-3.5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-blue-100 text-xs font-medium">Total Active Workers</p>
-              <h3 className="text-xl font-semibold mt-0.5">
+              <p className="text-blue-100 text-[10px] font-medium uppercase tracking-wider">Total Active Workers</p>
+              <h3 className="text-xl font-bold mt-0.5">
                 {data?.availabilityDistribution?.reduce((acc, curr) => acc + curr.count, 0) || 0}
               </h3>
             </div>
@@ -60,11 +60,11 @@ const WorkerAnalytics = () => {
           </div>
         </CardShell>
 
-        <CardShell className="text-white border-none p-3.5 bg-green-500">
+        <CardShell className="bg-gradient-to-br from-green-500 to-green-600 text-white border-none p-3.5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-green-100 text-xs font-medium">Jobs Completed</p>
-              <h3 className="text-xl font-semibold mt-0.5">
+              <p className="text-green-100 text-[10px] font-medium uppercase tracking-wider">Jobs Completed</p>
+              <h3 className="text-xl font-bold mt-0.5">
                 {data?.topWorkers?.reduce((acc, curr) => acc + curr.completedJobs, 0) || 0}
               </h3>
             </div>
@@ -74,11 +74,11 @@ const WorkerAnalytics = () => {
           </div>
         </CardShell>
 
-        <CardShell className="text-white border-none p-3.5 bg-amber-500">
+        <CardShell className="bg-gradient-to-br from-amber-500 to-amber-600 text-white border-none p-3.5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-amber-100 text-xs font-medium">Average Rating</p>
-              <h3 className="text-xl font-semibold mt-0.5">4.8</h3>
+              <p className="text-amber-100 text-[10px] font-medium uppercase tracking-wider">Average Rating</p>
+              <h3 className="text-xl font-bold mt-0.5">4.8</h3>
             </div>
             <div className="bg-white/20 p-2 rounded-lg">
               <FiStar size={18} />

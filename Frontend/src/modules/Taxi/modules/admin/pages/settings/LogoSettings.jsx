@@ -20,7 +20,7 @@ import apiClient from '../../../../../../services/api/axios';
 
 const SectionHeader = ({ title }) => (
   <div className="bg-slate-50 dark:bg-slate-800/50 border-l-4 border-indigo-600 p-2.5 mb-4 rounded-r-lg shadow-sm">
-    <h3 className="text-[12px] font-medium text-slate-700 dark:text-slate-200">{title}</h3>
+    <h3 className="text-[12px] font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">{title}</h3>
   </div>
 );
 
@@ -29,7 +29,7 @@ const MODULE_METADATA = {
     label: 'Landing Website',
     description: 'Branding for the master home page and informational sections.',
     icon: Globe,
-    colorClass: 'text-slate-500 bg-slate-50 dark:bg-slate-950/30',
+    colorClass: 'text-sky-500 bg-sky-50 dark:bg-sky-950/30',
     logos: [
       { key: 'landing', label: 'Landing Page Logo', description: 'Main logo shown on the landing website header/footer.' },
       { key: 'landing_user', label: 'User Portal Logo', description: 'Logo for the main customer web portal and landing page users.' }
@@ -144,7 +144,7 @@ const LogoSettings = () => {
       const url = res?.data?.data?.url || res?.data?.url || res?.url;
       if (url) {
         handleChange(key, type, url);
-        toast.success(`${type === 'logo' ? 'Logo' : 'Favicon'} updated`);
+        toast.success(`${type === 'logo' ? 'Logo' : 'Favicon'} updated successfully!`);
       } else {
         toast.error('Upload failed. No URL returned.');
       }
@@ -170,7 +170,7 @@ const LogoSettings = () => {
       };
 
       await api.patch('/admin/general-settings/customize', { settings: updatedCustomization });
-      toast.success('Branding settings updated', {
+      toast.success('Branding settings updated successfully!', {
         style: { background: '#1e293b', color: '#fff' }
       });
       refreshSettings();
@@ -187,7 +187,7 @@ const LogoSettings = () => {
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-800/50">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 text-indigo-600 dark:text-indigo-400 animate-spin" />
-          <p className="text-xs font-medium text-slate-400">Loading branding parameters...</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading branding parameters...</p>
         </div>
       </div>
     );
@@ -212,9 +212,9 @@ const LogoSettings = () => {
            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 pb-4 mb-5">
              <div className="flex items-center gap-2">
                <ImageIcon size={18} className="text-indigo-600 dark:text-indigo-400" />
-               <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Branding & Logo Management</h2>
+               <h2 className="text-sm font-black text-slate-800 dark:text-slate-100">Branding & Logo Management</h2>
              </div>
-             <span className="text-xs font-medium text-slate-400">Multitask Setup</span>
+             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Multitask Setup</span>
            </div>
 
            <div className="space-y-8">
@@ -230,7 +230,7 @@ const LogoSettings = () => {
                           <IconComponent size={20} />
                         </div>
                         <div>
-                          <h4 className="text-[14px] font-semibold text-slate-800 dark:text-slate-200">{meta.label}</h4>
+                          <h4 className="text-[14px] font-black text-slate-800 dark:text-slate-200">{meta.label}</h4>
                           <p className="text-[11px] text-slate-400 mt-0.5">{meta.description}</p>
                         </div>
                       </div>
@@ -245,9 +245,9 @@ const LogoSettings = () => {
                             <div key={logoMeta.key} className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-100 dark:border-slate-700 flex flex-col justify-between">
                               <div>
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-200">{logoMeta.label}</span>
+                                  <span className="text-[12px] font-bold text-slate-700 dark:text-slate-200">{logoMeta.label}</span>
                                 </div>
-                                <p className="text-[11px] text-slate-400 mb-3">{logoMeta.description}</p>
+                                <p className="text-[10px] text-slate-400 mb-3">{logoMeta.description}</p>
                               </div>
 
                               <div className="flex items-center gap-4">
@@ -258,7 +258,7 @@ const LogoSettings = () => {
                                   ) : (
                                     <div className="text-center">
                                       <ImageIcon className="w-5 h-5 mx-auto text-slate-300 dark:text-slate-600" />
-                                      <span className="text-[11px] text-slate-400 block mt-1">No Logo</span>
+                                      <span className="text-[9px] text-slate-400 block mt-1">No Logo</span>
                                     </div>
                                   )}
                                 </div>
@@ -301,8 +301,8 @@ const LogoSettings = () => {
                       {/* Favicon Upload Card */}
                       <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-100 dark:border-slate-700">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">Module Favicon</span>
-                          <span className="text-[11px] text-slate-400">SVG/ICO, equal dimensions (e.g. 64x64)</span>
+                          <span className="text-[12px] font-bold text-slate-600 dark:text-slate-300">Module Favicon</span>
+                          <span className="text-[10px] text-slate-400">SVG/ICO, equal dimensions (e.g. 64x64)</span>
                         </div>
 
                         <div className="flex items-center gap-4">
@@ -313,7 +313,7 @@ const LogoSettings = () => {
                             ) : (
                               <div className="text-center">
                                 <ImageIcon className="w-4 h-4 mx-auto text-slate-300 dark:text-slate-600" />
-                                <span className="text-[11px] text-slate-400 block mt-1">No Icon</span>
+                                <span className="text-[9px] text-slate-400 block mt-1">No Icon</span>
                               </div>
                             )}
                           </div>
@@ -360,7 +360,7 @@ const LogoSettings = () => {
               <button 
                 onClick={handleUpdate}
                 disabled={saving}
-                className="bg-indigo-600 dark:bg-indigo-500 text-white px-10 py-3 rounded-lg text-[14px] font-semibold shadow-lg flex items-center justify-center gap-2 hover:bg-indigo-700 dark:hover:bg-indigo-600 active:scale-95 transition-all disabled:opacity-50"
+                className="bg-indigo-600 dark:bg-indigo-500 text-white px-10 py-3 rounded-lg text-[14px] font-black shadow-lg flex items-center justify-center gap-2 hover:bg-indigo-700 dark:hover:bg-indigo-600 active:scale-95 transition-all disabled:opacity-50"
               >
                 {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 {saving ? "Saving Changes..." : "Save Branding Settings"}

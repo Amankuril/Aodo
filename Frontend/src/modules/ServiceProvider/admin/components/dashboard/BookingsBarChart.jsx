@@ -47,11 +47,11 @@ const BookingsBarChart = ({ data, period = 'month' }) => {
     >
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h3 className="text-base sm:text-lg font-semibold text-gray-800">Booking Volume</h3>
+          <h3 className="text-base sm:text-lg font-extrabold text-gray-800">Booking Volume</h3>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">Daily bookings</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-emerald-500" />
+          <div className="w-3 h-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500" />
           <span className="text-xs text-gray-600">Bookings</span>
         </div>
       </div>

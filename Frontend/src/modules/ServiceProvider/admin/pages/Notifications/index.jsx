@@ -104,11 +104,11 @@ const Notifications = () => {
       <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
               <FiBell className="text-blue-600 text-lg" />
             </div>
             <div>
-              <h1 className="text-lg font-semibold text-gray-900">Notifications</h1>
+              <h1 className="text-lg font-bold text-gray-900">Notifications</h1>
               <p className="text-xs text-gray-500">
                 {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up!'}
               </p>
@@ -161,7 +161,7 @@ const Notifications = () => {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${filter === f
+              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${filter === f
                 ? 'bg-blue-600 text-white'
                 : 'text-gray-500 hover:bg-gray-100'
                 }`}
@@ -212,7 +212,7 @@ const Notifications = () => {
                           {notification.message}
                         </p>
                       </div>
-                      <span className="text-[11px] text-gray-400 whitespace-nowrap flex-shrink-0">
+                      <span className="text-[10px] text-gray-400 whitespace-nowrap flex-shrink-0">
                         {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true })}
                       </span>
                     </div>
@@ -222,7 +222,7 @@ const Notifications = () => {
                       {!notification.isRead && (
                         <button
                           onClick={() => markAsRead(notification._id)}
-                          className="text-[11px] font-semibold text-blue-600 hover:underline flex items-center gap-1"
+                          className="text-[10px] font-semibold text-blue-600 hover:underline flex items-center gap-1"
                         >
                           <FiCheck className="text-xs" />
                           Mark as read
@@ -230,7 +230,7 @@ const Notifications = () => {
                       )}
                       <button
                         onClick={() => deleteNotification(notification._id)}
-                        className="text-[11px] font-semibold text-red-500 hover:underline flex items-center gap-1"
+                        className="text-[10px] font-semibold text-red-500 hover:underline flex items-center gap-1"
                       >
                         <FiTrash2 className="text-xs" />
                         Delete

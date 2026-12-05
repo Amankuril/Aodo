@@ -12,9 +12,13 @@ export function useAdminTheme() {
   useEffect(() => {
     mounted += 1
     document.body.classList.add("aodo-admin")
+    document.documentElement.classList.add("admin-compact")
     return () => {
       mounted -= 1
-      if (mounted === 0) document.body.classList.remove("aodo-admin")
+      if (mounted === 0) {
+        document.body.classList.remove("aodo-admin")
+        document.documentElement.classList.remove("admin-compact")
+      }
     }
   }, [])
 }

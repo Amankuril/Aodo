@@ -215,10 +215,10 @@ const BannerImage = () => {
     <div className="space-y-6 p-1 animate-in fade-in duration-500 font-sans text-gray-950 pb-20">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[17px] font-semibold text-[#2D3A6E] capitalize tracking-tight leading-none mb-1">
+          <h1 className="text-[17px] font-black text-[#2D3A6E] uppercase tracking-tight italic leading-none mb-1">
             {isCreateRoute ? 'CREATE' : 'BANNER IMAGE'}
           </h1>
-          <div className="flex items-center gap-2 text-xs font-medium text-gray-400 leading-none">
+          <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-none">
             <span>Banner Image</span>
             <ChevronRight size={12} className="opacity-50" />
             <span className="text-gray-900">{isCreateRoute ? 'Create' : 'Banner Image'}</span>
@@ -244,7 +244,7 @@ const BannerImage = () => {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6"
           >
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-[22px] border border-gray-200 shadow-sm overflow-hidden">
               <div className="p-6 flex items-center justify-between border-b border-gray-100">
                 <div className="flex items-center gap-3 text-sm text-gray-500">
                   <span>show</span>
@@ -259,7 +259,7 @@ const BannerImage = () => {
                 <button
                   type="button"
                   onClick={() => navigate(CREATE_PATH)}
-                  className="bg-[#2D3A6E] text-white h-10 px-5 rounded-lg flex items-center gap-2 text-[13px] font-semibold hover:bg-[#1d2756] transition-all"
+                  className="bg-[#2D3A6E] text-white h-10 px-5 rounded-lg flex items-center gap-2 text-[13px] font-bold hover:bg-[#1d2756] transition-all"
                 >
                   <Plus size={16} />
                   Add Banner Image
@@ -269,7 +269,7 @@ const BannerImage = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead className="bg-gray-50">
-                    <tr className="text-[13px] font-semibold text-gray-700">
+                    <tr className="text-[13px] font-bold text-gray-700">
                       <th className="px-6 py-4">Icon</th>
                       <th className="px-6 py-4">Status</th>
                       <th className="px-6 py-4">Action</th>
@@ -310,7 +310,7 @@ const BannerImage = () => {
                             <button
                               type="button"
                               onClick={() => toggleStatus(item)}
-                              className={`inline-flex rounded px-2.5 py-1 text-[11px] font-semibold capitalize ${
+                              className={`inline-flex rounded px-2.5 py-1 text-[11px] font-bold uppercase ${
                                 item.active ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'
                               }`}
                             >
@@ -358,7 +358,7 @@ const BannerImage = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="bg-white rounded-2xl border border-gray-200 shadow-sm p-8"
+            className="bg-white rounded-[22px] border border-gray-200 shadow-sm p-8"
           >
             <div className="space-y-6 max-w-3xl">
               <div>
@@ -440,7 +440,7 @@ const BannerImage = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="h-10 px-6 bg-[#2D3A6E] text-white rounded-lg text-[13px] font-semibold hover:bg-[#1d2756] transition-all inline-flex items-center gap-2 disabled:opacity-60"
+                className="h-10 px-6 bg-[#2D3A6E] text-white rounded-lg text-[13px] font-bold hover:bg-[#1d2756] transition-all inline-flex items-center gap-2 disabled:opacity-60"
               >
                 {saving ? <Loader2 className="animate-spin" size={16} /> : <Save size={16} />}
                 Save

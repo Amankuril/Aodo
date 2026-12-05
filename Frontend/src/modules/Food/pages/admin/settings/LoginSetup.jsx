@@ -89,7 +89,7 @@ export default function LoginSetup() {
     } else {
       debugLog("Panel URLs submitted:", panelUrls)
     }
-    alert("Settings saved")
+    alert("Settings saved successfully!")
   }
 
   const handleReset = () => {
@@ -117,7 +117,7 @@ export default function LoginSetup() {
 
   const handleCopyUrl = (url) => {
     navigator.clipboard.writeText(url)
-    alert("URL copied to clipboard")
+    alert("URL copied to clipboard!")
   }
 
   const handleEditUrl = (id, currentUrl) => {
@@ -166,10 +166,10 @@ export default function LoginSetup() {
         {/* Page Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-primary-orange/80">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-orange/80 to-accent-orange flex items-center justify-center">
               <Monitor className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-2xl font-semibold text-slate-900">Login Setup</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Login Setup</h1>
           </div>
         </div>
 
@@ -380,7 +380,7 @@ export default function LoginSetup() {
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
                     {visibleColumns.si && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>SI</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -388,7 +388,7 @@ export default function LoginSetup() {
                       </th>
                     )}
                     {visibleColumns.panelName && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Panel Name</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -396,7 +396,7 @@ export default function LoginSetup() {
                       </th>
                     )}
                     {visibleColumns.loginUrl && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Login Page URL</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -404,7 +404,7 @@ export default function LoginSetup() {
                       </th>
                     )}
                     {visibleColumns.status && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Status</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -412,7 +412,7 @@ export default function LoginSetup() {
                       </th>
                     )}
                     {visibleColumns.actions && (
-                      <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
+                      <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                     )}
                   </tr>
                 </thead>

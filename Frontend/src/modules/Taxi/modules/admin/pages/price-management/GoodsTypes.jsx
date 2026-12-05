@@ -20,7 +20,7 @@ import { adminService } from '../../services/adminService';
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 
 const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all focus:border-primary-orange/40 focus:ring-2 focus:ring-primary-orange/10';
-const labelClass = 'mb-2 block text-[12px] font-semibold text-slate-700';
+const labelClass = 'mb-2 block text-[12px] font-bold text-slate-700';
 
 const defaultFormData = {
   name: '',
@@ -372,7 +372,7 @@ const GoodsTypes = ({ mode }) => {
           </div>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-semibold text-slate-900">Goods Types</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Goods Types</h1>
               <p className="mt-1 text-sm text-slate-500">Manage cargo categories and their compatible vehicle types.</p>
             </div>
             <button
@@ -391,7 +391,7 @@ const GoodsTypes = ({ mode }) => {
           </div>
         ) : null}
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-100 p-5">
             <div className="relative max-w-sm">
               <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -409,10 +409,10 @@ const GoodsTypes = ({ mode }) => {
             <table className="w-full text-left">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="px-6 py-4 text-xs font-medium text-slate-500">Name</th>
-                  <th className="px-6 py-4 text-xs font-medium text-slate-500">Compatible With</th>
-                  <th className="px-6 py-4 text-xs font-medium text-slate-500">Status</th>
-                  <th className="px-6 py-4 text-right text-xs font-medium text-slate-500">Action</th>
+                  <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Name</th>
+                  <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Compatible With</th>
+                  <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Status</th>
+                  <th className="px-6 py-4 text-right text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -439,7 +439,7 @@ const GoodsTypes = ({ mode }) => {
                       </div>
                     </td>
                     <td className="px-6 py-5">
-                      <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                      <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
                         {formatGoodsTypeForDisplay(item.goods_type_for)}
                       </span>
                     </td>
@@ -483,7 +483,7 @@ const GoodsTypes = ({ mode }) => {
             <ChevronRight size={12} />
             <span className="text-slate-700">{id ? 'Edit' : 'Create'}</span>
           </div>
-          <h1 className="text-2xl font-semibold text-slate-900">{id ? 'Edit Goods Type' : 'Create Goods Type'}</h1>
+          <h1 className="text-2xl font-bold text-slate-900">{id ? 'Edit Goods Type' : 'Create Goods Type'}</h1>
           <p className="mt-1 text-sm text-slate-500">Define cargo categories, supported vehicle types, and listing status.</p>
         </div>
         <button
@@ -501,7 +501,7 @@ const GoodsTypes = ({ mode }) => {
         </div>
       ) : null}
 
-      <form onSubmit={handleSave} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <form onSubmit={handleSave} className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
         <div className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-2 lg:p-8">
           <div>
             <label className={labelClass}>Goods Type Name *</label>
@@ -571,7 +571,7 @@ const GoodsTypes = ({ mode }) => {
               </p>
 
               {formData.weight_slots.length ? (
-                <div className="hidden grid-cols-[1.4fr_1fr_1fr_1fr_auto] gap-3 px-1 text-xs font-medium text-slate-400 md:grid">
+                <div className="hidden grid-cols-[1.4fr_1fr_1fr_1fr_auto] gap-3 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 md:grid">
                   <span>Label (optional)</span>
                   <span>From (kg)</span>
                   <span>To (kg)</span>
@@ -619,7 +619,7 @@ const GoodsTypes = ({ mode }) => {
                   <button
                     type="button"
                     onClick={() => removeSlot(index)}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-rose-500 transition hover:bg-rose-50"
                     aria-label="Remove weight slot"
                   >
                     <Trash2 size={16} />
@@ -630,7 +630,7 @@ const GoodsTypes = ({ mode }) => {
               <button
                 type="button"
                 onClick={addSlot}
-                className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-2.5 text-[12px] font-semibold text-slate-600 transition hover:border-primary-orange/50 hover:text-primary-orange"
+                className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-2.5 text-[12px] font-bold text-slate-600 transition hover:border-primary-orange/50 hover:text-primary-orange"
               >
                 <Plus size={15} />
                 Add weight slot
@@ -647,13 +647,13 @@ const GoodsTypes = ({ mode }) => {
                 ) : (
                   <div className="text-center text-slate-400">
                     <Package size={28} className="mx-auto mb-2" />
-                    <p className="text-xs font-medium">No Icon</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider">No Icon</p>
                   </div>
                 )}
               </div>
 
               <div className="flex-1 space-y-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#2e3c78] px-4 py-3 text-xs font-medium text-white transition hover:bg-[#24305f]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#2e3c78] px-4 py-3 text-[11px] font-bold uppercase tracking-widest text-white transition hover:bg-[#24305f]">
                   <Upload size={15} />
                   Upload Icon
                   <input

@@ -425,7 +425,7 @@ const EditDriver = () => {
                   <ArrowLeft size={20} className="text-gray-600" />
                 </button>
                 <div>
-                  <h1 className="text-2xl font-semibold text-gray-800">Edit Driver</h1>
+                  <h1 className="text-2xl font-bold text-gray-800">Edit Driver</h1>
                   <p className="text-sm text-gray-500">Update driver profile and vehicle details</p>
                 </div>
               </div>
@@ -542,7 +542,7 @@ const EditDriver = () => {
           {/* Vehicle Section */}
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-              <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+              <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
                 <Car size={18} />
               </div>
               <div>
@@ -579,7 +579,7 @@ const EditDriver = () => {
                         key={option.value}
                         type="button"
                         onClick={() => toggleServiceCategory(option.value)}
-                        className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                        className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                           selected
                             ? 'bg-indigo-600 text-white'
                             : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
@@ -686,7 +686,7 @@ const EditDriver = () => {
           {/* Company Section */}
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-              <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+              <div className="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600">
                 <Globe size={18} />
               </div>
               <div>
@@ -784,7 +784,7 @@ const EditDriver = () => {
                 className="absolute inset-0 opacity-0 cursor-pointer" 
               />
             </div>
-            <p className="text-[11px] text-gray-400 text-center mt-3">Allowed updates twice every 30 days.</p>
+            <p className="text-[10px] text-gray-400 text-center mt-3">Allowed updates twice every 30 days.</p>
           </div>
 
           {/* Actions */}

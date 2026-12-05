@@ -162,7 +162,7 @@ export default function LandingPageManagement() {
 
     if (!adminToken || adminToken.trim() === '' || adminToken === 'null' || adminToken === 'undefined') {
       // Token not found, return config without auth header (will be handled by error)
-      debugWarn('[LandingPageManagement] Admin token not found')
+      debugWarn('[LandingPageManagement] Admin token not found!')
       return additionalConfig
     }
 
@@ -290,7 +290,7 @@ export default function LandingPageManagement() {
         if (bannersFileInputRef.current) bannersFileInputRef.current.value = ''
 
         if (failCount === 0) {
-          setSuccess(`${successCount} hero banner${successCount > 1 ? 's' : ''} uploaded`)
+          setSuccess(`${successCount} hero banner${successCount > 1 ? 's' : ''} uploaded successfully!`)
           setTimeout(() => setSuccess(null), 5000)
         } else if (successCount > 0) {
           setSuccess(`${successCount} banner${successCount > 1 ? 's' : ''} uploaded, ${failCount} failed.`)
@@ -331,7 +331,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Hero banner deleted')
+        setSuccess('Hero banner deleted successfully!')
         await fetchBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -348,7 +348,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully`)
+        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
         await fetchBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -391,7 +391,7 @@ export default function LandingPageManagement() {
       )
 
       if (response.data.success) {
-        setSuccess('Restaurants linked to banner')
+        setSuccess('Restaurants linked to banner successfully!')
         setShowRestaurantModal(false)
         setSelectedBannerId(null)
         setSelectedRestaurantIds([])
@@ -586,7 +586,7 @@ export default function LandingPageManagement() {
 
       if (successCount > 0 && failCount === 0) {
         setSuccess(
-          `${successCount} categor${successCount > 1 ? 'ies' : 'y'} created`
+          `${successCount} categor${successCount > 1 ? 'ies' : 'y'} created successfully!`
         )
         setTimeout(() => setSuccess(null), 4000)
       } else if (successCount > 0 && failCount > 0) {
@@ -614,7 +614,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/landing/categories/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Category deleted')
+        setSuccess('Category deleted successfully!')
         await fetchCategories()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -631,7 +631,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/landing/categories/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Category ${currentStatus ? 'deactivated' : 'activated'} successfully`)
+        setSuccess(`Category ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
         await fetchCategories()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -710,7 +710,7 @@ export default function LandingPageManagement() {
         headers: { 'Content-Type': 'multipart/form-data' },
       }))
       if (response.data.success) {
-        setSuccess('Explore more item created')
+        setSuccess('Explore more item created successfully!')
         setExploreMoreLabel("")
         setExploreMoreLink("")
         if (exploreMoreFileInputRef.current) exploreMoreFileInputRef.current.value = ''
@@ -732,7 +732,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/landing/explore-more/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Explore more item deleted')
+        setSuccess('Explore more item deleted successfully!')
         await fetchExploreMore()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -749,7 +749,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/landing/explore-more/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Explore more item ${currentStatus ? 'deactivated' : 'activated'} successfully`)
+        setSuccess(`Explore more item ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
         await fetchExploreMore()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -789,7 +789,7 @@ export default function LandingPageManagement() {
       }
 
       if (res.data?.success) {
-        setSuccess(`${label} icon updated`)
+        setSuccess(`${label} icon updated successfully!`)
         setTimeout(() => setSuccess(null), 3000)
         await fetchExploreMore()
       }
@@ -880,7 +880,7 @@ export default function LandingPageManagement() {
       }))
 
       if (response.data.success) {
-        setSuccess(`${response.data.data.banners?.length || files.length} under 250 banner(s) uploaded`)
+        setSuccess(`${response.data.data.banners?.length || files.length} under 250 banner(s) uploaded successfully!`)
         await fetchUnder250Banners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -902,7 +902,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/under-250/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Under 250 banner deleted')
+        setSuccess('Under 250 banner deleted successfully!')
         await fetchUnder250Banners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -919,7 +919,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/under-250/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully`)
+        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
         await fetchUnder250Banners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1004,7 +1004,7 @@ export default function LandingPageManagement() {
       }))
 
       if (response.data.success) {
-        setSuccess(`${response.data.data.banners?.length || files.length} dining banner(s) uploaded`)
+        setSuccess(`${response.data.data.banners?.length || files.length} dining banner(s) uploaded successfully!`)
         await fetchDiningBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1025,7 +1025,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/dining/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Dining banner deleted')
+        setSuccess('Dining banner deleted successfully!')
         await fetchDiningBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1042,7 +1042,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/dining/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully`)
+        setSuccess(`Banner ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
         await fetchDiningBanners()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1115,7 +1115,7 @@ export default function LandingPageManagement() {
             ? savedSettings.recommendedRestaurantIds
             : prev.recommendedRestaurantIds
         }))
-        setSuccess('Settings saved')
+        setSuccess('Settings saved successfully!')
         setTimeout(() => setSuccess(null), 3000)
       }
     } catch (err) {
@@ -1187,7 +1187,7 @@ export default function LandingPageManagement() {
         restaurantId: selectedRestaurantGourmet
       }, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Restaurant added to Gourmet')
+        setSuccess('Restaurant added to Gourmet successfully!')
         setSelectedRestaurantGourmet("")
         await fetchGourmetRestaurants()
         setTimeout(() => setSuccess(null), 3000)
@@ -1204,7 +1204,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.delete(`/food/showcase-items/gourmet/${id}`, getAuthConfig())
       if (response.data.success) {
-        setSuccess('Restaurant removed from Gourmet')
+        setSuccess('Restaurant removed from Gourmet successfully!')
         await fetchGourmetRestaurants()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1239,7 +1239,7 @@ export default function LandingPageManagement() {
       setSuccess(null)
       const response = await api.patch(`/food/showcase-items/gourmet/${id}/status`, {}, getAuthConfig())
       if (response.data.success) {
-        setSuccess(`Restaurant ${currentStatus ? 'deactivated' : 'activated'} successfully`)
+        setSuccess(`Restaurant ${currentStatus ? 'deactivated' : 'activated'} successfully!`)
         await fetchGourmetRestaurants()
         setTimeout(() => setSuccess(null), 3000)
       }
@@ -1267,11 +1267,11 @@ export default function LandingPageManagement() {
         {/* Page Title */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center">
               <Layout className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold text-slate-900">Landing Page Management</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Landing Page Management</h1>
               <p className="text-sm text-slate-600 mt-1">Manage hero banners</p>
             </div>
           </div>
@@ -1320,7 +1320,7 @@ export default function LandingPageManagement() {
             {/* App Section picker. The header artwork is per-screen, so this
                 decides both what an upload becomes and what the list shows. */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-6">
-              <h2 className="text-sm font-medium text-slate-700 mb-3">App Section</h2>
+              <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">App Section</h2>
               <div className="flex flex-wrap items-center gap-2">
                 {HERO_BANNER_MODULES.map((m) => {
                   const isActive = bannerModule === m.value
@@ -1335,7 +1335,7 @@ export default function LandingPageManagement() {
                         : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}`}
                     >
                       {m.label}
-                      <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-semibold ${isActive ? 'bg-blue-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${isActive ? 'bg-blue-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
                         {count}
                       </span>
                     </button>
@@ -1350,7 +1350,7 @@ export default function LandingPageManagement() {
 
             {/* Upload Section */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-              <h2 className="text-lg font-semibold text-slate-900 mb-4">
+              <h2 className="text-lg font-bold text-slate-900 mb-4">
                 Upload New Banner(s) — {bannerModuleLabel}
               </h2>
               <div
@@ -1416,7 +1416,7 @@ export default function LandingPageManagement() {
 
             {/* Banners List */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <h2 className="text-lg font-semibold text-slate-900 mb-4">
+              <h2 className="text-lg font-bold text-slate-900 mb-4">
                 {bannerModuleLabel} Banners ({bannersForModule.length})
               </h2>
               {bannersLoading ? (
@@ -1472,7 +1472,7 @@ export default function LandingPageManagement() {
                                 Advertise
                               </button>
                             )}
-                            <button onClick={() => handleToggleBannerStatus(banner._id, banner.isActive)} className={`px-3 py-1.5 rounded text-sm font-medium ${banner.isActive ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}`}>
+                            <button onClick={() => handleToggleBannerStatus(banner._id, banner.isActive)} className={`px-3 py-1.5 rounded text-sm font-medium ${banner.isActive ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}`}>
                               {banner.isActive ? 'Deactivate' : 'Activate'}
                             </button>
                             <button onClick={() => handleDeleteBanner(banner._id)} disabled={bannersDeleting === banner._id} className="p-1.5 rounded hover:bg-red-100 text-red-600 disabled:opacity-50">
@@ -1511,7 +1511,7 @@ export default function LandingPageManagement() {
           <>
             {/* Upload Section */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-              <h2 className="text-lg font-semibold text-slate-900 mb-4">Upload New Banner(s)</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-4">Upload New Banner(s)</h2>
               <p className="text-sm text-slate-600 -mt-2 mb-4">
                 Shown at the top of the &#8377;{valueShelfCap} shelf in the customer app. Change that price under
                 Promotions &rsaquo; 99 Store.
@@ -1575,7 +1575,7 @@ export default function LandingPageManagement() {
 
             {/* Banners List */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <h2 className="text-lg font-semibold text-slate-900 mb-4">Banner List ({under250Banners.length})</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-4">Banner List ({under250Banners.length})</h2>
               {under250BannersLoading ? (
                 <div className="flex items-center justify-center py-12">
                   <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
@@ -1610,7 +1610,7 @@ export default function LandingPageManagement() {
                               <ArrowDown className="w-4 h-4 text-slate-600" />
                             </button>
                           </div>
-                          <button onClick={() => handleToggleUnder250BannerStatus(banner._id, banner.isActive)} className={`px-3 py-1.5 rounded text-sm font-medium ${banner.isActive ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}`}>
+                          <button onClick={() => handleToggleUnder250BannerStatus(banner._id, banner.isActive)} className={`px-3 py-1.5 rounded text-sm font-medium ${banner.isActive ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}`}>
                             {banner.isActive ? 'Deactivate' : 'Activate'}
                           </button>
                           <button onClick={() => handleDeleteUnder250Banner(banner._id)} disabled={under250BannersDeleting === banner._id} className="p-1.5 rounded hover:bg-red-100 text-red-600 disabled:opacity-50">
@@ -1631,7 +1631,7 @@ export default function LandingPageManagement() {
           <>
             {/* Upload Section */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-              <h2 className="text-lg font-semibold text-slate-900 mb-4">Upload New Dining Banner(s)</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-4">Upload New Dining Banner(s)</h2>
               <div
                 className="border-2 border-dashed border-blue-300 rounded-lg p-8 text-center bg-blue-50/30 cursor-pointer transition-colors hover:border-blue-400 hover:bg-blue-50/50"
                 onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
@@ -1691,7 +1691,7 @@ export default function LandingPageManagement() {
 
             {/* Banners List */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <h2 className="text-lg font-semibold text-slate-900 mb-4">Banner List ({diningBanners.length})</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-4">Banner List ({diningBanners.length})</h2>
               {diningBannersLoading ? (
                 <div className="flex items-center justify-center py-12">
                   <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
@@ -1726,7 +1726,7 @@ export default function LandingPageManagement() {
                               <ArrowDown className="w-4 h-4 text-slate-600" />
                             </button>
                           </div>
-                          <button onClick={() => handleToggleDiningBannerStatus(banner._id, banner.isActive)} className={`px-3 py-1.5 rounded text-sm font-medium ${banner.isActive ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}`}>
+                          <button onClick={() => handleToggleDiningBannerStatus(banner._id, banner.isActive)} className={`px-3 py-1.5 rounded text-sm font-medium ${banner.isActive ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}`}>
                             {banner.isActive ? 'Deactivate' : 'Activate'}
                           </button>
                           <button onClick={() => handleDeleteDiningBanner(banner._id)} disabled={diningBannersDeleting === banner._id} className="p-1.5 rounded hover:bg-red-100 text-red-600 disabled:opacity-50">
@@ -1747,7 +1747,7 @@ export default function LandingPageManagement() {
           <>
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <h2 className="text-lg font-semibold text-slate-900">Landing Settings</h2>
+                <h2 className="text-lg font-bold text-slate-900">Landing Settings</h2>
                 <Button
                   onClick={handleSaveSettings}
                   disabled={settingsSaving || settingsLoading}
@@ -1865,7 +1865,7 @@ export default function LandingPageManagement() {
             {/* Icons Tab Content */}
             {exploreMoreSubTab === 'icons' && (
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h2 className="text-lg font-semibold text-slate-900 mb-6">Manage Explore More Icons</h2>
+                <h2 className="text-lg font-bold text-slate-900 mb-6">Manage Explore More Icons</h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[
@@ -1930,7 +1930,7 @@ export default function LandingPageManagement() {
             {exploreMoreSubTab === 'gourmet' && (
               <>
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-                  <h2 className="text-lg font-semibold text-slate-900 mb-4">Add Restaurant to Gourmet</h2>
+                  <h2 className="text-lg font-bold text-slate-900 mb-4">Add Restaurant to Gourmet</h2>
                   <div className="space-y-4">
                     <div>
                       <Label htmlFor="restaurant-gourmet">Select Restaurant</Label>
@@ -1962,7 +1962,7 @@ export default function LandingPageManagement() {
                 </div>
 
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                  <h2 className="text-lg font-semibold text-slate-900 mb-4">Gourmet Restaurants ({gourmetRestaurants.length})</h2>
+                  <h2 className="text-lg font-bold text-slate-900 mb-4">Gourmet Restaurants ({gourmetRestaurants.length})</h2>
                   {gourmetLoading ? (
                     <div className="flex items-center justify-center py-12">
                       <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
@@ -1997,14 +1997,14 @@ export default function LandingPageManagement() {
                               <div className="relative h-32 bg-slate-100">
                                 <img src={restaurantImage} alt={item.restaurant?.name} className="w-full h-full object-cover" />
                                 <div className="absolute top-1 right-1">
-                                  <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${item.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}`}>
+                                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${item.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}`}>
                                     {item.isActive ? 'Active' : 'Inactive'}
                                   </span>
                                 </div>
                               </div>
                               <div className="p-2">
                                 <h3 className="font-semibold text-slate-900 mb-0.5 text-sm line-clamp-1">{item.restaurant?.name || 'N/A'}</h3>
-                                <p className="text-[11px] text-slate-500 mb-2">Rating: {item.restaurant?.rating || 0}?</p>
+                                <p className="text-[10px] text-slate-500 mb-2">Rating: {item.restaurant?.rating || 0}?</p>
                                 <div className="flex items-center justify-between gap-1">
                                   <div className="flex items-center gap-0.5">
                                     <button onClick={() => handleGourmetOrderChange(item._id, 'up')} disabled={index === 0} className="p-1 rounded hover:bg-slate-100 disabled:opacity-50">
@@ -2014,7 +2014,7 @@ export default function LandingPageManagement() {
                                       <ArrowDown className="w-3 h-3 text-slate-600" />
                                     </button>
                                   </div>
-                                  <button onClick={() => handleToggleGourmetStatus(item._id, item.isActive)} className={`px-2 py-1 rounded text-[11px] font-medium ${item.isActive ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}`}>
+                                  <button onClick={() => handleToggleGourmetStatus(item._id, item.isActive)} className={`px-2 py-1 rounded text-[10px] font-medium ${item.isActive ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}`}>
                                     {item.isActive ? 'Deactivate' : 'Activate'}
                                   </button>
                                   <button onClick={() => handleDeleteGourmetRestaurant(item._id)} disabled={gourmetDeleting === item._id} className="p-1 rounded hover:bg-red-100 text-red-600 disabled:opacity-50">
@@ -2037,7 +2037,7 @@ export default function LandingPageManagement() {
         <Dialog open={showRestaurantModal} onOpenChange={setShowRestaurantModal}>
           <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col p-0">
             <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-200">
-              <DialogTitle className="text-2xl font-semibold text-slate-900">Select Restaurants to Link with Banner</DialogTitle>
+              <DialogTitle className="text-2xl font-bold text-slate-900">Select Restaurants to Link with Banner</DialogTitle>
               <DialogDescription className="text-slate-600 mt-2">
                 Select restaurants that will be linked to this banner. When users click on this banner, they will be redirected to the selected restaurants.
               </DialogDescription>
@@ -2127,7 +2127,7 @@ export default function LandingPageManagement() {
                                 />
                               ) : null}
                               <div
-                                className={`w-16 h-16 rounded-xl flex items-center justify-center text-white font-semibold text-lg bg-blue-400 ${profileImageUrl ? 'hidden' : 'flex'
+                                className={`w-16 h-16 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg ${profileImageUrl ? 'hidden' : 'flex'
                                   }`}
                               >
                                 {restaurant.name?.charAt(0)?.toUpperCase() || 'R'}
@@ -2154,7 +2154,7 @@ export default function LandingPageManagement() {
                             {/* Selected Indicator */}
                             {isSelected && (
                               <div className="flex-shrink-0">
-                                <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center">
+                                <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
                                   <CheckCircle2 className="w-5 h-5 text-white" />
                                 </div>
                               </div>

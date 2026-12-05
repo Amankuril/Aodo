@@ -263,7 +263,7 @@ export default function EmailTemplate() {
       <div className="max-w-7xl mx-auto">
         {/* Page Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold text-slate-900">Email Templates</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Email Templates</h1>
         </div>
 
         {/* Template Navigation */}
@@ -322,7 +322,7 @@ export default function EmailTemplate() {
               <div className="w-10 h-10 rounded-lg bg-primary-orange/10 flex items-center justify-center">
                 <Folder className="w-6 h-6 text-accent-orange" />
               </div>
-              <h2 className="text-lg font-semibold text-slate-900">{formData.mainTitle}</h2>
+              <h2 className="text-lg font-bold text-slate-900">{formData.mainTitle}</h2>
             </div>
 
             <div className="space-y-4 text-sm text-slate-700">
@@ -370,12 +370,12 @@ export default function EmailTemplate() {
                 formData.socialMediaLinks.pinterest) && (
                 <div className="flex gap-3 mb-4">
                   {formData.socialMediaLinks.facebook && (
-                    <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center">
                       <Facebook className="w-4 h-4 text-white" />
                     </div>
                   )}
                   {formData.socialMediaLinks.instagram && (
-                    <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center">
                       <Instagram className="w-4 h-4 text-white" />
                     </div>
                   )}
@@ -390,8 +390,8 @@ export default function EmailTemplate() {
                     </div>
                   )}
                   {formData.socialMediaLinks.pinterest && (
-                    <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center">
-                      <span className="text-white text-xs font-semibold">P</span>
+                    <div className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center">
+                      <span className="text-white text-xs font-bold">P</span>
                     </div>
                   )}
                 </div>

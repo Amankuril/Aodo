@@ -108,7 +108,7 @@ const WorkerPlans = () => {
     <div className="p-6 space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-800">Worker Subscription Plans</h1>
+          <h1 className="text-2xl font-bold text-gray-800">Worker Subscription Plans</h1>
           <p className="text-gray-500">Manage plans that workers purchase to receive job alerts</p>
         </div>
         <button
@@ -132,14 +132,14 @@ const WorkerPlans = () => {
                   <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
                     <FiTag className="w-6 h-6" />
                   </div>
-                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${plan.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
+                  <span className={`px-2 py-1 text-xs font-bold rounded-full ${plan.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
                     {plan.isActive ? 'ACTIVE' : 'INACTIVE'}
                   </span>
                 </div>
                 
-                <h3 className="text-xl font-semibold text-gray-800 mb-1">{plan.title}</h3>
+                <h3 className="text-xl font-bold text-gray-800 mb-1">{plan.title}</h3>
                 <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-3xl font-semibold text-gray-900">₹{plan.price}</span>
+                  <span className="text-3xl font-black text-gray-900">₹{plan.price}</span>
                   <span className="text-gray-500 text-sm">/ {plan.durationDays} days</span>
                 </div>
 
@@ -190,9 +190,9 @@ const WorkerPlans = () => {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200">
             <div className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-indigo-600 text-white">
-              <h2 className="text-xl font-semibold">{currentPlan ? 'Edit Worker Plan' : 'Create New Worker Plan'}</h2>
+              <h2 className="text-xl font-bold">{currentPlan ? 'Edit Worker Plan' : 'Create New Worker Plan'}</h2>
               <button onClick={() => setIsModalOpen(false)} className="hover:rotate-90 transition-transform">
                 <FiX className="w-6 h-6" />
               </button>
@@ -200,7 +200,7 @@ const WorkerPlans = () => {
 
             <form onSubmit={handleSubmit} className="p-8 space-y-5">
               <div className="space-y-1.5">
-                <label className="text-sm font-semibold text-gray-700">Plan Title</label>
+                <label className="text-sm font-bold text-gray-700">Plan Title</label>
                 <input
                   type="text"
                   name="title"
@@ -214,25 +214,25 @@ const WorkerPlans = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-sm font-semibold text-gray-700">Price (₹)</label>
+                  <label className="text-sm font-bold text-gray-700">Price (₹)</label>
                   <input
                     type="number"
                     name="price"
                     value={formData.price}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all font-semibold"
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all font-bold"
                     placeholder="499"
                     required
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-sm font-semibold text-gray-700">Duration (Days)</label>
+                  <label className="text-sm font-bold text-gray-700">Duration (Days)</label>
                   <input
                     type="number"
                     name="durationDays"
                     value={formData.durationDays}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all font-semibold"
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all font-bold"
                     placeholder="30"
                     required
                   />
@@ -240,7 +240,7 @@ const WorkerPlans = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-semibold text-gray-700">Description</label>
+                <label className="text-sm font-bold text-gray-700">Description</label>
                 <textarea
                   name="description"
                   value={formData.description}
@@ -259,12 +259,12 @@ const WorkerPlans = () => {
                   onChange={handleInputChange}
                   className="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500"
                 />
-                <label htmlFor="isActive" className="text-sm font-semibold text-gray-700">Active (Visible to Workers)</label>
+                <label htmlFor="isActive" className="text-sm font-bold text-gray-700">Active (Visible to Workers)</label>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-4 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 shadow-lg transition-all active:scale-95"
+                className="w-full py-4 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all active:scale-95"
               >
                 {currentPlan ? 'Update Plan' : 'Create Plan'}
               </button>

@@ -16,7 +16,7 @@ import { useSettings } from '../../../../shared/context/SettingsContext';
 
 const SectionHeader = ({ title }) => (
   <div className="bg-slate-50 dark:bg-slate-800/50 border-l-4 border-indigo-600 p-2.5 mb-4 rounded-r-lg shadow-sm">
-    <h3 className="text-[12px] font-medium text-slate-700 dark:text-slate-200">{title}</h3>
+    <h3 className="text-[12px] font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">{title}</h3>
   </div>
 );
 
@@ -41,7 +41,7 @@ const ToggleField = ({ label, name, value, onChange }) => {
 
 const InputField = ({ label, name, value, onChange, placeholder, type = "text", helpText }) => (
   <div className="space-y-1.5 w-full">
-    <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block ml-0.5">
+    <label className="text-[12px] font-bold text-slate-600 dark:text-slate-300 block ml-0.5">
       {label} {helpText && <span className="text-red-500">*</span>}
     </label>
     <input
@@ -52,7 +52,7 @@ const InputField = ({ label, name, value, onChange, placeholder, type = "text", 
       placeholder={placeholder}
       className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-2 px-3 text-[13px] text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none"
     />
-    {helpText && <p className="text-[11px] text-slate-400 mt-1">{helpText}</p>}
+    {helpText && <p className="text-[10px] text-slate-400 mt-1">{helpText}</p>}
   </div>
 );
 
@@ -109,7 +109,7 @@ const CustomizationSettings = () => {
           },
         }),
       ]);
-      toast.success('Customization settings updated', {
+      toast.success('Customization settings updated successfully!', {
          style: { background: '#1e293b', color: '#fff' }
       });
       refreshSettings();
@@ -134,7 +134,7 @@ const CustomizationSettings = () => {
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-800/50">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 text-indigo-600 dark:text-indigo-400 animate-spin" />
-          <p className="text-xs font-medium text-slate-400">Loading UI parameters...</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading UI parameters...</p>
         </div>
       </div>
     );
@@ -159,15 +159,15 @@ const CustomizationSettings = () => {
            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 pb-4 mb-5">
              <div className="flex items-center gap-2">
                <Sliders size={18} className="text-accent-orange" />
-               <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Settings & Theme Customization</h2>
+               <h2 className="text-sm font-black text-slate-800 dark:text-slate-100">Settings & Theme Customization</h2>
              </div>
-             <span className="text-xs font-medium text-slate-400">Dynamic Styles</span>
+             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Dynamic Styles</span>
            </div>
 
            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
              {/* Theme Presets */}
              <div className="space-y-3">
-               <h3 className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">Theme Presets</h3>
+               <h3 className="text-[12px] font-bold text-slate-600 dark:text-slate-300">Theme Presets</h3>
                <div className="space-y-2">
                  {THEME_PRESETS.map((preset) => (
                    <div 
@@ -194,7 +194,7 @@ const CustomizationSettings = () => {
 
              {/* Advanced Custom Colors */}
              <div className="space-y-3">
-               <h3 className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">Advanced Custom Colors</h3>
+               <h3 className="text-[12px] font-bold text-slate-600 dark:text-slate-300">Advanced Custom Colors</h3>
                <div className="space-y-3">
                  <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-700/50 bg-slate-50 dark:bg-slate-800/50/50">
                    <span className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">Primary Color</span>
@@ -225,13 +225,13 @@ const CustomizationSettings = () => {
 
              {/* Dark / Light Interface */}
              <div className="space-y-3">
-               <h3 className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">Dark / Light Interface</h3>
+               <h3 className="text-[12px] font-bold text-slate-600 dark:text-slate-300">Dark / Light Interface</h3>
                <div className="flex gap-3">
                  <button 
                    onClick={() => handleChange('theme_mode', 'light')}
                    className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border transition-all ${
                      (!settings.theme_mode || settings.theme_mode === 'light')
-                       ? 'border-primary-orange/20 bg-primary-orange/5/50 text-accent-orange/90 font-semibold shadow-sm'
+                       ? 'border-primary-orange/20 bg-primary-orange/5/50 text-accent-orange/90 font-bold shadow-sm'
                        : 'border-slate-100 dark:border-slate-700/50 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50 font-semibold'
                    }`}
                  >
@@ -242,7 +242,7 @@ const CustomizationSettings = () => {
                    onClick={() => handleChange('theme_mode', 'dark')}
                    className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border transition-all ${
                      settings.theme_mode === 'dark'
-                       ? 'border-indigo-200 bg-indigo-50/50 text-indigo-700 font-semibold shadow-sm'
+                       ? 'border-indigo-200 bg-indigo-50/50 text-indigo-700 font-bold shadow-sm'
                        : 'border-slate-100 dark:border-slate-700/50 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50 font-semibold'
                    }`}
                  >
@@ -250,7 +250,7 @@ const CustomizationSettings = () => {
                    Dark Mode
                  </button>
                </div>
-               <p className="text-[11px] text-slate-400 mt-4 leading-relaxed">
+               <p className="text-[10px] text-slate-400 mt-4 leading-relaxed">
                  *Colors will update layout indicators, active tags, and hover triggers dynamically via CSS root parameters.
                </p>
              </div>
@@ -261,7 +261,7 @@ const CustomizationSettings = () => {
            <SectionHeader title="General Settings" />
            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 mb-8">
               <div className="md:col-span-1">
-                 <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1.5 ml-0.5">Default Country Code</label>
+                 <label className="text-[12px] font-bold text-slate-600 dark:text-slate-300 block mb-1.5 ml-0.5">Default Country Code</label>
                  <select 
                   value={settings.default_country_code || 'IN'} 
                   onChange={(e) => handleChange('default_country_code', e.target.value)}
@@ -322,7 +322,7 @@ const CustomizationSettings = () => {
                    <Bus size={20} />
                  </div>
                  <div>
-                   <p className="text-[13px] font-semibold text-slate-800 dark:text-slate-100">Enable Bus Service</p>
+                   <p className="text-[13px] font-black text-slate-800 dark:text-slate-100">Enable Bus Service</p>
                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                      Show the Bus option in the user app and enable route search, seat booking, and Razorpay payment flow.
                    </p>
@@ -341,7 +341,7 @@ const CustomizationSettings = () => {
              <button
                type="button"
                onClick={() => navigate('/taxi/admin/bus-service')}
-               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white dark:bg-slate-800 px-4 py-2.5 text-[12px] font-semibold text-slate-700 dark:text-slate-200 border border-rose-100 dark:border-rose-900/50 shadow-sm hover:border-rose-200 dark:border-rose-800/50 hover:text-rose-600 dark:text-rose-400 transition-all"
+               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white dark:bg-slate-800 px-4 py-2.5 text-[12px] font-black text-slate-700 dark:text-slate-200 border border-rose-100 dark:border-rose-900/50 shadow-sm hover:border-rose-200 dark:border-rose-800/50 hover:text-rose-600 dark:text-rose-400 transition-all"
              >
                Manage Bus Services <ArrowUpRight size={14} />
              </button>
@@ -413,7 +413,7 @@ const CustomizationSettings = () => {
               <button 
                 onClick={handleUpdate}
                 disabled={saving}
-                className="bg-indigo-600 dark:bg-indigo-500 text-white px-10 py-3 rounded-lg text-[14px] font-semibold shadow-lg flex items-center justify-center gap-2 hover:bg-indigo-700 dark:hover:bg-indigo-600 active:scale-95 transition-all disabled:opacity-50"
+                className="bg-indigo-600 dark:bg-indigo-500 text-white px-10 py-3 rounded-lg text-[14px] font-black shadow-lg flex items-center justify-center gap-2 hover:bg-indigo-700 dark:hover:bg-indigo-600 active:scale-95 transition-all disabled:opacity-50"
               >
                 {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 {saving ? "Saving Changes..." : "Save Customization Settings"}

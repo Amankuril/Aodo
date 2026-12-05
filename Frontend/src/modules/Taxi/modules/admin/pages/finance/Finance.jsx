@@ -14,7 +14,7 @@ const RANGES = [
 
 const STATUS = {
   pending: { label: 'Pending', className: 'bg-amber-50 text-amber-600 border-amber-100' },
-  approved: { label: 'Approved', className: 'bg-slate-50 text-slate-600 border-slate-100' },
+  approved: { label: 'Approved', className: 'bg-sky-50 text-sky-600 border-sky-100' },
   paid: { label: 'Paid', className: 'bg-green-50 text-green-600 border-green-100' },
   rejected: { label: 'Rejected', className: 'bg-red-50 text-red-600 border-red-100' },
   cancelled: { label: 'Cancelled', className: 'bg-red-50 text-red-600 border-red-100' },
@@ -70,34 +70,34 @@ const Finance = () => {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Financial Management</h1>
-          <p className="text-gray-400 font-medium text-xs mt-1 leading-none">Net Revenue, Commissions & Payouts</p>
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900">Financial Management</h1>
+          <p className="text-gray-400 font-bold text-[11px] mt-1 uppercase tracking-widest leading-none">Net Revenue, Commissions & Payouts</p>
         </div>
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={load}
-            className="bg-gray-50 border border-gray-200 text-gray-600 px-4 py-2 rounded-lg text-[13px] font-semibold hover:bg-gray-100 flex items-center gap-2"
+            className="bg-gray-50 border border-gray-200 text-gray-600 px-4 py-2 rounded-lg text-[13px] font-bold hover:bg-gray-100 flex items-center gap-2"
           >
             <RefreshCw size={16} className={isLoading ? 'animate-spin' : ''} /> Refresh
           </button>
           <Link
             to="/taxi/admin/drivers/wallet/withdrawals"
-            className="bg-black text-white px-4 py-2 rounded-lg text-[13px] font-semibold hover:opacity-80 flex items-center gap-2 inline-flex"
+            className="bg-black text-white px-4 py-2 rounded-lg text-[13px] font-bold hover:opacity-80 flex items-center gap-2 inline-flex"
           >
             <Wallet size={16} /> Process Payouts
           </Link>
         </div>
       </div>
 
-      {error ? <div className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm font-semibold text-rose-700">{error}</div> : null}
+      {error ? <div className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm font-bold text-rose-700">{error}</div> : null}
 
       <div className="grid grid-cols-4 gap-6">
         {cards.map((card) => (
           <div key={card.label} className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-            <p className="text-xs font-medium text-gray-400">{card.label}</p>
-            <p className={`text-3xl font-semibold mt-2 tracking-tight ${card.tone}`}>{isLoading ? '...' : card.value}</p>
-            <div className="flex items-center gap-1 text-gray-400 text-[11px] font-semibold mt-2">
+            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{card.label}</p>
+            <p className={`text-3xl font-black mt-2 tracking-tight ${card.tone}`}>{isLoading ? '...' : card.value}</p>
+            <div className="flex items-center gap-1 text-gray-400 text-[11px] font-bold mt-2">
               {card.label === 'Pending Payouts' ? <Clock size={14} /> : <TrendingUp size={14} />} {card.helper}
             </div>
           </div>
@@ -107,7 +107,7 @@ const Finance = () => {
       <div className="grid grid-cols-3 gap-8">
         <div className="col-span-2 bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
               <BarChart4 size={20} className="text-primary" /> Fares Settled Per Day
             </h3>
             <div className="flex gap-2">
@@ -116,7 +116,7 @@ const Finance = () => {
                   key={range.days}
                   type="button"
                   onClick={() => setDays(range.days)}
-                  className={`text-[11px] font-semibold px-3 py-1 rounded-lg ${days === range.days ? 'bg-gray-50 text-gray-900' : 'text-gray-400 hover:text-gray-700'}`}
+                  className={`text-[11px] font-bold px-3 py-1 rounded-lg ${days === range.days ? 'bg-gray-50 text-gray-900' : 'text-gray-400 hover:text-gray-700'}`}
                 >
                   {range.label}
                 </button>
@@ -138,7 +138,7 @@ const Finance = () => {
                     style={{ height: `${peak ? Math.max(3, (day.grossFare / peak) * 100) : 0}%` }}
                     title={`${day.date}: ${money(day.grossFare)} from ${day.trips} trips, commission ${money(day.adminCommission)}`}
                   />
-                  {daily.length <= 14 ? <span className="text-[11px] font-semibold text-gray-400 tracking-tighter">{day.date.slice(5)}</span> : null}
+                  {daily.length <= 14 ? <span className="text-[9px] font-bold text-gray-400 tracking-tighter">{day.date.slice(5)}</span> : null}
                 </div>
               ))}
             </div>
@@ -147,13 +147,13 @@ const Finance = () => {
 
         <div className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm flex flex-col justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
               <ShieldCheck size={20} className="text-green-500" /> Money Movement
             </h3>
             <div className="space-y-6">
               {breakdown.map((row) => (
                 <div key={row.label} className="space-y-2">
-                  <div className="flex justify-between text-[11px] font-semibold">
+                  <div className="flex justify-between text-[11px] font-bold">
                     <span className="text-gray-500">{row.label}</span>
                     <span className="text-gray-900">{money(row.value)} ({share(row.value)}%)</span>
                   </div>
@@ -162,7 +162,7 @@ const Finance = () => {
                   </div>
                 </div>
               ))}
-              <dl className="space-y-2 text-[12px] font-semibold">
+              <dl className="space-y-2 text-[12px] font-bold">
                 {[
                   ['Refunds given', ledger.refunds],
                   ['Payouts paid to drivers', ledger.payoutsPaid],
@@ -179,7 +179,7 @@ const Finance = () => {
             </div>
           </div>
           <div className="mt-8 p-4 bg-gray-50 rounded-xl border border-gray-100 border-dashed">
-            <p className="text-[11px] font-semibold text-gray-500 capitalize leading-relaxed">
+            <p className="text-[10px] font-bold text-gray-500 uppercase leading-relaxed">
               Figures come from settled rides and the wallet ledger. Payouts are paid manually: mark each one as paid after you transfer the money.
             </p>
           </div>
@@ -188,12 +188,12 @@ const Finance = () => {
 
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-gray-50 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2"><IndianRupee size={18} className="text-primary" /> Recent Withdrawal Requests</h3>
-          <Link to="/taxi/admin/drivers/wallet/withdrawals" className="text-xs font-medium text-primary hover:underline">All Requests</Link>
+          <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2"><IndianRupee size={18} className="text-primary" /> Recent Withdrawal Requests</h3>
+          <Link to="/taxi/admin/drivers/wallet/withdrawals" className="text-[11px] font-black text-primary uppercase tracking-widest hover:underline">All Requests</Link>
         </div>
         <table className="w-full text-left">
           <thead>
-            <tr className="bg-gray-50/50 text-[11px] font-semibold text-gray-400 capitalize border-b border-gray-50">
+            <tr className="bg-gray-50/50 text-[10px] font-black text-gray-400 uppercase border-b border-gray-50">
               <th className="px-6 py-4">Request</th>
               <th className="px-6 py-4">Driver</th>
               <th className="px-6 py-4">Amount</th>
@@ -210,15 +210,15 @@ const Finance = () => {
               const status = STATUS[row.status] || STATUS.pending;
               return (
                 <tr key={row.id} className="hover:bg-gray-50/50 transition-all">
-                  <td className="px-6 py-4 text-[12px] font-semibold text-gray-900">{row.transactionId || `#${String(row.id).slice(-6).toUpperCase()}`}</td>
-                  <td className="px-6 py-4 text-[12px] font-semibold text-gray-700">{row.driver?.name || 'Unknown driver'}</td>
-                  <td className="px-6 py-4 text-[13px] font-semibold text-gray-900">{money(row.amount)}</td>
+                  <td className="px-6 py-4 text-[12px] font-bold text-gray-900">{row.transactionId || `#${String(row.id).slice(-6).toUpperCase()}`}</td>
+                  <td className="px-6 py-4 text-[12px] font-bold text-gray-700">{row.driver?.name || 'Unknown driver'}</td>
+                  <td className="px-6 py-4 text-[13px] font-black text-gray-900">{money(row.amount)}</td>
                   <td className="px-6 py-4">
                     <div className="flex justify-center">
-                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${status.className}`}>{status.label}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${status.className}`}>{status.label}</span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-right text-[11px] font-semibold text-gray-400">{row.createdAt ? new Date(row.createdAt).toLocaleDateString('en-IN') : 'N/A'}</td>
+                  <td className="px-6 py-4 text-right text-[11px] font-bold text-gray-400">{row.createdAt ? new Date(row.createdAt).toLocaleDateString('en-IN') : 'N/A'}</td>
                 </tr>
               );
             })}

@@ -325,7 +325,7 @@ export default function Category() {
       })
 
       doc.save(`Categories_${new Date().toISOString().split("T")[0]}.pdf`)
-      toast.success("PDF exported")
+      toast.success("PDF exported successfully!")
     } catch {
       toast.error("Failed to export PDF")
     }
@@ -386,7 +386,7 @@ export default function Category() {
       <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Categories</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Categories</h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-500">
               Restaurant-created categories now move through approval, rejection, and optional globalization before every
               restaurant can use them.
@@ -398,14 +398,14 @@ export default function Category() {
               <button
                 type="button"
                 onClick={() => setShowPendingOnly(false)}
-                className={`rounded-full px-3 py-2 text-xs font-medium ${!showPendingOnly ? "bg-slate-900 text-white" : "text-slate-600"}`}
+                className={`rounded-full px-3 py-2 text-xs font-semibold ${!showPendingOnly ? "bg-slate-900 text-white" : "text-slate-600"}`}
               >
                 All
               </button>
               <button
                 type="button"
                 onClick={() => setShowPendingOnly(true)}
-                className={`rounded-full px-3 py-2 text-xs font-medium ${showPendingOnly ? "bg-amber-600 text-white" : "text-slate-600"}`}
+                className={`rounded-full px-3 py-2 text-xs font-semibold ${showPendingOnly ? "bg-amber-600 text-white" : "text-slate-600"}`}
               >
                 Pending
               </button>
@@ -447,13 +447,13 @@ export default function Category() {
           <table className="min-w-full table-fixed">
             <thead className="border-b border-slate-200 bg-slate-50">
               <tr>
-                <th className="w-[25%] px-5 py-4 text-left text-xs font-medium text-slate-600">Category</th>
-                <th className="w-[17%] px-4 py-4 text-left text-xs font-medium text-slate-600">Owner</th>
-                <th className="w-[15%] px-4 py-4 text-left text-xs font-medium text-slate-600">Zone</th>
-                {!isQc && <th className="w-[10%] px-4 py-4 text-center text-xs font-medium text-slate-600">Diet</th>}
-                <th className="w-[10%] px-4 py-4 text-center text-xs font-medium text-slate-600">Status</th>
-                <th className="w-[13%] px-4 py-4 text-left text-xs font-medium text-slate-600">Approval</th>
-                <th className="w-[20%] px-5 py-4 text-right text-xs font-medium text-slate-600">Actions</th>
+                <th className="w-[25%] px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Category</th>
+                <th className="w-[17%] px-4 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Owner</th>
+                <th className="w-[15%] px-4 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Zone</th>
+                {!isQc && <th className="w-[10%] px-4 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-slate-600">Diet</th>}
+                <th className="w-[10%] px-4 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-slate-600">Status</th>
+                <th className="w-[13%] px-4 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Approval</th>
+                <th className="w-[20%] px-5 py-4 text-right text-[11px] font-bold uppercase tracking-wider text-slate-600">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -486,7 +486,7 @@ export default function Category() {
                             {category?.image ? (
                               <img src={category.image} alt={category.name} className="h-full w-full object-cover" />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center text-sm font-semibold text-slate-500">
+                              <div className="flex h-full w-full items-center justify-center text-sm font-bold text-slate-500">
                                 {String(category?.name || "C").slice(0, 1).toUpperCase()}
                               </div>
                             )}
@@ -510,7 +510,7 @@ export default function Category() {
                             {category?.isGlobal ? "Global category" : "Private to creator"}
                           </p>
                           {category?.isGlobal && isRestaurantCategory && (
-                            <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-700">
+                            <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2 py-1 text-[11px] font-semibold text-sky-700">
                               <Globe className="mr-1 h-3.5 w-3.5" />
                               Shared
                             </span>
@@ -579,7 +579,7 @@ export default function Category() {
                             {isRestaurantCategory && !category?.isGlobal && approvalStatus === "approved" && (
                               <button
                                 onClick={() => handleMakeGlobal(category)}
-                                className="rounded-lg bg-slate-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
+                                className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
                               >
                                 Make Global
                               </button>
@@ -627,7 +627,7 @@ export default function Category() {
                   >
                     <div className="flex items-center justify-between border-b px-6 py-4">
                       <div>
-                        <h2 className="text-xl font-semibold text-slate-900">{editingCategory ? "Edit Category" : "Add Category"}</h2>
+                        <h2 className="text-xl font-bold text-slate-900">{editingCategory ? "Edit Category" : "Add Category"}</h2>
                         <p className="text-xs text-slate-500">
                           Admin categories are approved immediately. Restaurant-created categories can also be updated here.
                         </p>

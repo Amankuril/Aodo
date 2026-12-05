@@ -37,7 +37,7 @@ export default function AISetup() {
   const handleAIConfigSave = (e) => {
     e.preventDefault()
     debugLog("Saving AI Configuration:", { apiKey, organization, isEnabled })
-    alert("AI Configuration saved")
+    alert("AI Configuration saved successfully!")
   }
 
   const handleAISettingsReset = () => {
@@ -48,7 +48,7 @@ export default function AISetup() {
   const handleAISettingsSave = (e) => {
     e.preventDefault()
     debugLog("Saving AI Settings:", { sectionWiseLimit, imageUploadLimit })
-    alert("AI Settings saved")
+    alert("AI Settings saved successfully!")
   }
 
   return (
@@ -60,7 +60,7 @@ export default function AISetup() {
             <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center">
               <Bot className="w-3.5 h-3.5 text-white" />
             </div>
-            <h1 className="text-lg font-semibold text-slate-900">OpenAI Configuration</h1>
+            <h1 className="text-lg font-bold text-slate-900">OpenAI Configuration</h1>
           </div>
         </div>
 

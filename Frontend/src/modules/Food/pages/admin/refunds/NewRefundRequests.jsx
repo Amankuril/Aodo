@@ -188,15 +188,15 @@ export default function NewRefundRequests() {
             <table className="w-full min-w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-700">SI</th>
-                  <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-700">Order ID</th>
-                  <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-700">Order Date</th>
-                  <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-700">Customer</th>
-                  <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-700">Restaurant</th>
-                  <th className="px-6 py-4 text-right text-[11px] font-semibold text-slate-700">Total Amount</th>
-                  <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-700">Cancellation Reason</th>
-                  <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-700">Refund Status</th>
-                  <th className="px-6 py-4 text-center text-[11px] font-semibold text-slate-700">Actions</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase">SI</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase">Order ID</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase">Order Date</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase">Customer</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase">Restaurant</th>
+                  <th className="px-6 py-4 text-right text-[10px] font-bold text-slate-700 uppercase">Total Amount</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase">Cancellation Reason</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase">Refund Status</th>
+                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase">Actions</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">

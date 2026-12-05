@@ -33,14 +33,14 @@ const ROLES = {
 // Full class names, so Tailwind can see them.
 const SEVERITY_BAR = { critical: "bg-red-600", high: "bg-orange-500", medium: "bg-amber-400", low: "bg-slate-300" }
 const PRIORITY_CHIP = {
-  critical: "bg-red-600 text-white ring-red-600 shadow-sm",
+  critical: "bg-red-600 text-white ring-red-600 shadow-sm shadow-red-600/30",
   high: "bg-orange-50 text-orange-700 ring-orange-200",
   medium: "bg-amber-50 text-amber-700 ring-amber-200",
   low: "bg-slate-100 text-slate-600 ring-slate-200",
 }
 const STATUS_CHIP = {
   open: "bg-amber-50 text-amber-700 ring-amber-200",
-  in_progress: "bg-slate-50 text-slate-700 ring-slate-200",
+  in_progress: "bg-sky-50 text-sky-700 ring-sky-200",
   resolved: "bg-emerald-50 text-emerald-700 ring-emerald-200",
 }
 
@@ -161,16 +161,16 @@ export default function MasterSafety() {
       }
       hero={
         criticalOpen > 0 ? (
-          <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl bg-red-50 p-3.5 ring-1 ring-red-200">
-            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-red-700 ring-1 ring-red-200">
+          <div role="alert" className="flex flex-wrap items-center gap-3 rounded-2xl bg-black/20 p-3.5 ring-1 ring-white/25 backdrop-blur-sm">
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-red-600 shadow-lg">
               <ShieldAlert className="h-5 w-5" />
-              
+              <span className="absolute -right-1 -top-1 h-3 w-3 animate-ping rounded-full bg-white" />
             </span>
-            <p className="min-w-0 flex-1 text-sm text-red-900">
-              <span className="font-medium">
+            <p className="min-w-0 flex-1 text-sm text-white">
+              <span className="font-bold">
                 {criticalOpen} critical report{criticalOpen === 1 ? " is" : "s are"} still open.
               </span>{" "}
-              <span className="text-red-800">Someone may be in danger. Handle these first.</span>
+              <span className="text-white/80">Someone may be in danger. Handle these first.</span>
             </p>
             <HeroButton
               variant="solid"
@@ -233,7 +233,7 @@ export default function MasterSafety() {
               const busy = busyId === r.id
               const done = r.status === "resolved"
               return (
-                <li key={r.id} className={`flex ${done ? "bg-slate-50/60" : r.priority === "critical" ? "bg-red-50/60" : ""}`}>
+                <li key={r.id} className={`flex ${done ? "bg-slate-50/60" : r.priority === "critical" ? "bg-gradient-to-r from-red-50/70 to-white" : ""}`}>
                   <span aria-hidden="true" className={`w-1 shrink-0 ${SEVERITY_BAR[r.priority] || SEVERITY_BAR.medium} ${done ? "opacity-30" : ""}`} />
                   <div className="min-w-0 flex-1 space-y-3.5 p-5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -247,7 +247,7 @@ export default function MasterSafety() {
                         </a>
                       )}
                       <span className="ml-auto flex items-center gap-2">
-                        <Pill className={`${PRIORITY_CHIP[r.priority] || PRIORITY_CHIP.medium}`}>{labelOf(PRIORITIES, r.priority)}</Pill>
+                        <Pill className={`uppercase tracking-wide ${PRIORITY_CHIP[r.priority] || PRIORITY_CHIP.medium}`}>{labelOf(PRIORITIES, r.priority)}</Pill>
                         <Pill className={STATUS_CHIP[r.status] || STATUS_CHIP.open}>{labelOf(STATUSES, r.status)}</Pill>
                       </span>
                     </div>

@@ -796,7 +796,7 @@ export default function FoodsList() {
       {/* Header Section */}
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-primary-orange/80">
+          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-orange/80 to-accent-orange flex items-center justify-center">
             <div className="grid grid-cols-2 gap-0.5">
               <div className="w-2 h-2 bg-white rounded-sm"></div>
               <div className="w-2 h-2 bg-white rounded-sm"></div>
@@ -804,7 +804,7 @@ export default function FoodsList() {
               <div className="w-2 h-2 bg-white rounded-sm"></div>
             </div>
           </div>
-          <h1 className="text-2xl font-semibold text-slate-900">Food</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Food</h1>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -856,22 +856,22 @@ export default function FoodsList() {
           <table className="w-full">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   SL
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   Image
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   Title
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   Restaurant
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   Category
                 </th>
-                <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">
+                <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                   Action
                 </th>
               </tr>
@@ -1644,7 +1644,7 @@ export default function FoodsList() {
                 <button
                   type="button"
                   onClick={handleAddVariant}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-white px-3 py-1.5 text-xs font-semibold text-sky-700 hover:bg-sky-50"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add variant
@@ -1855,7 +1855,7 @@ export default function FoodsList() {
                                     </button>
                                     {isChecked && (
                                       <span className="flex items-center gap-0.5 pr-1.5">
-                                        <span className="text-[11px] text-slate-300">{"₹"}</span>
+                                        <span className="text-[10px] text-slate-300">{"₹"}</span>
                                         <input
                                           type="text"
                                           inputMode="decimal"

@@ -176,7 +176,7 @@ export default function TransactionReport() {
       return 'bg-green-100 text-green-700'
     }
     if (['pending', 'created', 'authorized', 'cod_pending'].includes(normalized)) {
-      return 'bg-amber-100 text-amber-700'
+      return 'bg-yellow-100 text-yellow-700'
     }
     if (['failed', 'refunded', 'cancelled', 'cancelled_by_admin', 'cancelled_by_user', 'cancelled_by_restaurant'].includes(normalized)) {
       return 'bg-red-100 text-red-700'
@@ -205,7 +205,7 @@ export default function TransactionReport() {
             <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center">
               <BarChart3 className="w-3.5 h-3.5 text-white" />
             </div>
-            <h1 className="text-lg font-semibold text-slate-900">Transaction Report</h1>
+            <h1 className="text-lg font-bold text-slate-900">Transaction Report</h1>
           </div>
         </div>
 
@@ -262,7 +262,7 @@ export default function TransactionReport() {
             >
               Filter
               {activeFiltersCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 text-white rounded-full text-[8px] flex items-center justify-center font-bold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -283,7 +283,7 @@ export default function TransactionReport() {
             {/* Completed Transaction - Green */}
             <div className="rounded-lg shadow-sm border border-slate-200 p-4" style={{ backgroundColor: '#f1f5f9' }}>
               <div className="relative mb-3 flex justify-center">
-                <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
                   <img src={completedIcon} alt="Completed" className="w-12 h-12" />
                 </div>
                 <div className="absolute top-0 right-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
@@ -291,7 +291,7 @@ export default function TransactionReport() {
                 </div>
               </div>
               <div className="text-center">
-                <p className="text-xl font-semibold text-green-600 mb-1">{Number(summary.completedTransaction || 0).toLocaleString('en-IN')}</p>
+                <p className="text-xl font-bold text-green-600 mb-1">{Number(summary.completedTransaction || 0).toLocaleString('en-IN')}</p>
                 <p className="text-sm text-slate-600 leading-tight">Completed Transaction</p>
               </div>
             </div>
@@ -299,7 +299,7 @@ export default function TransactionReport() {
             {/* Refunded Transaction - Red */}
             <div className="rounded-lg shadow-sm border border-slate-200 p-4" style={{ backgroundColor: '#f1f5f9' }}>
               <div className="relative mb-3 flex justify-center">
-                <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center">
                   <img src={refundedIcon} alt="Refunded" className="w-12 h-12" />
                 </div>
                 <div className="absolute top-0 right-0 w-6 h-6 rounded-full bg-red-500 flex items-center justify-center">
@@ -307,7 +307,7 @@ export default function TransactionReport() {
                 </div>
               </div>
               <div className="text-center">
-                <p className="text-xl font-semibold text-red-600 mb-1">{Number(summary.refundedTransaction || 0).toLocaleString('en-IN')}</p>
+                <p className="text-xl font-bold text-red-600 mb-1">{Number(summary.refundedTransaction || 0).toLocaleString('en-IN')}</p>
                 <p className="text-sm text-slate-600 leading-tight">Refunded Transaction</p>
               </div>
             </div>
@@ -319,7 +319,7 @@ export default function TransactionReport() {
             <div className="rounded-lg shadow-sm border border-slate-200 p-3" style={{ backgroundColor: '#f1f5f9' }}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
                     <img src={adminEarningIcon} alt="Admin Earning" className="w-6 h-6" />
                   </div>
                   <div className="flex items-center gap-2">
@@ -329,7 +329,7 @@ export default function TransactionReport() {
                     </div>
                   </div>
                 </div>
-                <p className="text-base font-semibold text-slate-900">{formatCurrency(summary.adminEarning)}</p>
+                <p className="text-base font-bold text-slate-900">{formatCurrency(summary.adminEarning)}</p>
               </div>
             </div>
 
@@ -337,7 +337,7 @@ export default function TransactionReport() {
             <div className="rounded-lg shadow-sm border border-slate-200 p-3" style={{ backgroundColor: '#f1f5f9' }}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
                     <img src={restaurantEarningIcon} alt="Restaurant Earning" className="w-6 h-6" />
                   </div>
                   <div className="flex items-center gap-2">
@@ -347,7 +347,7 @@ export default function TransactionReport() {
                     </div>
                   </div>
                 </div>
-                <p className="text-base font-semibold text-green-600">{formatCurrency(summary.restaurantEarning)}</p>
+                <p className="text-base font-bold text-green-600">{formatCurrency(summary.restaurantEarning)}</p>
               </div>
             </div>
 
@@ -355,7 +355,7 @@ export default function TransactionReport() {
             <div className="rounded-lg shadow-sm border border-slate-200 p-3" style={{ backgroundColor: '#f1f5f9' }}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
                     <img src={deliverymanEarningIcon} alt="Deliveryman Earning" className="w-6 h-6" />
                   </div>
                   <div className="flex items-center gap-2">
@@ -365,7 +365,7 @@ export default function TransactionReport() {
                     </div>
                   </div>
                 </div>
-                <p className="text-base font-semibold text-accent-orange">{formatCurrency(summary.deliverymanEarning)}</p>
+                <p className="text-base font-bold text-accent-orange">{formatCurrency(summary.deliverymanEarning)}</p>
               </div>
             </div>
           </div>
@@ -374,7 +374,7 @@ export default function TransactionReport() {
         {/* Order Transactions Section */}
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-            <h2 className="text-base font-semibold text-slate-900">Order Transactions {filteredTransactions.length}</h2>
+            <h2 className="text-base font-bold text-slate-900">Order Transactions {filteredTransactions.length}</h2>
 
             <div className="flex items-center gap-2">
               <div className="relative flex-1 sm:flex-initial min-w-[180px]">
@@ -434,17 +434,17 @@ export default function TransactionReport() {
             <table className="w-full" style={{ tableLayout: 'fixed', width: '100%' }}>
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '3%' }}>SI</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '7%' }}>Order Id</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '10%' }}>Restaurant</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '10%' }}>Customer Name</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '11%' }}>Total Item Amount</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '9%' }}>Coupon Discount</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '9%' }}>Vat/Tax</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '10%' }}>Delivery Charge</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '9%' }}>Platform Fee</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '9%' }}>Order Amount</th>
-                  <th className="px-1.5 py-1 text-left text-[11px] font-medium text-slate-700" style={{ width: '8%' }}>Status</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '3%' }}>SI</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '7%' }}>Order Id</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '10%' }}>Restaurant</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '10%' }}>Customer Name</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '11%' }}>Total Item Amount</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '9%' }}>Coupon Discount</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '9%' }}>Vat/Tax</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '10%' }}>Delivery Charge</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '9%' }}>Platform Fee</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '9%' }}>Order Amount</th>
+                  <th className="px-1.5 py-1 text-left text-[8px] font-bold text-slate-700 uppercase tracking-wider" style={{ width: '8%' }}>Status</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">
@@ -464,16 +464,16 @@ export default function TransactionReport() {
                       className="hover:bg-slate-50 transition-colors"
                     >
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] font-medium text-slate-700">{index + 1}</span>
+                        <span className="text-[10px] font-medium text-slate-700">{index + 1}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] text-slate-700">{transaction.orderId}</span>
+                        <span className="text-[10px] text-slate-700">{transaction.orderId}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] text-slate-700 truncate block">{transaction.restaurant}</span>
+                        <span className="text-[10px] text-slate-700 truncate block">{transaction.restaurant}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className={`text-[11px] truncate block ${
+                        <span className={`text-[10px] truncate block ${
                           transaction.customerName === "Invalid Customer Data" 
                             ? "text-red-600 font-semibold" 
                             : "text-slate-700"
@@ -482,25 +482,25 @@ export default function TransactionReport() {
                         </span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] text-slate-700">{formatFullCurrency(transaction.totalItemAmount)}</span>
+                        <span className="text-[10px] text-slate-700">{formatFullCurrency(transaction.totalItemAmount)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] text-slate-700">{formatFullCurrency(transaction.couponDiscount)}</span>
+                        <span className="text-[10px] text-slate-700">{formatFullCurrency(transaction.couponDiscount)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] text-slate-700">{formatFullCurrency(transaction.vatTax)}</span>
+                        <span className="text-[10px] text-slate-700">{formatFullCurrency(transaction.vatTax)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] text-slate-700">{formatFullCurrency(transaction.deliveryCharge)}</span>
+                        <span className="text-[10px] text-slate-700">{formatFullCurrency(transaction.deliveryCharge)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] text-slate-700">{formatFullCurrency(transaction.platformFee || 0)}</span>
+                        <span className="text-[10px] text-slate-700">{formatFullCurrency(transaction.platformFee || 0)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className="text-[11px] font-medium text-slate-900">{formatFullCurrency(transaction.orderAmount)}</span>
+                        <span className="text-[10px] font-medium text-slate-900">{formatFullCurrency(transaction.orderAmount)}</span>
                       </td>
                       <td className="px-1.5 py-1">
-                        <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${getStatusBadgeClasses(transaction.status || transaction.orderStatus)}`}>
+                        <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${getStatusBadgeClasses(transaction.status || transaction.orderStatus)}`}>
                           {transaction.status || transaction.orderStatus || 'N/A'}
                         </span>
                       </td>

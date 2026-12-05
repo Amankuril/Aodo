@@ -43,7 +43,7 @@ const AdminLogin = () => {
         if (rememberMe) {
           localStorage.setItem('adminRememberMe', 'true');
         }
-        toast.success('Signed in');
+        toast.success('Login successful!');
         navigate('/admin/sp/dashboard');
       } else {
         setIsLoading(false);
@@ -71,7 +71,7 @@ const AdminLogin = () => {
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl font-semibold text-gray-900 text-center mb-2">
+          <h1 className="text-3xl font-bold text-gray-900 text-center mb-2">
             Admin Login
           </h1>
           <p className="text-gray-600 text-center mb-8">

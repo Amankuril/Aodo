@@ -119,51 +119,51 @@ const ReportsOverview = () => {
       {/* Quick Action Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Link to="/admin/sp/reports/bookings" className="group">
-          <CardShell className="text-white border-none hover:shadow-xl transition-all duration-300 p-4 bg-primary-600">
+          <CardShell className="bg-gradient-to-br from-primary-600 to-primary-700 text-white border-none hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-primary-100 font-medium text-xs">Analyze Performance</p>
-                <h3 className="text-lg font-semibold mt-0.5">Booking Reports</h3>
+                <p className="text-primary-100 font-bold uppercase tracking-wider text-[10px]">Analyze Performance</p>
+                <h3 className="text-lg font-black mt-0.5">Booking Reports</h3>
               </div>
               <div className="bg-white/20 p-2.5 rounded-xl">
                 <FiShoppingBag size={20} />
               </div>
             </div>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold">
+            <div className="mt-4 flex items-center gap-2 text-xs font-bold">
               View Details <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
             </div>
           </CardShell>
         </Link>
 
         <Link to="/admin/sp/reports/vendors" className="group">
-          <CardShell className="text-white border-none hover:shadow-xl transition-all duration-300 p-4 bg-amber-500">
+          <CardShell className="bg-gradient-to-br from-amber-500 to-amber-600 text-white border-none hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-amber-100 font-medium text-xs">Partner Insights</p>
-                <h3 className="text-lg font-semibold mt-0.5">Vendor Reports</h3>
+                <p className="text-amber-100 font-bold uppercase tracking-wider text-[10px]">Partner Insights</p>
+                <h3 className="text-lg font-black mt-0.5">Vendor Reports</h3>
               </div>
               <div className="bg-white/20 p-2.5 rounded-xl">
                 <FiBriefcase size={20} />
               </div>
             </div>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold">
+            <div className="mt-4 flex items-center gap-2 text-xs font-bold">
               View Details <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
             </div>
           </CardShell>
         </Link>
 
         <Link to="/admin/sp/reports/workers" className="group">
-          <CardShell className="text-white border-none hover:shadow-xl transition-all duration-300 p-4 bg-indigo-500">
+          <CardShell className="bg-gradient-to-br from-indigo-500 to-indigo-600 text-white border-none hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-indigo-100 font-medium text-xs">Force Analytics</p>
-                <h3 className="text-lg font-semibold mt-0.5">Worker Reports</h3>
+                <p className="text-indigo-100 font-bold uppercase tracking-wider text-[10px]">Force Analytics</p>
+                <h3 className="text-lg font-black mt-0.5">Worker Reports</h3>
               </div>
               <div className="bg-white/20 p-2.5 rounded-xl">
                 <FiUsers size={20} />
               </div>
             </div>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold">
+            <div className="mt-4 flex items-center gap-2 text-xs font-bold">
               View Details <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
             </div>
           </CardShell>
@@ -172,13 +172,13 @@ const ReportsOverview = () => {
 
       {/* Overview Filters */}
       <div className="flex justify-between items-center">
-        <h2 className="text-lg font-semibold text-slate-800 tracking-tight">Overview Statistics</h2>
+        <h2 className="text-lg font-bold text-slate-800 uppercase tracking-tight">Overview Statistics</h2>
         <div className="bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex">
           {['daily', 'weekly', 'monthly'].map((p) => (
             <button
               key={p}
               onClick={() => setPeriod(p)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${period === p
+              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${period === p
                 ? 'bg-primary-600 text-white shadow-md'
                 : 'text-slate-500 hover:text-slate-700'
                 }`}
@@ -199,8 +199,8 @@ const ReportsOverview = () => {
                   <kpi.icon size={22} />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-slate-500">{kpi.title}</p>
-                  <p className="text-xl font-semibold text-slate-900 mt-0.5">{kpi.value}</p>
+                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{kpi.title}</p>
+                  <p className="text-xl font-black text-slate-900 mt-0.5">{kpi.value}</p>
                 </div>
               </div>
             </CardShell>
@@ -211,7 +211,7 @@ const ReportsOverview = () => {
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <CardShell className="bg-white border-slate-200 p-4">
-          <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2 mb-6">
+          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-6">
             <FiDollarSign className="text-primary-600" />
             Revenue Trends
           </h3>
@@ -220,22 +220,22 @@ const ReportsOverview = () => {
               <AreaChart data={revenueData}>
                 <defs>
                   <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#c2410c" stopOpacity={0.1} />
-                    <stop offset="95%" stopColor="#c2410c" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#2874F0" stopOpacity={0.1} />
+                    <stop offset="95%" stopColor="#2874F0" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                 <XAxis dataKey="_id" axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 11, fontWeight: 600 }} dy={10} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 11, fontWeight: 600 }} tickFormatter={(val) => `₹${val}`} />
                 <Tooltip contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} itemStyle={{ fontWeight: 700 }} />
-                <Area type="monotone" dataKey="revenue" stroke="#c2410c" strokeWidth={3} fillOpacity={1} fill="url(#colorRev)" />
+                <Area type="monotone" dataKey="revenue" stroke="#2874F0" strokeWidth={3} fillOpacity={1} fill="url(#colorRev)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </CardShell>
 
         <CardShell className="bg-white border-slate-200 p-4">
-          <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2 mb-6">
+          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-6">
             <FiShoppingBag className="text-amber-600" />
             Booking Status
           </h3>
@@ -256,7 +256,7 @@ const ReportsOverview = () => {
         </CardShell>
 
         <CardShell className="bg-white border-gray-200 lg:col-span-2 p-4">
-          <h3 className="text-base font-semibold text-gray-900 flex items-center gap-2 mb-6">
+          <h3 className="text-base font-bold text-gray-900 flex items-center gap-2 mb-6">
             <FiUsers className="text-primary-600" />
             Growth Metrics (Last 30 Days)
           </h3>
@@ -268,7 +268,7 @@ const ReportsOverview = () => {
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748B', fontSize: 11, fontWeight: 600 }} />
                 <Tooltip contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
                 <Legend iconType="circle" wrapperStyle={{ paddingTop: '10px' }} />
-                <Area type="monotone" dataKey="users" name="New Users" stroke="#c2410c" fill="#c2410c" fillOpacity={0.1} strokeWidth={3} />
+                <Area type="monotone" dataKey="users" name="New Users" stroke="#4F46E5" fill="#4F46E5" fillOpacity={0.1} strokeWidth={3} />
                 <Area type="monotone" dataKey="vendors" name="New Vendors" stroke="#EC4899" fill="#EC4899" fillOpacity={0.1} strokeWidth={3} />
               </AreaChart>
             </ResponsiveContainer>

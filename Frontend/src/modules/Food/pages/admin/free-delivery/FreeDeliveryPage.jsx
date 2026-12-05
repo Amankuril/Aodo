@@ -197,7 +197,7 @@ export default function FreeDeliveryPage() {
             <div className="flex items-center gap-3">
                 <Truck className="w-6 h-6 text-emerald-600" />
                 <div>
-                    <h1 className="text-xl font-semibold text-slate-900">Free Delivery</h1>
+                    <h1 className="text-xl font-bold text-slate-900">Free Delivery</h1>
                     <p className="text-sm text-slate-500">
                         Waive the delivery fee when the restaurant is close enough and the order is large enough. The
                         platform absorbs the fee and the rider is paid in full.

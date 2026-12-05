@@ -31,31 +31,31 @@ export default function ViewSubscriptionDialog({ isOpen, onOpenChange, order }) 
           <div className="px-6 py-6 space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <p className="text-xs font-medium text-slate-500">Subscription ID</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Subscription ID</p>
                 <p className="text-sm font-medium text-slate-900">{order.subscriptionId}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-medium text-slate-500">Order Type</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Order Type</p>
                 <p className="text-sm font-medium text-slate-900">{order.orderType}</p>
               </div>
               <div className="space-y-1 col-span-2">
-                <p className="text-xs font-medium text-slate-500">Duration</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Duration</p>
                 <p className="text-sm font-medium text-slate-900">{order.duration}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-medium text-slate-500">Customer Name</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Customer Name</p>
                 <p className="text-sm font-medium text-slate-900">{order.customerName}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-medium text-slate-500">Phone</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Phone</p>
                 <p className="text-sm font-medium text-slate-900">{order.customerPhone}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-medium text-slate-500">Restaurant</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Restaurant</p>
                 <p className="text-sm font-medium text-slate-900">{order.restaurant}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-medium text-slate-500">Status</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</p>
                 <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(order.status)}`}>
                   {order.status}
                 </span>
@@ -65,11 +65,11 @@ export default function ViewSubscriptionDialog({ isOpen, onOpenChange, order }) 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-xs text-slate-500 mb-1">Total Orders</p>
-                  <p className="text-lg font-semibold text-slate-900">{order.totalOrders}</p>
+                  <p className="text-lg font-bold text-slate-900">{order.totalOrders}</p>
                 </div>
                 <div>
                   <p className="text-xs text-slate-500 mb-1">Delivered</p>
-                  <p className="text-lg font-semibold text-emerald-600">{order.delivered}</p>
+                  <p className="text-lg font-bold text-emerald-600">{order.delivered}</p>
                 </div>
               </div>
             </div>

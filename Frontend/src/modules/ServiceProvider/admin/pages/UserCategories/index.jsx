@@ -67,9 +67,9 @@ const UserCategories = () => {
     <div className="space-y-4">
       {/* Global City Filter Header - Visible only to Super Admin */}
       {isAdminSuper && (
-        <div className="bg-slate-900 p-4 rounded-xl flex items-center justify-between text-white border border-slate-700">
+        <div className="bg-gradient-to-r from-slate-800 to-slate-900 p-4 rounded-xl shadow-lg flex items-center justify-between text-white border border-slate-700">
           <div>
-            <h2 className="text-lg font-semibold text-white">Parameters</h2>
+            <h2 className="text-lg font-bold text-white">Parameters</h2>
             <p className="text-sm text-slate-300">Filter all catalog content by city</p>
           </div>
           <div className="flex items-center gap-3">

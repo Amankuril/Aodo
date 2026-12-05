@@ -283,7 +283,7 @@ export default function HelpSupportContent() {
         {/* Header */}
         <div className="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Help & Support Editor</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Help & Support Editor</h1>
             <p className="text-sm text-slate-600 mt-1">Configure categories, FAQs, and support hotlines displayed to users.</p>
           </div>
           <Button onClick={handleSaveAll} disabled={saving} className="bg-slate-950 hover:bg-slate-900 text-white font-semibold shadow-md shrink-0">
@@ -405,7 +405,7 @@ export default function HelpSupportContent() {
                       key={idx}
                       className={`group flex items-center justify-between p-2.5 rounded-xl border transition-all text-sm font-semibold cursor-pointer ${
                         isSelected
-                          ? "bg-slate-900 border-slate-900 text-white shadow-sm font-semibold"
+                          ? "bg-slate-900 border-slate-900 text-white shadow-sm font-bold"
                           : "bg-white hover:bg-slate-50 border-slate-200 text-slate-700"
                       }`}
                       onClick={() => !isEditing && setActiveCategoryIndex(idx)}
@@ -523,7 +523,7 @@ export default function HelpSupportContent() {
               {/* Add FAQ form */}
               {isAddingFaq && activeCategory && (
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3 animate-fadeIn">
-                  <h4 className="text-xs font-medium text-slate-600">New FAQ details</h4>
+                  <h4 className="text-xs font-bold text-slate-600 uppercase tracking-wider">New FAQ details</h4>
                   <div className="space-y-1">
                     <Label htmlFor="faqQuestion" className="text-xs">Question Text</Label>
                     <Input
@@ -598,7 +598,7 @@ export default function HelpSupportContent() {
                           // View mode
                           <>
                             <div className="flex justify-between items-start gap-4">
-                              <h4 className="text-sm font-semibold text-slate-800 leading-snug">
+                              <h4 className="text-sm font-bold text-slate-800 leading-snug">
                                 {idx + 1}. {faq.question}
                               </h4>
                               
@@ -645,7 +645,7 @@ export default function HelpSupportContent() {
         <div className="mt-6 flex items-start gap-2 p-3 bg-blue-50 border border-blue-200 rounded-xl text-blue-800 text-xs">
           <Info className="h-4 w-4 shrink-0 mt-0.5" />
           <div>
-            <strong>Draft Mode Alert:</strong> Clicking "Add Category", "Add FAQ", or editing inline updates the page draft structure in your local browser state. You <strong>Must</strong> click the <strong>"Save Changes"</strong> button at the top right of this screen to store updates to the database.
+            <strong>Draft Mode Alert:</strong> Clicking "Add Category", "Add FAQ", or editing inline updates the page draft structure in your local browser state. You <strong>MUST</strong> click the <strong>"Save Changes"</strong> button at the top right of this screen to store updates to the database.
           </div>
         </div>
       </div>

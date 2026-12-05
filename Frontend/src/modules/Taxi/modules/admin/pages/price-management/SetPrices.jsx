@@ -87,7 +87,7 @@ const togglePaymentType = (currentValue, targetValue) => {
 const StatusToggle = ({ active, onToggle }) => (
    <button
       onClick={(e) => { e.stopPropagation(); onToggle(); }}
-      className={`w-11 h-6 rounded-full transition-colors relative flex items-center ${active ? 'bg-[#c2410c]' : 'bg-gray-200'}`}
+      className={`w-11 h-6 rounded-full transition-colors relative flex items-center ${active ? 'bg-[#00BFA5]' : 'bg-gray-200'}`}
    >
       <div className={`absolute w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${active ? 'translate-x-[22px]' : 'translate-x-1'}`} />
    </button>
@@ -370,11 +370,11 @@ const SetPrices = ({ mode }) => {
                >
                   {/* Header */}
                   <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-6">
-                     <h1 className="text-sm font-medium text-[#1E293B]">Set prices</h1>
+                     <h1 className="text-sm font-bold text-[#1E293B] uppercase tracking-[0.15em]">SET PRICES</h1>
                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium tracking-tight">
                         <span className="hover:text-slate-600 transition-colors cursor-pointer" onClick={() => fetchInitialData()}>Set Prices</span>
                         <ChevronRight size={10} className="text-slate-300" />
-                        <span className="text-slate-800 font-semibold">Listing</span>
+                        <span className="text-slate-800 font-bold">Listing</span>
                      </div>
                   </div>
 
@@ -383,7 +383,7 @@ const SetPrices = ({ mode }) => {
                         <div className="flex items-center gap-2 text-sm text-slate-400 font-medium">
                            <span>show</span>
                            <div className="relative">
-                              <select className="appearance-none bg-white border border-gray-200 rounded px-4 py-1.5 pr-8 focus:outline-none focus:border-indigo-500 cursor-pointer text-slate-700 font-semibold text-[13px]">
+                              <select className="appearance-none bg-white border border-gray-200 rounded px-4 py-1.5 pr-8 focus:outline-none focus:border-indigo-500 cursor-pointer text-slate-700 font-bold text-[13px]">
                                  <option>10</option>
                               </select>
                               <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
@@ -394,10 +394,10 @@ const SetPrices = ({ mode }) => {
                            <button onClick={() => fetchInitialData()} className={`w-10 h-10 flex items-center justify-center bg-white border border-gray-200 rounded-full text-slate-400 hover:text-indigo-600 transition-all shadow-sm ${loading ? 'animate-spin' : ''}`}>
                               {loading ? <Loader2 size={18} /> : <Search size={18} />}
                            </button>
-                           <button className="flex items-center gap-2 px-6 py-2 bg-[#F37048] text-white rounded text-sm font-semibold shadow-sm">
+                           <button className="flex items-center gap-2 px-6 py-2 bg-[#F37048] text-white rounded text-sm font-bold shadow-sm">
                               <Filter size={16} /> Filters
                            </button>
-                           <button onClick={() => navigate('/taxi/admin/pricing/set-price/create')} className="flex items-center gap-2 px-6 py-2 bg-[#44516F] text-white rounded text-sm font-semibold shadow-sm">
+                           <button onClick={() => navigate('/taxi/admin/pricing/set-price/create')} className="flex items-center gap-2 px-6 py-2 bg-[#44516F] text-white rounded text-sm font-bold shadow-sm">
                               <Plus size={18} /> Add Set Price
                            </button>
                         </div>
@@ -406,7 +406,7 @@ const SetPrices = ({ mode }) => {
                      <div className="overflow-x-auto">
                         <table className="w-full text-left">
                            <thead className="bg-[#FBFCFF]">
-                              <tr className="border-b border-gray-100 text-xs text-slate-800 font-medium">
+                              <tr className="border-b border-gray-100 text-[11px] text-slate-800 uppercase font-black tracking-[0.1em]">
                                  <th className="px-8 py-5">Zone</th>
                                  <th className="px-8 py-5">Transport Type</th>
                                  <th className="px-8 py-5">Vehicle Type</th>
@@ -416,9 +416,9 @@ const SetPrices = ({ mode }) => {
                            </thead>
                            <tbody className="divide-y divide-gray-50">
                               {loading && prizes.length === 0 ? (
-                                 <tr><td colSpan="5" className="py-24 text-center text-slate-300 font-medium text-xs">Loading prices</td></tr>
+                                 <tr><td colSpan="5" className="py-24 text-center text-slate-300 font-bold uppercase tracking-widest text-xs animate-pulse">Syncing Price Matrix...</td></tr>
                               ) : filteredPrizes.length === 0 ? (
-                                 <tr><td colSpan="5" className="py-24 text-center text-slate-400">No price rules configured.</td></tr>
+                                 <tr><td colSpan="5" className="py-24 text-center text-slate-400 italic">No price rules configured.</td></tr>
                               ) : (
                                  filteredPrizes.map((prize) => (
                                     <tr key={prize.id || prize._id} className="hover:bg-slate-50/50 transition-colors">
@@ -426,7 +426,7 @@ const SetPrices = ({ mode }) => {
                                        <td className="px-8 py-6 text-sm text-slate-600 font-medium">
                                           {prize.transport_type === 'both' ? 'All' : (prize.transport_type === 'taxi' ? 'Ride Hailing' : (prize.transport_type || 'All'))}
                                        </td>
-                                       <td className="px-8 py-6 text-sm text-slate-800 font-semibold">{prize.vehicle_type_name || 'Premium Car'}</td>
+                                       <td className="px-8 py-6 text-sm text-slate-800 font-bold">{prize.vehicle_type_name || 'Premium Car'}</td>
                                        <td className="px-8 py-6">
                                           <StatusToggle active={Number(prize.active) === 1} onToggle={async () => {
                                              try {
@@ -471,11 +471,11 @@ const SetPrices = ({ mode }) => {
                >
                   {/* Form Header */}
                   <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-8">
-                     <h1 className="text-sm font-medium text-[#1E293B]">{mode === 'edit' ? 'EDIT' : 'CREATE'}</h1>
+                     <h1 className="text-sm font-bold text-[#1E293B] uppercase tracking-[0.15em]">{mode === 'edit' ? 'EDIT' : 'CREATE'}</h1>
                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
                         <span className="hover:text-slate-600 transition-colors cursor-pointer" onClick={() => navigate('/taxi/admin/pricing/set-price')}>Set Prices</span>
                         <ChevronRight size={10} className="text-slate-300" />
-                        <span className="text-slate-800 font-semibold">{mode === 'edit' ? 'Edit' : 'Create'}</span>
+                        <span className="text-slate-800 font-bold">{mode === 'edit' ? 'Edit' : 'Create'}</span>
                      </div>
                   </div>
 
@@ -483,12 +483,12 @@ const SetPrices = ({ mode }) => {
                      {loading && mode === 'edit' && (
                         <div className="absolute inset-0 bg-white/80 z-20 flex flex-col items-center justify-center gap-4">
                            <Loader2 className="animate-spin text-indigo-600" size={40} />
-                           <p className="text-xs font-medium text-slate-400">Hydrating Form State...</p>
+                           <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Hydrating Form State...</p>
                         </div>
                      )}
 
                      <div className="flex justify-end mb-4">
-                        <button className="text-[11px] font-semibold text-[#c2410c] underline decoration-dotted underline-offset-4">How It Works</button>
+                        <button className="text-[11px] font-bold text-[#00BFA5] underline decoration-dotted underline-offset-4">How It Works</button>
                      </div>
 
                      <form onSubmit={handleSave} className="space-y-10">
@@ -549,7 +549,7 @@ const SetPrices = ({ mode }) => {
                                           >
                                              <div className="flex items-center gap-3">
                                                 <div
-                                                   className={`flex h-5 w-5 items-center justify-center rounded border text-[11px] font-semibold ${isSelected
+                                                   className={`flex h-5 w-5 items-center justify-center rounded border text-[11px] font-black ${isSelected
                                                          ? 'border-emerald-500 bg-emerald-500 text-white'
                                                          : 'border-slate-300 bg-white text-transparent'
                                                       }`}
@@ -557,8 +557,8 @@ const SetPrices = ({ mode }) => {
                                                    ?
                                                 </div>
                                                 <div>
-                                                   <p className="text-[13px] font-semibold text-slate-800">{option.label}</p>
-                                                   <p className="text-xs font-medium text-slate-400">
+                                                   <p className="text-[13px] font-bold text-slate-800">{option.label}</p>
+                                                   <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
                                                       {option.value}
                                                    </p>
                                                 </div>
@@ -579,7 +579,7 @@ const SetPrices = ({ mode }) => {
                                        normalizePaymentTypes(formData.payment_type).map((type) => (
                                           <span
                                              key={type}
-                                             className="rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700"
+                                             className="rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 text-[11px] font-black uppercase tracking-[0.08em] text-emerald-700"
                                           >
                                              {paymentTypeOptions.find((option) => option.value === type)?.label || type}
                                           </span>
@@ -691,7 +691,7 @@ const SetPrices = ({ mode }) => {
 
                            {formData.enable_airport_ride && (
                               <div className="md:col-span-2 space-y-6 pt-6 border-t border-gray-100 mt-4">
-                                 <h2 className="text-base font-medium text-[#1E293B]">Airport Ride</h2>
+                                 <h2 className="text-base font-bold text-[#1E293B] uppercase tracking-wider">Airport Ride</h2>
                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                                     <div>
                                        <label className={labelClass}>Airport Surge Fee <span className="text-rose-500">*</span></label>
@@ -714,7 +714,7 @@ const SetPrices = ({ mode }) => {
 
                            {formData.enable_outstation_ride && (
                               <div className="md:col-span-2 space-y-6 pt-6 border-t border-gray-100 mt-4">
-                                 <h2 className="text-base font-medium text-[#1E293B]">Outstation</h2>
+                                 <h2 className="text-base font-bold text-[#1E293B] uppercase tracking-wider">Outstation</h2>
                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                                     <div>
                                        <label className={labelClass}>Base Price <span className="text-rose-500">*</span></label>
@@ -745,7 +745,7 @@ const SetPrices = ({ mode }) => {
 
                         {/* Section: Cancellation Fee */}
                         <div className="space-y-6 pt-6 border-t border-gray-100">
-                           <h2 className="text-base font-medium text-[#1E293B]">Cancellation Fee Settings</h2>
+                           <h2 className="text-base font-bold text-[#1E293B] uppercase tracking-wider">Cancellation Fee Settings</h2>
 
                            <div className="flex items-center gap-2">
                               <input
@@ -755,7 +755,7 @@ const SetPrices = ({ mode }) => {
                                  onChange={e => setFormData(p => ({ ...p, enable_cancellation_charge: e.target.checked }))}
                                  className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
                               />
-                              <label htmlFor="enable_cancellation_charge" className="text-sm font-semibold text-[#1E293B] cursor-pointer">
+                              <label htmlFor="enable_cancellation_charge" className="text-sm font-bold text-[#1E293B] cursor-pointer">
                                  Enable Cancellation Charges
                               </label>
                            </div>
@@ -884,7 +884,7 @@ const SetPrices = ({ mode }) => {
 
                         {/* Footer Action */}
                         <div className="pt-8 flex justify-end">
-                           <button type="submit" disabled={saving} className="px-12 py-3.5 bg-[#c2410c] text-white rounded text-[13px] font-semibold shadow-lg hover:opacity-90 transition-all active:scale-95 flex items-center gap-2">
+                           <button type="submit" disabled={saving} className="px-12 py-3.5 bg-[#00BFA5] text-white rounded text-[13px] font-bold shadow-lg hover:opacity-90 transition-all active:scale-95 flex items-center gap-2">
                               {saving && <Loader2 size={16} className="animate-spin" />}
                               {saving ? 'Saving Changes...' : 'Save'}
                            </button>
@@ -893,7 +893,7 @@ const SetPrices = ({ mode }) => {
 
                      {/* Design Floating Action Button */}
                      <div className="absolute right-8 top-[380px] z-50">
-                        <button type="button" className="w-14 h-14 bg-[#c2410c] text-white rounded-full flex items-center justify-center shadow-2xl hover:rotate-[360deg] transition-all duration-700">
+                        <button type="button" className="w-14 h-14 bg-[#00BFA5] text-white rounded-full flex items-center justify-center shadow-2xl hover:rotate-[360deg] transition-all duration-700">
                            <div className="flex flex-col gap-1.5 items-center">
                               <div className="w-6 h-[2.5px] bg-white rounded-full"></div>
                               <div className="w-6 h-[2px] bg-white/70 rounded-full"></div>

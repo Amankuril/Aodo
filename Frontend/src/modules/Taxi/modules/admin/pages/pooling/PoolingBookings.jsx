@@ -65,20 +65,20 @@ const PoolingBookings = () => {
     <div className="min-h-screen bg-slate-50/50 p-6 lg:p-8">
       {/* Header */}
       <div className="mb-8">
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-400 mb-2">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
           <span>Car Pooling</span>
           <ChevronRight size={12} />
           <span className="text-indigo-600">Bookings</span>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Pooling Bookings</h1>
+            <h1 className="text-2xl font-black text-slate-900">Pooling Bookings</h1>
             <p className="text-sm font-medium text-slate-500">Monitor and manage all car pooling reservations</p>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={loadBookings}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50"
             >
               Refresh Data
             </button>
@@ -95,24 +95,24 @@ const PoolingBookings = () => {
             placeholder="Search by ID, User, or Route..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-sm font-medium outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-50"
+            className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-sm font-medium outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50"
           />
         </div>
       </div>
 
       {/* Bookings Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-[32px] border border-slate-100 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-slate-50 bg-slate-50/30">
-                <th className="px-6 py-5 text-xs font-medium text-slate-400">Booking ID</th>
-                <th className="px-6 py-5 text-xs font-medium text-slate-400">Customer</th>
-                <th className="px-6 py-5 text-xs font-medium text-slate-400">Route & Date</th>
-                <th className="px-6 py-5 text-xs font-medium text-slate-400">Details</th>
-                <th className="px-6 py-5 text-xs font-medium text-slate-400">Fare</th>
-                <th className="px-6 py-5 text-xs font-medium text-slate-400">Status</th>
-                <th className="px-6 py-5 text-xs font-medium text-slate-400">Actions</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Booking ID</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Customer</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Route & Date</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Details</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Fare</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Status</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
@@ -128,7 +128,7 @@ const PoolingBookings = () => {
                     <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-slate-50 text-slate-300">
                       <CalendarDays size={32} />
                     </div>
-                    <p className="text-sm font-semibold text-slate-900 tracking-tight">No Bookings Found</p>
+                    <p className="text-sm font-black text-slate-900 uppercase tracking-tight">No Bookings Found</p>
                     <p className="mt-1 text-xs font-medium text-slate-400">Your car pooling booking requests will appear here.</p>
                   </td>
                 </tr>
@@ -136,16 +136,16 @@ const PoolingBookings = () => {
                 filteredBookings.map((booking) => (
                   <tr key={booking._id} className="group transition hover:bg-slate-50/50">
                     <td className="px-6 py-5">
-                      <span className="text-xs font-semibold text-indigo-600 capitalize">#{booking.bookingId || booking._id.slice(-8)}</span>
+                      <span className="text-xs font-black text-indigo-600 uppercase">#{booking.bookingId || booking._id.slice(-8)}</span>
                     </td>
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500 font-medium text-xs">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 font-bold text-xs">
                           {booking.user?.name?.charAt(0) || 'U'}
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-slate-900">{booking.user?.name || 'Unknown'}</p>
-                          <p className="text-[11px] font-semibold text-slate-400">{booking.user?.phone || 'No phone'}</p>
+                          <p className="text-sm font-black text-slate-900">{booking.user?.name || 'Unknown'}</p>
+                          <p className="text-[11px] font-bold text-slate-400">{booking.user?.phone || 'No phone'}</p>
                         </div>
                       </div>
                     </td>
@@ -153,7 +153,7 @@ const PoolingBookings = () => {
                       <div className="flex items-start gap-2">
                         <MapPin size={14} className="mt-0.5 text-slate-400" />
                         <div>
-                          <p className="text-sm font-semibold text-slate-900">{booking.route?.routeName || 'N/A'}</p>
+                          <p className="text-sm font-bold text-slate-900">{booking.route?.routeName || 'N/A'}</p>
                           <p className="text-[11px] font-medium text-slate-500">
                             {new Date(booking.travelDate).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
                           </p>
@@ -162,29 +162,29 @@ const PoolingBookings = () => {
                     </td>
                     <td className="px-6 py-5">
                       <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
                           <Clock size={12} />
                           <span>{booking.scheduleId || 'Standard'}</span>
                         </div>
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
                           <User size={12} />
                           <span>{booking.seatsBooked} Seats</span>
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-5">
-                      <div className="flex items-center gap-1 font-semibold text-slate-900">
+                      <div className="flex items-center gap-1 font-black text-slate-900">
                         <IndianRupee size={12} className="text-slate-400" />
                         <span>{booking.fare}</span>
                       </div>
-                      <p className={`text-xs font-medium   ${
+                      <p className={`text-[10px] font-black uppercase tracking-wide ${
                         booking.paymentStatus === 'paid' ? 'text-emerald-500' : 'text-amber-500'
                       }`}>
                         {booking.paymentStatus}
                       </p>
                     </td>
                     <td className="px-6 py-5">
-                      <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium ${getStatusStyle(booking.bookingStatus)}`}>
+                      <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-wide ${getStatusStyle(booking.bookingStatus)}`}>
                         {booking.bookingStatus}
                       </span>
                     </td>

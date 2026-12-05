@@ -142,7 +142,7 @@ function SidebarAccount() {
           {initials || "A"}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-medium text-[var(--sb-ink)]">{name}</span>
+          <span className="block truncate text-base font-bold text-[var(--sb-ink)]">{name}</span>
           <span className="block truncate text-xs text-[var(--sb-ink-faint)]">{role}</span>
         </span>
       </Link>
@@ -846,7 +846,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             >
               <Icon aria-hidden="true" className="h-4 w-4" />
             </span>
-            <span className={cn("flex-1 truncate text-[13px] font-medium", on ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)] group-hover:text-[var(--sb-ink)]")}>{item.label}</span>
+            <span className={cn("flex-1 truncate text-base font-bold", on ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)] group-hover:text-[var(--sb-ink)]")}>{item.label}</span>
             {count > 0 && <span className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-white">{count > 99 ? "99+" : count}</span>}
           </Link>
         )
@@ -861,7 +861,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             }
           }}
           className={cn(
-            "flex h-9 items-center gap-2.5 px-2.5 rounded-lg transition-colors duration-150 text-left text-[13px] font-medium",
+            "flex h-9 items-center gap-2.5 px-2.5 rounded-lg transition-colors duration-150 text-left text-base font-bold",
             isActive(item.path)
               ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)]"
               : "text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)] hover:text-[var(--sb-ink)]",
@@ -953,7 +953,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             </span>
             <span
               className={cn(
-                "flex-1 truncate text-[13px] font-medium",
+                "flex-1 truncate text-base font-bold",
                 groupActive ? "text-[var(--sb-ink)]" : "text-[var(--sb-ink-soft)] group-hover:text-[var(--sb-ink)]"
               )}
             >
@@ -973,7 +973,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             />
           </button>
           {isExpanded && item.subItems && (
-            <div className="ml-[1.125rem] mt-0.5 mb-1 space-y-0.5 border-l border-[var(--sb-border)] pl-2.5">
+            <div className="ml-5 mt-1 mb-1 space-y-1 pl-3">
               {item.subItems.map((subItem, subIndex) => {
                 const active = isActive(subItem.path, allSubPaths)
                 return (
@@ -985,15 +985,13 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                     }}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative flex h-8 items-center gap-2 rounded-lg px-2.5 text-[13px] transition-colors duration-150",
+                      "relative flex min-h-8 items-center gap-2 rounded-md px-3 py-1.5 text-base font-bold transition-colors duration-150",
                       active
-                        ? "bg-[var(--sb-active-bg)] font-medium text-[var(--sb-ink)]"
+                        ? "bg-[var(--sb-active-bg)] text-[var(--sb-ink)]"
                         : "text-[var(--sb-ink-soft)] hover:bg-[var(--sb-hover)] hover:text-[var(--sb-ink)]"
                     )}
                   >
-                    {active && (
-                      <span aria-hidden="true" className="absolute -left-[0.8125rem] top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-[var(--sb-accent)]" />
-                    )}
+                    <span aria-hidden="true" className={cn("h-1.5 w-1.5 shrink-0 rounded-full", active ? "scale-125 bg-white" : "bg-neutral-400")} />
                     <span className="flex-1 truncate">{subItem.label}</span>
                     {subItem.countKey && badges[subItem.countKey] > 0 && (
                       <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--sb-ink-faint)]">
@@ -1041,25 +1039,21 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
          * fill is easy to miss, and this panel has ~90 destinations to scan.
          */
         .admin-sidebar-root {
- /* Aodo admin: a charcoal rail beside the light canvas, one ember accent (see adminTheme.css). */
- --sb-surface: #171717;
- --sb-surface-raised: #232323;
- --sb-border: rgba(255, 255, 255, 0.08);
- --sb-border-strong: rgba(255, 255, 255, 0.14);
+ /* Black rail, white ink. */
+ --sb-surface: #000000;
+ --sb-surface-raised: #171717;
+ --sb-border: rgba(64, 64, 64, 0.6);
+ --sb-border-strong: rgba(255, 255, 255, 0.2);
  --sb-hover: rgba(255, 255, 255, 0.05);
 
- --sb-ink: #fafafa;
- --sb-ink-soft: #b4b4b4;
- /* Section labels and inactive icons, ~5.4:1 on --sb-surface. */
- --sb-ink-faint: #8f8f8f;
+ --sb-ink: #ffffff;
+ --sb-ink-soft: #f5f5f5;
+ --sb-ink-faint: #d4d4d4;
 
- /* The current page: one surface step, its icon or marker in the accent. */
- --sb-active-bg: rgba(255, 255, 255, 0.08);
+ --sb-active-bg: rgba(255, 255, 255, 0.1);
  --sb-active-ink: #ffffff;
- /* Accent as ink (icons, markers) is a lighter ember so it reads on charcoal;
-    as a fill under white text it stays the panel's #c2410c. */
- --sb-accent: #f07a3e;
- --sb-accent-fill: #c2410c;
+ --sb-accent: #ffffff;
+ --sb-accent-fill: #404040;
         }
 
         @keyframes slideIn {
@@ -1115,7 +1109,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         }
 
         .admin-sidebar-scroll {
- font-family: inherit;
+ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
         }
         
         /* Thin graphite bar on no track, like the rest of the panel (adminTheme.css). Set
@@ -1124,6 +1118,10 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         .admin-sidebar-scroll {
           scrollbar-width: thin;
           scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+        }
+
+        .admin-sidebar-root nav a[aria-current="page"] {
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
         }
 
         /*
@@ -1173,39 +1171,29 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         // and reduced-motion rules to this rail rather than the whole document.
         className={cn(
           "admin-sidebar-root",
-          "bg-[var(--sb-surface)] border-r border-[var(--sb-border)] h-screen fixed left-0 top-0 z-50 flex flex-col overflow-hidden",
+          "bg-[var(--sb-surface)] border-r border-[var(--sb-border)] h-[100dvh] fixed left-0 top-0 z-[70] lg:z-50 flex flex-col overflow-hidden",
           "transform transition-[transform,width] duration-200 ease-out [contain:layout_paint]",
           "lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
-          isCollapsed ? "w-20" : "w-64"
+          isCollapsed ? "w-20" : "w-[min(20rem,calc(100vw-1.5rem))] lg:w-80"
         )}
       >
         {/* Header with Logo and Brand */}
         <div className="shrink-0 px-3 pt-3 pb-3 border-b border-[var(--sb-border)]">
           <div className={cn("flex items-center mb-3", isCollapsed ? "flex-col gap-2" : "justify-between")}>
             {!isCollapsed && (
-              <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white p-1 ring-1 ring-[var(--sb-border)]">
-                  <img
-                    src={logoSrc}
-                    alt={displayTitle}
-                    className="h-9 w-9 object-contain"
-                    onError={handleLogoError}
-                  />
-                </div>
-                <div className="flex min-w-0 flex-col">
-                  <h3 className="truncate text-[15px] font-semibold leading-tight text-[var(--sb-ink)]">
-                    {displayTitle}
-                  </h3>
-                  <span className="mt-0.5 text-xs text-[var(--sb-ink-faint)]">
-                    {isRestricted(access) ? "Sub-admin" : "System admin"}
-                    </span>
-                </div>
+              <div className="flex h-12 w-24 shrink-0 items-center justify-center">
+                <img
+                  src={logoSrc}
+                  alt={displayTitle}
+                  className="h-10 w-24 object-contain"
+                  onError={handleLogoError}
+                />
               </div>
             )}
             {isCollapsed && (
               <div className="w-full flex items-center justify-center">
-                <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center ring-1 ring-[var(--sb-border)]">
+                <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center ring-1 ring-white/10">
                   <img
                     src={logoSrc}
                     alt={displayTitle}
@@ -1236,6 +1224,13 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
               </button>
             </div>
           </div>
+
+          {!isCollapsed && (
+            <div className="mb-3">
+              <h2 className="truncate text-left text-sm font-semibold uppercase tracking-wider text-neutral-300">{displayTitle}</h2>
+              <p className="text-xs text-neutral-400">{isRestricted(access) ? "Sub-admin" : "System admin"}</p>
+            </div>
+          )}
 
           {/* Master on its own, then the four modules as small blocks. */}
           {!isCollapsed && (
@@ -1331,11 +1326,11 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--sb-ink-faint)] w-4 h-4 z-10" />
               <Input
                 type="text"
-                placeholder="Search menu"
+                placeholder="Search Menu..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={cn(
-                  "w-full h-9 pl-9 bg-[var(--sb-hover)] border border-transparent rounded-lg text-[13px] text-[var(--sb-ink)] placeholder:text-[var(--sb-ink-faint)] focus:outline-none focus:bg-[var(--sb-surface-raised)] focus:border-[var(--sb-border-strong)] focus:ring-2 focus:ring-[var(--sb-accent)]/20 transition-colors duration-150 text-left",
+                  "w-full h-11 pl-9 bg-black border border-neutral-700 rounded-lg text-base font-bold text-white placeholder:text-neutral-300 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white/40 transition-colors duration-150 text-left",
                   searchQuery ? "pr-9" : "pr-3"
                 )}
               />
@@ -1370,14 +1365,13 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                   <div
                     key={index}
                     className={cn(
-                      index > 0 ? "mt-6" : ""
+                      index > 0 ? "mt-4 border-t border-neutral-800/60 pt-4" : ""
                     )}
                     style={{ animationDelay: `${Math.min(index, 6) * 0.03}s` }}
                   >
                     {!isCollapsed && !inMaster && multiSection && (
-                      <div className="mb-2 flex items-center gap-2 px-2.5">
-                        <span className="text-xs font-medium text-[var(--sb-ink-faint)]">{item.label}</span>
-                        <span aria-hidden="true" className="h-px flex-1 bg-[var(--sb-border)]" />
+                      <div className="mb-2 px-3 py-2">
+                        <span className="text-base font-semibold text-neutral-300">{item.label}</span>
                       </div>
                     )}
                     <div className="space-y-0.5">

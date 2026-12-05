@@ -14,8 +14,8 @@ const BookingStatsCard = ({ title, count, icon: Icon, colorClass, bgClass }) => 
       <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 ${colorClass.replace('text-', 'bg-').replace('600', '100')}`}>
         <Icon className={`w-4 h-4 ${colorClass}`} />
       </div>
-      <h3 className="text-gray-500 text-xs font-medium">{title}</h3>
-      <p className="text-xl font-semibold text-gray-800 mt-0.5">{count}</p>
+      <h3 className="text-gray-500 text-[10px] font-bold uppercase tracking-wider">{title}</h3>
+      <p className="text-xl font-bold text-gray-800 mt-0.5">{count}</p>
     </div>
     <div className={`w-12 h-12 rounded-full opacity-10 -mr-3 -mb-3 ${colorClass.replace('text-', 'bg-')}`}></div>
   </div>
@@ -129,7 +129,7 @@ const Bookings = () => {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <BookingStatsCard title="Awaiting" count={stats.pending} icon={FiClock} bgClass="bg-amber-50" colorClass="text-amber-600" />
+        <BookingStatsCard title="Awaiting" count={stats.pending} icon={FiClock} bgClass="bg-yellow-50" colorClass="text-yellow-600" />
         <BookingStatsCard title="Confirmed" count={stats.pending} icon={FiCheckCircle} bgClass="bg-blue-50" colorClass="text-blue-600" />
         <BookingStatsCard title="In Progress" count={stats.inProgress} icon={FiBox} bgClass="bg-purple-50" colorClass="text-purple-600" />
         <BookingStatsCard title="Completed" count={stats.completed} icon={FiTruck} bgClass="bg-green-50" colorClass="text-green-600" />
@@ -174,7 +174,7 @@ const Bookings = () => {
               onChange={(e) => setStartDate(e.target.value)}
               className="bg-transparent text-[11px] text-gray-600 focus:outline-none w-28"
             />
-            <span className="text-gray-400 text-[11px]">to</span>
+            <span className="text-gray-400 text-[10px]">to</span>
             <input
               type="date"
               value={endDate}
@@ -185,7 +185,7 @@ const Bookings = () => {
 
           <button
             onClick={handleExport}
-            className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm"
+            className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm shadow-green-200"
           >
             <FiDownload className="w-4 h-4" /> Export
           </button>
@@ -198,13 +198,13 @@ const Bookings = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-gray-100 bg-gray-50/50">
-                <th className="px-4 py-3 text-xs font-medium text-gray-500">Order ID</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500">Customer</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500">Items</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500">Total (₹)</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500">Status</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500">Payment</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500">Order Date</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Order ID</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Customer</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Items</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Total (₹)</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Payment</th>
+                <th className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Order Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -220,27 +220,28 @@ const Bookings = () => {
                 bookings.map((booking) => (
                   <tr key={booking._id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-4 py-3">
-                      <span className="font-semibold text-gray-900 text-xs">#{booking.bookingNumber || booking._id.slice(-6).toUpperCase()}</span>
+                      <span className="font-bold text-gray-900 text-xs">#{booking.bookingNumber || booking._id.slice(-6).toUpperCase()}</span>
                     </td>
                     <td className="px-4 py-3">
                       <div>
-                        <p className="font-semibold text-gray-900 text-xs">{booking.userId?.name || 'Guest'}</p>
-                        <p className="text-[11px] text-gray-400">{booking.userId?.phone || booking.customerPhone}</p>
+                        <p className="font-bold text-gray-900 text-xs">{booking.userId?.name || 'Guest'}</p>
+                        <p className="text-[10px] text-gray-400">{booking.userId?.phone || booking.customerPhone}</p>
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <div className="text-blue-600 text-[11px] font-semibold">
+                      <div className="text-blue-600 text-[11px] font-bold">
                         {booking.items?.length || 1} items
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="font-semibold text-gray-900 text-xs">₹{booking.finalAmount?.toLocaleString()}</span>
+                      <span className="font-bold text-gray-900 text-xs">₹{booking.finalAmount?.toLocaleString()}</span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-medium                              ${booking.status === 'completed' ? 'bg-green-100 text-green-700' :
+                      <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider
+                            ${booking.status === 'completed' ? 'bg-green-100 text-green-700' :
                           booking.status === 'cancelled' ? 'bg-red-100 text-red-700' :
                             booking.status === 'in_progress' ? 'bg-purple-100 text-purple-700' :
-                              'bg-amber-100 text-amber-700'}`}>
+                              'bg-yellow-100 text-yellow-700'}`}>
                         {booking.status === 'no_vendors' ? 'no worker' : booking.status?.replace('_', ' ')}
                       </span>
                     </td>
@@ -248,7 +249,7 @@ const Bookings = () => {
                       <span className="text-[11px] text-gray-600 capitalize font-medium">{booking.paymentMethod?.replace('_', ' ')}</span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-[11px] text-gray-600 font-medium">
+                      <span className="text-[10px] text-gray-600 font-medium">
                         {new Date(booking.createdAt).toLocaleDateString('en-US', {
                           year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
                         })}
@@ -264,22 +265,22 @@ const Bookings = () => {
         {/* Pagination Footer */}
         {!loading && bookings.length > 0 && (
           <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 bg-gray-50/30">
-            <p className="text-[11px] text-gray-500 font-semibold tracking-tight">Showing {bookings.length} of {stats.total} entries</p>
+            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-tight">Showing {bookings.length} of {stats.total} entries</p>
             <div className="flex gap-1.5 items-center">
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-3 py-1.5 border border-gray-200 rounded-lg text-xs font-semibold text-gray-600 disabled:opacity-50 hover:bg-white transition-all"
+                className="px-3 py-1.5 border border-gray-200 rounded-lg text-xs font-bold text-gray-600 disabled:opacity-50 hover:bg-white transition-all"
               >
                 Prev
               </button>
-              <span className="px-2 text-[11px] font-semibold text-gray-500">
+              <span className="px-2 text-[11px] font-bold text-gray-500">
                 Page {page} of {totalPages || 1}
               </span>
               <button
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages || totalPages === 0}
-                className="px-3 py-1.5 border border-gray-200 rounded-lg text-xs font-semibold text-gray-600 disabled:opacity-50 hover:bg-white transition-all"
+                className="px-3 py-1.5 border border-gray-200 rounded-lg text-xs font-bold text-gray-600 disabled:opacity-50 hover:bg-white transition-all"
               >
                 Next
               </button>

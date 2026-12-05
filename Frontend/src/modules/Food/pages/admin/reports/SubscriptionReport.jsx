@@ -87,7 +87,7 @@ export default function SubscriptionReport() {
       <div className="w-full max-w-full">
         {/* Page Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-          <h1 className="text-2xl font-semibold text-slate-900">Subscription Report</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Subscription Report</h1>
         </div>
 
         {/* Search Data Section */}
@@ -107,7 +107,7 @@ export default function SubscriptionReport() {
                   <option value="All restaurants">All restaurants</option>
                   <option value="Cheese Burger">Cheese Burger</option>
                   <option value="Cheesy Restaurant">Cheesy Restaurant</option>
-                  <option value="TEST">Test</option>
+                  <option value="TEST">TEST</option>
                   <option value="Frying Nemo">Frying Nemo</option>
                   <option value="Tasty Lunch">Tasty Lunch</option>
                 </select>
@@ -164,7 +164,7 @@ export default function SubscriptionReport() {
                 <Filter className="w-4 h-4" />
                 Filter
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[11px] flex items-center justify-center font-semibold">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -176,7 +176,7 @@ export default function SubscriptionReport() {
         {/* Subscription Report Table Section */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <h2 className="text-xl font-semibold text-slate-900">Subscription Report ({totalSubscriptions})</h2>
+            <h2 className="text-xl font-bold text-slate-900">Subscription Report ({totalSubscriptions})</h2>
 
             <div className="flex items-center gap-3">
               <div className="relative flex-1 sm:flex-initial min-w-[250px]">
@@ -194,7 +194,7 @@ export default function SubscriptionReport() {
                 <DropdownMenuTrigger asChild>
                   <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                     <Download className="w-4 h-4" />
-                    <span className="text-black font-semibold">Export</span>
+                    <span className="text-black font-bold">Export</span>
                     <ChevronDown className="w-3 h-3" />
                   </button>
                 </DropdownMenuTrigger>
@@ -233,61 +233,61 @@ export default function SubscriptionReport() {
             <table className="w-full">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>SI</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Transaction Id</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Transaction Date</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Restaurant Name</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Package Name</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Duration</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Pricing</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Payment Status</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-700">
+                  <th className="px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-1">
                       <span>Payment Method</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium text-slate-700">Action</th>
+                  <th className="px-4 py-3 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-100">
@@ -327,7 +327,7 @@ export default function SubscriptionReport() {
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-medium text-green-600">{subscription.pricing}</span>
-                          <span className="px-2 py-1 rounded-full text-[11px] font-medium bg-green-100 text-green-700">
+                          <span className="px-2 py-1 rounded-full text-[10px] font-medium bg-green-100 text-green-700">
                             {subscription.paymentStatus}
                           </span>
                         </div>

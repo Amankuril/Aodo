@@ -136,7 +136,7 @@ const GlobalDocuments = () => {
     <button
       type="button"
       onClick={() => handleToggleStatus(item)}
-      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
         item.active
           ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
           : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -246,11 +246,11 @@ const GlobalDocuments = () => {
             <table className="min-w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Name</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Account Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Image Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Status</th>
-                  <th className="px-6 py-4 text-right text-xs font-medium text-gray-500">Action</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Name</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Account Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Image Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Status</th>
+                  <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -289,14 +289,14 @@ const GlobalDocuments = () => {
             <table className="min-w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Label</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Field Key</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Field Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Account Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Order</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Required</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500">Status</th>
-                  <th className="px-6 py-4 text-right text-xs font-medium text-gray-500">Action</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Label</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Field Key</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Field Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Account Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Order</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Required</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Status</th>
+                  <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -320,7 +320,7 @@ const GlobalDocuments = () => {
                       <td className="px-6 py-4 text-sm text-gray-700">{typeLabel(item.account_type)}</td>
                       <td className="px-6 py-4 text-sm text-gray-700">{index + 1}</td>
                       <td className="px-6 py-4">
-                        <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
+                        <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
                           item.is_required ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-600'
                         }`}>
                           {item.is_required ? 'Required' : 'Optional'}

@@ -175,7 +175,7 @@ export default function BrandsPage() {
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
+            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-5 py-3">Brand</th>
                 <th className="px-5 py-3">Owner</th>
@@ -202,7 +202,7 @@ export default function BrandsPage() {
                     <span className="ml-2 text-xs text-slate-500">{b.outlets?.open ?? 0} open · {b.outlets?.pending ?? 0} waiting</span>
                   </td>
                   <td className="px-5 py-3">
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${b.status === "active" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{b.status === "active" ? "Active" : "Inactive"}</span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${b.status === "active" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{b.status === "active" ? "Active" : "Inactive"}</span>
                   </td>
                   <td className="px-5 py-3 text-right text-slate-400"><ChevronRight className="inline h-4 w-4" /></td>
                 </tr>

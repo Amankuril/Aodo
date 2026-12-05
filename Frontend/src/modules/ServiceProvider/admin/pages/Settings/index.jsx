@@ -462,10 +462,10 @@ const AdminSettings = () => {
       {/* Profile Settings Card */}
       <div onClick={() => setActiveView('profile')}
         className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
-        <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-slate-100 transition-colors">
+        <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-100 transition-colors">
           <FiUser className="w-6 h-6 text-blue-600" />
         </div>
-        <h3 className="text-lg font-semibold text-gray-800 mb-2">Profile Settings</h3>
+        <h3 className="text-lg font-bold text-gray-800 mb-2">Profile Settings</h3>
         <p className="text-sm text-gray-500">Manage your personal account details and password</p>
       </div>
 
@@ -473,10 +473,10 @@ const AdminSettings = () => {
       {isSuperAdmin && (
         <div onClick={() => setActiveView('financial')}
           className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
-          <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-slate-100 transition-colors">
+          <div className="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-100 transition-colors">
             <FiDollarSign className="w-6 h-6 text-green-600" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">Financial Info</h3>
+          <h3 className="text-lg font-bold text-gray-800 mb-2">Financial Info</h3>
           <p className="text-sm text-gray-500">Configure charges, commissions, and billing details</p>
         </div>
       )}
@@ -485,10 +485,10 @@ const AdminSettings = () => {
       {isSuperAdmin && (
         <div onClick={() => setActiveView('system')}
           className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
-          <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-slate-100 transition-colors">
+          <div className="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-100 transition-colors">
             <FiSettings className="w-6 h-6 text-purple-600" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">System & Support</h3>
+          <h3 className="text-lg font-bold text-gray-800 mb-2">System & Support</h3>
           <p className="text-sm text-gray-500">Manage auto-assignment and help contact info</p>
         </div>
       )}
@@ -497,10 +497,10 @@ const AdminSettings = () => {
       {isSuperAdmin && (
         <div onClick={() => setActiveView('cities')}
           className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
-          <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-slate-100 transition-colors">
-            <FiMapPin className="w-6 h-6 text-emerald-600" />
+          <div className="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-teal-100 transition-colors">
+            <FiMapPin className="w-6 h-6 text-teal-600" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">City Management</h3>
+          <h3 className="text-lg font-bold text-gray-800 mb-2">City Management</h3>
           <p className="text-sm text-gray-500">Manage operational cities and default location</p>
         </div>
       )}
@@ -509,10 +509,10 @@ const AdminSettings = () => {
       {isSuperAdmin && (
         <div onClick={() => setActiveView('admins')}
           className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
-          <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-slate-100 transition-colors">
+          <div className="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-amber-100 transition-colors">
             <FiUsers className="w-6 h-6 text-amber-600" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">Manage Admins</h3>
+          <h3 className="text-lg font-bold text-gray-800 mb-2">Manage Admins</h3>
           <p className="text-sm text-gray-500">Add, remove, and view all system administrators</p>
         </div>
       )}
@@ -539,23 +539,23 @@ const AdminSettings = () => {
           <motion.div key="profile" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.2 }}>
             <div className="max-w-2xl mx-auto bg-white rounded-xl p-8 shadow-sm border border-gray-100">
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-semibold text-2xl">
+                <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-2xl">
                   {profile.name ? profile.name.charAt(0).toUpperCase() : <FiUser />}
                 </div>
                 <div>
-                  <h2 className="text-xl font-semibold text-gray-800">{profile.name || 'Admin'}</h2>
+                  <h2 className="text-xl font-bold text-gray-800">{profile.name || 'Admin'}</h2>
                   <div className="flex flex-wrap items-center gap-2 mt-1">
                     <p className="text-sm text-gray-500 flex items-center gap-1">
                       {isSuperAdmin && <FiShield className="text-amber-500" />}
                       {isSuperAdmin ? 'Super Admin' : 'Admin'} • {profile.email}
                     </p>
                     {profile.role !== 'super_admin' ? (
-                      <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[11px] font-semibold rounded-lg border border-emerald-100 flex items-center gap-1">
+                      <span className="px-2 py-0.5 bg-teal-50 text-teal-700 text-[10px] font-bold rounded-lg border border-teal-100 flex items-center gap-1">
                         <FiMapPin className="w-2.5 h-2.5" />
                         {profile.assignedCity || 'Restricted Access'}
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 bg-amber-50 text-amber-700 text-[11px] font-semibold rounded-lg border border-amber-100">
+                      <span className="px-2 py-0.5 bg-amber-50 text-amber-700 text-[10px] font-bold rounded-lg border border-amber-100">
                         Global Access
                       </span>
                     )}
@@ -571,7 +571,7 @@ const AdminSettings = () => {
                 </div>
 
                 <div className="pt-6 border-t border-gray-100 space-y-4">
-                  <h3 className="text-sm font-medium text-gray-900">Change Password</h3>
+                  <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide">Change Password</h3>
                   <div className="space-y-4">
                     <div className="relative">
                       <input type={showCurrentPassword ? "text" : "password"} name="currentPassword" value={profile.currentPassword} onChange={handleProfileChange}
@@ -604,7 +604,7 @@ const AdminSettings = () => {
 
                 <div className="flex justify-end pt-6">
                   <button type="submit" disabled={profileLoading}
-                    className="px-8 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 flex items-center gap-2 disabled:opacity-70 shadow-lg transition-all">
+                    className="px-8 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 flex items-center gap-2 disabled:opacity-70 shadow-lg shadow-blue-200 transition-all">
                     {profileLoading ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <FiSave className="w-5 h-5" />}
                     Update Profile
                   </button>
@@ -626,92 +626,92 @@ const AdminSettings = () => {
                   <div className="p-2 bg-green-100 rounded-lg">
                     <FiDollarSign className="w-5 h-5 text-green-600" />
                   </div>
-                  <h2 className="text-lg font-semibold text-gray-800">Financial Configuration</h2>
+                  <h2 className="text-lg font-bold text-gray-800">Financial Configuration</h2>
                 </div>
 
                 <form onSubmit={handleFinancialSave} className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">Visit Charges (₹)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Visit Charges (₹)</label>
                       <input type="number" name="visitedCharges" value={financialSettings.visitedCharges} onChange={handleFinancialChange}
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 capitalize mb-1.5">{providerLabel} Cash Limit (₹)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">{providerLabel} Cash Limit (₹)</label>
                       <input type="number" name="vendorCashLimit" value={financialSettings.vendorCashLimit} onChange={handleFinancialChange}
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">Service GST (%)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Service GST (%)</label>
                       <input type="number" name="serviceGstPercentage" value={financialSettings.serviceGstPercentage} onChange={handleFinancialChange}
                         min="0" max="100"
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
-                      <p className="text-[11px] text-gray-400 mt-1">GST rate applied to services</p>
+                      <p className="text-[10px] text-gray-400 mt-1">GST rate applied to services</p>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">Parts GST (%)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Parts GST (%)</label>
                       <input type="number" name="partsGstPercentage" value={financialSettings.partsGstPercentage} onChange={handleFinancialChange}
                         min="0" max="100"
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
-                      <p className="text-[11px] text-gray-400 mt-1">GST rate applied to parts &amp; materials</p>
+                      <p className="text-[10px] text-gray-400 mt-1">GST rate applied to parts &amp; materials</p>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">Service Payout (%)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Service Payout (%)</label>
                       <input type="number" name="servicePayoutPercentage" value={financialSettings.servicePayoutPercentage} onChange={handleFinancialChange}
                         min="0" max="100"
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
-                      <p className="text-[11px] text-gray-400 mt-1">{providerLabel} keeps this % of service charges</p>
+                      <p className="text-[10px] text-gray-400 mt-1">{providerLabel} keeps this % of service charges</p>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">Parts Payout (%)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Parts Payout (%)</label>
                       <input type="number" name="partsPayoutPercentage" value={financialSettings.partsPayoutPercentage} onChange={handleFinancialChange}
                         min="0" max="100"
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
-                      <p className="text-[11px] text-gray-400 mt-1">{providerLabel} keeps this % of parts charges</p>
+                      <p className="text-[10px] text-gray-400 mt-1">{providerLabel} keeps this % of parts charges</p>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">TDS Percentage (%)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">TDS Percentage (%)</label>
                       <input type="number" name="tdsPercentage" value={financialSettings.tdsPercentage} onChange={handleFinancialChange}
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">Platform Fee (%)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Platform Fee (%)</label>
                       <input type="number" name="platformFeePercentage" value={financialSettings.platformFeePercentage} onChange={handleFinancialChange}
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
-                      <p className="text-[11px] text-gray-400 mt-1">Fee charged on {providerLabel.toLowerCase()} withdrawals</p>
+                      <p className="text-[10px] text-gray-400 mt-1">Fee charged on {providerLabel.toLowerCase()} withdrawals</p>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">Cancellation Penalty (₹)</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Cancellation Penalty (₹)</label>
                       <input type="number" name="cancellationPenalty" value={financialSettings.cancellationPenalty} onChange={handleFinancialChange}
                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
                     </div>
                     <div className="pt-4 border-t border-gray-100 md:col-span-2">
-                      <h4 className="text-xs font-semibold text-gray-700 mb-3">Booking Timing & Waves</h4>
+                      <h4 className="text-xs font-bold text-gray-700 uppercase mb-3">Booking Timing & Waves</h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-xs font-semibold text-gray-500 mb-1.5">Max Global Search Time (Mins)</label>
+                          <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Max Global Search Time (Mins)</label>
                           <input type="number" name="maxSearchTime" value={financialSettings.maxSearchTime} onChange={handleFinancialChange}
                             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
-                          <p className="text-[11px] text-gray-400 mt-1">Total time to find a {providerLabel.toLowerCase()} before search is auto-cancelled</p>
+                          <p className="text-[10px] text-gray-400 mt-1">Total time to find a {providerLabel.toLowerCase()} before search is auto-cancelled</p>
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-gray-500 mb-1.5">Wave Alert Threshold (Secs)</label>
+                          <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Wave Alert Threshold (Secs)</label>
                           <input type="number" name="waveDuration" value={financialSettings.waveDuration} onChange={handleFinancialChange}
                             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
-                          <p className="text-[11px] text-gray-400 mt-1">Time waited before alerting the next batch of {providersLabel.toLowerCase()}</p>
+                          <p className="text-[10px] text-gray-400 mt-1">Time waited before alerting the next batch of {providersLabel.toLowerCase()}</p>
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-gray-500 mb-1.5">Global Search Radius (Km)</label>
+                          <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">Global Search Radius (Km)</label>
                           <input type="number" name="searchRadius" value={financialSettings.searchRadius} onChange={handleFinancialChange}
                             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-green-500 transition-all" />
-                          <p className="text-[11px] text-gray-400 mt-1">Default distance to hunt for {providersLabel.toLowerCase()} around booking location</p>
+                          <p className="text-[10px] text-gray-400 mt-1">Default distance to hunt for {providersLabel.toLowerCase()} around booking location</p>
                         </div>
                       </div>
                     </div>
                   </div>
                   <div className="flex justify-end pt-2">
                     <button type="submit" disabled={loading}
-                      className="px-6 py-2.5 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 flex items-center gap-2 disabled:opacity-60 shadow-lg">
+                      className="px-6 py-2.5 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 flex items-center gap-2 disabled:opacity-60 shadow-lg shadow-green-200">
                       {loading ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <FiSave className="w-4 h-4" />}
                       Save Changes
                     </button>
@@ -727,7 +727,7 @@ const AdminSettings = () => {
                       <FiFileText className="w-5 h-5 text-indigo-600" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-semibold text-gray-800">Billing & Company Details</h2>
+                      <h2 className="text-lg font-bold text-gray-800">Billing & Company Details</h2>
                       <p className="text-xs text-gray-500">For invoices and tax documents</p>
                     </div>
                   </div>
@@ -741,7 +741,7 @@ const AdminSettings = () => {
 
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-gray-500 mb-1">Gstin</label>
+                        <label className="block text-xs font-medium text-gray-500 mb-1">GSTIN</label>
                         <input type="text" name="companyGSTIN" value={billingSettings.companyGSTIN} onChange={handleBillingChange}
                           className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-indigo-500 uppercase" />
                       </div>
@@ -790,7 +790,7 @@ const AdminSettings = () => {
                     </div>
 
                     <div className="pt-4 border-t border-gray-100">
-                      <h4 className="text-xs font-semibold text-gray-700 mb-3">Invoice Settings</h4>
+                      <h4 className="text-xs font-bold text-gray-700 mb-3">Invoice Settings</h4>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-medium text-gray-500 mb-1">Prefix</label>
@@ -831,7 +831,7 @@ const AdminSettings = () => {
                   <div className="p-2 bg-gray-100 rounded-lg">
                     <FiSettings className="w-5 h-5 text-gray-600" />
                   </div>
-                  <h2 className="text-lg font-semibold text-gray-800">System Preferences</h2>
+                  <h2 className="text-lg font-bold text-gray-800">System Preferences</h2>
                 </div>
 
                 <div className="space-y-4">
@@ -886,7 +886,7 @@ const AdminSettings = () => {
                   <div className="p-2 bg-blue-100 rounded-lg">
                     <FiHeadphones className="w-5 h-5 text-blue-600" />
                   </div>
-                  <h2 className="text-lg font-semibold text-gray-800">Contact & Support</h2>
+                  <h2 className="text-lg font-bold text-gray-800">Contact & Support</h2>
                 </div>
 
                 <form onSubmit={handleSupportSave} className="space-y-4">
@@ -909,7 +909,7 @@ const AdminSettings = () => {
 
                   <div className="flex justify-end pt-2">
                     <button type="submit" disabled={supportLoading}
-                      className="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 flex items-center gap-2 disabled:opacity-60 shadow-lg">
+                      className="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 flex items-center gap-2 disabled:opacity-60 shadow-lg shadow-blue-200">
                       {supportLoading ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <FiSave className="w-4 h-4" />}
                       Save Details
                     </button>
@@ -940,12 +940,12 @@ const AdminSettings = () => {
                       <FiUsers className="w-5 h-5 text-amber-600" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-semibold text-gray-800">Admin Management</h2>
+                      <h2 className="text-xl font-bold text-gray-800">Admin Management</h2>
                       <p className="text-sm text-gray-500">Total {admins.length} administrators found</p>
                     </div>
                   </div>
                   <button onClick={() => { setNewAdmin({ name: '', email: '', password: '', role: 'admin', cityId: '' }); setShowAddAdmin(!showAddAdmin); }}
-                    className={`px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 shadow-lg transition-all ${showAddAdmin ? 'bg-gray-100 text-gray-600' : 'bg-amber-600 text-white hover:bg-amber-700 '}`}>
+                    className={`px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 shadow-lg transition-all ${showAddAdmin ? 'bg-gray-100 text-gray-600' : 'bg-amber-600 text-white hover:bg-amber-700 shadow-amber-100'}`}>
                     {showAddAdmin ? <FiX className="w-4 h-4" /> : <FiPlus className="w-4 h-4" />}
                     {showAddAdmin ? 'Cancel' : 'Add New Admin'}
                   </button>
@@ -956,7 +956,7 @@ const AdminSettings = () => {
                   {showAddAdmin && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="border-b border-gray-100 bg-amber-50/50">
                       <form onSubmit={handleCreateAdmin} className="p-6">
-                        <h3 className="text-sm font-semibold text-gray-800 mb-4">{newAdmin.id ? 'Edit Administrator' : 'Create New Administrator'}</h3>
+                        <h3 className="text-sm font-bold text-gray-800 mb-4">{newAdmin.id ? 'Edit Administrator' : 'Create New Administrator'}</h3>
                         <div className="grid grid-cols-1 md:grid-cols-5 gap-4"> {/* Increased columns */}
                           <input type="text" placeholder="Full Name" value={newAdmin.name} onChange={e => setNewAdmin(p => ({ ...p, name: e.target.value.replace(/\\d/g, '') }))}
                             className="px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200" />
@@ -1004,7 +1004,7 @@ const AdminSettings = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-gray-50 text-gray-600 text-xs border-b border-gray-100">
+                      <tr className="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-100">
                         <th className="px-6 py-4 font-semibold">Administrator</th>
                         <th className="px-6 py-4 font-semibold">Role</th>
                         <th className="px-6 py-4 font-semibold">Assigned City</th>
@@ -1017,7 +1017,7 @@ const AdminSettings = () => {
                         <tr key={admin._id} className="hover:bg-gray-50/50 transition-colors">
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 rounded-full flex items-center justify-center font-semibold text-gray-600 shadow-sm border border-white" bg-gray-100>
+                              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center font-bold text-gray-600 shadow-sm border border-white">
                                 {admin.name?.charAt(0).toUpperCase()}
                               </div>
                               <div>
@@ -1027,7 +1027,7 @@ const AdminSettings = () => {
                             </div>
                           </td>
                           <td className="px-6 py-4">
-                            <span className={`px-3 py-1 text-xs font-medium rounded-full border ${admin.role === 'super_admin'
+                            <span className={`px-3 py-1 text-xs font-bold rounded-full border ${admin.role === 'super_admin'
                               ? 'bg-amber-50 text-amber-700 border-amber-100'
                               : 'bg-blue-50 text-blue-700 border-blue-100'
                               }`}>
@@ -1036,7 +1036,7 @@ const AdminSettings = () => {
                           </td>
                           <td className="px-6 py-4">
                             {admin.cityId ? (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">
                                 {admin.cityId.name || 'Unknown City'}
                               </span>
                             ) : (

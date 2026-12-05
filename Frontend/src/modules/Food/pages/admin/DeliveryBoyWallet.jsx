@@ -66,7 +66,7 @@ export default function DeliveryBoyWallet() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
             <PiggyBank className="w-5 h-5 text-emerald-600" />
-            <h1 className="text-2xl font-semibold text-slate-900">Delivery boy Wallet</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Delivery boy Wallet</h1>
           </div>
           <p className="text-sm text-slate-600 mt-1">
             View each delivery boy&apos;s wallet details: name, ID, remaining cash limit, pocket balance, cash collected, total earning, bonus, total withdrawal, cash in hand.
@@ -76,7 +76,7 @@ export default function DeliveryBoyWallet() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-semibold text-slate-900">Wallets</h2>
+              <h2 className="text-xl font-bold text-slate-900">Wallets</h2>
               <span className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                 {total}
               </span>
@@ -103,16 +103,16 @@ export default function DeliveryBoyWallet() {
               <table className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">#</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Name</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">ID</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Remaining cash limit</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Pocket balance</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Cash collected</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Total earning</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Bonus</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Total withdrawal</th>
-                    <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">Cash in hand</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">#</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Name</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">ID</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Remaining cash limit</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Pocket balance</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Cash collected</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Total earning</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Bonus</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Total withdrawal</th>
+                    <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">Cash in hand</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-100">

@@ -40,7 +40,7 @@ export default function ViewOrderDetectDeliveryDialog({ isOpen, onOpenChange, or
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-slate-200">
           <div>
-            <h2 className="text-2xl font-semibold text-slate-900">Order Details</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Order Details</h2>
             <p className="text-sm text-slate-500 mt-1">Order ID: #{order.orderId}</p>
           </div>
           <button

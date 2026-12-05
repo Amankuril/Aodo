@@ -181,7 +181,7 @@ const NegativeBalanceDrivers = () => {
                     <td className="px-6 py-4 text-sm text-gray-600 capitalize">{item.transport_type || '-'}</td>
                     <td className="px-6 py-4 text-sm">
                       <span
-                        className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
+                        className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
                           item.approve ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
                         }`}
                       >

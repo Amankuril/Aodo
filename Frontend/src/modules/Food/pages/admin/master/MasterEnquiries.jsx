@@ -124,11 +124,11 @@ export default function MasterEnquiries() {
               onClick={() => setRating(rating === String(n) ? "" : String(n))}
               aria-pressed={rating === String(n)}
               className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
-                rating === String(n) ? "bg-white text-slate-900 ring-1 ring-slate-200" : "text-slate-500 hover:bg-white hover:text-slate-800"
+                rating === String(n) ? "bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-amber-500/30" : "text-slate-500 hover:bg-white hover:text-slate-800"
               }`}
             >
               {n}
-              <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+              <Star className={`h-3 w-3 ${rating === String(n) ? "fill-white text-white" : "fill-amber-400 text-amber-400"}`} />
             </button>
           ))}
         </div>
@@ -162,7 +162,7 @@ export default function MasterEnquiries() {
               const open = Boolean(openIds[m.id])
               const isNew = m.status === "new"
               return (
-                <li key={m.id} className={`flex gap-3.5 p-5 transition-colors ${isNew ? "bg-indigo-50/50" : ""}`}>
+                <li key={m.id} className={`flex gap-3.5 p-5 transition-colors ${isNew ? "bg-gradient-to-r from-indigo-50/60 to-white" : ""}`}>
                   <div className="relative h-fit">
                     <Avatar name={m.name || m.email} size="h-11 w-11" />
                     {isNew && <span aria-label="New" className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full bg-indigo-600 ring-2 ring-white" />}

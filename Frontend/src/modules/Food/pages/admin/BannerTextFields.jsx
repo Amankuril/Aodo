@@ -61,19 +61,19 @@ export function BannerPreview({ image, title, value }) {
           {(value.badge || value.showCountdown) && (
             <div className="flex flex-wrap items-center gap-1.5" style={{ justifyContent: ALIGN[col] }}>
               {value.badge && (
-                <span className="rounded px-2 py-0.5 text-[11px] font-semibold text-white" style={{ background: value.accentColor }}>
+                <span className="rounded px-2 py-0.5 text-[10px] font-extrabold tracking-widest text-white" style={{ background: value.accentColor }}>
                   {value.badge}
                 </span>
               )}
               {value.showCountdown && value.endDate && (
-                <span className="rounded px-1.5 py-0.5 text-[11px] font-semibold" style={{ background: light ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.45)", color: light ? "#111827" : "#fff" }}>
+                <span className="rounded px-1.5 py-0.5 text-[10px] font-bold" style={{ background: light ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.45)", color: light ? "#111827" : "#fff" }}>
                   Ends in …
                 </span>
               )}
             </div>
           )}
           {title && (
-            <div className="text-lg font-semibold leading-snug" style={{ color: value.textColor, textShadow: light ? "none" : "0 1px 6px rgba(0,0,0,0.4)" }}>
+            <div className="text-lg font-extrabold leading-snug" style={{ color: value.textColor, textShadow: light ? "none" : "0 1px 6px rgba(0,0,0,0.4)" }}>
               {title}
             </div>
           )}
@@ -83,7 +83,7 @@ export function BannerPreview({ image, title, value }) {
             </div>
           )}
           {value.ctaText && (
-            <span className="mt-0.5 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-white" style={{ background: value.accentColor }}>
+            <span className="mt-0.5 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-extrabold text-white" style={{ background: value.accentColor }}>
               {value.ctaText} →
             </span>
           )}
@@ -98,7 +98,7 @@ export default function BannerTextFields({ value, onChange, image, title, canHav
   const label = "block text-xs font-semibold text-slate-700 mb-1.5"
   return (
     <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-      <h3 className="mb-3 text-sm font-semibold text-slate-800">Words on the banner</h3>
+      <h3 className="mb-3 text-sm font-bold text-slate-800">Words on the banner</h3>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-4">
           <div>
@@ -135,7 +135,7 @@ export default function BannerTextFields({ value, onChange, image, title, canHav
                   onClick={() => onChange("textPosition", p)}
                   title={p.replace("-", " ")}
                   aria-label={p.replace("-", " ")}
-                  className={`h-7 w-10 rounded border text-[11px] font-semibold ${value.textPosition === p ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100"}`}
+                  className={`h-7 w-10 rounded border text-[10px] font-bold ${value.textPosition === p ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100"}`}
                 >
                   {p === "center" ? "C" : p.split("-").map((s) => s[0].toUpperCase()).join("")}
                 </button>

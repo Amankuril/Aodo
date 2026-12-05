@@ -123,7 +123,7 @@ export default function OutletReviews() {
     <div className="space-y-4 p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Outlet reviews</h1>
+          <h1 className="text-xl font-bold text-slate-900">Outlet reviews</h1>
           <p className="text-sm text-slate-500">
             Outlet detail changes sent by restaurants. The old details stay live while a change waits.
           </p>
@@ -210,7 +210,7 @@ export default function OutletReviews() {
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-sm">
-                      <thead className="bg-slate-50 text-left text-xs font-medium text-slate-500">
+                      <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                         <tr>
                           <th className="px-4 py-2">Detail</th>
                           <th className="px-4 py-2">Live now</th>

@@ -195,13 +195,13 @@ export default function NotificationBroadcast() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
         <div className="flex items-start gap-4 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
             <BellRing className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Broadcast Notification</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Broadcast Notification</h1>
             <p className="text-sm text-slate-500 mt-1">
               Send one notification to all, role-based, or selected recipients without touching other admin flows.
             </p>
@@ -248,7 +248,7 @@ export default function NotificationBroadcast() {
           </label>
 
           {form.targetType === "CUSTOM" && (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-4">
+            <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-4 space-y-4">
               <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
                 <Search className="w-4 h-4 text-slate-400" />
                 <input
@@ -316,10 +316,10 @@ export default function NotificationBroadcast() {
         </form>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
         <div className="flex items-center justify-between gap-4 mb-4">
           <div>
-            <h2 className="text-xl font-semibold text-slate-900">History</h2>
+            <h2 className="text-xl font-bold text-slate-900">History</h2>
             <p className="text-sm text-slate-500">Latest sent broadcasts and their targets.</p>
           </div>
         </div>

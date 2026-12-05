@@ -151,16 +151,16 @@ const DeletedOwners = () => {
                   <table className="w-full text-left">
                     <thead className="bg-gray-50">
                       <tr>
-                        <th className="px-3 py-4 text-sm font-semibold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
                           Name
                         </th>
-                        <th className="px-3 py-4 text-sm font-semibold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
                           Email
                         </th>
-                        <th className="px-3 py-4 text-sm font-semibold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
                           Mobile Number
                         </th>
-                        <th className="px-3 py-4 text-sm font-semibold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
                           Action
                         </th>
                       </tr>
@@ -172,7 +172,7 @@ const DeletedOwners = () => {
                             <div className="flex flex-col items-center gap-4 text-slate-400">
                               <Loader2
                                 size={34}
-                                className="animate-spin text-emerald-500"
+                                className="animate-spin text-teal-500"
                               />
                               <p className="text-sm font-semibold">
                                 Loading deleted owners...
@@ -244,7 +244,7 @@ const DeletedOwners = () => {
 
               <button
                 type="button"
-                className="absolute -right-1 top-[66%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-slate-900">
+                className="absolute -right-1 top-[66%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-teal-500 text-white shadow-xl transition-colors hover:bg-teal-600">
                 <Menu size={24} />
               </button>
             </div>

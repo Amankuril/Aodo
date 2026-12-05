@@ -486,7 +486,7 @@ export default function EditRestaurant() {
               <ArrowLeft className="w-4 h-4 text-slate-700" />
             </button>
             <div>
-              <h1 className="text-2xl font-semibold text-slate-900">Edit Restaurant</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Edit Restaurant</h1>
               <p className="text-sm text-slate-500">
                 {restaurant?.name || restaurant?.restaurantName || restaurantId}
               </p>

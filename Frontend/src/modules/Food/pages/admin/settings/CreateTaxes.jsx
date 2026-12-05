@@ -71,7 +71,7 @@ export default function CreateTaxes() {
     <div className="p-4 lg:p-6 bg-slate-50 min-h-screen">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl lg:text-2xl font-semibold text-slate-900">
+          <h1 className="text-xl lg:text-2xl font-bold text-slate-900">
             All Taxes
           </h1>
         </div>
@@ -92,7 +92,7 @@ export default function CreateTaxes() {
             <DropdownMenuTrigger asChild>
               <button className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all">
                 <Download className="w-4 h-4" />
-                <span className="text-black font-semibold">Export</span>
+                <span className="text-black font-bold">Export</span>
                 <ChevronDown className="w-3 h-3" />
               </button>
             </DropdownMenuTrigger>
@@ -137,7 +137,7 @@ export default function CreateTaxes() {
           <h2 className="text-sm font-semibold text-slate-900">
             List of Taxes
           </h2>
-          <span className="inline-flex items-center justify-center min-w-[24px] h-6 text-xs font-medium rounded-full bg-slate-100 text-slate-700">
+          <span className="inline-flex items-center justify-center min-w-[24px] h-6 text-xs font-semibold rounded-full bg-slate-100 text-slate-700">
             {filtered.length}
           </span>
         </div>
@@ -147,7 +147,7 @@ export default function CreateTaxes() {
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 {visibleColumns.si && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>SI</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -155,7 +155,7 @@ export default function CreateTaxes() {
                   </th>
                 )}
                 {visibleColumns.name && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Tax Name</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -163,7 +163,7 @@ export default function CreateTaxes() {
                   </th>
                 )}
                 {visibleColumns.rate && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Tax Rate</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -171,7 +171,7 @@ export default function CreateTaxes() {
                   </th>
                 )}
                 {visibleColumns.status && (
-                  <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                     <div className="flex items-center gap-2">
                       <span>Status</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -179,7 +179,7 @@ export default function CreateTaxes() {
                   </th>
                 )}
                 {visibleColumns.actions && (
-                  <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
+                  <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                 )}
               </tr>
             </thead>

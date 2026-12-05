@@ -403,7 +403,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
               <User className="w-5 h-5 text-slate-600" />
-              <h1 className="text-2xl font-semibold text-slate-900">Deliveryman List</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Deliveryman List</h1>
             </div>
 
             <div className="flex items-center gap-3">
@@ -424,7 +424,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 title="Export as PDF"
               >
                 <FileText className="w-4 h-4" />
-                <span className="text-black font-semibold">PDF</span>
+                <span className="text-black font-bold">PDF</span>
               </button>
               <button
                 onClick={handleExportExcel}
@@ -432,7 +432,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 title="Export as Excel"
               >
                 <FileSpreadsheet className="w-4 h-4" />
-                <span className="text-black font-semibold">Excel</span>
+                <span className="text-black font-bold">Excel</span>
               </button>
               <button 
                 onClick={() => setIsSettingsOpen(true)}
@@ -477,7 +477,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
                     {visibleColumns.si && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>SI</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -485,7 +485,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.name && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Name</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -493,7 +493,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.contact && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Contact</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -501,7 +501,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.zone && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Zone</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -509,7 +509,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.totalOrders && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Total Orders</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -517,7 +517,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.pocketBalance && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Pocket Balance</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -525,7 +525,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.cashInHand && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Cash In Hand</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -533,7 +533,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.remainingCashLimit && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Remaining Cash Limit</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -541,7 +541,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.availabilityStatus && (
-                      <th className="px-6 py-4 text-left text-xs font-medium text-slate-700">
+                      <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                         <div className="flex items-center gap-2">
                           <span>Availability Status</span>
                           <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer hover:text-slate-600" />
@@ -549,7 +549,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       </th>
                     )}
                     {visibleColumns.actions && (
-                      <th className="px-6 py-4 text-center text-xs font-medium text-slate-700">Action</th>
+                      <th className="px-6 py-4 text-center text-[10px] font-bold text-slate-700 uppercase tracking-wider">Action</th>
                     )}
                   </tr>
                 </thead>
@@ -596,7 +596,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                                 </span>
                                 {dm.rating > 0 && (
                                   <div className="flex items-center gap-1">
-                                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                    <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                                     <span className="text-xs text-slate-600">{dm.rating.toFixed(1)}</span>
                                   </div>
                                 )}
@@ -707,7 +707,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
       <Dialog open={isViewOpen} onOpenChange={setIsViewOpen}>
         <DialogContent aria-describedby={undefined} className="max-w-3xl bg-white p-0 opacity-0 data-[state=open]:opacity-100 data-[state=closed]:opacity-0 transition-opacity duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:scale-100 data-[state=closed]:scale-100 max-h-[85vh] overflow-y-auto">
           <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-200">
-            <DialogTitle className="text-xl font-semibold text-slate-900">Delivery Partner Details</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-slate-900">Delivery Partner Details</DialogTitle>
           </DialogHeader>
           <div className="px-6 pb-6">
             {viewDetails ? (
@@ -729,30 +729,30 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                   </div>
                   <div className="flex-1 grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 capitalize flex items-center gap-1">
+                      <label className="text-xs font-semibold text-slate-500 uppercase flex items-center gap-1">
                         <User className="w-3 h-3" /> Name
                       </label>
                       <p className="text-sm font-medium text-slate-900 mt-1">{viewDetails.name || "N/A"}</p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 capitalize flex items-center gap-1">
+                      <label className="text-xs font-semibold text-slate-500 uppercase flex items-center gap-1">
                         <Mail className="w-3 h-3" /> Email
                       </label>
                       <p className="text-sm text-slate-900 mt-1">{viewDetails.email || "N/A"}</p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 capitalize flex items-center gap-1">
+                      <label className="text-xs font-semibold text-slate-500 uppercase flex items-center gap-1">
                         <Phone className="w-3 h-3" /> Phone
                       </label>
                       <p className="text-sm text-slate-900 mt-1">{viewDetails.phone || "N/A"}</p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Delivery ID</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Delivery ID</label>
                       <p className="text-sm font-medium text-slate-900 mt-1">{viewDetails.deliveryId || "N/A"}</p>
                     </div>
                     <DriverServicesPanel kind="rider" id={viewDetails._id} />
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Status</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Status</label>
                       <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
                         viewDetails.status === 'pending' ? 'bg-blue-100 text-blue-700' :
                         viewDetails.status === 'approved' || viewDetails.status === 'active' ? 'bg-green-100 text-green-700' :
@@ -764,7 +764,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                     </div>
                     {viewDetails.rejectionReason && (
                       <div className="col-span-2">
-                        <label className="text-xs font-semibold text-slate-500 text-red-600">Rejection Reason</label>
+                        <label className="text-xs font-semibold text-slate-500 uppercase text-red-600">Rejection Reason</label>
                         <div className="bg-red-50 border border-red-200 rounded-lg p-3 mt-1">
                           <p className="text-sm text-red-700 whitespace-pre-wrap">{viewDetails.rejectionReason}</p>
                         </div>
@@ -772,7 +772,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                     )}
                     {viewDetails.dateOfBirth && (
                       <div>
-                        <label className="text-xs font-semibold text-slate-500 capitalize flex items-center gap-1">
+                        <label className="text-xs font-semibold text-slate-500 uppercase flex items-center gap-1">
                           <Calendar className="w-3 h-3" /> Date of Birth
                         </label>
                         <p className="text-sm text-slate-900 mt-1">
@@ -782,7 +782,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                     )}
                     {viewDetails.gender && (
                       <div>
-                        <label className="text-xs font-semibold text-slate-500">Gender</label>
+                        <label className="text-xs font-semibold text-slate-500 uppercase">Gender</label>
                         <p className="text-sm text-slate-900 mt-1 capitalize">{viewDetails.gender || "N/A"}</p>
                       </div>
                     )}
@@ -792,43 +792,43 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 {/* Location Details */}
                 {viewDetails.location && (
                   <div className="pb-6 border-b border-slate-200">
-                    <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                       <MapPin className="w-4 h-4" /> Location Details
                     </h3>
                     <div className="grid grid-cols-2 gap-4">
                       {viewDetails.location.addressLine1 && (
                         <div className="col-span-2">
-                          <label className="text-xs font-semibold text-slate-500">Address Line 1</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Address Line 1</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.addressLine1}</p>
                         </div>
                       )}
                       {viewDetails.location.addressLine2 && (
                         <div className="col-span-2">
-                          <label className="text-xs font-semibold text-slate-500">Address Line 2</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Address Line 2</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.addressLine2}</p>
                         </div>
                       )}
                       {viewDetails.location.area && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Area</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Area</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.area}</p>
                         </div>
                       )}
                       {viewDetails.location.city && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">City</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">City</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.city}</p>
                         </div>
                       )}
                       {viewDetails.location.state && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">State</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">State</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.state}</p>
                         </div>
                       )}
                       {viewDetails.location.zipCode && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Zip Code</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Zip Code</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.location.zipCode}</p>
                         </div>
                       )}
@@ -839,31 +839,31 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 {/* Vehicle Details */}
                 {viewDetails.vehicle && (
                   <div className="pb-6 border-b border-slate-200">
-                    <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                       <Bike className="w-4 h-4" /> Vehicle Details
                     </h3>
                     <div className="grid grid-cols-4 gap-4">
                       {viewDetails.vehicle.brand && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Brand</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Brand</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.vehicle.brand}</p>
                         </div>
                       )}
                       {viewDetails.vehicle.model && (
                         <div className="text-right col-span-1">
-                          <label className="text-xs font-semibold text-slate-500">Model</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Model</label>
                           <p className="text-xs text-slate-900 mt-1">{viewDetails.vehicle.model}</p>
                         </div>
                       )}
                       {viewDetails.vehicle.number && (
                         <div className="col-span-2">
-                          <label className="text-xs font-semibold text-slate-500">Vehicle Number</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Vehicle Number</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.vehicle.number}</p>
                         </div>
                       )}
                       {viewDetails.vehicle.type && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Vehicle Type</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Vehicle Type</label>
                           <p className="text-sm text-slate-900 mt-1 capitalize">{viewDetails.vehicle.type}</p>
                         </div>
                       )}
@@ -873,42 +873,42 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
 
                 {/* Pocket Details */}
                 <div className="pb-6 border-b border-slate-200">
-                  <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                     <CreditCard className="w-4 h-4" /> Pocket Details
                   </h3>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Pocket Balance</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Pocket Balance</label>
                       <p className="text-sm font-medium text-slate-900 mt-1">
                         {formatCurrency(viewDetails.pocketBalance || viewDetails.walletSummary?.pocketBalance)}
                       </p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Cash In Hand</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Cash In Hand</label>
                       <p className="text-sm font-medium text-slate-900 mt-1">
                         {formatCurrency(viewDetails.cashInHand || viewDetails.walletSummary?.cashCollected)}
                       </p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Remaining Cash Limit</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Remaining Cash Limit</label>
                       <p className="text-sm font-medium text-slate-900 mt-1">
                         {formatCurrency(viewDetails.remainingCashLimit || viewDetails.walletSummary?.remainingCashLimit)}
                       </p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Total Earning</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Total Earning</label>
                       <p className="text-sm font-medium text-slate-900 mt-1">
                         {formatCurrency(viewDetails.totalEarning || viewDetails.walletSummary?.totalEarning)}
                       </p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Bonus</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Bonus</label>
                       <p className="text-sm font-medium text-slate-900 mt-1">
                         {formatCurrency(viewDetails.bonus || viewDetails.walletSummary?.bonus)}
                       </p>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Total Withdrawn</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Total Withdrawn</label>
                       <p className="text-sm font-medium text-slate-900 mt-1">
                         {formatCurrency(viewDetails.totalWithdrawn || viewDetails.walletSummary?.totalWithdrawn)}
                       </p>
@@ -919,14 +919,14 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 {/* Documents */}
                 {viewDetails.documents && (
                   <div className="pb-6 border-b border-slate-200">
-                    <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                       <FileCheck className="w-4 h-4" /> Documents
                     </h3>
                     <div className="grid grid-cols-2 gap-4">
                       {/* Aadhar */}
                       {viewDetails.documents.aadhar && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Aadhar Card</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Aadhar Card</label>
                           <div className="mt-2">
                             {viewDetails.documents.aadhar.number && (
                               <p className="text-sm text-slate-700 mb-1">Number: {viewDetails.documents.aadhar.number}</p>
@@ -948,7 +948,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       {/* PAN */}
                       {viewDetails.documents.pan && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">PAN Card</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">PAN Card</label>
                           <div className="mt-2">
                             {viewDetails.documents.pan.number && (
                               <p className="text-sm text-slate-700 mb-1">Number: {viewDetails.documents.pan.number}</p>
@@ -970,7 +970,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       {/* Driving License */}
                       {viewDetails.documents.drivingLicense && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Driving License</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Driving License</label>
                           <div className="mt-2">
                             {viewDetails.documents.drivingLicense.number && (
                               <p className="text-sm text-slate-700 mb-1">Number: {viewDetails.documents.drivingLicense.number}</p>
@@ -997,7 +997,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       {/* Vehicle RC */}
                       {viewDetails.documents.vehicleRC && (viewDetails.documents.vehicleRC.number || viewDetails.documents.vehicleRC.document) && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Vehicle RC</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Vehicle RC</label>
                           <div className="mt-2">
                             {viewDetails.documents.vehicleRC.number && (
                               <p className="text-sm text-slate-700 mb-1">Number: {viewDetails.documents.vehicleRC.number}</p>
@@ -1022,31 +1022,31 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 {/* Bank Details */}
                 {viewDetails.documents?.bankDetails && (
                   <div className="pb-6 border-b border-slate-200">
-                    <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                       <CreditCard className="w-4 h-4" /> Bank Details
                     </h3>
                     <div className="grid grid-cols-2 gap-4">
                       {viewDetails.documents.bankDetails.accountHolderName && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Account Holder Name</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Account Holder Name</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.documents.bankDetails.accountHolderName}</p>
                         </div>
                       )}
                       {viewDetails.documents.bankDetails.accountNumber && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Account Number</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Account Number</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.documents.bankDetails.accountNumber}</p>
                         </div>
                       )}
                       {viewDetails.documents.bankDetails.ifscCode && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">IFSC Code</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">IFSC Code</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.documents.bankDetails.ifscCode}</p>
                         </div>
                       )}
                       {viewDetails.documents.bankDetails.bankName && (
                         <div>
-                          <label className="text-xs font-semibold text-slate-500">Bank Name</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase">Bank Name</label>
                           <p className="text-sm text-slate-900 mt-1">{viewDetails.documents.bankDetails.bankName}</p>
                         </div>
                       )}
@@ -1058,13 +1058,13 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 <div className="grid grid-cols-2 gap-4">
                   {viewDetails.signupMethod && (
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Signup Method</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Signup Method</label>
                       <p className="text-sm text-slate-900 mt-1 capitalize">{viewDetails.signupMethod}</p>
                     </div>
                   )}
                   {viewDetails.phoneVerified !== undefined && (
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Phone Verified</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Phone Verified</label>
                       <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
                         viewDetails.phoneVerified ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                       }`}>
@@ -1074,7 +1074,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                   )}
                   {viewDetails.createdAt && (
                     <div>
-                      <label className="text-xs font-semibold text-slate-500">Joined Date</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase">Joined Date</label>
                       <p className="text-sm text-slate-900 mt-1">
                         {new Date(viewDetails.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </p>

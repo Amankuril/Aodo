@@ -57,7 +57,7 @@ const StatCard = ({ label, value, tone = 'teal' }) => {
   const toneClass =
     tone === 'rose'
       ? 'bg-rose-50 text-red-500'
-      : 'bg-emerald-50 text-emerald-500';
+      : 'bg-teal-50 text-teal-500';
 
   return (
     <div className="rounded border border-gray-200 bg-white px-4 py-5 shadow-sm">
@@ -131,7 +131,7 @@ const OwnerDetails = () => {
   if (isLoading) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-slate-400">
-        <Loader2 size={34} className="animate-spin text-emerald-500" />
+        <Loader2 size={34} className="animate-spin text-teal-500" />
         <p className="text-sm font-semibold">Loading owner profile...</p>
       </div>
     );
@@ -140,7 +140,7 @@ const OwnerDetails = () => {
   if (error || !owner) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-rose-50 text-rose-500">
           <AlertCircle size={32} />
         </div>
         <p className="text-sm font-semibold text-rose-600">{error || 'Owner not found'}</p>
@@ -164,7 +164,7 @@ const OwnerDetails = () => {
           <div className="rounded border border-gray-200 bg-white shadow-sm">
         <div className="grid gap-6 px-4 py-6 md:grid-cols-[1fr_1px_1fr] md:px-5">
           <div className="flex items-center gap-4">
-            <div className="flex h-[102px] w-[102px] shrink-0 items-center justify-center overflow-hidden rounded-full text-3xl font-semibold text-indigo-950 bg-slate-200">
+            <div className="flex h-[102px] w-[102px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-pink-200 via-violet-100 to-fuchsia-300 text-3xl font-bold text-indigo-950">
               {profileImage && !avatarFailed ? (
                 <img
                   src={profileImage}
@@ -201,7 +201,7 @@ const OwnerDetails = () => {
                 onClick={() => setActiveTab(tab)}
                 className={`border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
                   activeTab === tab
-                    ? 'border-emerald-500 bg-slate-50 text-gray-950'
+                    ? 'border-teal-500 bg-slate-50 text-gray-950'
                     : 'border-transparent text-gray-950 hover:bg-slate-50'
                 }`}
               >
@@ -240,7 +240,7 @@ const OwnerDetails = () => {
 
         <button
           type="button"
-          className="absolute -right-1 top-28 flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-slate-900"
+          className="absolute -right-1 top-28 flex h-14 w-14 items-center justify-center rounded-full bg-teal-500 text-white shadow-xl transition-colors hover:bg-teal-600"
         >
           <Menu size={24} />
         </button>

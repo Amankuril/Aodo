@@ -10,7 +10,7 @@ export default function DispatchFilterPanel({ isOpen, onClose, filters, setFilte
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-slate-900">Filter Orders</h2>
+          <h2 className="text-xl font-bold text-slate-900">Filter Orders</h2>
           <button
             onClick={onClose}
             className="p-2 hover:bg-slate-100 rounded-lg transition-colors"

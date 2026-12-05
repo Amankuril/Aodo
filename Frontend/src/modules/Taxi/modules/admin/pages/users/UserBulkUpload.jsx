@@ -385,7 +385,7 @@ const UserBulkUpload = () => {
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <div className="flex flex-col gap-4 mb-6 pb-4 border-b border-gray-100 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+                <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                   <UploadCloud size={18} />
                 </div>
                 <div>
@@ -445,7 +445,7 @@ const UserBulkUpload = () => {
                           className="hover:bg-gray-50/60 transition-colors">
                           <td className="px-4 py-3">
                             <div className="flex min-w-0 items-center gap-3">
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                                 <FileText size={18} />
                               </div>
                               <div className="min-w-0">

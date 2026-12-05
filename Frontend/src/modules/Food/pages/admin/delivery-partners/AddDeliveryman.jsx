@@ -72,11 +72,11 @@ export default function AddDeliveryman() {
       <div className="max-w-5xl mx-auto">
         <form onSubmit={submit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center"><Bike className="w-5 h-5 text-white" /></div>
-            <h1 className="text-2xl font-semibold text-slate-900">Add New Rider</h1>
+            <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center"><Bike className="w-5 h-5 text-white" /></div>
+            <h1 className="text-2xl font-bold text-slate-900">Add New Rider</h1>
           </div>
 
-          <h2 className="text-sm font-medium text-slate-900 mb-3">Personal details</h2>
+          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Personal details</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
             {text("name", "Full name *", { maxLength: 80 })}
             {text("phone", "Phone *", { inputMode: "numeric", maxLength: 14, placeholder: "10-digit mobile" })}
@@ -86,7 +86,7 @@ export default function AddDeliveryman() {
             {text("state", "State", { maxLength: 100 })}
           </div>
 
-          <h2 className="text-sm font-medium text-slate-900 mb-3">Vehicle and documents</h2>
+          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Vehicle and documents</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
             <div>
               <label className={label} htmlFor="vehicleType">Vehicle type</label>
@@ -104,7 +104,7 @@ export default function AddDeliveryman() {
             {text("aadharNumber", "Aadhaar number *", { inputMode: "numeric", maxLength: 14 })}
           </div>
 
-          <h2 className="text-sm font-medium text-slate-900 mb-3">Photos</h2>
+          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Photos</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {DOCS.map((d) => (
               <div key={d.key} className="border border-dashed border-slate-300 rounded-lg p-3">

@@ -88,7 +88,7 @@ const DriverSubscriptionCreate = () => {
           <ChevronRight size={12} />
           <Link to="/taxi/admin/drivers/subscription" className="hover:text-gray-700">Subscription</Link>
           <ChevronRight size={12} />
-          <span className="text-gray-700 font-medium">Create</span>
+          <span className="text-gray-700 uppercase font-medium">Create</span>
         </div>
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-semibold text-gray-900">Create Subscription</h1>
@@ -105,7 +105,7 @@ const DriverSubscriptionCreate = () => {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
             <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-              <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+              <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                 <Zap size={18} />
               </div>
               <div>

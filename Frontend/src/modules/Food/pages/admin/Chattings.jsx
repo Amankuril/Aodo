@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Search, Info, Settings, User } from "lucide-react"
+import { Search, Info, Settings } from "lucide-react"
 import { emptyConversations } from "@food/utils/adminFallbackData"
 
 export default function Chattings() {
@@ -27,7 +27,7 @@ export default function Chattings() {
             {/* Left Panel - Conversation List */}
             <div className="border-r border-slate-200 flex flex-col">
               <div className="p-6 border-b border-slate-200">
-                <h1 className="text-2xl font-semibold text-slate-900 mb-4">Conversation List</h1>
+                <h1 className="text-2xl font-bold text-slate-900 mb-4">Conversation List</h1>
                 
                 {/* Search Bar */}
                 <div className="relative mb-4">
@@ -94,7 +94,7 @@ export default function Chattings() {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <User className="w-[18px] h-[18px] text-slate-500" aria-hidden="true" />
+                              <span className="text-lg">👤</span>
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -136,7 +136,7 @@ export default function Chattings() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <User className="w-[18px] h-[18px] text-slate-500" aria-hidden="true" />
+                          <span className="text-lg">👤</span>
                         )}
                       </div>
                       <div>

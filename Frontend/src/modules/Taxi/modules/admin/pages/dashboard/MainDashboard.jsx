@@ -1,14 +1,50 @@
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, CircleAlert, RefreshCw, ShieldAlert } from 'lucide-react';
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  Activity,
+  AlertTriangle,
+  ArrowDownRight,
+  ArrowUpRight,
+  Car,
+  CheckCircle2,
+  ChevronRight,
+  CircleAlert,
+  Clock,
+  CreditCard,
+  IndianRupee,
+  Navigation,
+  Radio,
+  RefreshCw,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  TrendingDown,
+  TrendingUp,
+  UserCheck,
+  UserPlus,
+  Users,
+  Wallet,
+  XCircle,
+} from 'lucide-react';
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { adminService } from '../../services/adminService';
 import { BACKEND_LABEL } from '../../../../shared/api/runtimeConfig';
 
 const DASHBOARD_REFRESH_INTERVAL_MS = 20000;
-
-const ACCENT = '#c2410c';
-const AXIS_TICK = { fill: '#737373', fontSize: 12, fontFamily: 'JetBrains Mono, ui-monospace, monospace' };
 
 const formatCurrency = (value) => {
   const num = Number(value || 0);
@@ -18,102 +54,96 @@ const formatCurrency = (value) => {
   });
 };
 
-const compactRupees = (val) => {
-  const v = Number(val || 0);
-  if (v >= 10000000) return `₹${(v / 10000000).toFixed(1).replace(/\.0$/, '')}Cr`;
-  if (v >= 100000) return `₹${(v / 100000).toFixed(1).replace(/\.0$/, '')}L`;
-  if (v >= 1000) return `₹${(v / 1000).toFixed(1).replace(/\.0$/, '')}k`;
-  return `₹${v}`;
+const CustomTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="rounded-xl border border-slate-200 bg-white/95 p-3 text-xs shadow-lg backdrop-blur-sm">
+        <p className="font-semibold text-slate-800 mb-1">{label}</p>
+        {payload.map((entry, index) => (
+          <p key={`tooltip-${index}`} className="flex items-center gap-2 text-slate-600">
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
+            <span className="capitalize">{entry.name}:</span>
+            <span className="font-bold text-slate-900">
+              {entry.name.toLowerCase().includes('revenue') || entry.name.toLowerCase().includes('fare')
+                ? formatCurrency(entry.value)
+                : entry.value}
+            </span>
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
 };
 
-const ChartTooltip = ({ active, payload, label }) => {
-  if (!active || !payload?.length) return null;
+// ── Metric Card ──────────────────────────────────────────────────────────────
+const StatCard = ({ title, value, helper, icon: Icon, iconColor, iconBg, trend, badge, onClick }) => {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-[0_4px_12px_rgba(0,0,0,0.06)]">
-      <p className="font-medium text-slate-900">{label}</p>
-      <p className="mt-0.5 font-mono tabular-nums text-slate-600">{formatCurrency(payload[0].value)}</p>
+    <div
+      onClick={onClick}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e) => e.key === 'Enter' && onClick() : undefined}
+      className={`group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 ${
+        onClick ? 'cursor-pointer hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md' : ''
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">{title}</p>
+          <div className="mt-2 flex items-baseline gap-2">
+            <h3 className="text-2xl font-bold tracking-tight text-slate-900">{value}</h3>
+            {trend !== undefined && trend !== null && (
+              <span
+                className={`inline-flex items-center text-xs font-semibold ${
+                  trend >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                }`}
+              >
+                {trend >= 0 ? <TrendingUp size={13} className="mr-0.5" /> : <TrendingDown size={13} className="mr-0.5" />}
+                {Math.abs(trend)}%
+              </span>
+            )}
+          </div>
+          {helper && <p className="mt-1.5 text-xs text-slate-500 truncate">{helper}</p>}
+          {badge && (
+            <div className="mt-2.5">
+              <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold ${badge.className}`}>
+                {badge.text}
+              </span>
+            </div>
+          )}
+        </div>
+        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconBg} ${iconColor} transition-transform duration-200 group-hover:scale-105`}>
+          <Icon size={20} strokeWidth={2.2} />
+        </div>
+      </div>
+      {onClick && (
+        <div className="absolute right-2.5 bottom-2.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          <ArrowUpRight size={14} className="text-slate-400" />
+        </div>
+      )}
     </div>
   );
 };
 
-// A figure: label, number, one line of context. The whole card opens its list.
-const StatCard = ({ title, value, helper, flag = false, lead = false, onClick }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="group flex flex-col items-start rounded-xl border border-slate-200 bg-white px-5 py-4 text-left transition-colors hover:border-slate-300"
-  >
-    <span className="flex w-full items-center justify-between text-sm text-slate-500">
-      <span className="flex items-center gap-2">
-        {title}
-        {flag && <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-label="Needs attention" />}
-      </span>
-      <ArrowUpRight size={16} strokeWidth={1.5} className="text-slate-300 transition-colors group-hover:text-slate-500" />
-    </span>
-    <span className={`mt-2 font-mono text-2xl leading-tight tabular-nums ${lead ? 'text-[#c2410c]' : 'text-slate-900'}`}>{value}</span>
-    {helper && <span className="mt-1 line-clamp-1 text-xs text-slate-500">{helper}</span>}
-  </button>
-);
-
-// One row of a ranked list: label, figure, a thin bar for its share.
-const ShareRow = ({ label, value, share, note, color = '#a1a1aa' }) => (
-  <div className="py-2.5">
-    <div className="flex items-baseline justify-between gap-3 text-sm">
-      <span className="text-slate-700">
-        {label}
-        {note && <span className="ml-2 text-xs text-slate-400">{note}</span>}
-      </span>
-      <span className="flex items-baseline gap-3">
-        <span className="font-mono tabular-nums text-slate-900">{value}</span>
-        <span className="w-10 text-right font-mono text-xs tabular-nums text-slate-400">{share}%</span>
-      </span>
-    </div>
-    <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-100">
-      <div className="h-full rounded-full" style={{ width: `${share}%`, background: color }} />
-    </div>
-  </div>
-);
-
-const Panel = ({ title, subtitle, action, className = '', children }) => (
-  <section className={`flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white ${className}`}>
-    <div className="flex items-start justify-between gap-4 px-5 pt-4">
-      <div>
-        <h3 className="text-base font-medium text-slate-900">{title}</h3>
-        {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
-      </div>
-      {action}
-    </div>
-    <div className="flex-1 px-5 pb-4 pt-3">{children}</div>
-  </section>
-);
-
-const LinkButton = ({ onClick, children }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="inline-flex shrink-0 items-center gap-1 text-sm text-slate-600 transition-colors hover:text-slate-900"
-  >
-    {children} <ArrowUpRight size={14} strokeWidth={1.5} />
-  </button>
-);
-
+// ── Dashboard Skeleton Loader ────────────────────────────────────────────────
 const DashboardSkeleton = () => (
-  <div className="space-y-4">
+  <div className="space-y-6">
+    <div className="h-10 w-64 animate-pulse rounded-lg bg-slate-200" />
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={`skel-card-${i}`} className="h-[104px] animate-pulse rounded-xl border border-slate-200 bg-white" />
+        <div key={`skel-card-${i}`} className="h-32 animate-pulse rounded-2xl border border-slate-200 bg-white p-5" />
       ))}
     </div>
-    <div className="h-20 animate-pulse rounded-xl border border-slate-200 bg-white" />
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div className="h-80 animate-pulse rounded-xl border border-slate-200 bg-white lg:col-span-2" />
-      <div className="h-80 animate-pulse rounded-xl border border-slate-200 bg-white" />
+    <div className="h-24 animate-pulse rounded-2xl border border-slate-200 bg-white p-5" />
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2" />
+      <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white p-5" />
     </div>
   </div>
 );
 
-const pct = (part, whole) => (Number(whole) > 0 ? Math.min(100, Math.round((Number(part || 0) / Number(whole)) * 100)) : 0);
-
+// ── Main Dashboard ───────────────────────────────────────────────────────────
 export default function MainDashboard() {
   const navigate = useNavigate();
   const [dashboard, setDashboard] = useState(null);
@@ -190,8 +220,24 @@ export default function MainDashboard() {
   const utilisation = Number(dashboard?.utilisation ?? totalDrivers?.utilisation ?? 0);
   const showMoney = dashboard?.financeVisible !== false;
 
-  // Active trip period (today / overall) for the ride mix
+  // Active Trip Period Data for Donut Chart
   const activeTripStats = tripPeriod === 'today' ? todayTrips : overallTrips;
+  const tripPieData = useMemo(() => {
+    const completed = Number(activeTripStats.completed || 0);
+    const cancelled = Number(activeTripStats.cancelled || 0);
+    const scheduled = Number(activeTripStats.scheduled || 0);
+    const total = completed + cancelled + scheduled;
+
+    if (total === 0) {
+      return [{ name: 'No Trips', value: 1, color: '#e2e8f0' }];
+    }
+
+    return [
+      { name: 'Completed', value: completed, color: '#10b981' },
+      { name: 'Cancelled', value: cancelled, color: '#ef4444' },
+      { name: 'Scheduled', value: scheduled, color: '#3b82f6' },
+    ];
+  }, [activeTripStats.completed, activeTripStats.cancelled, activeTripStats.scheduled]);
 
   const activeTripTotal =
     Number(activeTripStats.completed || 0) +
@@ -227,66 +273,69 @@ export default function MainDashboard() {
     ];
   }, [trend, overallEarnings.chart]);
 
-
-  const cancelRows = [
-    { label: 'Passenger cancelled', count: Number(cancelChart.byUser || 0) },
-    { label: 'Driver cancelled', count: Number(cancelChart.byDriver || 0) },
-    { label: 'No driver found', count: Number(cancelChart.noDriver || 0) },
-    { label: 'Admin or system', count: Number(cancelChart.byAdmin || 0) + Number(cancelChart.bySystem || 0) },
-  ];
-  const cancelTotal = Number(cancelChart.total || 0) || cancelRows.reduce((n, r) => n + r.count, 0);
-
-  const rideRows = [
-    { label: 'Completed', count: Number(activeTripStats.completed || 0), color: '#16a34a' },
-    { label: 'Cancelled', count: Number(activeTripStats.cancelled || 0), color: '#dc2626' },
-    { label: 'Scheduled', count: Number(activeTripStats.scheduled || 0), color: '#a1a1aa' },
-  ];
-
-  const sosOpen = Number(notifiedSos.total || 0);
-  const grossTotal = Number(overallEarnings.total || 0);
+  // Cancellation Reasons Data
+  const cancelBarData = useMemo(() => {
+    return [
+      { reason: 'User Cancelled', count: Number(cancelChart.byUser || 0), fill: '#f59e0b' },
+      { reason: 'Driver Cancelled', count: Number(cancelChart.byDriver || 0), fill: '#ef4444' },
+      { reason: 'No Driver Found', count: Number(cancelChart.noDriver || 0), fill: '#6366f1' },
+      { reason: 'Admin/System', count: Number(cancelChart.byAdmin || 0) + Number(cancelChart.bySystem || 0), fill: '#8b5cf6' },
+    ];
+  }, [cancelChart.byUser, cancelChart.byDriver, cancelChart.noDriver, cancelChart.byAdmin, cancelChart.bySystem]);
 
   return (
-    <div className="mx-auto w-full max-w-[1600px] space-y-4 px-4 py-6 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-end sm:justify-between">
+    <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-in fade-in duration-300">
+      {/* ── Top Header Bar ──────────────────────────────────────────────── */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Dashboard</h1>
-          <p className="mt-1 text-sm text-slate-500">Rides, drivers and fares, refreshed every 20 seconds</p>
+          <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
+            <span>Taxi Panel</span>
+            <ChevronRight size={12} className="text-slate-400" />
+            <span className="font-semibold text-slate-800">Operations Command</span>
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Taxi & Fleet Overview</h1>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-2 text-xs text-slate-500">
-            {/* The one live thing on the page: the numbers refresh on their own. */}
+
+        <div className="flex items-center gap-2.5">
+          {lastUpdatedAt && (
+            <span className="text-xs text-slate-500 hidden md:inline">
+              Updated {lastUpdatedAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+            </span>
+          )}
+
+          <div className="flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
             Live
-            {lastUpdatedAt && (
-              <span className="hidden font-mono tabular-nums md:inline">
-                · {lastUpdatedAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-              </span>
-            )}
-          </span>
+          </div>
+
           <button
             type="button"
             onClick={() => fetchDashboardData({ silent: false })}
             disabled={isLoading || isRefreshing}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 active:scale-95 disabled:opacity-50"
           >
-            <RefreshCw size={14} strokeWidth={1.5} className={isRefreshing ? 'animate-spin' : ''} />
+            <RefreshCw size={13} className={isRefreshing ? 'animate-spin' : ''} />
             Refresh
           </button>
         </div>
       </div>
 
+      {/* ── Backend Error Banner ────────────────────────────────────────── */}
       {dashboardError && (
-        <div role="alert" className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
-          <CircleAlert size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-amber-600" />
-          <div className="flex-1 text-sm">
-            <p className="font-medium text-amber-900">Live numbers could not load</p>
-            <p className="mt-0.5 text-amber-800">{dashboardError}</p>
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900 shadow-sm">
+          <CircleAlert size={18} className="mt-0.5 shrink-0 text-amber-600" />
+          <div className="flex-1 text-xs">
+            <p className="font-bold text-amber-800">Live Data Unavailable</p>
+            <p className="mt-0.5 text-amber-700">{dashboardError}</p>
           </div>
-          <button type="button" onClick={() => fetchDashboardData()} className="shrink-0 text-sm font-medium text-amber-900 underline">
+          <button
+            type="button"
+            onClick={() => fetchDashboardData()}
+            className="shrink-0 text-xs font-semibold underline hover:text-amber-950"
+          >
             Retry
           </button>
         </div>
@@ -296,237 +345,491 @@ export default function MainDashboard() {
         <DashboardSkeleton />
       ) : (
         <>
-          {/* Lead figures */}
+          {/* ── Key Metrics Cards ───────────────────────────────────────── */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
-              title="Fares today"
-              value={showMoney ? formatCurrency(todayEarnings.total) : 'Hidden'}
-              helper={
-                showMoney
-                  ? `${todayTrips.completed || 0} rides completed · ${formatCurrency(todayEarnings.admin_commission)} commission`
-                  : `${todayTrips.completed || 0} rides completed`
-              }
-              lead
-              onClick={() => navigate('/taxi/admin/earnings')}
-            />
-            <StatCard
-              title="Drivers"
-              value={Number(totalDrivers.total || 0).toLocaleString('en-IN')}
-              helper={`${totalDrivers.approved || 0} approved · ${totalDrivers.online || 0} online now`}
+              title="Drivers Registered"
+              value={totalDrivers.total || 0}
+              helper={`${totalDrivers.approved || 0} approved across all fleets`}
+              icon={UserCheck}
+              iconColor="text-emerald-600"
+              iconBg="bg-emerald-50"
+              badge={{
+                text: `${totalDrivers.online || 0} Online Now`,
+                className: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+              }}
               onClick={() => navigate('/taxi/admin/drivers')}
             />
+
             <StatCard
-              title="Drivers waiting for approval"
-              value={Number(totalDrivers.pending || 0).toLocaleString('en-IN')}
-              helper={totalDrivers.pending > 0 ? 'Documents to check' : 'Nothing waiting'}
-              flag={totalDrivers.pending > 0}
+              title="Awaiting Approval"
+              value={totalDrivers.pending || 0}
+              helper="New driver verification requests"
+              icon={Clock}
+              iconColor="text-amber-600"
+              iconBg="bg-amber-50"
+              badge={{
+                text: totalDrivers.pending > 0 ? 'Action Required' : 'All Clear',
+                className:
+                  totalDrivers.pending > 0
+                    ? 'bg-amber-100 text-amber-800 font-bold'
+                    : 'bg-slate-100 text-slate-600',
+              }}
               onClick={() => navigate('/taxi/admin/drivers/pending')}
             />
+
             <StatCard
-              title="Passengers"
-              value={Number(totalUsers || 0).toLocaleString('en-IN')}
-              helper={`${passengers.active || totalUsers || 0} active · ${passengers.new || 0} new this week`}
+              title="Registered Passengers"
+              value={totalUsers || 0}
+              helper={`${passengers.active || totalUsers} active customer accounts`}
+              icon={Users}
+              iconColor="text-indigo-600"
+              iconBg="bg-indigo-50"
+              badge={{
+                text: `${passengers.new || 0} New this week`,
+                className: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
+              }}
               onClick={() => navigate('/taxi/admin/users')}
+            />
+
+            <StatCard
+              title="Today's Fares"
+              value={showMoney ? formatCurrency(todayEarnings.total) : '•••'}
+              helper={`${todayTrips.completed || 0} completed rides today`}
+              icon={IndianRupee}
+              iconColor="text-sky-600"
+              iconBg="bg-sky-50"
+              badge={{
+                text: showMoney ? `Comm: ${formatCurrency(todayEarnings.admin_commission)}` : 'Secured',
+                className: 'bg-sky-50 text-sky-700 border border-sky-200',
+              }}
+              onClick={() => navigate('/taxi/admin/earnings')}
             />
           </div>
 
-          {/* Right now */}
-          <section className="rounded-xl border border-slate-200 bg-white">
-            <div className="flex items-center justify-between px-5 pt-4">
-              <h3 className="text-base font-medium text-slate-900">Right now</h3>
-              <LinkButton onClick={() => navigate('/taxi/admin/ongoing')}>Ongoing trips</LinkButton>
-            </div>
-            <div className="grid grid-cols-2 divide-slate-100 px-5 pb-4 pt-3 sm:grid-cols-4 sm:divide-x">
-              {[
-                { label: 'Looking for a driver', value: live.searching || 0, flag: (live.searching || 0) > 0 },
-                { label: 'Trips on the road', value: live.ongoing || 0 },
-                { label: 'Drivers free', value: totalDrivers.available || 0 },
-              ].map((item, i) => (
-                <div key={item.label} className={`py-2 ${i > 0 ? 'sm:pl-5' : ''}`}>
-                  <p className="flex items-center gap-2 text-sm text-slate-500">
-                    {item.label}
-                    {item.flag && <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />}
-                  </p>
-                  <p className="mt-1 font-mono text-xl tabular-nums text-slate-900">{item.value}</p>
+          {/* ── Live Fleet & Ride Status Strip ───────────────────────────── */}
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                  <Activity size={18} />
                 </div>
-              ))}
-              <div className="py-2 sm:pl-5">
-                <p className="text-sm text-slate-500">Fleet busy</p>
-                <p className="mt-1 font-mono text-xl tabular-nums text-slate-900">{utilisation}%</p>
-                <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full rounded-full bg-[#c2410c]" style={{ width: `${Math.min(100, Math.max(0, utilisation))}%` }} />
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900">Live Ride & Fleet Status</h3>
+                  <p className="text-xs text-slate-500">Realtime activity tracking across the active operating zones</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/taxi/admin/ongoing')}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+              >
+                View Ongoing Trips <ArrowUpRight size={13} />
+              </button>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
+                  <Radio size={18} className="animate-pulse" />
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Searching</p>
+                  <p className="text-xl font-bold text-slate-900">{live.searching || 0}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
+                  <Navigation size={18} />
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ongoing Trips</p>
+                  <p className="text-xl font-bold text-slate-900">{live.ongoing || 0}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
+                  <Car size={18} />
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Available Drivers</p>
+                  <p className="text-xl font-bold text-slate-900">{totalDrivers.available || 0}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-purple-600">
+                  <Activity size={18} />
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Fleet Utilisation</p>
+                  <div className="flex items-baseline gap-1.5">
+                    <p className="text-xl font-bold text-slate-900">{utilisation}%</p>
+                    <span className="text-[11px] text-slate-400">busy</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </section>
+          </div>
 
-          {/* Main chart + ride mix */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Panel
-              className="lg:col-span-2"
-              title="Fares over time"
-              subtitle="Gross fare of completed rides"
-              action={<LinkButton onClick={() => navigate('/taxi/admin/earnings')}>Earnings</LinkButton>}
-            >
-              <div className="h-72 w-full min-h-[280px]">
+          {/* ── Charts: Revenue Trajectory & Trips Breakdown ─────────────── */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {/* Revenue / Earnings Trajectory */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-2 flex flex-col">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">Fare & Volume Trajectory</h3>
+                  <p className="text-xs text-slate-500">Gross booking revenue and ride demand over time</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" /> Gross Fares
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-4 h-72 w-full flex-1 min-h-[280px]">
                 <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0} debounce={200}>
-                  <AreaChart data={revenueChartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                  <AreaChart data={revenueChartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                     <defs>
-                      <linearGradient id="taxiFareFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={ACCENT} stopOpacity={0.14} />
-                        <stop offset="100%" stopColor={ACCENT} stopOpacity={0} />
+                      <linearGradient id="taxiFareGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.25} />
+                        <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid stroke="#f0f0f0" vertical={false} />
-                    <XAxis dataKey="label" tickLine={false} axisLine={false} tick={AXIS_TICK} />
-                    <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} width={56} tickFormatter={compactRupees} />
-                    <Tooltip content={<ChartTooltip />} cursor={{ stroke: '#e4e4e7' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                    <XAxis
+                      dataKey="label"
+                      tickLine={false}
+                      axisLine={{ stroke: '#e2e8f0' }}
+                      tick={{ fill: '#64748b', fontSize: 11 }}
+                    />
+                    <YAxis
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fill: '#64748b', fontSize: 11 }}
+                      tickFormatter={(val) => (val >= 1000 ? `₹${(val / 1000).toFixed(0)}k` : `₹${val}`)}
+                    />
+                    <Tooltip content={<CustomTooltip />} />
                     <Area
-                      isAnimationActive={false}
                       type="monotone"
                       dataKey="revenue"
                       name="Revenue"
-                      stroke={ACCENT}
-                      strokeWidth={2}
-                      fill="url(#taxiFareFill)"
+                      stroke="#10b981"
+                      strokeWidth={2.5}
+                      fillOpacity={1}
+                      fill="url(#taxiFareGradient)"
                     />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
-            </Panel>
+            </div>
 
-            <Panel
-              title="Ride mix"
-              subtitle={`${activeTripTotal.toLocaleString('en-IN')} rides`}
-              action={
-                <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs">
-                  {[
-                    ['today', 'Today'],
-                    ['overall', 'Overall'],
-                  ].map(([key, text]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setTripPeriod(key)}
-                      className={`rounded-md px-2.5 py-1 transition-colors ${
-                        tripPeriod === key ? 'bg-white text-slate-900 shadow-[0_1px_2px_rgba(0,0,0,0.08)]' : 'text-slate-500 hover:text-slate-900'
-                      }`}
-                    >
-                      {text}
-                    </button>
-                  ))}
+            {/* Trips Breakdown Donut */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm flex flex-col">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 className="text-base font-bold text-slate-900">Ride Distribution</h3>
+                <div className="flex rounded-lg border border-slate-200 p-0.5 text-xs bg-slate-50">
+                  <button
+                    type="button"
+                    onClick={() => setTripPeriod('today')}
+                    className={`px-2.5 py-1 rounded-md font-semibold transition ${
+                      tripPeriod === 'today' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
+                    }`}
+                  >
+                    Today
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTripPeriod('overall')}
+                    className={`px-2.5 py-1 rounded-md font-semibold transition ${
+                      tripPeriod === 'overall' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
+                    }`}
+                  >
+                    Overall
+                  </button>
                 </div>
-              }
-            >
-              <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                {activeTripTotal > 0 &&
-                  rideRows.map((r) => <span key={r.label} style={{ width: `${pct(r.count, activeTripTotal)}%`, background: r.color }} />)}
               </div>
-              <div className="mt-3 divide-y divide-slate-100">
-                {rideRows.map((r) => (
-                  <div key={r.label} className="flex items-center justify-between py-2.5 text-sm">
-                    <span className="flex items-center gap-2 text-slate-700">
-                      <span className="h-2 w-2 rounded-full" style={{ background: r.color }} />
-                      {r.label}
+
+              <div className="relative mt-4 flex flex-1 items-center justify-center min-h-[200px]">
+                <ResponsiveContainer width="100%" height={210} minWidth={0} minHeight={0}>
+                  <PieChart>
+                    <Pie
+                      data={tripPieData}
+                      dataKey="value"
+                      nameKey="name"
+                      innerRadius={62}
+                      outerRadius={82}
+                      paddingAngle={3}
+                      stroke="none"
+                    >
+                      {tripPieData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip content={<CustomTooltip />} />
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Rides</span>
+                  <span className="text-2xl font-black text-slate-900">{activeTripTotal}</span>
+                </div>
+              </div>
+
+              <div className="mt-2 space-y-2.5 border-t border-slate-100 pt-3">
+                {[
+                  { label: 'Completed Rides', count: activeTripStats.completed || 0, color: 'bg-emerald-500' },
+                  { label: 'Cancelled Rides', count: activeTripStats.cancelled || 0, color: 'bg-rose-500' },
+                  { label: 'Scheduled Rides', count: activeTripStats.scheduled || 0, color: 'bg-blue-500' },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-center justify-between text-xs">
+                    <span className="flex items-center gap-2 text-slate-600">
+                      <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
+                      {item.label}
                     </span>
-                    <span className="flex items-baseline gap-3">
-                      <span className="font-mono tabular-nums text-slate-900">{r.count.toLocaleString('en-IN')}</span>
-                      <span className="w-10 text-right font-mono text-xs tabular-nums text-slate-400">
-                        {activeTripTotal > 0 ? `${pct(r.count, activeTripTotal)}%` : '–'}
-                      </span>
-                    </span>
+                    <span className="font-bold text-slate-900">{item.count}</span>
                   </div>
                 ))}
               </div>
-            </Panel>
+            </div>
           </div>
 
-          {/* Money */}
+          {/* ── Financial Distribution & Payment Modes ───────────────────── */}
           {showMoney && (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <Panel
-                title="All-time money"
-                subtitle={`${overallEarnings.trips || 0} trips`}
-                action={<LinkButton onClick={() => navigate('/taxi/admin/earnings')}>Finance report</LinkButton>}
-              >
-                <div className="divide-y divide-slate-100">
-                  {[
-                    { label: 'Gross fares', value: formatCurrency(overallEarnings.total) },
-                    { label: 'Platform commission', value: formatCurrency(overallEarnings.admin_commission), lead: true },
-                    { label: 'Paid to drivers', value: formatCurrency(overallEarnings.driver_earnings) },
-                    { label: 'Net platform margin', value: formatCurrency(overallEarnings.net_earnings || overallEarnings.admin_commission) },
-                  ].map((row) => (
-                    <div key={row.label} className="flex items-center justify-between py-2.5 text-sm">
-                      <span className="text-slate-600">{row.label}</span>
-                      <span className={`font-mono tabular-nums ${row.lead ? 'text-[#c2410c]' : 'text-slate-900'}`}>{row.value}</span>
-                    </div>
-                  ))}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {/* Earnings Breakdown */}
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">Overall Financials</h3>
+                    <p className="text-xs text-slate-500">Cumulative earnings and commission split</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/taxi/admin/earnings')}
+                    className="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1"
+                  >
+                    Finance Report <ArrowUpRight size={13} />
+                  </button>
                 </div>
-              </Panel>
 
-              <Panel title="How passengers paid" subtitle="Share of gross fares">
-                <div className="divide-y divide-slate-100">
-                  <ShareRow label="Cash" note="to the driver" value={formatCurrency(overallEarnings.by_cash)} share={pct(overallEarnings.by_cash, grossTotal)} />
-                  <ShareRow label="Wallet" note="in the app" value={formatCurrency(overallEarnings.by_wallet)} share={pct(overallEarnings.by_wallet, grossTotal)} />
-                  <ShareRow label="Card, UPI, online" note="payment gateway" value={formatCurrency(overallEarnings.by_card)} share={pct(overallEarnings.by_card, grossTotal)} />
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Gross Bookings</p>
+                    <p className="mt-1 text-lg font-bold text-slate-900">{formatCurrency(overallEarnings.total)}</p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">{overallEarnings.trips || 0} total trips</p>
+                  </div>
+
+                  <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-3.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-500">Platform Comm.</p>
+                    <p className="mt-1 text-lg font-bold text-indigo-900">{formatCurrency(overallEarnings.admin_commission)}</p>
+                    <p className="mt-0.5 text-[11px] text-indigo-600">Admin revenue</p>
+                  </div>
+
+                  <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">Driver Payouts</p>
+                    <p className="mt-1 text-lg font-bold text-emerald-900">{formatCurrency(overallEarnings.driver_earnings)}</p>
+                    <p className="mt-0.5 text-[11px] text-emerald-600">Disbursed to drivers</p>
+                  </div>
                 </div>
-              </Panel>
+
+                <div className="mt-4 space-y-2 rounded-xl bg-slate-50 p-3 text-xs">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Payment Methods Distribution:</span>
+                    <span className="font-semibold text-slate-800">
+                      Cash {formatCurrency(overallEarnings.by_cash)} | Card {formatCurrency(overallEarnings.by_card)} | Wallet {formatCurrency(overallEarnings.by_wallet)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Payment Methods Visual Breakdown */}
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm flex flex-col justify-between">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">Payment Channels</h3>
+                  <p className="text-xs text-slate-500">Passenger settlement method split</p>
+                </div>
+
+                <div className="my-auto space-y-4 py-3">
+                  {[
+                    {
+                      label: 'Cash on Ride',
+                      amount: overallEarnings.by_cash || 0,
+                      total: overallEarnings.total || 1,
+                      icon: Wallet,
+                      color: 'bg-emerald-500',
+                      badge: 'Direct to Driver',
+                    },
+                    {
+                      label: 'In-App Wallet',
+                      amount: overallEarnings.by_wallet || 0,
+                      total: overallEarnings.total || 1,
+                      icon: Wallet,
+                      color: 'bg-indigo-500',
+                      badge: 'Digital Balance',
+                    },
+                    {
+                      label: 'Card & UPI / Online',
+                      amount: overallEarnings.by_card || 0,
+                      total: overallEarnings.total || 1,
+                      icon: CreditCard,
+                      color: 'bg-sky-500',
+                      badge: 'Payment Gateway',
+                    },
+                  ].map((method) => {
+                    const percent = Math.min(100, Math.round(((Number(method.amount) || 0) / (Number(method.total) || 1)) * 100));
+                    const Icon = method.icon;
+
+                    return (
+                      <div key={method.label} className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="flex items-center gap-2 font-semibold text-slate-700">
+                            <Icon size={14} className="text-slate-500" />
+                            {method.label}
+                            <span className="text-[10px] font-normal text-slate-400">({method.badge})</span>
+                          </span>
+                          <span className="font-bold text-slate-900">
+                            {formatCurrency(method.amount)}{' '}
+                            <span className="text-slate-400 font-normal">({percent}%)</span>
+                          </span>
+                        </div>
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div
+                            className={`h-full rounded-full transition-all duration-500 ${method.color}`}
+                            style={{ width: `${percent}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="border-t border-slate-100 pt-3 text-xs text-slate-500">
+                  <span>Net Platform Margin: </span>
+                  <span className="font-bold text-slate-800">
+                    {formatCurrency(overallEarnings.net_earnings || overallEarnings.admin_commission)}
+                  </span>
+                </div>
+              </div>
             </div>
           )}
 
-          {/* Cancellations + safety */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Panel
-              className="lg:col-span-2"
-              title="Why rides were cancelled"
-              subtitle={`${cancelTotal.toLocaleString('en-IN')} cancelled${
-                dashboard?.cancellationRate !== undefined ? ` · ${dashboard.cancellationRate}% of rides` : ''
-              }`}
-              action={<LinkButton onClick={() => navigate('/taxi/admin/trips')}>Trips</LinkButton>}
-            >
-              <div className="divide-y divide-slate-100">
-                {[...cancelRows]
-                  .sort((a, b) => b.count - a.count)
-                  .map((r, i) => (
-                    <ShareRow
-                      key={r.label}
-                      label={r.label}
-                      value={r.count.toLocaleString('en-IN')}
-                      share={pct(r.count, cancelTotal)}
-                      color={i === 0 && r.count > 0 ? ACCENT : '#a1a1aa'}
-                    />
-                  ))}
-              </div>
-            </Panel>
-
-            <Panel title="SOS and safety" subtitle="Emergency alerts from rides">
-              <div className="flex h-full flex-col">
-                <div className="flex items-center gap-3">
-                  <ShieldAlert size={20} strokeWidth={1.5} className={sosOpen > 0 ? 'text-red-600' : 'text-slate-400'} />
-                  <span className={`font-mono text-3xl tabular-nums ${sosOpen > 0 ? 'text-red-600' : 'text-slate-900'}`}>{sosOpen}</span>
-                  <span className="text-sm text-slate-500">{sosOpen > 0 ? 'open alerts' : 'no open alerts'}</span>
-                </div>
-                <div className="mt-3 divide-y divide-slate-100 text-sm">
-                  <div className="flex justify-between py-2">
-                    <span className="text-slate-600">Assigned</span>
-                    <span className="font-mono tabular-nums text-slate-900">{notifiedSos.assigned || 0}</span>
-                  </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-slate-600">Resolved</span>
-                    <span className="font-mono tabular-nums text-slate-900">{notifiedSos.closed || 0}</span>
-                  </div>
+          {/* ── Cancellation Analysis & Safety Desk ─────────────────────── */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {/* Cancellation Bar Chart */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-2">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">Cancellation Insights</h3>
+                  <p className="text-xs text-slate-500">
+                    Total: {cancelChart.total || 0} cancellations{' '}
+                    {dashboard?.cancellationRate !== undefined && `(${dashboard.cancellationRate}% rate)`}
+                  </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => navigate('/taxi/admin/safety/sos')}
-                  className={`mt-auto h-9 w-full rounded-lg text-sm font-medium transition-colors ${
-                    sosOpen > 0 ? 'bg-red-600 text-white hover:bg-red-700' : 'border border-slate-200 text-slate-700 hover:bg-slate-50'
-                  }`}
+                  onClick={() => navigate('/taxi/admin/trips')}
+                  className="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1"
                 >
-                  Open SOS center
+                  View Trips <ArrowUpRight size={13} />
                 </button>
               </div>
-            </Panel>
+
+              <div className="mt-4 h-56 w-full">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+                  <BarChart data={cancelBarData} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                    <XAxis
+                      dataKey="reason"
+                      tickLine={false}
+                      axisLine={{ stroke: '#e2e8f0' }}
+                      tick={{ fill: '#64748b', fontSize: 11 }}
+                    />
+                    <YAxis tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 11 }} allowDecimals={false} />
+                    <Tooltip content={<CustomTooltip />} />
+                    <Bar dataKey="count" name="Cancelled" radius={[6, 6, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 border-t border-slate-100 pt-3">
+                <div className="text-center">
+                  <p className="text-[10px] font-semibold uppercase text-slate-400">By User</p>
+                  <p className="text-base font-bold text-amber-600">{cancelChart.byUser || 0}</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-[10px] font-semibold uppercase text-slate-400">By Driver</p>
+                  <p className="text-base font-bold text-rose-600">{cancelChart.byDriver || 0}</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-[10px] font-semibold uppercase text-slate-400">No Driver</p>
+                  <p className="text-base font-bold text-indigo-600">{cancelChart.noDriver || 0}</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-[10px] font-semibold uppercase text-slate-400">Admin/System</p>
+                  <p className="text-base font-bold text-purple-600">
+                    {(cancelChart.byAdmin || 0) + (cancelChart.bySystem || 0)}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Emergency & SOS Safety Center */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div className="flex items-center gap-2">
+                    <div
+                      className={`flex h-8 w-8 items-center justify-center rounded-lg ${
+                        Number(notifiedSos.total || 0) > 0 ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'
+                      }`}
+                    >
+                      <ShieldAlert size={18} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-slate-900">SOS & Safety</h3>
+                      <p className="text-xs text-slate-500">Live emergency monitoring</p>
+                    </div>
+                  </div>
+                  <span
+                    className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      Number(notifiedSos.total || 0) > 0
+                        ? 'bg-rose-100 text-rose-700 animate-pulse'
+                        : 'bg-emerald-100 text-emerald-700'
+                    }`}
+                  >
+                    {Number(notifiedSos.total || 0) > 0 ? 'Attention' : 'Secure'}
+                  </span>
+                </div>
+
+                <div className="my-6 text-center">
+                  <div
+                    className={`mx-auto flex h-20 w-20 items-center justify-center rounded-full ${
+                      Number(notifiedSos.total || 0) > 0 ? 'bg-rose-50 text-rose-600 ring-8 ring-rose-50/50' : 'bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/50'
+                    }`}
+                  >
+                    {Number(notifiedSos.total || 0) > 0 ? <AlertTriangle size={36} /> : <CheckCircle2 size={36} />}
+                  </div>
+                  <h4 className="mt-4 text-3xl font-black text-slate-900">{notifiedSos.total || 0}</h4>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
+                    {Number(notifiedSos.total || 0) > 0 ? 'Active Emergency Alerts' : 'No Active Safety Triggers'}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-400">
+                    Assigned: {notifiedSos.assigned || 0} · Resolved: {notifiedSos.closed || 0}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigate('/taxi/admin/safety/sos')}
+                className="w-full rounded-xl bg-slate-900 py-2.5 text-center text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-98"
+              >
+                Open Safety & SOS Center
+              </button>
+            </div>
           </div>
         </>
       )}

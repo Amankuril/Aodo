@@ -33,7 +33,7 @@ const DispatcherAddons = () => {
       
       {/* Header Area */}
       <div className="px-6 py-4 flex items-center justify-between border-b border-gray-200 bg-white shadow-sm shrink-0">
-        <h1 className="text-[14px] font-semibold text-gray-700 tracking-tight">Dispatcher Addons</h1>
+        <h1 className="text-[14px] font-black text-gray-700 uppercase tracking-tight">Dispatcher Addons</h1>
         <div className="flex items-center gap-2 text-[12px] font-medium text-gray-500">
            <span>Dispatcher Addons</span>
            <ChevronRight size={12} className="text-gray-300" />
@@ -50,7 +50,7 @@ const DispatcherAddons = () => {
               <a 
                 href="#" 
                 onClick={(e) => { e.preventDefault(); toast('Help documentation is being updated') }}
-                className="text-[13px] font-semibold text-[#00A99D] underline underline-offset-4 hover:text-[#008f85] transition-all"
+                className="text-[13px] font-bold text-[#00A99D] underline underline-offset-4 hover:text-[#008f85] transition-all"
               >
                 How It Works
               </a>
@@ -59,7 +59,7 @@ const DispatcherAddons = () => {
            <form onSubmit={handleVerify} className="max-w-4xl">
               <div className="flex flex-col md:flex-row items-end gap-6">
                  <div className="flex-1 space-y-2">
-                    <label className="block text-[11px] font-semibold text-gray-700 capitalize tracking-tight">
+                    <label className="block text-[11px] font-black text-gray-700 uppercase tracking-tight">
                        Purchase Code <span className="text-primary-orange/50">*</span>
                     </label>
                     <input 
@@ -74,7 +74,7 @@ const DispatcherAddons = () => {
                  <button 
                     type="submit"
                     disabled={submitting}
-                    className="px-10 py-3.5 bg-[#4B5EAA] text-white rounded-md text-[12px] font-medium hover:bg-[#3F51B5] shadow-lg transition-all flex items-center gap-2"
+                    className="px-10 py-3.5 bg-[#4B5EAA] text-white rounded-md text-[12px] font-black uppercase tracking-widest hover:bg-[#3F51B5] shadow-lg shadow-indigo-100 transition-all flex items-center gap-2"
                  >
                     {submitting ? <Loader2 size={16} className="animate-spin" /> : 'Verify'}
                  </button>
