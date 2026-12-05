@@ -8,6 +8,10 @@ node_modules
 *.keystore
 !debug.keystore
 *.jks
+# the upload keystores are kept in git; nothing else in that folder (never a password file)
+keystores/*
+!keystores/README.md
+!keystores/*.jks
 
 # local data, logs, builds
 Backend-v2/uploads/
