@@ -1,14 +1,11 @@
 import express from 'express';
-import { z } from 'zod';
 import { requireRoles, ROLES } from '../../../../core/auth/guards.js';
-import { loadAdmin, needDeveloper } from '../../../../core/identity/adminGuard.js';
-import { getFeatureFlags, setFeatureFlags } from '../../../../core/settings/featureFlags.js';
-import { recordAudit } from '../../../../core/audit/audit.js';
+import { loadAdmin } from '../../../../core/identity/adminGuard.js';
 import { AdminAccount, publicAdmin } from '../../../../core/identity/admin.model.js';
 import { servicesAccessOf } from '../../../../core/identity/permissions.js';
 import { asyncHandler } from '../../../../platform/http/asyncHandler.js';
 import { ApiError } from '../../../../platform/errors/ApiError.js';
-import { ok, parse } from './lib/kit.js';
+import { ok } from './lib/kit.js';
 import { createAdminAuth } from './adminAuth.routes.js';
 import { createAdminAccountsRouter } from './adminAccounts.routes.js';
 import { createBrandsAdminRouter } from './brands.admin.routes.js';
@@ -105,16 +102,6 @@ export const createAdminMounts = ({ auth, limiters, lifecycle, dispatch, deps = 
             zoneIds: req.admin.zoneIds,
             servicesAccess: servicesAccessOf(a),
         });
-    }));
-    // Master > Feature flags: which whole modules this deployment offers. Only the developer admin may read or change them.
-    const flagsBody = z.object({ food: z.boolean().optional(), taxi: z.boolean().optional(), qc: z.boolean().optional(), services: z.boolean().optional() }).strict();
-    platform.get('/feature-flags', needDeveloper, asyncHandler(async (_req, res) => ok(res, { flags: await getFeatureFlags() })));
-    platform.patch('/feature-flags', needDeveloper, asyncHandler(async (req, res) => {
-        const patch = parse(flagsBody, req.body);
-        const before = await getFeatureFlags();
-        const flags = await setFeatureFlags(patch, { by: req.admin.id });
-        await recordAudit(req, 'platform.feature_flags', { entity: 'feature_flags', entityId: 'flags', before, after: flags });
-        return ok(res, { flags }, 'Feature flags saved');
     }));
 
     return [

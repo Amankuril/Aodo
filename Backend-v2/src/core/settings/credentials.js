@@ -2,9 +2,12 @@ import crypto from 'node:crypto';
 import { PlatformProfile } from './platformProfile.model.js';
 import { config as defaultConfig } from '../../platform/config/env.js';
 import { logger } from '../../platform/logger/logger.js';
+import { envSettings } from '../envSettings/store.js';
 
 /**
  * Integration credentials: the admin panel's (Master > Platform settings) if saved there, else .env.
+ *
+ * A key saved in the developer panel (core/envSettings) wins over both of the below.
  *
  * THE RULE: a value saved in the panel wins; empty means "not managed here" and the environment is used. So the
  * day this ships nothing changes, and a key moves over the moment an admin saves it, with no redeploy.
@@ -26,7 +29,35 @@ export const smsFingerprint = (c) => crypto.createHash('sha256')
     .update(JSON.stringify([c.apiKey, c.senderId, c.templateId, c.templateText, c.gwid, c.url, c.dltParam].map((x) => String(x ?? '').trim())))
     .digest('hex');
 
-export const createCredentials = ({ config = defaultConfig, Model = PlatformProfile, ttlMs = 30_000, now = Date.now, log = logger, env = process.env } = {}) => {
+/** The Razorpay pair saved in the developer panel, or null. The "active key" pair is used when it matches the mode; else the mode's own pair. */
+export const developerRazorpay = (k) => {
+    const mode = str(k.RAZORPAY_MODE) === 'live' ? 'live' : 'test';
+    const pair = (id, secret) => (str(k[id]) && str(k[secret]) ? { keyId: str(k[id]), keySecret: str(k[secret]) } : null);
+    const active = pair('RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET');
+    if (active && (!str(k.RAZORPAY_MODE) || active.keyId.startsWith(`rzp_${mode}_`))) return active;
+    return pair(`RAZORPAY_${mode.toUpperCase()}_KEY_ID`, `RAZORPAY_${mode.toUpperCase()}_KEY_SECRET`);
+};
+
+/**
+ * SMS as set in the developer panel, laid over what was in force. The panel takes SMS over once an SMS India Hub API key is saved
+ * there: then SMS is on unless "Default OTP" is switched on. (MSG91 and SMSWala are stored only; their senders come later.)
+ */
+export const developerSms = (base, k) => {
+    if (!str(k.SMS_INDIA_HUB_API_KEY) || (str(k.SMS_PROVIDER) || 'smsindiahub') !== 'smsindiahub') return base;
+    const out = {
+        ...base,
+        enabled: str(k.USE_DEFAULT_OTP) !== 'true',
+        apiKey: str(k.SMS_INDIA_HUB_API_KEY),
+        senderId: str(k.SMS_INDIA_HUB_SENDER_ID) || base.senderId,
+        templateId: str(k.SMS_INDIA_HUB_DLT_TEMPLATE_ID) || base.templateId,
+        templateText: str(k.SMS_INDIA_HUB_OTP_TEMPLATE) || base.templateText,
+        source: 'developer',
+    };
+    out.verified = true; // no test-SMS step here: saving the key is the developer's decision
+    return out;
+};
+
+export const createCredentials = ({ config = defaultConfig, Model = PlatformProfile, ttlMs = 30_000, now = Date.now, log = logger, env = process.env, developer = envSettings } = {}) => {
     let cache = null;
 
     const load = async () => {
@@ -69,7 +100,7 @@ export const createCredentials = ({ config = defaultConfig, Model = PlatformProf
 
         /** The service account saved in the panel, parsed, or null (then the environment answers). Damaged saved text is ignored and logged without its content. */
         firebase: async () => {
-            const raw = str((await load()).integrations?.firebase?.serviceAccount);
+            const raw = str((await developer()).FIREBASE_SERVICE_ACCOUNT) || str((await load()).integrations?.firebase?.serviceAccount);
             if (!raw) return { serviceAccount: null, source: 'env' };
             try {
                 const a = JSON.parse(raw);
@@ -84,22 +115,26 @@ export const createCredentials = ({ config = defaultConfig, Model = PlatformProf
          * itself. The fields follow the panel-wins rule, with SMS_INDIA_HUB_* in .env as the fallback. Also the brand name, for the app-name variable.
          */
         sms: async () => {
+            const keys = await developer(); // first: it lays the saved keys over the environment read below
             const p = await load();
-            return smsOf(p.integrations?.sms || {}, p);
+            return developerSms(smsOf(p.integrations?.sms || {}, p), keys);
         },
 
         /** What the SMS settings in force WOULD be if the panel held `panelSms` (the stored values with a save applied): same shape as sms(), to check a save before it is made. */
         smsFrom: async (panelSms) => smsOf(panelSms || {}, await load()),
 
         razorpay: async () => {
+            const keys = await developer();
             const r = (await load()).integrations?.razorpay || {};
             const master = Boolean(str(r.keyId) && str(r.keySecret));
-            return {
+            const own = developerRazorpay(keys);
+            const inForce = {
                 keyId: master ? str(r.keyId) : str(config.razorpay?.keyId),
                 keySecret: master ? str(r.keySecret) : str(config.razorpay?.keySecret),
-                webhookSecret: str(r.webhookSecret) || str(config.razorpay?.webhookSecret),
+                webhookSecret: str(keys.RAZORPAY_WEBHOOK_SECRET) || str(r.webhookSecret) || str(config.razorpay?.webhookSecret),
                 source: master ? 'master' : 'env',
             };
+            return own ? { ...inForce, ...own, source: 'developer' } : inForce;
         },
     };
 };

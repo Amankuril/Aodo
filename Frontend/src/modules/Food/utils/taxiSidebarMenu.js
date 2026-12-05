@@ -349,8 +349,6 @@ export const taxiSidebarMenu = [
           { label: "Business Customization", path: "/taxi/admin/settings/business/customization" },
           { label: "Logo Management", path: "/taxi/admin/settings/business/logos" },
           // Payments, SMS, email and Admin Accounts live only in Master, not in this menu.
-          { label: "Firebase Configuration", path: "/taxi/admin/settings/third-party/firebase" },
-          { label: "Maps & API Configuration", path: "/taxi/admin/settings/third-party/map-apis" },
         ],
       },
     ],

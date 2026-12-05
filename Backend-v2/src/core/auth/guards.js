@@ -11,6 +11,7 @@ export const ROLES = Object.freeze({
     WORKER: 'WORKER', // a home-services worker (own account, own collection)
     ADMIN: 'ADMIN',
     SUPER_ADMIN: 'SUPER_ADMIN',
+    DEVELOPER: 'DEVELOPER', // the developer panel only (core/developer); no admin route accepts it
 });
 
 const ACCOUNT_TTL_MS = 15_000;

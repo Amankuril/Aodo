@@ -1,5 +1,6 @@
 import { ThirdPartySetting } from './thirdParty.model.js';
 import { logger } from '../../platform/logger/logger.js';
+import { envSettings } from '../envSettings/store.js';
 
 /**
  * Google Maps keys, resolved DATABASE-FIRST with the environment as the fallback.
@@ -23,7 +24,7 @@ import { logger } from '../../platform/logger/logger.js';
 
 const clean = (value) => (value === undefined || value === null ? '' : String(value).trim().replace(/^['"]|['"]$/g, ''));
 
-export const createMapSettings = ({ ttlMs = 30_000, now = Date.now, env = process.env, log = logger, Model = ThirdPartySetting } = {}) => {
+export const createMapSettings = ({ ttlMs = 30_000, now = Date.now, env = process.env, log = logger, Model = ThirdPartySetting, developer = envSettings } = {}) => {
     let cache = null;
 
     const load = async () => {
@@ -37,9 +38,10 @@ export const createMapSettings = ({ ttlMs = 30_000, now = Date.now, env = proces
             ok = false;
             log.error(`Map settings lookup failed, using env: ${err.message}`);
         }
+        const keys = await developer(); // a key saved in the developer panel wins
         const value = {
-            web: clean(mapApis.google_map_key_for_web_apps),
-            server: clean(mapApis.google_map_key_for_distance_matrix),
+            web: clean(keys.GOOGLE_MAPS_API_KEY) || clean(mapApis.google_map_key_for_web_apps),
+            server: clean(keys.GOOGLE_MAPS_SERVER_API_KEY) || clean(mapApis.google_map_key_for_distance_matrix),
             mapType: clean(mapApis.map_type),
             envKey: clean(env.VITE_GOOGLE_MAPS_API_KEY) || clean(env.GOOGLE_MAPS_API_KEY),
         };

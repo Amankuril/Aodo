@@ -27,7 +27,6 @@ export const loadAdmin = async (req, _res, next) => {
             adminLevel: a.adminLevel, permissions: a.permissions || [],
             zoneIds: (a.foodZoneIds || []).map(String),
             isSuper: isSuperLevel(a.adminLevel),
-            isDeveloper: a.isDeveloper === true,
         };
         next();
     } catch (err) { next(err); }
@@ -43,12 +42,6 @@ export const need = (resource, action = 'read') => (req, _res, next) => {
 export const needSuper = (req, _res, next) => {
     if (!req.admin) return next(ApiError.unauthorized('Not authenticated'));
     return req.admin.isSuper ? next() : next(ApiError.forbidden('Only a super admin can do this'));
-};
-
-/** Only the platform's developer admin (Master > Feature flags). Everyone else gets 403. */
-export const needDeveloper = (req, _res, next) => {
-    if (!req.admin) return next(ApiError.unauthorized('Not authenticated'));
-    return req.admin.isDeveloper ? next() : next(ApiError.forbidden('Only the developer admin can do this'));
 };
 
 /** The zone ids a sub-admin is limited to, or null for "all zones". */

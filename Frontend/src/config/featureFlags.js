@@ -3,8 +3,8 @@ import apiClient from "@/services/api/axios"
 import { TAXI_ADMIN_ENABLED, QUICK_COMMERCE_ADMIN_ENABLED, SERVICE_PROVIDER_ENABLED } from "@/config/features"
 
 /**
- * Feature flags: which whole modules this deployment offers, set by the developer admin in
- * Master > Feature flags and served to everyone by GET /v1/app-config (`features`).
+ * Feature flags: which whole modules this deployment offers, set in the developer panel
+ * (/developer/feature-flags) and served to everyone by GET /v1/app-config (`features`).
  *
  *   { food, taxi, qc, services }   all true until switched off
  *
@@ -37,7 +37,7 @@ function readStored() {
   }
 }
 
-/** Replace the flags everywhere in this tab (the Feature flags page calls it after a save). */
+/** Replace the flags everywhere in this tab (the developer panel calls it after a save). */
 export function setFeatureFlagsLocal(next) {
   state = shape(next)
   try {

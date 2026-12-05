@@ -394,10 +394,9 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
    */
   // Master has its own menu (utils/masterSidebarMenu.js), never rebased: its
   // links point at named services and must stay put whichever panel you came from.
-  const isDeveloper = access?.isDeveloper === true
   const allowedMaster = useMemo(
-    () => filterMenuForAccess(getMasterSidebarMenu({ flags, isDeveloper }), access) || [],
-    [access, flags, isDeveloper],
+    () => filterMenuForAccess(getMasterSidebarMenu({ flags }), access) || [],
+    [access, flags],
   )
   const masterItems = useMemo(
     () =>

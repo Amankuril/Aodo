@@ -7,7 +7,6 @@ import ProtectedRoute from "./ProtectedRoute";
 import AdminLayout from "./AdminLayout";
 import Loader from "@food/components/Loader";
 import { useFeatureFlags, adminModuleOn } from "@/config/featureFlags";
-import { useAdminAccess } from "@food/utils/adminAccess";
 import { masterSidebarMenu } from "@food/utils/masterSidebarMenu";
 
 const AdminOverview = lazy(() => import("@food/pages/admin/overview/AdminOverview"));
@@ -17,7 +16,6 @@ const StatusMonitor = lazy(() => import("@food/pages/admin/dashboard/StatusMonit
 const AdminProfile = lazy(() => import("@food/pages/admin/AdminProfile"));
 const AdminSettings = lazy(() => import("@food/pages/admin/AdminSettings"));
 const PlatformSettings = lazy(() => import("@food/pages/admin/master/PlatformSettings"))
-const FeatureFlags = lazy(() => import("@food/pages/admin/master/FeatureFlags"))
 const MasterTickets = lazy(() => import("@food/pages/admin/master/MasterTickets"))
 const MasterEmergency = lazy(() => import("@food/pages/admin/master/MasterEmergency"))
 const MasterReviews = lazy(() => import("@food/pages/admin/master/MasterReviews"))
@@ -48,7 +46,6 @@ const FreeDeliveryPage = lazy(() => import("@food/pages/admin/free-delivery/Free
 const DeliveryRadiusPage = lazy(() => import("@food/pages/admin/delivery-radius/DeliveryRadiusPage"));
 const NinetyNineStore = lazy(() => import("@food/pages/admin/promotions/NinetyNineStore"));
 const PackagingCharges = lazy(() => import("@food/pages/admin/packaging/PackagingCharges"));
-const MapSettings = lazy(() => import("@food/pages/admin/settings/MapSettings"));
 const ReferralSettings = lazy(() => import("@food/pages/admin/referral-settings/ReferralSettings"));
 // Restaurant Management
 const ZoneSetup = lazy(() => import("@food/pages/admin/restaurant/ZoneSetup"));
@@ -154,7 +151,6 @@ const ReactRegistration = lazy(() => import("@food/pages/admin/settings/ReactReg
 const HelpSupportContent = lazy(() => import("@food/pages/admin/settings/HelpSupportContent"));
 const CmsPageEditor = lazy(() => import("@food/pages/admin/settings/CmsPageEditor"));
 // System Settings
-const ThirdParty = lazy(() => import("@food/pages/admin/system/ThirdParty"));
 const FirebaseNotification = lazy(() => import("@food/pages/admin/system/FirebaseNotification"));
 const OfflinePaymentSetup = lazy(() => import("@food/pages/admin/system/OfflinePaymentSetup"));
 const JoinUsPageSetup = lazy(() => import("@food/pages/admin/system/JoinUsPageSetup"));
@@ -336,7 +332,6 @@ const verticalAdminRoutes = (
             <Route path="delivery-radius" element={<DeliveryRadiusPage />} />
             <Route path="99-store" element={<NinetyNineStore />} />
             <Route path="packaging-charges" element={<PackagingCharges />} />
-            <Route path="map-settings" element={<MapSettings />} />
             <Route path="referral-settings" element={<ReferralSettings />} />
             <Route path="foods" element={<FoodsList />} />
             <Route path="store-99" element={<Store99 />} />
@@ -427,7 +422,6 @@ const verticalAdminRoutes = (
             <Route path="pages-social-media/help-support" element={<HelpSupportContent />} />
             <Route path="cms/:slug" element={<CmsPageEditor />} />
             
-            <Route path="3rd-party-configurations/party" element={<ThirdParty />} />
             <Route path="3rd-party-configurations/firebase" element={<FirebaseNotification />} />
             <Route path="3rd-party-configurations/offline-payment" element={<OfflinePaymentSetup />} />
             <Route path="3rd-party-configurations/join-us" element={<JoinUsPageSetup />} />
@@ -505,13 +499,6 @@ function FoodGate() {
   return shared ? <Outlet /> : <Navigate to={adminLandingPath(flags)} replace />;
 }
 
-/** Only the developer admin (Master > Feature flags). Everyone else goes to Master settings. */
-function DeveloperOnly({ children }) {
-  const access = useAdminAccess();
-  if (!access) return <Loader />;
-  return access.isDeveloper === true ? children : <Navigate to="/admin/master/settings" replace />;
-}
-
 export default function AdminRouter() {
   return (
     <Suspense fallback={<Loader />}>
@@ -551,7 +538,6 @@ export default function AdminRouter() {
           */}
           <Route path="master/settings" element={<PlatformSettings />} />
           <Route path="master/settings/:tab" element={<PlatformSettings />} />
-          <Route path="master/feature-flags" element={<DeveloperOnly><FeatureFlags /></DeveloperOnly>} />
           {/* Help & Support: opened here, inside Master, never in the Food panel. */}
           <Route path="master/support" element={<Navigate to="/admin/master/support/tickets" replace />} />
           <Route path="master/support/tickets" element={<MasterTickets />} />

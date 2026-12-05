@@ -1,4 +1,5 @@
 import { systemModule } from './core/system/system.module.js';
+import { developerModule } from './core/developer/developer.module.js';
 import { customersModule } from './core/customers/customers.module.js';
 import { filesModule } from './core/files/files.module.js';
 import { registrationDraftsModule } from './core/registrationDrafts/registrationDrafts.module.js';
@@ -19,6 +20,7 @@ import { serviceProviderModule } from './verticals/serviceProvider/serviceProvid
  */
 export const modules = [
     systemModule,
+    developerModule,
     customersModule,
     filesModule,
     registrationDraftsModule,

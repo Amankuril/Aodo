@@ -15,7 +15,7 @@ import { adminModuleOn } from "@/config/featureFlags"
  *    each group is managed from one place.
  *
  * `modules: [...]` on an entry: shown while at least one of those modules is on
- * (Master > Feature flags). `developerOnly`: only for the developer admin.
+ * (switched in the developer panel).
  *
  * Every entry is still filtered by the admin's permissions (filterMenuForAccess),
  * so a sub-admin sees only the screens they can open, and links into a panel that is
@@ -130,7 +130,7 @@ const fullMasterSidebarMenu = [
           { label: "Food · Broadcast", path: "/admin/food/broadcast-notification" },
           { label: "Taxi · Push Notifications", path: "/taxi/admin/promotions/send-notification" },
           { label: "Notification Channels", path: "/admin/food/notification-channels" },
-          { label: "Firebase (Push)", path: "/admin/food/3rd-party-configurations/firebase" },
+          { label: "Push Messages", path: "/admin/food/3rd-party-configurations/firebase" },
           { label: "Admin Alerts", path: "/admin/food/notifications" },
         ],
       },
@@ -150,7 +150,6 @@ const fullMasterSidebarMenu = [
           { label: "Food · Order Cancellation", path: "/admin/food/order-cancellation" },
           { label: "Quick · Order Cancellation", path: "/admin/quick-commerce/order-cancellation" },
           { label: "Promo Limits", path: "/admin/master/promotions" },
-          { label: "Google Maps Key", path: "/admin/food/map-settings" },
         ],
       },
       {
@@ -159,8 +158,6 @@ const fullMasterSidebarMenu = [
         icon: "UserCog",
         subItems: [
           { label: "Admin Accounts", path: "/admin/master/admins" },
-          // Which whole modules this deployment offers. Only the developer admin sees it (the server refuses everyone else).
-          { label: "Feature Flags", path: "/admin/master/feature-flags", developerOnly: true },
         ],
       },
       {
@@ -171,7 +168,6 @@ const fullMasterSidebarMenu = [
           { label: "Zones", path: "/admin/master/zones" },
           { label: "Business Setup", path: "/admin/food/business-setup" },
           { label: "Order Batching", path: "/admin/master/order-batching", modules: ["food", "qc"] },
-          { label: "Third-party Setup", path: "/admin/food/3rd-party-configurations/party" },
           { label: "Taxi · Wallet Settings", path: "/taxi/admin/settings/app/wallet" },
         ],
       },
@@ -182,21 +178,19 @@ const fullMasterSidebarMenu = [
 /**
  * The menu without links into panels that are switched off, so Master never
  * points at a Taxi / Quick / Food screen on a site that has none: off in this
- * build (config/features.js) or switched off in Master > Feature flags.
+ * build (config/features.js) or switched off in the developer panel's feature flags.
  *
  *   flags        { food, taxi, qc, services } (config/featureFlags.js); all on if not given
- *   isDeveloper  shows the developer-only entries (Feature Flags)
  */
 const ALL_ON = { food: true, taxi: true, qc: true, services: true }
 const taxiDriverPath = /^\/admin\/master\/taxi-drivers/
 
-const makeIsOff = (flags, isDeveloper) => {
+const makeIsOff = (flags) => {
   const taxiOn = adminModuleOn(flags, "taxi")
   const qcOn = adminModuleOn(flags, "quickCommerce")
   const foodOn = adminModuleOn(flags, "food")
   const on = { food: foodOn, qc: qcOn, taxi: taxiOn }
   return (node) => {
-    if (node.developerOnly && !isDeveloper) return true
     if (Array.isArray(node.modules) && !node.modules.some((m) => on[m])) return true
     if (!foodOn && typeof node.label === "string" && node.label.startsWith("Food ·")) return true
     const path = node.path
@@ -218,8 +212,8 @@ const prune = (nodes, isOff) =>
     })
     .filter((node) => !((node.items || node.subItems) && !(node.items || node.subItems).length))
 
-export const getMasterSidebarMenu = ({ flags = ALL_ON, isDeveloper = false } = {}) =>
-  prune(fullMasterSidebarMenu, makeIsOff(flags, isDeveloper))
+export const getMasterSidebarMenu = ({ flags = ALL_ON } = {}) =>
+  prune(fullMasterSidebarMenu, makeIsOff(flags))
 
-/** The menu with every module this build has (search index, route lookups): no runtime flags, no developer entries. */
+/** The menu with every module this build has (search index, route lookups): no runtime flags. */
 export const masterSidebarMenu = getMasterSidebarMenu()

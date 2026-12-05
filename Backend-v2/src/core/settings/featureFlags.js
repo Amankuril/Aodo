@@ -11,7 +11,7 @@ import { notFoundHandler } from '../../platform/errors/errorHandler.js';
  *   services  home services
  *
  * A module that is off is gone from the whole platform: its API answers 404 (see createFeatureGate), and the admin panel and the
- * apps hide it. Nothing is deleted: switching it on again brings everything back. All on until a developer admin switches one off.
+ * apps hide it. Nothing is deleted: switching it on again brings everything back. All on until one is switched off in the developer panel.
  *
  * Read on many requests, so it is cached in this process; an update clears the cache at once. With several API processes the
  * others see the change within CACHE_MS.

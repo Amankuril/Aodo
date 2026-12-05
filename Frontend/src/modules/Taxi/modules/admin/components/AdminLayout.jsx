@@ -959,9 +959,7 @@ const AdminLayout = () => {
               { label: 'General Settings', path: '/taxi/admin/settings/business/general', permission: 'settings.view' },
               { label: 'Customization', path: '/taxi/admin/settings/business/customization', permission: 'settings.view' },
               { label: 'Logo Management', path: '/taxi/admin/settings/business/logos', permission: 'settings.view' },
-              // Payments, SMS, email and Admin Accounts live only in Master (opened from the Master tab), not in this menu.
-              { label: 'Firebase Settings', path: '/taxi/admin/settings/third-party/firebase', permission: 'settings.view' },
-              { label: 'Map and Map APIs Settings', path: '/taxi/admin/settings/third-party/map-apis', permission: 'settings.view' },
+              // Admin Accounts live in Master; payment, SMS, email, push and map keys in the developer panel.
             ],
           },
         ],

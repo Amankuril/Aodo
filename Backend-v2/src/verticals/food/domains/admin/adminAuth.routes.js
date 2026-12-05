@@ -8,6 +8,7 @@ import { sessions as defaultSessions } from '../../../../core/auth/sessions.js';
 import { AdminAccount, publicAdmin, tokenRoleOf } from '../../../../core/identity/admin.model.js';
 import { AdminInvite } from '../../../../core/identity/adminInvite.model.js';
 import { loadAdmin } from '../../../../core/identity/adminGuard.js';
+import { checkAdminCredentials, markSignedIn } from '../../../../core/identity/adminLogin.js';
 import { hashPassword, verifyPassword, passwordProblem, sha256 } from '../../../../core/identity/password.js';
 import { safeSignatureEqual } from '../../../../platform/util/safeCompare.js';
 import { recordAudit } from '../../../../core/audit/audit.js';
@@ -15,8 +16,6 @@ import { defaultMailer } from '../../../../core/notifications/mailer.js';
 import { ok, parse } from './lib/kit.js';
 import { config } from '../../../../platform/config/env.js';
 
-const MAX_FAILED = 5;
-const LOCK_MS = 15 * 60_000;
 const RESET_TTL_MS = 10 * 60_000;
 const RESET_MAX_TRIES = 5;
 const ADMIN_ROLES = new Set(['ADMIN', 'SUPER_ADMIN']);
@@ -38,8 +37,6 @@ const profileBody = z.object({
 const changePasswordBody = z.object({ currentPassword: z.string().min(1).max(200), newPassword: z.string().max(200) }).strict();
 const forgotBody = z.object({ email }).strict();
 const resetBody = z.object({ email, otp: z.string().trim().regex(/^\d{4,6}$/, 'Enter the code from your email'), newPassword: z.string().max(200) }).strict();
-
-const GENERIC_LOGIN_ERROR = 'Invalid email or password';
 
 /**
  * Admin sign-in, sign-up by invitation, password reset and profile.
@@ -77,22 +74,9 @@ export const createAdminAuth = ({ auth, limiters = {}, sessions = defaultSession
 
     foodAuthRouter.post('/login', authLimit, asyncHandler(async (req, res) => {
         const { email: addr, password } = parse(loginBody, req.body);
-        const admin = await AdminAccount.findOne({ email: addr }).select('+passwordHash');
-        if (!config.otp?.relaxedLimits && admin?.lockedUntil && admin.lockedUntil > now()) {
-            // Still spend the hashing time so a locked account is not distinguishable by speed.
-            await verifyPassword(password, null);
-            throw ApiError.tooMany('Too many failed attempts. Try again in a few minutes.');
-        }
-        const good = await verifyPassword(password, admin?.passwordHash);
-        if (!admin || !good) {
-            if (admin && !config.otp?.relaxedLimits) {
-                const bumped = await AdminAccount.findOneAndUpdate({ _id: admin._id }, { $inc: { failedLogins: 1 } }, { new: true });
-                if (bumped.failedLogins >= MAX_FAILED) await AdminAccount.updateOne({ _id: admin._id }, { $set: { lockedUntil: new Date(now().getTime() + LOCK_MS), failedLogins: 0 } });
-            }
-            throw ApiError.unauthorized(GENERIC_LOGIN_ERROR);
-        }
+        const admin = await checkAdminCredentials(addr, password, { now });
         if (admin.isActive === false) throw ApiError.forbidden('This admin account is deactivated. Please contact a super admin.');
-        await AdminAccount.updateOne({ _id: admin._id }, { $set: { failedLogins: 0, lockedUntil: null, lastLoginAt: now() } });
+        await markSignedIn(admin, { now });
         const out = await issueFor(admin, req);
         req.admin = { id: String(admin._id), name: admin.name };
         await recordAudit(req, 'admin.login', { entity: 'admin', entityId: admin._id });

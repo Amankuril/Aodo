@@ -234,10 +234,6 @@ export const platformSettingsAPI = {
   saveFirebaseAccount: (serviceAccount) =>
     apiClient.put("/platform/settings/profile/firebase", { serviceAccount }, { contextModule: "admin" }),
   removeFirebaseAccount: () => apiClient.delete("/platform/settings/profile/firebase", { contextModule: "admin" }),
-  /** Master > Feature flags (developer admin only): { flags: { food, taxi, qc, services } }. */
-  getFeatureFlags: () => apiClient.get("/platform/feature-flags", { contextModule: "admin" }),
-  /** Partial save, e.g. { taxi: false }. Answers the new flags. */
-  updateFeatureFlags: (payload) => apiClient.patch("/platform/feature-flags", payload, { contextModule: "admin" }),
 };
 
 

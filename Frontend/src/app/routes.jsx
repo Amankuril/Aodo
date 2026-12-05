@@ -12,6 +12,7 @@ const HelpSupportPage = lazy(() => import('../modules/auth/pages/HelpSupportPage
 const TermsPage = lazy(() => import('../modules/auth/pages/TermsPage'))
 const PrivacyPage = lazy(() => import('../modules/auth/pages/PrivacyPage'))
 const PartnerApp = lazy(() => import('../modules/partner/PartnerApp'))
+const DeveloperApp = lazy(() => import('../modules/Developer/DeveloperApp'))
 import ProtectedRoute from '@food/components/ProtectedRoute'
 import { useFeatureFlags } from '../config/featureFlags'
 
@@ -169,6 +170,9 @@ const AppRoutes = () => {
 
         {/* Partner sign-in and registration: restaurant, store, medical store */}
         <Route path="/partner/*" element={<Suspense fallback={<PageLoader />}><PartnerApp /></Suspense>} />
+
+        {/* Developer panel: its own sign-in and session, linked from nowhere else */}
+        <Route path="/developer/*" element={<Suspense fallback={<PageLoader />}><DeveloperApp /></Suspense>} />
 
         {/* Support Module */}
         <Route path="/support" element={<Suspense fallback={<PageLoader />}><HelpSupportPage /></Suspense>} />

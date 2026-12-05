@@ -2,8 +2,9 @@ import { test, describe, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { startAdminApp } from './helpers/adminHarness.js';
 import { flagForPath, clearFeatureFlagsCache } from '../src/core/settings/featureFlags.js';
+import { AdminAccount } from '../src/core/identity/admin.model.js';
 
-/** Master > Feature flags: only the developer admin may read or change them; a module switched off answers 404 everywhere. */
+/** Developer panel > Feature flags: only a developer session may read or change them; a module switched off answers 404 everywhere. */
 describe('feature flags (real app)', () => {
     let app; let dev; let sa;
     before(async () => { app = await startAdminApp(); }, { timeout: 180000 });
@@ -11,29 +12,69 @@ describe('feature flags (real app)', () => {
     beforeEach(async () => {
         await app.db.clear();
         clearFeatureFlagsCache(); // the flags are cached in this process; the cleared database must not be hidden behind it
-        dev = await app.superAdmin({ isDeveloper: true });
+        const account = await app.superAdmin({ isDeveloper: true });
+        const login = await app.call('POST', '/developer/auth/login', { body: { email: account.admin.email, password: account.password } });
+        dev = { ...account, adminToken: account.token, token: login.body.data.accessToken, refreshToken: login.body.data.refreshToken };
         sa = await app.superAdmin();
     });
-    const flags = (token) => app.call('GET', '/platform/feature-flags', { token });
-    const save = (token, body) => app.call('PATCH', '/platform/feature-flags', { token, body });
+    const flags = (token) => app.call('GET', '/developer/feature-flags', { token });
+    const save = (token, body) => app.call('PATCH', '/developer/feature-flags', { token, body });
 
-    test('all on at first; only the developer admin can read or change them', async () => {
+    test('all on at first; only a developer session can read or change them', async () => {
         const r = await flags(dev.token);
         assert.equal(r.status, 200, r.text);
         assert.deepEqual(r.body.data.flags, { food: true, taxi: true, qc: true, services: true });
-        assert.equal((await flags(sa.token)).status, 403);
-        assert.equal((await save(sa.token, { taxi: false })).status, 403);
-        const sub = await app.makeAdmin({ permissions: ['*'] });
-        assert.equal((await flags(sub.token)).status, 403);
+        // no admin token gets in, not even the developer's own admin-panel token
+        for (const token of [sa.token, dev.adminToken, (await app.makeAdmin({ permissions: ['*'] })).token]) {
+            assert.equal((await flags(token)).status, 403);
+            assert.equal((await save(token, { taxi: false })).status, 403);
+        }
         assert.equal((await flags(undefined)).status, 401);
+        assert.equal((await app.call('GET', '/platform/feature-flags', { token: dev.adminToken })).status, 404);
         assert.deepEqual((await flags(dev.token)).body.data.flags, { food: true, taxi: true, qc: true, services: true });
     });
 
-    test('isDeveloper comes back on /me and cannot be set through the API', async () => {
-        assert.equal((await app.call('GET', '/platform/admins/me', { token: dev.token })).body.data.isDeveloper, true);
-        assert.equal((await app.call('GET', '/platform/admins/me', { token: sa.token })).body.data.isDeveloper, false);
+    test('developer sign-in: only an active account with isDeveloper, and isDeveloper cannot be set through the API', async () => {
+        const login = (a, password = a.password) => app.call('POST', '/developer/auth/login', { body: { email: a.admin.email, password } });
+        assert.equal((await login(sa)).status, 401);
+        assert.equal((await login(dev, 'wrong-password')).status, 401);
+        assert.equal((await login(await app.superAdmin({ isDeveloper: true, isActive: false }))).status, 401);
         await app.call('PATCH', '/auth/admin/profile', { token: sa.token, body: { name: 'X', isDeveloper: true } });
-        assert.equal((await flags(sa.token)).status, 403);
+        assert.equal((await login(sa)).status, 401);
+    });
+
+    test('a developer token opens the developer panel and nothing in the admin panel', async () => {
+        for (const p of ['/developer/me', '/developer/overview', '/developer/accounts']) {
+            assert.equal((await app.call('GET', p, { token: dev.token })).status, 200, p);
+            assert.equal((await app.call('GET', p, { token: sa.token })).status, 403, p);
+        }
+        const accounts = (await app.call('GET', '/developer/accounts', { token: dev.token })).body.data.accounts;
+        assert.deepEqual(accounts.map((a) => a.email), [dev.admin.email]);
+        assert.equal(accounts[0].passwordHash, undefined);
+        for (const p of ['/platform/admins/me', '/platform/settings/profile', '/food/admin/zones']) {
+            assert.equal((await app.call('GET', p, { token: dev.token })).status, 403, p);
+        }
+    });
+
+    test('refresh and logout; losing developer access ends the session at once', async () => {
+        const refresh = (refreshToken) => app.call('POST', '/developer/auth/refresh', { body: { refreshToken } });
+        const r = await refresh(dev.refreshToken);
+        assert.equal(r.status, 200, r.text);
+        assert.equal((await flags(r.body.data.accessToken)).status, 200);
+        // an admin refresh token is not a developer one
+        assert.equal((await refresh(sa.refreshToken)).status, 401);
+
+        await AdminAccount.updateOne({ _id: dev.admin._id }, { $set: { isDeveloper: false } });
+        assert.equal((await flags(dev.token)).status, 403);
+        assert.equal((await refresh(dev.refreshToken)).status, 403);
+
+        await AdminAccount.updateOne({ _id: dev.admin._id }, { $set: { isDeveloper: true, sessionsValidFrom: new Date(Date.now() + 1000) } });
+        assert.equal((await flags(dev.token)).status, 401);
+        assert.equal((await refresh(dev.refreshToken)).status, 401);
+
+        await AdminAccount.updateOne({ _id: dev.admin._id }, { $set: { sessionsValidFrom: null } });
+        assert.equal((await app.call('POST', '/developer/auth/logout', { body: { refreshToken: dev.refreshToken } })).status, 200);
+        assert.equal((await refresh(dev.refreshToken)).status, 401);
     });
 
     test('a bad body is refused', async () => {

@@ -2,9 +2,8 @@ import { useState, useEffect, useCallback, useRef } from "react"
 import { useNavigate, useParams, useLocation } from "react-router-dom"
 import { platformSettingsAPI, uploadAPI } from "@food/api"
 import { toast } from "sonner"
-import { Loader2, Building2, Smartphone, Bike, PlugZap, Wallet, CheckCircle2, ExternalLink, ImagePlus, Volume2 } from "lucide-react"
+import { Loader2, Building2, Smartphone, Bike, Wallet, ExternalLink, ImagePlus, Volume2 } from "lucide-react"
 import CashLimitSettings from "./CashLimitSettings"
-import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 import { useFeatureFlags } from "@/config/featureFlags"
 
 /**
@@ -12,8 +11,8 @@ import { useFeatureFlags } from "@/config/featureFlags"
  * (core/settings/platformProfile.service.js on the server).
  *
  * Empty means "not managed here": each service keeps showing its own value
- * until one is saved here, and payments, SMS and email keep using the server's
- * .env. Saving a value makes every app use it.
+ * until one is saved here. Saving a value makes every app use it. Payment, SMS, email,
+ * push and map keys are not here: they are managed in the developer panel.
  */
 
 const TABS = [
@@ -21,7 +20,6 @@ const TABS = [
   { key: "partnerApp", label: "Partner app", icon: Smartphone },
   { key: "deliveryApp", label: "Delivery app", icon: Bike },
   { key: "customerApp", label: "Customer app", icon: Smartphone },
-  { key: "integrations", label: "Payments & messages", icon: PlugZap },
   { key: "money", label: "Money rules", icon: Wallet },
 ]
 
@@ -231,7 +229,7 @@ function BrandTab({ profile, onSaved }) {
   )
 }
 
-/* --------------------------------------------------------- Integrations -- */
+/* ------------------------------------------------------------- App tabs -- */
 
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/
 
@@ -632,413 +630,6 @@ function CustomerAppTab({ profile, onSaved }) {
   )
 }
 
-function InUse({ source, children }) {
-  return (
-    <p className={`mb-4 flex items-start gap-1.5 rounded-lg px-3 py-2 text-xs ${source === "master" ? "bg-emerald-50 text-emerald-800" : "bg-neutral-50 text-neutral-600"}`}>
-      <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0" />
-      <span>
-        {source === "master" ? "Using the values saved here." : "Nothing saved here yet: using the server's configuration file."} {children}
-      </span>
-    </p>
-  )
-}
-
-function IntegrationCard({ kind, title, description, initial, fields, inUse, testExtra, onSaved, saveNote }) {
-  const [values, setValues] = useState(initial)
-  const [busy, setBusy] = useState("")
-  const [extra, setExtra] = useState("")
-  const set = (k) => (e) => setValues((o) => ({ ...o, [k]: e.target.value }))
-
-  const test = async () => {
-    setBusy("test")
-    try {
-      const res = await platformSettingsAPI.testIntegration(kind, { ...values, ...(testExtra ? { [testExtra.key]: extra } : {}) })
-      toast.success(res?.data?.message || "Works")
-    } catch (err) {
-      toast.error(errText(err, "Test failed"))
-    } finally {
-      setBusy("")
-    }
-  }
-  const save = async () => {
-    if (saveNote && !await confirmDialog(saveNote)) return
-    setBusy("save")
-    try {
-      await onSaved(await platformSettingsAPI.updateProfile({ integrations: { [kind]: values } }), `${title} saved. It is used from now on.`)
-    } catch (err) {
-      toast.error(errText(err, "Could not save"))
-    } finally {
-      setBusy("")
-    }
-  }
-
-  return (
-    <Card
-      title={title}
-      description={description}
-      footer={
-        <>
-          {testExtra && (
-            <input className={`${inputCls} w-56`} placeholder={testExtra.placeholder} value={extra} onChange={(e) => setExtra(e.target.value)} />
-          )}
-          <button type="button" className={ghostCls} disabled={!!busy} onClick={test}>
-            {busy === "test" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            Test
-          </button>
-          <button type="button" className={btnCls} disabled={!!busy} onClick={save}>
-            {busy === "save" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            Save
-          </button>
-        </>
-      }
-    >
-      {inUse}
-      <div className="grid gap-4 sm:grid-cols-2">
-        {fields.map((f) => (
-          <Field key={f.key} label={f.label} hint={f.hint} wide={f.wide}>
-            {f.textarea ? (
-              <textarea rows={3} className={inputCls} value={values[f.key] ?? ""} placeholder={f.placeholder} onChange={set(f.key)} />
-            ) : (
-              <input
-                type={f.secret ? "password" : f.type || "text"}
-                autoComplete="off"
-                className={inputCls}
-                value={values[f.key] ?? ""}
-                placeholder={f.placeholder}
-                onFocus={(e) => f.secret && String(e.target.value).startsWith("•") && setValues((o) => ({ ...o, [f.key]: "" }))}
-                onChange={set(f.key)}
-              />
-            )}
-          </Field>
-        ))}
-      </div>
-    </Card>
-  )
-}
-
-/** The same fill rule the server uses (core/otp/smsSender.js): the last ##var## is the code, an earlier one is the app name. */
-const previewSms = (template, appName) => {
-  const t = String(template || "").replace(/##otp##/gi, "1234").replace(/##app##/gi, appName)
-  const total = (t.match(/##var##/gi) || []).length
-  let i = 0
-  return t.replace(/##var##/gi, () => { i += 1; return i === total ? "1234" : appName })
-}
-
-/**
- * OTP by SMS (SMS India Hub). The toggle is the switch between the mock (nothing is sent; in development the fixed code works) and real SMS. The
- * credentials only appear when the toggle is on. Switching off keeps what was saved, so it can be switched on again later without typing it all again.
- */
-function SmsCard({ sms, appName, onSaved }) {
-  const [on, setOn] = useState(sms.enabled)
-  const first = { apiKey: sms.apiKey, senderId: sms.senderId, templateId: sms.templateId, templateText: sms.templateText, gwid: sms.gwid, url: sms.url, dltParam: sms.dltParam }
-  const [values, setValues] = useState(first)
-  // The exact settings a real test SMS passed with (from the server on load, or from a test sent here). SMS can be switched on only while the form still holds them.
-  const [tested, setTested] = useState(sms.inUse.verified ? JSON.stringify(first) : "")
-  const [phone, setPhone] = useState("")
-  const [busy, setBusy] = useState("")
-  const [more, setMore] = useState(false)
-  const set = (k) => (e) => setValues((o) => ({ ...o, [k]: e.target.value }))
-  const app = (appName || "").trim() || sms.defaults?.appName || "Aodo"
-  const live = sms.inUse.mode === "live"
-  const filled = Boolean((values.apiKey || sms.hasApiKey) && values.senderId?.trim() && values.templateId?.trim() && /##var##|##otp##/i.test(values.templateText || ""))
-  const passed = tested === JSON.stringify(values)
-  const phoneOk = phone.replace(/\D/g, "").length >= 10
-  const blocked = on && (!filled || !passed)
-
-  const test = async () => {
-    setBusy("test")
-    try {
-      const res = await platformSettingsAPI.testIntegration("sms", { ...values, phone })
-      if (res?.data?.data?.verified) setTested(JSON.stringify(values))
-      toast.success(res?.data?.message || "Works")
-    } catch (err) {
-      toast.error(errText(err, "Test failed"))
-    } finally {
-      setBusy("")
-    }
-  }
-  const save = async () => {
-    if (blocked) return
-    const note = on
-      ? "Login codes in every app will be sent as real SMS from now on, with random codes. Continue?"
-      : "SMS will be switched OFF. No code will be sent; only the test (mock) code works, and in production nobody will be able to log in. Continue?"
-    if (on !== live && !await confirmDialog(note)) return
-    setBusy("save")
-    try {
-      const body = on ? { enabled: true, ...values } : { enabled: false }
-      await onSaved(await platformSettingsAPI.updateProfile({ integrations: { sms: body } }), on ? "SMS is on. Login codes are sent by SMS now." : "SMS is off (mock).")
-    } catch (err) {
-      toast.error(errText(err, "Could not save"))
-    } finally {
-      setBusy("")
-    }
-  }
-
-  return (
-    <Card
-      title="SMS (OTP codes)"
-      description="Send the login code by SMS through SMS India Hub. Off = mock: no SMS is sent."
-      footer={
-        <>
-          {on && (
-            <>
-              <input className={`${inputCls} w-56`} placeholder="Mobile number to send a test" value={phone} inputMode="numeric" maxLength={14} onChange={(e) => setPhone(e.target.value)} />
-              <button type="button" className={ghostCls} disabled={!!busy || !filled || !phoneOk} onClick={test} title={!filled ? "Fill in every field first" : !phoneOk ? "Enter a 10-digit number" : "Sends one real SMS"}>
-                {busy === "test" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                Send test SMS
-              </button>
-            </>
-          )}
-          <button type="button" className={btnCls} disabled={!!busy || blocked} onClick={save} title={blocked ? "Fill in every field and send a successful test SMS first" : undefined}>
-            {busy === "save" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            Save
-          </button>
-        </>
-      }
-    >
-      <p className={`mb-4 flex items-start gap-1.5 rounded-lg px-3 py-2 text-xs ${live ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>
-        <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0" />
-        <span>
-          {live
-            ? <>Real SMS is <b>ON</b>. Sender id: <b>{sms.inUse.senderId || "—"}</b>.</>
-            : <>Mock mode: <b>no SMS is sent</b>.{sms.inUse.missing?.length ? <> To turn SMS on, fill in: {sms.inUse.missing.join(", ")}.</> : null}</>}
-        </span>
-      </p>
-
-      <div className="mb-4 flex items-center gap-3">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Send OTP by SMS"
-          onClick={() => setOn((x) => !x)}
-          className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? "bg-indigo-600" : "bg-neutral-300"}`}
-        >
-          <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? "left-[22px]" : "left-0.5"}`} />
-        </button>
-        <span className="text-sm font-medium text-neutral-800">{on ? "Send OTP by SMS (real)" : "Mock (no SMS is sent)"}</span>
-      </div>
-
-      {on && (
-        <>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="API key" hint="From your SMS India Hub account. Stored on the server, never shown again.">
-              <input
-                type="password"
-                autoComplete="off"
-                className={inputCls}
-                value={values.apiKey ?? ""}
-                placeholder="Leave as is to keep the saved one"
-                onFocus={(e) => String(e.target.value).startsWith("•") && setValues((o) => ({ ...o, apiKey: "" }))}
-                onChange={set("apiKey")}
-              />
-            </Field>
-            <Field label="Sender id" hint="The 6-letter header registered on DLT">
-              <input className={inputCls} value={values.senderId ?? ""} placeholder="BGADEC" maxLength={20} onChange={set("senderId")} />
-            </Field>
-            <Field label="DLT template id" hint="The template id from your DLT portal">
-              <input className={inputCls} value={values.templateId ?? ""} placeholder="1007…" maxLength={40} onChange={set("templateId")} />
-            </Field>
-            <Field label="Gateway id (gwid)" hint="Leave empty if your provider did not give one">
-              <input className={inputCls} value={values.gwid ?? ""} placeholder="2" maxLength={10} onChange={set("gwid")} />
-            </Field>
-            <Field label="Message (template text)" hint="Exactly as approved on DLT. Put ##var## where a value goes: the last ##var## is the OTP, any ##var## before it is the app name." wide>
-              <textarea rows={3} className={inputCls} value={values.templateText ?? ""} placeholder="Welcome to the ##var## powered by Appzeto.Your OTP for registration is ##var##.BGADEC" maxLength={500} onChange={set("templateText")} />
-            </Field>
-          </div>
-          {values.templateText?.trim() && (
-            <p className="mt-3 rounded-lg bg-neutral-50 px-3 py-2 text-xs text-neutral-700">
-              <span className="font-semibold">What people will receive (code 1234): </span>
-              {previewSms(values.templateText, app)}
-              <span className="block pt-1 text-neutral-500">The app name comes from Brand &gt; App name ({app}).</span>
-            </p>
-          )}
-          <p className={`mt-3 flex items-start gap-1.5 rounded-lg px-3 py-2 text-xs ${passed && filled ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>
-            <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0" />
-            <span>
-              {!filled
-                ? <>Fill in the API key, sender id, DLT template id and the message (with ##var##). Then send a test SMS.</>
-                : passed
-                  ? <>Test SMS passed with these settings{sms.inUse.verifiedTo ? <> (sent to {sms.inUse.verifiedTo})</> : null}. You can save and turn SMS on.</>
-                  : <><b>SMS cannot be saved as ON yet.</b> Enter a mobile number below and press <b>Send test SMS</b>. If the SMS arrives, save. Changing any field above needs a new test.</>}
-            </span>
-          </p>
-          <button type="button" className="mt-3 text-xs font-medium text-neutral-600 underline" onClick={() => setMore((x) => !x)}>
-            {more ? "Hide" : "Show"} advanced
-          </button>
-          {more && (
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              <Field label="Gateway URL" hint="Empty = the SMS India Hub address" wide>
-                <input className={inputCls} value={values.url ?? ""} placeholder={sms.defaults?.url} maxLength={300} onChange={set("url")} />
-              </Field>
-              <Field label="DLT template id parameter" hint="The name the gateway wants the template id under. Empty = dlttemplateid">
-                <input className={inputCls} value={values.dltParam ?? ""} placeholder={sms.defaults?.dltParam} maxLength={30} onChange={set("dltParam")} />
-              </Field>
-            </div>
-          )}
-        </>
-      )}
-    </Card>
-  )
-}
-
-/**
- * Push notifications: the one Firebase service account for the whole platform (it used to live in the Taxi panel). The key file is
- * pasted or picked, sent once and never shown again: the server answers only with the project and the account email.
- */
-function FirebaseCard() {
-  const [view, setView] = useState(null)
-  const [loadError, setLoadError] = useState("")
-  const [text, setText] = useState("")
-  const [busy, setBusy] = useState("")
-
-  const load = useCallback(async () => {
-    setLoadError("")
-    try {
-      const res = await platformSettingsAPI.getFirebaseAccount()
-      setView(res?.data?.data || null)
-    } catch (err) {
-      setLoadError(errText(err, "Could not load the push settings"))
-    }
-  }, [])
-  useEffect(() => { load() }, [load])
-
-  const pickFile = async (e) => {
-    const file = e.target.files?.[0]
-    e.target.value = ""
-    if (!file) return
-    if (file.size > 20000) return toast.error("That file is too big to be a service account key")
-    setText(await file.text())
-  }
-  const save = async () => {
-    if (busy || !text.trim()) return
-    setBusy("save")
-    try {
-      const res = await platformSettingsAPI.saveFirebaseAccount(text.trim())
-      setView(res?.data?.data || null)
-      setText("")
-      toast.success(res?.data?.message || "Saved")
-    } catch (err) {
-      toast.error(errText(err, "Could not save"))
-    } finally {
-      setBusy("")
-    }
-  }
-  const remove = async () => {
-    if (busy) return
-    if (!await confirmDialog("Remove the saved service account? Push notifications will then use the server's configuration file, or stop if it has none.")) return
-    setBusy("remove")
-    try {
-      const res = await platformSettingsAPI.removeFirebaseAccount()
-      setView(res?.data?.data || null)
-      toast.success(res?.data?.message || "Removed")
-    } catch (err) {
-      toast.error(errText(err, "Could not remove"))
-    } finally {
-      setBusy("")
-    }
-  }
-
-  const inUse = view?.inUse
-  return (
-    <Card
-      title="Push notifications (Firebase)"
-      description="The Firebase service account every app's push notifications are sent with. In Firebase: Project settings > Service accounts > Generate new private key."
-      footer={
-        view ? (
-          <>
-            {view.saved && (
-              <button type="button" className={ghostCls} disabled={!!busy} onClick={remove}>
-                {busy === "remove" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                Remove saved account
-              </button>
-            )}
-            <button type="button" className={btnCls} disabled={!!busy || !text.trim()} onClick={save}>
-              {busy === "save" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              Save
-            </button>
-          </>
-        ) : null
-      }
-    >
-      {loadError ? (
-        <div className="flex items-center gap-3 text-sm text-red-600">
-          {loadError}
-          <button type="button" className={ghostCls} onClick={load}>Retry</button>
-        </div>
-      ) : !view ? (
-        <div className="flex items-center gap-2 text-sm text-neutral-500"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</div>
-      ) : (
-        <>
-          {inUse?.source === "none" ? (
-            <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">No service account anywhere: push notifications are off until one is saved here or set on the server.</p>
-          ) : (
-            <InUse source={inUse?.source}>
-              Project <b>{inUse?.project_id}</b> ({inUse?.client_email})
-            </InUse>
-          )}
-          <Field label={view.saved ? "Replace with a new key file" : "Service account key (JSON)"} hint="Paste the file's text or pick the .json file. It is never shown again after saving." wide>
-            <textarea rows={4} className={`${inputCls} font-mono text-xs`} value={text} placeholder='{ "type": "service_account", ... }' onChange={(e) => setText(e.target.value)} disabled={!!busy} />
-          </Field>
-          <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-neutral-700 underline">
-            <input type="file" accept="application/json,.json" className="hidden" onChange={pickFile} disabled={!!busy} />
-            Pick the .json file
-          </label>
-        </>
-      )}
-    </Card>
-  )
-}
-
-function IntegrationsTab({ profile, onSaved }) {
-  const { razorpay, sms, email } = profile.integrations
-  return (
-    <div className="space-y-5">
-      <IntegrationCard
-        kind="razorpay"
-        title="Razorpay (online payments)"
-        description="The account every online payment goes to, in every service."
-        initial={{ keyId: razorpay.keyId, keySecret: razorpay.keySecret, webhookSecret: razorpay.webhookSecret }}
-        inUse={
-          <InUse source={razorpay.inUse.source}>
-            Current key: <b>{razorpay.inUse.keyId || "none"}</b>
-            {razorpay.inUse.mode === "test" && <span className="ml-1 font-medium text-amber-700">(test mode: no real money is collected)</span>}
-          </InUse>
-        }
-        fields={[
-          { key: "keyId", label: "Key id", placeholder: "rzp_live_…", wide: true },
-          { key: "keySecret", label: "Key secret", secret: true, placeholder: "Leave as is to keep the saved one" },
-          { key: "webhookSecret", label: "Webhook secret", secret: true, hint: "From Razorpay > Webhooks", placeholder: "Leave as is to keep the saved one" },
-        ]}
-        saveNote="New Razorpay keys are used for every payment from now on. Payments already started with the old keys may fail to confirm. Test first. Continue?"
-        onSaved={onSaved}
-      />
-      <SmsCard sms={sms} appName={profile.brand?.name} onSaved={onSaved} />
-      <FirebaseCard />
-      <IntegrationCard
-        kind="email"
-        title="Email"
-        description="Mail server for invoices, password resets and notifications."
-        initial={{ host: email.host, port: email.port ?? "", user: email.user, pass: email.pass, from: email.from }}
-        inUse={
-          <InUse source={email.inUse.source}>
-            {email.inUse.configured ? <>Sending as <b>{email.inUse.from}</b> via {email.inUse.host}</> : <b>No mail server is set up.</b>}
-          </InUse>
-        }
-        fields={[
-          { key: "host", label: "Mail server", placeholder: "smtp.gmail.com" },
-          { key: "port", label: "Port", type: "number", placeholder: "587" },
-          { key: "user", label: "Username", placeholder: "you@yourdomain.com" },
-          { key: "pass", label: "Password", secret: true, placeholder: "Leave as is to keep the saved one" },
-          { key: "from", label: "Send as", placeholder: "Aodo <noreply@quickdropsindia.com>", wide: true },
-        ]}
-        testExtra={{ key: "sendTo", placeholder: "Email to send a test (optional)" }}
-        onSaved={onSaved}
-      />
-    </div>
-  )
-}
-
 /* ----------------------------------------------------------------- Page -- */
 
 export default function PlatformSettings() {
@@ -1116,10 +707,8 @@ export default function PlatformSettings() {
           <PartnerAppTab key={version} profile={profile} onSaved={onSaved} />
         ) : tab === "deliveryApp" ? (
           <DeliveryAppTab key={version} profile={profile} onSaved={onSaved} />
-        ) : tab === "customerApp" ? (
-          <CustomerAppTab key={version} profile={profile} onSaved={onSaved} />
         ) : (
-          <IntegrationsTab key={version} profile={profile} onSaved={onSaved} />
+          <CustomerAppTab key={version} profile={profile} onSaved={onSaved} />
         )}
       </div>
     </div>
