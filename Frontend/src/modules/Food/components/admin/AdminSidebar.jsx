@@ -491,7 +491,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
   const [companyName, setCompanyName] = useState(() => getCachedSettings()?.companyName || null)
   // In Master the heading names the panel, not the vertical whose base the
   // path happened to fall back to.
-  const displayTitle = inMaster ? "Master" : inSP ? "Home Services" : inTaxi ? ((n) => (n.toLowerCase().endsWith("taxi") ? n : `${n} Taxi`))(getVerticalTitle("", companyName)) : getVerticalTitle(adminBase, companyName)
+  const displayTitle = inMaster ? "Global" : inSP ? "Home Services" : inTaxi ? ((n) => (n.toLowerCase().endsWith("taxi") ? n : `${n} Taxi`))(getVerticalTitle("", companyName)) : getVerticalTitle(adminBase, companyName)
 
   // Business settings ship logo.url as "" until an operator uploads one, so on a fresh
   // install both activeLogo and logoUrl are empty and the expanded rail rendered

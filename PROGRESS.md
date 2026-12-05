@@ -3,6 +3,12 @@
 What was done, what was measured, what is open. Newest first. Lasting facts and how-tos are in `MEMORY.md`.
 Last updated: 2026-12-01 (see the top of the Log). Older entries are in `PROGRESS-ARCHIVE.md`.
 
+**5 Dec, Developer sidebar top and search match the admin, uncommitted, not seen in a browser.** Uses AdminSidebarBrand (logo, divider, app name, Developer) and the admin logo source.
+
+**5 Dec, Locked Quick/Taxi/Services tabs: local fix.** Frontend/.env had no VITE_ENABLE_* lines; added the three (dev server picked them up). Server build settings not checked.
+
+**5 Dec, Smaller module tabs; Master tab renamed Global (red), uncommitted, not seen in a browser.** AdminModuleTabs.jsx (all admin sidebars), sidebar title and header pill say Global. Routes stay /admin/master; menu items such as Master Settings keep their names.
+
 **5 Dec, Admin sign-in screens put back, uncommitted.** AdminAuthShell, AdminLogin, AdminForgotPassword and AdminSignup restored from 182e614 (split-screen design of 4 Dec); the Hungryman card version is dropped. esbuild PASS, not seen in a browser.
 
 **5 Dec, Admin sidebar headings like Hungryman, uncommitted, not seen in a browser.** New Food/utils/menuHeadings.js splits the single module section into headings (Food, Quick, Services, Master) at draw time; menu files and permissions untouched, item counts unchanged. Unlisted items fall under the last heading. Taxi sidebar keeps its own sections. esbuild/eslint PASS.

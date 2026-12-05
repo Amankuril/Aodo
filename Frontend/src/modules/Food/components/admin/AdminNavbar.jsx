@@ -79,8 +79,8 @@ function getAdminRouteDetails(pathname) {
 
   if (path.includes("/master") || inMasterContext(path)) {
     module = {
-      name: "Master Control",
-      shortName: "Master",
+      name: "Global",
+      shortName: "Global",
       icon: SlidersHorizontal,
       badgeColor: "bg-white text-slate-700 border-slate-200",
       iconColor: "text-slate-500",

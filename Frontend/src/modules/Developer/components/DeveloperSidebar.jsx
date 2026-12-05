@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom"
 import { ChevronLeft, ChevronRight, LogOut, Search, X } from "lucide-react"
 import { developerAPI } from "../api"
 import { searchMenu } from "../menu"
+import AdminSidebarBrand from "@food/components/admin/AdminSidebarBrand"
 
 const itemCls = "flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-base font-bold transition-all duration-300"
 
@@ -17,11 +18,7 @@ export default function DeveloperSidebar({ brand, open, collapsed, onClose, onTo
     >
       <div className="shrink-0 border-b border-neutral-800 bg-black px-3 py-3">
         <div className="mb-3 flex items-center justify-between gap-1">
-          {!narrow && (
-            <div className="flex h-12 w-24 items-center justify-center">
-              <img src={brand.logo} alt={brand.name} className="h-10 w-24 object-contain" />
-            </div>
-          )}
+          {!narrow && <AdminSidebarBrand logo={brand.logo} name={brand.name} role="Developer" onError={brand.onLogoError} />}
           {narrow && (
             <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
               <img src={brand.logo} alt={brand.name} className="h-10 w-10 object-contain" />
@@ -41,7 +38,6 @@ export default function DeveloperSidebar({ brand, open, collapsed, onClose, onTo
         </div>
         {!narrow && (
           <>
-            <h2 className="mb-3 text-left text-sm font-semibold uppercase tracking-wider text-neutral-300">Developer Panel</h2>
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <input
@@ -50,7 +46,7 @@ export default function DeveloperSidebar({ brand, open, collapsed, onClose, onTo
                 placeholder="Search Menu..."
                 autoComplete="off"
                 spellCheck={false}
-                className="w-full rounded-lg border border-neutral-700 bg-black py-2.5 pl-9 pr-9 text-base font-bold text-white placeholder:text-neutral-300 focus:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/40"
+                className="h-10 w-full rounded-lg border border-[#262626] bg-[#111111] pl-9 pr-9 text-sm text-white placeholder:text-neutral-400 focus:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/40"
               />
               {query && (
                 <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white">

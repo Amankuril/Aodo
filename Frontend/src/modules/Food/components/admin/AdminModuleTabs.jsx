@@ -6,12 +6,12 @@ const ORDER = ["food", "quick", "taxi", "services", "medical"]
 
 /**
  * The module switcher at the top of every admin sidebar: one row of small tabs, the open module in its own colour,
- * and Master below. Which tabs exist, and where they go, is decided by each sidebar.
+ * and Global (the Master panel) below. Which tabs exist, and where they go, is decided by each sidebar.
  */
 export default function AdminModuleTabs({ modules, master }) {
   const tabs = ORDER.map((key) => modules.find((m) => m && m.key === key)).filter(Boolean)
   return (
-    <div className="space-y-2">
+    <div className="space-y-1.5">
       {tabs.length > 0 && (
         <div
           role="tablist"
@@ -29,7 +29,7 @@ export default function AdminModuleTabs({ modules, master }) {
               title={tab.disabled ? `${tab.label} is not available yet` : tab.label}
               onClick={tab.onClick}
               className={cn(
-                "h-7 min-w-0 truncate rounded-md px-0.5 text-[10px] font-bold uppercase leading-none",
+                "h-5 min-w-0 truncate rounded px-0.5 text-[8px] font-bold uppercase leading-none tracking-wide",
                 tab.disabled
                   ? "cursor-not-allowed text-neutral-600"
                   : tab.active
@@ -48,14 +48,14 @@ export default function AdminModuleTabs({ modules, master }) {
           onClick={master.onClick}
           aria-current={master.active ? "page" : undefined}
           className={cn(
-            "flex w-full items-center justify-center gap-2 rounded-xl border px-3 py-2 text-[11px] font-semibold",
+            "flex h-6 w-full items-center justify-center gap-1.5 rounded-md border px-2 text-[10px] font-bold uppercase tracking-wide",
             master.active
-              ? "border-[#FF6A00] bg-[#FFF4EC] text-[#FF6A00]"
-              : "border-[#262626] text-neutral-300 hover:bg-[#111111] hover:text-white"
+              ? "border-red-600 bg-red-600 text-white shadow-[0_3px_8px_rgba(0,0,0,0.25)]"
+              : "border-red-600/50 text-red-400 hover:bg-red-600/15 hover:text-red-300"
           )}
         >
-          <Settings className="h-3.5 w-3.5 shrink-0" />
-          <span>Master</span>
+          <Settings className="h-3 w-3 shrink-0" />
+          <span>Global</span>
         </button>
       )}
     </div>
