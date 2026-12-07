@@ -47,7 +47,7 @@ const PRESETS = [
     perms: ["dashboard.read", "orders.write", "restaurants.write", "foods.write", "categories.write", "delivery.write", "zones.read", "customers.read", "support.write", "fleet.write"],
   },
   { key: "support", label: "Support desk", perms: ["dashboard.read", "orders.read", "customers.write", "support.write", "delivery.read"] },
-  { key: "finance", label: "Finance", perms: ["dashboard.read", "reports.read", "wallet.write", "fee_settings.write", "orders.read", "promotions.read"] },
+  { key: "finance", label: "Finance", perms: ["dashboard.read", "reports.read", "wallet.write", "payments.read", "fee_settings.write", "orders.read", "promotions.read"] },
   { key: "marketing", label: "Marketing", perms: ["dashboard.read", "promotions.write", "referrals.write", "cms.write", "reports.read"] },
 ]
 

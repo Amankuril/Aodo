@@ -69,6 +69,7 @@ const fullMasterSidebarMenu = [
           { label: "All Customers", path: "/admin/food/customers", countKey: "masterCustomers" },
           { label: "Wallet · Add Fund", path: "/admin/food/wallet/add-fund" },
           { label: "Wallet · Bonus", path: "/admin/food/wallet/bonus" },
+          { label: "Payment Monitor", path: "/admin/food/payment-monitor" },
           { label: "Account Deletion Requests", path: "/taxi/admin/users/delete-requests", alertKey: "masterDeletionRequests" },
         ],
       },

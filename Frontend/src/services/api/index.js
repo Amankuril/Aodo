@@ -316,6 +316,16 @@ export const adminAPI = {
     apiClient.patch(`/food/admin/cashback-offers/${String(id)}/status`, { isEnabled }, { contextModule: "admin" }),
   deleteCashbackOffer: (id) =>
     apiClient.delete(`/food/admin/cashback-offers/${String(id)}`, { contextModule: "admin" }),
+  /** Payments monitor (core/payments admin API). */
+  getPaymentsOverview: () => apiClient.get("/admin/payments/overview", { contextModule: "admin" }),
+  getPaymentRecords: (params = {}) => apiClient.get("/admin/payments/orders", { params, contextModule: "admin" }),
+  getPaymentRecord: (orderId) => apiClient.get(`/admin/payments/orders/${String(orderId)}`, { contextModule: "admin" }),
+  getPaymentWebhooks: (params = {}) => apiClient.get("/admin/payments/webhooks", { params, contextModule: "admin" }),
+  getPaymentWebhook: (eventId) => apiClient.get(`/admin/payments/webhooks/${encodeURIComponent(String(eventId))}`, { contextModule: "admin" }),
+  getPaymentReconciliation: (params = {}) => apiClient.get("/admin/payments/reconciliation", { params, contextModule: "admin" }),
+  getPaymentAlerts: (params = {}) => apiClient.get("/admin/payments/alerts", { params, contextModule: "admin" }),
+  resolvePaymentAlert: (id, note = "") => apiClient.post(`/admin/payments/alerts/${String(id)}/resolve`, { note }, { contextModule: "admin" }),
+  getCustomerWalletLedger: (userId, params = {}) => apiClient.get(`/admin/payments/wallets/${String(userId)}`, { params, contextModule: "admin" }),
   /** Wallet Bonus page: extra money on a customer's top-up. */
   getWalletBonuses: (params = {}) =>
     apiClient.get("/food/admin/wallet-bonuses", { params, contextModule: "admin" }),

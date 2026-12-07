@@ -193,6 +193,7 @@ const PAGE_RULES = [
   ["/prescriptions", "orders"],
   ["/requests", "orders"],
   ["/orders", "orders"],
+  ["/payment-monitor", "payments"],
   ["/payments", "orders"],
   ["/order-detect-delivery", "orders"],
   ["/order-refunds", "orders"],
