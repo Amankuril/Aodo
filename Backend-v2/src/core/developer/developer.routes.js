@@ -16,6 +16,7 @@ import { recordAudit } from '../audit/audit.js';
 import { getFeatureFlags, setFeatureFlags } from '../settings/featureFlags.js';
 import { createEnvRouter } from '../envSettings/routes.js';
 import { createAppVaultRouter } from '../appVault/routes.js';
+import { createImageStorageRouter } from '../files/imageStorage.routes.js';
 
 /**
  * The developer panel (aodo.in/developer). Separate from the admin panel: its own sign-in and its own token role
@@ -31,6 +32,7 @@ import { createAppVaultRouter } from '../appVault/routes.js';
  *   GET   /developer/accounts            who has developer access (read only)
  *   ...   /developer/env                 environment and keys (core/envSettings/routes.js)
  *   ...   /developer/apps                signing passwords and keys of the mobile apps (core/appVault/routes.js)
+ *   ...   /developer/image-storage       local disk or Cloudinary for new pictures (core/files/imageStorage.routes.js)
  *
  * Access is granted only by `npm run admin:developer -- <email>`; no API can set it.
  */
@@ -139,6 +141,7 @@ export const createDeveloperMounts = ({ auth, limiters = {} }) => {
 
     panel.use('/env', createEnvRouter());
     panel.use('/apps', createAppVaultRouter());
+    panel.use('/image-storage', createImageStorageRouter());
 
     return [
         { path: '/v1/developer/auth', handlers: [signIn] },

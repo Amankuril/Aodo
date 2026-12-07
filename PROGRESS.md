@@ -3,6 +3,8 @@
 What was done, what was measured, what is open. Newest first. Lasting facts and how-tos are in `MEMORY.md`.
 Last updated: 2026-12-01 (see the top of the Log). Older entries are in `PROGRESS-ARCHIVE.md`.
 
+**7 Dec, Developer "Image Storage" page (as Hungryman Image Setting), uncommitted.** `/developer/image-storage`: local disk or Cloudinary for NEW public pictures (default disk; Cloudinary needs the keys under Environment & Keys, checked by a ping before switching). Cloudinary keys are `public/cdn/<folder>/<hex>.webp`; private documents, PDFs and sounds stay local; Cloudinary failure falls back to disk; no new package (signed REST calls). Tests 6/6 + files/upload suites; no real Cloudinary call made, not seen in a browser.
+
 **6 Dec, Developer login put back to the first design, uncommitted.** Dark card with the "Developer Panel" heading replaces "Developer Entry". esbuild PASS; not seen in a browser.
 
 **5 Dec, Developer "Mobile App Keys" page + keystores/ folder, uncommitted.** `/developer/app-keys` (User/Driver/Partner): store password, alias, key password, Maps key, SHA-1/256, google-services.json, notes, extra keys; encrypted in `app_vault`, replaced/removed values kept as history. .gitignore now tracks only `keystores/*.jks` + README; the .jks files are not there yet. developer.apps + developer.env tests 10/10, esbuild OK; not tried in a browser; live not deployed.

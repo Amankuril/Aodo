@@ -5,6 +5,7 @@ import path from 'node:path';
 import { ApiError } from '../../platform/errors/ApiError.js';
 import { config as defaultConfig } from '../../platform/config/env.js';
 import { safeSignatureEqual, hmacSha256Hex } from '../../platform/util/safeCompare.js';
+import { cloudinaryStore, warnFallback } from './cloudinary.js';
 
 /**
  * File storage for uploads: product photos, logos, and identity documents.
@@ -23,8 +24,9 @@ import { safeSignatureEqual, hmacSha256Hex } from '../../platform/util/safeCompa
  * `allow` still checks the type the client SENT; a file that claims to be an image but cannot be decoded is refused.
  * PDFs are stored as they are.
  *
- * Storage is the local disk under the fixed upload folder (config.upload.root, see platform/config/env.js); the interface (put / signedUrl / readPrivate / remove) is what a
- * cloud bucket would implement.
+ * Storage is the local disk under the fixed upload folder (config.upload.root, see platform/config/env.js). When the developer panel
+ * (Image Storage) chooses Cloudinary, new PUBLIC pictures go there instead (see cloudinary.js): their key is public/cdn/<folder>/<name>.webp
+ * and their link points at Cloudinary. Private documents, PDFs and sounds always stay on the disk, and a Cloudinary failure falls back to the disk.
  */
 const SIGNATURES = [
     { type: 'image/jpeg', ext: 'jpg', test: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
@@ -60,7 +62,14 @@ export const detectFileType = (buffer) => (Buffer.isBuffer(buffer) && buffer.len
 const safeFolder = (folder) => String(folder || 'misc')
     .split(/[\\/]+/).map((p) => p.toLowerCase().replace(/[^a-z0-9_-]/g, '')).filter(Boolean).slice(0, 4).join('/') || 'misc';
 
-export const createFileStorage = ({ config = defaultConfig, root = config.upload.root, publicBaseUrl = config.upload.publicBaseUrl, now = Date.now, linkTtlMs = 10 * 60_000 } = {}) => {
+const CDN = 'public/cdn/';
+/** A folder on the disk may not look like the Cloudinary marker. */
+const diskFolder = (folder) => {
+    const f = safeFolder(folder);
+    return /^cdn(\/|$)/.test(f) ? `local-${f}` : f;
+};
+
+export const createFileStorage = ({ config = defaultConfig, root = config.upload.root, publicBaseUrl = config.upload.publicBaseUrl, now = Date.now, linkTtlMs = 10 * 60_000, cloud = null } = {}) => {
     const base = path.resolve(root);
     const secret = () => config.auth.refreshSecret;
     const abs = (key) => {
@@ -78,14 +87,33 @@ export const createFileStorage = ({ config = defaultConfig, root = config.upload
         const isImage = kind.type.startsWith('image/');
         const body = isImage ? await toWebp(buffer, kind, hd ? HD : undefined) : buffer;
         const stored = isImage ? SIGNATURES.find((x) => x.type === 'image/webp') : kind;
-        const key = `${visibility === 'private' ? 'private' : 'public'}/${safeFolder(folder)}/${crypto.randomBytes(16).toString('hex')}.${stored.ext}`;
+        const name = crypto.randomBytes(16).toString('hex');
+        if (cloud && isImage && visibility !== 'private' && (await cloud.enabled())) {
+            const id = `${safeFolder(folder).replace(/^cdn(\/|$)/, 'x-cdn$1')}/${name}`;
+            try {
+                await cloud.upload(body, id);
+                const cdnKey = `${CDN}${id}.webp`;
+                return { key: cdnKey, url: publicUrl(cdnKey), mime: stored.type, size: body.length };
+            } catch (err) {
+                warnFallback(err); // the picture is kept on this server instead of failing the upload
+            }
+        }
+        const key = `${visibility === 'private' ? 'private' : 'public'}/${diskFolder(folder)}/${name}.${stored.ext}`;
         const target = abs(key);
         await fs.mkdir(path.dirname(target), { recursive: true });
         await fs.writeFile(target, body, { flag: 'wx' });
         return { key, url: visibility === 'private' ? null : publicUrl(key), mime: stored.type, size: body.length };
     };
 
-    const publicUrl = (key) => `${publicBaseUrl}/api/v1/files/${key}`;
+    const publicUrl = (key) => (cloud && String(key).startsWith(CDN) && cloud.url(key)) || `${publicBaseUrl}/api/v1/files/${key}`;
+
+    /** The key of one of our Cloudinary pictures from its link, or null (another account's picture is not ours). */
+    const cloudKey = (u) => {
+        const name = cloud?.cloudName();
+        if (!name || u.hostname !== 'res.cloudinary.com') return null;
+        const m = /^\/([^/]+)\/image\/upload\/(?:v\d+\/)?([a-z0-9_/-]+\/[a-f0-9]{32})\.webp$/.exec(u.pathname);
+        return m && m[1] === name ? `${CDN}${m[2]}.webp` : null;
+    };
 
     const sign = (key, exp) => hmacSha256Hex(secret(), `${key}|${exp}`);
 
@@ -125,12 +153,18 @@ export const createFileStorage = ({ config = defaultConfig, root = config.upload
         }
     };
 
-    const remove = async (key) => { await fs.rm(abs(key), { force: true }); };
+    const remove = async (key) => {
+        if (String(key).startsWith(CDN)) {
+            if (cloud) await cloud.destroy(String(key).slice(CDN.length).replace(/\.webp$/, ''));
+            return;
+        }
+        await fs.rm(abs(key), { force: true });
+    };
 
-    return { put, publicUrl, signedUrl, checkSignature, readPrivate, readPublic, remove, root: base };
+    return { put, publicUrl, cloudKey, signedUrl, checkSignature, readPrivate, readPublic, remove, root: base };
 };
 
-export const fileStorage = createFileStorage();
+export const fileStorage = createFileStorage({ cloud: cloudinaryStore });
 
 /** Where a stored private key sits in a response: the owner gets a short-lived link instead of the key. */
 export const privateLink = (key, storage = fileStorage) => (key && String(key).startsWith('private/') ? storage.signedUrl(key) : key || null);
@@ -146,6 +180,8 @@ export const keyFromReference = (value, storage = fileStorage) => {
     if (/^private\/[a-z0-9_/-]+\/[a-f0-9]{32}\.(jpg|png|webp|gif|pdf|mp3|wav|ogg)$/.test(raw)) return raw;
     let u;
     try { u = new URL(raw, 'http://local.invalid'); } catch { return null; }
+    const cdn = storage.cloudKey?.(u);
+    if (cdn) return cdn;
     const m = /^\/api\/v1\/files\/(public\/[a-z0-9_/-]+\/[a-f0-9]{32}\.(?:jpg|png|webp|gif|pdf|mp3|wav|ogg))$/.exec(u.pathname);
     if (m) return m[1];
     if (u.pathname === '/api/v1/files/private') {

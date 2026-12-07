@@ -5,6 +5,7 @@ import DeveloperLayout from "./components/DeveloperLayout"
 import Accounts from "./pages/Accounts"
 import AppKeys from "./pages/AppKeys"
 import Dashboard from "./pages/Dashboard"
+import ImageStorage from "./pages/ImageStorage"
 import FeatureFlags from "./pages/FeatureFlags"
 import Keys from "./pages/Keys"
 import Login from "./pages/Login"
@@ -36,6 +37,7 @@ export default function DeveloperApp() {
           <Route path="feature-flags" element={<FeatureFlags />} />
           <Route path="keys" element={<Keys />} />
           <Route path="app-keys" element={<AppKeys />} />
+          <Route path="image-storage" element={<ImageStorage />} />
           <Route path="accounts" element={<Accounts />} />
         </Route>
       </Route>

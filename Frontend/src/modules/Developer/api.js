@@ -104,6 +104,9 @@ export const developerAPI = {
   appKeys: async () => data(await http.get("/apps")),
   saveAppKeys: async (app, body) => data(await http.put(`/apps/${app}`, body)),
   appKeyHistory: async (app) => data(await http.get(`/apps/${app}/history`)),
+  imageStorage: async () => data(await http.get("/image-storage")),
+  setImageStorage: async (provider) => data(await http.put("/image-storage", { provider })),
+  testImageStorage: async () => data(await http.post("/image-storage/test")),
 }
 
 /** Environment & Keys. These give the whole response, which is what the page reads. */
