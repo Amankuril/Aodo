@@ -4,8 +4,7 @@ import { config as defaultConfig } from '../../platform/config/env.js';
 import { logger } from '../../platform/logger/logger.js';
 import { razorpay as defaultGateway, MIN_ONLINE_PAYMENT_PAISE } from '../payments/razorpay.js';
 import { postEntries, fromPaise } from '../ledger/ledger.js';
-import { CustomerWallet } from './wallet.model.js';
-import { credit, getBalance } from './customerWallet.js';
+import { credit, getBalance, getSummary, listMoves } from './customerWallet.js';
 
 /**
  * Adding money to a customer's wallet through the payment gateway.
@@ -30,7 +29,7 @@ const topupSchema = new mongoose.Schema(
         razorpayPaymentId: { type: String, default: null },
         creditedAt: { type: Date, default: null },
     },
-    { collection: 'wallet_topups', timestamps: true },
+    { collection: 'payment_wallet_topups', timestamps: true },
 );
 export const WalletTopup = mongoose.models.WalletTopup || mongoose.model('WalletTopup', topupSchema);
 
@@ -132,40 +131,68 @@ export const createWalletTopup = ({ gateway = defaultGateway, config = defaultCo
             }
         }
 
+        const { moved, rupees, extra } = await creditTopup(topup, paymentId, 'verify');
+        return { duplicate: moved.duplicate, amount: rupees, balance: extra?.balance ?? moved.balance, ...(extra?.bonus ? { bonus: extra.bonus } : {}) };
+    };
+
+    /**
+     * Credit one top-up. Shared by the app's verify call and the gateway's webhook, so a customer whose app died after paying still gets
+     * the money. Every step is keyed by the payment id, so running it from both paths (or twice from one) credits once.
+     */
+    const creditTopup = async (topup, paymentId, source) => {
+        const userId = String(topup.userId);
         const rupees = fromPaise(topup.amountPaise);
         const moved = await credit(userId, rupees, {
             referenceKey: `topup:${paymentId}`, type: 'addition', title: 'Wallet top-up', description: 'Added money to wallet',
-            razorpayOrderId: orderId, razorpayPaymentId: paymentId, metadata: { source: 'wallet_topup', topupId: String(topup._id) },
+            razorpayOrderId: topup.razorpayOrderId, razorpayPaymentId: paymentId, metadata: { source: 'wallet_topup', topupId: String(topup._id), via: source },
         });
         // The ledger posting is keyed too, so it is safe on every path (including a retry after a crash between the two writes).
         await postEntries(`wallet-topup:${paymentId}`, 'wallet.topup', [
             { account: 'gateway', direction: 'debit', amountPaise: topup.amountPaise },
             { account: 'customer', accountId: oid(userId), direction: 'credit', amountPaise: topup.amountPaise },
-        ], { meta: { orderId, paymentId } });
+        ], { meta: { orderId: topup.razorpayOrderId, paymentId } });
         let extra = null;
         if (onCredited) {
             try { extra = await onCredited({ userId, amountPaise: topup.amountPaise, paymentId }); } catch (err) { log.error(`wallet top-up hook failed for ${paymentId}: ${err.message}`); }
         }
         await WalletTopup.updateOne({ _id: topup._id, status: 'created' }, { $set: { status: 'credited', razorpayPaymentId: paymentId, creditedAt: new Date() } });
-        return { duplicate: moved.duplicate, amount: rupees, balance: extra?.balance ?? moved.balance, ...(extra?.bonus ? { bonus: extra.bonus } : {}) };
+        return { moved, rupees, extra };
+    };
+
+    /**
+     * A payment the gateway says it captured (webhook `payment.captured`) that may be a wallet top-up. Credits it exactly as verify would,
+     * after checking the gateway's own figures: captured, for this top-up's order, for exactly the amount we asked for.
+     * Returns { handled:false } when the payment is not a top-up of ours, so the caller can try something else.
+     */
+    const settleCaptured = async (payment = {}) => {
+        const orderId = text(payment.order_id);
+        const paymentId = text(payment.id);
+        if (!orderId || !paymentId) return { handled: false };
+        const topup = await WalletTopup.findOne({ razorpayOrderId: orderId }).lean();
+        if (!topup) return { handled: false, reason: 'not a wallet top-up' };
+        if (topup.status === 'credited') return { handled: true, changed: false };
+        if (payment.status !== 'captured') return { handled: false, reason: 'not captured yet' };
+        if (!Number.isSafeInteger(Number(payment.amount)) || Number(payment.amount) !== topup.amountPaise) {
+            log.error(`wallet top-up ${orderId}: webhook amount ${payment.amount} != expected ${topup.amountPaise}; not credited`);
+            return { handled: false, reason: 'amount mismatch' };
+        }
+        const { moved } = await creditTopup(topup, paymentId, 'webhook');
+        return { handled: true, changed: !moved.duplicate };
     };
 
     /** What the wallet screen shows: balance and the newest `limit` movements, newest first. */
     const wallet = async (userId, { limit = 200 } = {}) => {
         const n = Math.min(Math.max(Number(limit) || 200, 1), 500);
-        // only the newest n movements come out of the database, not the whole ever-growing history
-        const w = await CustomerWallet.findOne({ userId: oid(userId) }, { balance: 1, referralEarnings: 1, transactions: { $slice: -n } }).lean();
-        const rows = [...(w?.transactions || [])].reverse();
-        return { balance: w?.balance ?? 0, referralEarnings: w?.referralEarnings ?? 0, transactions: rows.map(toTransaction) };
+        const [summary, { rows }] = await Promise.all([getSummary(userId), listMoves(userId, { limit: n })]);
+        return { balance: summary.balance, referralEarnings: summary.referralEarnings, transactions: rows.map(toTransaction) };
     };
 
     const transactions = async (userId, { page = 1, limit = 20 } = {}) => {
-        const w = await CustomerWallet.findOne({ userId: oid(userId) }).lean();
-        const all = [...(w?.transactions || [])].reverse();
         const lim = Math.min(Math.max(Math.floor(Number(limit)) || 20, 1), 100);
         const pg = Math.max(Math.floor(Number(page)) || 1, 1);
-        return { transactions: await withOrderNumbers(all.slice((pg - 1) * lim, pg * lim).map(toTransaction)), pagination: { page: pg, limit: lim, total: all.length, pages: Math.ceil(all.length / lim) || 1 } };
+        const { rows, total } = await listMoves(userId, { skip: (pg - 1) * lim, limit: lim });
+        return { transactions: await withOrderNumbers(rows.map(toTransaction)), pagination: { page: pg, limit: lim, total, pages: Math.ceil(total / lim) || 1 } };
     };
 
-    return { createOrder, verify, wallet, transactions };
+    return { createOrder, verify, wallet, transactions, settleCaptured };
 };

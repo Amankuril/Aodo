@@ -10,6 +10,7 @@ import { createQuickCommerceModule } from '../src/verticals/quickCommerce/quickC
 import { signAccessToken } from '../src/core/auth/token.js';
 import { Customer } from '../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { walletBalance, setWalletBalance } from './helpers/wallet.js';
 import { Wallet } from '../src/core/wallet/wallet.js';
 import { LedgerEntry } from '../src/core/ledger/ledger.js';
 import { IdempotencyKey } from '../src/core/idempotency/idempotency.js';
@@ -94,8 +95,8 @@ describe('bulk orders: placing, approval, rejection, timeout (real app, real rep
     const placed = async (method, qty, over) => { const r = await place(method, qty, over); assert.equal(r.status, 201, JSON.stringify(r.body)); return r.body.data; };
     const doc = (id) => QCOrder.findById(id).lean();
     const stock = async () => (await QCItem.findById(atta._id).lean()).variants[0].stockQty;
-    const fund = (amount) => CustomerWallet.create({ userId: uid, balance: amount });
-    const balance = async () => (await CustomerWallet.findOne({ userId: uid })).balance;
+    const fund = (amount) => setWalletBalance(uid, amount);
+    const balance = async () => (await walletBalance(uid));
     const status = (id, orderStatus, auth = sToken) => call('PATCH', `/restaurant/orders/${id}/status`, { auth, body: { orderStatus } });
     // Raw writes (the model would refuse to touch createdAt): the id has to be an ObjectId, the API hands it back as a string.
     const setRaw = (id, $set) => QCOrder.collection.updateOne({ _id: new mongoose.Types.ObjectId(String(id)) }, { $set });

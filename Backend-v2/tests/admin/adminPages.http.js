@@ -8,6 +8,7 @@ import { signAccessToken } from '../../src/core/auth/token.js';
 import { AuditLog } from '../../src/core/audit/audit.js';
 import { Customer } from '../../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../../src/core/wallet/wallet.model.js';
+import { walletBalance, walletOf as readWallet } from '../helpers/wallet.js';
 import { LedgerEntry } from '../../src/core/ledger/ledger.js';
 import { FoodOrder } from '../../src/engines/commerce/orders/order.model.js';
 import { events, createEventBus, EVENTS } from '../../src/core/realtime/events.js';
@@ -45,7 +46,7 @@ describe('admin pages that were screens only: cashback, wallet bonus, add fund, 
             pricing: { subtotal: 400, total: 440 }, payment: { method: 'cash', status: 'paid' }, orderStatus: 'delivered', ...over,
         });
     };
-    const walletOf = async (id = customer._id) => CustomerWallet.findOne({ userId: id }).lean();
+    const walletOf = async (id = customer._id) => readWallet(id);
     const legs = (postingKey) => LedgerEntry.find({ postingKey }).lean();
 
     // ================================================================================================= cashback
@@ -170,12 +171,12 @@ describe('admin pages that were screens only: cashback, wallet bonus, add fund, 
                 assert.equal(first.res.body.data.balance, 660);
                 const again = await local.call('POST', '/food/user/wallet/topup/verify', { token: ut, body: first.body });
                 assert.equal(again.status, 200);
-                assert.equal((await CustomerWallet.findOne({ userId: user._id }).lean()).balance, 660);
+                assert.equal((await walletBalance(user._id)), 660);
                 assert.equal((await LedgerEntry.find({ postingKey: 'topup-bonus:pay_B1' }).lean()).length, 2);
 
                 const small = await pay(50, 'pay_B2'); // below every minimum
                 assert.equal(small.res.body.data.bonus, undefined);
-                assert.equal((await CustomerWallet.findOne({ userId: user._id }).lean()).balance, 710);
+                assert.equal((await walletBalance(user._id)), 710);
 
                 await B('PATCH', `/wallet-bonuses/${ten.body.data.bonus.id}/status`, { isEnabled: false });
                 const third = await pay(600, 'pay_B3');

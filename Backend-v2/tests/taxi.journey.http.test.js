@@ -16,6 +16,7 @@ import { AdminAccount } from '../src/core/identity/admin.model.js';
 import { hashPassword } from '../src/core/identity/password.js';
 import { LedgerEntry, accountBalance } from '../src/core/ledger/ledger.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { walletBalance } from './helpers/wallet.js';
 import { getBalance } from '../src/core/wallet/customerWallet.js';
 import { TaxiVehicle } from '../src/verticals/taxi/domains/catalog/models/vehicle.models.js';
 import { TaxiRide, TaxiRideOffer, TaxiRideBid, TaxiCancellationDue } from '../src/verticals/taxi/domains/rides/ride.model.js';
@@ -807,7 +808,7 @@ describe('TAXI end-to-end acceptance journey (real app, real sockets, real repli
         });
 
         test('10c a driver who cancels an accepted ride is charged and the passenger is credited once; the ride goes back to the other drivers; an admin reassignment charges nobody', async () => {
-            const A = S.passengers.A; const z = S.drivers.far; const refundOf = async (id) => (await CustomerWallet.findOne({ userId: id }).lean())?.balance || 0;
+            const A = S.passengers.A; const z = S.drivers.far; const refundOf = async (id) => (await walletBalance(id));
             await nearest(z);
             const refundBefore = await refundOf(A.id);
             const r = await book(A);

@@ -11,6 +11,7 @@ import { createFoodModule } from '../src/verticals/food/food.module.js';
 import { signAccessToken } from '../src/core/auth/token.js';
 import { Customer } from '../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { walletBalance, setWalletBalance } from './helpers/wallet.js';
 import { Wallet, getBalancePaise } from '../src/core/wallet/wallet.js';
 import { LedgerEntry } from '../src/core/ledger/ledger.js';
 import { IdempotencyKey } from '../src/core/idempotency/idempotency.js';
@@ -101,7 +102,7 @@ describe('food orders: place, pay, cook, deliver, settle (real app, real replica
     const place = (method, over = {}, opts = {}) => call('POST', '/orders', { body: { ...cart(), paymentMethod: method, ...over }, ...opts });
     const orderDoc = (id) => FoodOrder.findById(id).select('+deliveryOtp').lean();
     const entries = (key) => LedgerEntry.find({ postingKey: key }).lean();
-    const fund = (amount) => CustomerWallet.create({ userId: uid, balance: amount });
+    const fund = (amount) => setWalletBalance(uid, amount);
     const webhook = (event, orderId, paymentId, rupees, sig = 'good') => call('POST', '/payments/webhook', {
         auth: null, headers: { 'x-razorpay-signature': sig },
         body: { event, payload: { payment: { entity: { id: paymentId, order_id: orderId, amount: Math.round(rupees * 100), status: 'captured' } } } },
@@ -338,7 +339,7 @@ describe('food orders: place, pay, cook, deliver, settle (real app, real replica
             const { order } = r.body.data;
             assert.equal(order.payment.status, 'paid');
             const total = order.pricing.total;
-            assert.equal((await CustomerWallet.findOne({ userId: uid })).balance, 1000 - total);
+            assert.equal((await walletBalance(uid)), 1000 - total);
             const posted = await entries(`pay:${order._id}`);
             assert.equal(posted.length, 2);
             assert.equal(posted[0].amountPaise, Math.round(total * 100));
@@ -346,10 +347,10 @@ describe('food orders: place, pay, cook, deliver, settle (real app, real replica
             const c1 = await call('PATCH', `/orders/${order._id}/cancel`, { body: { reason: 'oops' } });
             assert.equal(c1.status, 200);
             assert.equal(c1.body.data.refund.amount, total);
-            assert.equal((await CustomerWallet.findOne({ userId: uid })).balance, 1000);
+            assert.equal((await walletBalance(uid)), 1000);
             const c2 = await call('PATCH', `/orders/${order._id}/cancel`, { body: {} });
             assert.equal(c2.status, 200);
-            assert.equal((await CustomerWallet.findOne({ userId: uid })).balance, 1000);
+            assert.equal((await walletBalance(uid)), 1000);
             assert.equal((await orderDoc(order._id)).payment.status, 'refunded');
             assert.equal((await entries(`refund:${order._id}:0`)).length, 2);
         });
@@ -359,7 +360,7 @@ describe('food orders: place, pay, cook, deliver, settle (real app, real replica
             const u = (extra) => place('wallet', { note: extra });
             const [a, b] = await Promise.all([u('a'), u('b')]);
             assert.deepEqual([a.status, b.status].sort(), [201, 400]);
-            assert.equal((await CustomerWallet.findOne({ userId: uid })).balance >= 0, true);
+            assert.equal((await walletBalance(uid)) >= 0, true);
             assert.equal(await FoodOrder.countDocuments(), 1);
         });
     });
@@ -605,7 +606,7 @@ describe('food orders: place, pay, cook, deliver, settle (real app, real replica
             const o = (await place('wallet', { couponCode: 'SAVE20' })).body.data.order;
             const r = await status(o._id, 'cancelled_by_restaurant', { note: 'Item not available' });
             assert.equal(r.status, 200);
-            assert.equal((await CustomerWallet.findOne({ userId: uid })).balance, 1000);
+            assert.equal((await walletBalance(uid)), 1000);
             assert.equal((await FoodOffer.findOne({ couponCode: 'SAVE20' })).usedCount, 0);
             const d = (await call('GET', `/orders/${o._id}`)).body.data.order;
             assert.equal(d.orderStatus, 'cancelled_by_restaurant');
@@ -620,11 +621,13 @@ describe('food orders: place, pay, cook, deliver, settle (real app, real replica
             const [a, b] = await Promise.all([call('PATCH', `/orders/${o._id}/cancel`, { body: {} }), status(o._id, 'preparing')]);
             const final = await orderDoc(o._id);
             if (final.orderStatus === 'cancelled_by_user') {
-                assert.equal((await CustomerWallet.findOne({ userId: uid })).balance, 1000);
+                // Both can succeed one after the other: if "preparing" won the race, the cancel is judged on a cooking order and the food is kept.
+                // Whatever the order of events, the wallet holds exactly what the cancellation decided to give back.
+                assert.equal((await walletBalance(uid)), 1000 - o.pricing.total + final.cancellationResult.refundPaise / 100);
             } else {
                 assert.equal(final.orderStatus, 'preparing');
                 assert.equal(a.status, 409);
-                assert.equal((await CustomerWallet.findOne({ userId: uid })).balance, 1000 - o.pricing.total);
+                assert.equal((await walletBalance(uid)), 1000 - o.pricing.total);
             }
             assert.ok([a.status, b.status].includes(200));
         });
@@ -1139,7 +1142,7 @@ describe('food orders: place, pay, cook, deliver, settle (real app, real replica
             assert.equal((await orderDoc(unpaid._id)).orderStatus, 'cancelled_by_admin');
             assert.equal((await orderDoc(unanswered._id)).orderStatus, 'cancelled_by_admin');
             assert.equal((await orderDoc(answered._id)).orderStatus, 'preparing');
-            assert.equal((await CustomerWallet.findOne({ userId: uid })).balance, 1000);
+            assert.equal((await walletBalance(uid)), 1000);
         });
     });
 

@@ -5,7 +5,7 @@ import { otp as defaultOtp, normalizePhone } from '../../../../core/otp/otp.js';
 import { sessions as defaultSessions } from '../../../../core/auth/sessions.js';
 import { fileStorage } from '../../../../core/files/storage.js';
 import { Customer } from '../../../../core/customers/customer.model.js';
-import { CustomerWallet } from '../../../../core/wallet/wallet.model.js';
+import { getBalance } from '../../../../core/wallet/customerWallet.js';
 import { QCOrder } from '../orders/order.model.js';
 import { TERMINAL_STATUSES } from '../../../../engines/commerce/orders/orderStatus.js';
 import { createImageResolver } from '../partner/images.js';
@@ -124,8 +124,7 @@ export const createCustomerProfile = ({ otp = defaultOtp, sessions = defaultSess
         if (await QCOrder.exists({ userId: oid(userId), orderStatus: { $nin: TERMINAL_STATUSES } })) {
             throw ApiError.conflict('You have an order in progress. You can delete your account once it is complete.', { code: 'ORDER_IN_PROGRESS' });
         }
-        const wallet = await CustomerWallet.findOne({ userId: oid(userId) }).select('balance').lean();
-        if ((wallet?.balance ?? 0) > 0) {
+        if ((await getBalance(userId)) > 0) {
             throw ApiError.conflict('Your wallet still has money in it. Use it or contact support before deleting your account.', { code: 'WALLET_BALANCE' });
         }
         // Released phone: the unique index on `phone` must not block the same number signing up again.

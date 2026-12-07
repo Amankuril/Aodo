@@ -9,6 +9,8 @@ import { toPaise } from '../../../../core/ledger/ledger.js';
 import { postEntries } from '../../../../core/ledger/ledger.js';
 import { checkRefund, REFUND_STATUS } from '../../../../core/payments/paymentStatus.js';
 import { capturedAmountMatches } from '../../../../core/payments/capturedAmount.js';
+import { processWebhookOnce, webhookEventId } from '../../../../core/payments/webhookEvent.js';
+import { recordPaymentCreated, recordGatewayOrder, recordPaymentPaid, recordPaymentFailed, recordRefund, markRefundProcessedByGateway } from '../../../../core/payments/orderPayment.js';
 import { razorpay as defaultGateway } from '../../../../core/payments/razorpay.js';
 import { Customer } from '../../../../core/customers/customer.model.js';
 import { FoodOrder } from '../../../../engines/commerce/orders/order.model.js';
@@ -39,6 +41,7 @@ import { cancellationPolicy as defaultCancellationPolicy } from './cancellationP
  */
 
 export const PAYMENT_METHODS = Object.freeze(['cash', 'razorpay', 'wallet']);
+const VERTICAL = 'food';
 const OPEN_PAYMENT = ['created', 'authorized', 'failed']; // online attempts that may still become paid
 
 const oid = (v) => new mongoose.Types.ObjectId(String(v));
@@ -79,6 +82,7 @@ export const createOrderLifecycle = ({
     afterConfirmedPayment = async (order) => announceOrderPlaced(order), // hook: the order just became visible to the restaurant (tells its restaurant, the admin and, for a paid order, the customer)
     policyService = defaultCancellationPolicy, // the cancellation policy snapshotted onto each new order
     onPaymentLinkPaid = null, // hook: a cash-on-delivery order was paid by QR / payment link (see delivery/riderQr.service.js)
+    onWalletPayment = null, // hook: a captured payment that is not an order's may be a wallet top-up whose app never called verify (see core/wallet/walletTopup.js settleCaptured)
     now = () => new Date(),
 } = {}) => {
     const mockGateway = config.payments?.mockGateway === true;
@@ -107,10 +111,15 @@ export const createOrderLifecycle = ({
         );
         if (!reserve.modifiedCount) return { refunded: 0, status: 'none', reason: 'A refund is already being processed' };
 
-        const rollback = (status) => Order.updateOne(
-            { _id: order._id },
-            { $set: { 'payment.refund.amount': already, 'payment.refund.status': status } },
-        );
+        const refundKey = `refund:${order._id}:${toPaise(already)}`;
+        const rollback = async (status) => {
+            const r = await Order.updateOne(
+                { _id: order._id },
+                { $set: { 'payment.refund.amount': already, 'payment.refund.status': status } },
+            );
+            if (status === REFUND_STATUS.FAILED) await recordRefund(order._id, { key: refundKey, amountPaise: toPaise(amount), destination: toWallet ? 'wallet' : 'source', status: 'failed', reason, source: 'system' });
+            return r;
+        };
         const finish = async (refundId) => {
             const full = round2(already + amount) >= captured;
             await Order.updateOne({ _id: order._id }, {
@@ -125,6 +134,7 @@ export const createOrderLifecycle = ({
                 { account: 'escrow', direction: 'debit', amountPaise: toPaise(amount) },
                 { account: toWallet ? 'customer' : 'gateway', accountId: toWallet ? order.userId : null, direction: 'credit', amountPaise: toPaise(amount) },
             ], { orderId: order._id, meta: { reason } });
+            await recordRefund(order._id, { key: refundKey, amountPaise: toPaise(amount), destination: toWallet ? 'wallet' : 'source', status: 'processed', gatewayRefundId: toWallet ? '' : String(refundId || ''), reason, source: 'system' });
             announceRefund(order, { amount, status: 'processed' }); // after the refund is recorded, never before
         };
 
@@ -198,6 +208,7 @@ export const createOrderLifecycle = ({
             if (!result.changed) return { ...result, refund: null, cancellation: result.order?.cancellationResult ?? null };
 
             await releaseCouponUse(Order, result.order);
+            if (result.order.payment?.status !== 'paid') await recordPaymentFailed(result.order._id, { source: 'system', note: 'order cancelled before payment' });
             await giveBackComboStock(comboLinesOf(result.order)).catch((e) => logger.error(`combo stock restore of ${result.order._id} failed: ${e.message}`));
             const refund = breakdown.refundPaise > 0
                 ? await refundPayment(result.order, fromPaise(breakdown.refundPaise), { reason: reason || `Order ${cancelledBy} cancelled`, destination: breakdown.destination })
@@ -304,6 +315,7 @@ export const createOrderLifecycle = ({
                     { account: 'gateway', direction: 'debit', amountPaise: toPaise(current.pricing.total) },
                     { account: 'escrow', direction: 'credit', amountPaise: toPaise(current.pricing.total) },
                 ], { orderId: _id, meta: { source, paymentId } });
+                await recordPaymentPaid(_id, { paymentId, paidPaise: toPaise(current.pricing.total), source });
                 await countCouponUseOnPayment(Order, moved.order);
                 await afterConfirmedPayment(moved.order).catch((e) => logger.error(`post-payment hook failed for ${_id}: ${e.message}`));
                 return { changed: true, order: moved.order };
@@ -326,6 +338,7 @@ export const createOrderLifecycle = ({
             { account: 'gateway', direction: 'debit', amountPaise: toPaise(claimed.pricing.total) },
             { account: 'escrow', direction: 'credit', amountPaise: toPaise(claimed.pricing.total) },
         ], { orderId: _id, meta: { source, paymentId, late: true } });
+        await recordPaymentPaid(_id, { paymentId, paidPaise: toPaise(claimed.pricing.total), source, late: true });
         const refund = await refundPayment(claimed, claimed.pricing.total, { reason: 'Payment received after the order was cancelled' });
         return { changed: true, order: await Order.findById(_id).lean(), lateRefund: refund };
     };
@@ -360,10 +373,15 @@ export const createOrderLifecycle = ({
      * A signed Razorpay webhook. Always acknowledged once the signature checks out, because an error response
      * makes the gateway retry an event that can never succeed. Duplicate and out-of-order events do nothing.
      */
-    const handleWebhook = async (rawBody, signature) => {
+    const handleWebhook = async (rawBody, signature, { eventId } = {}) => {
         if (!(await gateway.verifyWebhook(rawBody, signature))) throw ApiError.unauthorized('Invalid webhook signature');
         let event;
         try { event = JSON.parse(rawBody.toString('utf8')); } catch { throw ApiError.badRequest('Malformed webhook'); }
+        // One delivery does the work; a repeat (the gateway retries, or two copies arrive together) is acknowledged and ignored.
+        return processWebhookOnce(webhookEventId(eventId, rawBody), event, () => applyWebhookEvent(event), now);
+    };
+
+    const applyWebhookEvent = async (event) => {
         const payment = event?.payload?.payment?.entity;
         const refundEntity = event?.payload?.refund?.entity;
         const name = String(event?.event || '');
@@ -371,7 +389,7 @@ export const createOrderLifecycle = ({
         if (name === 'payment.captured' || name === 'payment.authorized' || name === 'order.paid') {
             if (!payment?.order_id || !payment?.id) return { handled: false };
             const order = await Order.findOne({ 'payment.razorpay.orderId': payment.order_id }).select('_id').lean();
-            if (!order) return { handled: false, reason: 'unknown order' };
+            if (!order) return name !== 'payment.authorized' && onWalletPayment ? onWalletPayment(payment) : { handled: false, reason: 'unknown order' };
             if (name === 'payment.authorized') return { handled: false, reason: 'not captured yet' };
             const r = await markPaid(order._id, { paymentId: payment.id, capturedPaise: payment.amount, source: 'webhook' });
             return { handled: true, changed: r.changed };
@@ -380,12 +398,14 @@ export const createOrderLifecycle = ({
         if (name === 'payment.failed') {
             if (!payment?.order_id) return { handled: false };
             // Only an open attempt can fail; a paid order is never walked backwards by a late failure.
-            const r = await Order.updateOne({ 'payment.razorpay.orderId': payment.order_id, 'payment.status': { $in: ['created', 'authorized'] } }, { $set: { 'payment.status': 'failed' } });
-            return { handled: true, changed: Boolean(r.modifiedCount) };
+            const hit = await Order.findOneAndUpdate({ 'payment.razorpay.orderId': payment.order_id, 'payment.status': { $in: ['created', 'authorized'] } }, { $set: { 'payment.status': 'failed' } }).select('_id').lean();
+            if (hit) await recordPaymentFailed(hit._id, { source: 'webhook', note: String(payment.error_description || '').slice(0, 200) });
+            return { handled: true, changed: Boolean(hit) };
         }
         if (name === 'refund.processed' && refundEntity?.payment_id) {
             await Order.updateOne({ 'payment.razorpay.paymentId': refundEntity.payment_id, 'payment.refund.status': { $in: ['pending', 'failed'] } },
                 { $set: { 'payment.refund.status': REFUND_STATUS.PROCESSED, 'payment.refund.refundId': refundEntity.id || '' } });
+            await markRefundProcessedByGateway(refundEntity.payment_id, refundEntity.id);
             return { handled: true };
         }
         return { handled: false, reason: 'ignored event' };
@@ -505,6 +525,7 @@ export const createOrderLifecycle = ({
                 statusHistory: [{ at: now(), byRole: 'USER', byId: oid(userId), from: '', to: status, note: 'order placed' }],
             });
 
+            await recordPaymentCreated(VERTICAL, doc.toObject());
             if (method === 'wallet') {
                 await postEntries(`pay:${_id}`, 'order.payment', [
                     { account: 'customer', accountId: oid(userId), direction: 'debit', amountPaise: toPaise(total) },
@@ -517,6 +538,7 @@ export const createOrderLifecycle = ({
                 try {
                     const g = await gateway.createCheckoutOrder({ amountPaise: toPaise(total), receipt: doc.order_id });
                     await Order.updateOne({ _id }, { $set: { 'payment.razorpay.orderId': g.orderId } });
+                    await recordGatewayOrder(_id, g.orderId);
                     razorpayInfo = { key: g.key, orderId: g.orderId, amount: g.amount, currency: g.currency || 'INR' };
                 } catch (err) {
                     await cancelOrder(_id, { role: ACTORS.SYSTEM, reason: 'Could not start the online payment' }).catch(() => {});

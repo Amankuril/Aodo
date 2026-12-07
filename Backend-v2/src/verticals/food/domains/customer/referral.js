@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { logger } from '../../../../platform/logger/logger.js';
 import { get as getSetting } from '../../../../core/settings/resolver.js';
 import { Customer } from '../../../../core/customers/customer.model.js';
-import { credit as creditWallet } from '../../../../core/wallet/customerWallet.js';
+import { credit as creditWallet, addReferralEarnings } from '../../../../core/wallet/customerWallet.js';
 
 /**
  * Referrals: what an invite pays, the decision log, and the reward a customer earns when someone signs up with their code.
@@ -148,7 +148,7 @@ export const rewardCustomerReferral = async ({ referrerId, refereeId, refereePho
             metadata: { source: 'referral_reward', role: 'USER', refereeId: String(refereeId), referralLogId: String(log._id) },
         });
         // The wallet keeps a running total the referral screen shows (only when this call really paid).
-        if (moved.applied) await mongoose.connection.collection('food_user_wallets').updateOne({ userId: new mongoose.Types.ObjectId(String(referrerId)) }, { $inc: { referralEarnings: reward } });
+        if (moved.applied) await addReferralEarnings(referrerId, reward);
         return { status: 'credited', amount: reward, friendReward: friendPay };
     } catch (err) {
         logger.warn(`referral reward failed for ${refereeId}: ${err?.message || err}`);

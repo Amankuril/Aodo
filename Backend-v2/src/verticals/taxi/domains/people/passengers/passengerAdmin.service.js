@@ -5,7 +5,7 @@ import { normalizePhone } from '../../../../../core/otp/otp.js';
 import { sessions as defaultSessions } from '../../../../../core/auth/sessions.js';
 import { Customer } from '../../../../../core/customers/customer.model.js';
 import { CustomerWallet } from '../../../../../core/wallet/wallet.model.js';
-import { credit, debit } from '../../../../../core/wallet/customerWallet.js';
+import { credit, debit, getBalance, listMoves } from '../../../../../core/wallet/customerWallet.js';
 import { postEntries, toPaise } from '../../../../../core/ledger/ledger.js';
 import { notify } from '../../../../../core/notifications/inbox.js';
 import { FoodOrder } from '../../../../../engines/commerce/orders/order.model.js';
@@ -41,8 +41,8 @@ export const createPassengerAdmin = ({ Model = Customer, sessions = defaultSessi
     };
 
     const walletOf = async (ids) => {
-        const rows = await CustomerWallet.find({ userId: { $in: ids } }).select('userId balance').lean();
-        return new Map(rows.map((w) => [String(w.userId), w.balance ?? 0]));
+        const rows = await CustomerWallet.find({ userId: { $in: ids } }).select('userId balancePaise').lean();
+        return new Map(rows.map((w) => [String(w.userId), (w.balancePaise ?? 0) / 100]));
     };
 
     const load = async (id, { includeDeleted = false } = {}) => {
@@ -156,8 +156,7 @@ export const createPassengerAdmin = ({ Model = Customer, sessions = defaultSessi
         if (await passengerRides.hasActive(String(c._id))) {
             throw ApiError.conflict('This person has a ride in progress. Delete the account once it is complete.', { code: 'RIDE_IN_PROGRESS' });
         }
-        const wallet = await CustomerWallet.findOne({ userId: c._id }).select('balance').lean();
-        if ((wallet?.balance ?? 0) > 0) {
+        if ((await getBalance(c._id)) > 0) {
             throw ApiError.conflict('The wallet still has money in it. Refund or use it before deleting the account.', { code: 'WALLET_BALANCE' });
         }
         const at = new Date(now());
@@ -258,11 +257,8 @@ export const createPassengerAdmin = ({ Model = Customer, sessions = defaultSessi
 
     const walletHistory = async (id, { page, limit, skip }) => {
         const c = await load(id, { includeDeleted: true });
-        const [row] = await CustomerWallet.aggregate([
-            { $match: { userId: c._id } },
-            { $project: { balance: 1, total: { $size: { $ifNull: ['$transactions', []] } }, items: { $slice: [{ $reverseArray: { $ifNull: ['$transactions', []] } }, skip, limit] } } },
-        ]);
-        const results = (row?.items || []).map((t) => {
+        const [{ rows, total }, balance] = await Promise.all([listMoves(c._id, { skip, limit }), getBalance(c._id)]);
+        const results = rows.map((t) => {
             const isCredit = (t.kind || (t.type === 'deduction' ? 'debit' : 'credit')) === 'credit';
             return {
                 _id: String(t._id), amount: isCredit ? Number(t.amount) : -Number(t.amount), kind: isCredit ? 'credit' : 'debit',
@@ -270,7 +266,7 @@ export const createPassengerAdmin = ({ Model = Customer, sessions = defaultSessi
                 remarks: t.description || t.title || '', status: t.status || 'Completed', createdAt: t.createdAt || null,
             };
         });
-        return { results, total: row?.total ?? 0, wallet_balance: row?.balance ?? 0, page, limit };
+        return { results, total, wallet_balance: balance, page, limit };
     };
 
     /**

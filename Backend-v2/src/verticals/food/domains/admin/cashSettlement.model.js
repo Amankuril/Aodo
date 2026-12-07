@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 /**
- * A rider handing in the cash they collected on cash-on-delivery orders (collection `food_cash_settlements`).
+ * A rider handing in the cash they collected on cash-on-delivery orders (collection `payment_food_cash_settlements`).
  * The amount is whole paise; recording one lowers the rider's `cashInHand` and posts a balanced ledger entry.
  */
 const schema = new mongoose.Schema(
@@ -12,7 +12,7 @@ const schema = new mongoose.Schema(
         reference: { type: String, trim: true, default: '', maxlength: 120 },
         recordedBy: { type: mongoose.Schema.Types.ObjectId, default: null },
     },
-    { collection: 'food_cash_settlements', timestamps: true },
+    { collection: 'payment_food_cash_settlements', timestamps: true },
 );
 schema.index({ createdAt: -1 });
 

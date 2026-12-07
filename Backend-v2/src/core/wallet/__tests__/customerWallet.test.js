@@ -2,8 +2,9 @@ import { test, describe, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
 import { startTestDb } from '../../../../tests/helpers/testDb.js';
-import { CustomerWallet } from '../wallet.model.js';
-import { credit, debit, getBalance, hasMove } from '../customerWallet.js';
+import { CustomerWallet, CustomerWalletTransaction } from '../wallet.model.js';
+import { credit, debit, getBalance, hasMove, listMoves, sumMoves, getSummary, addReferralEarnings } from '../customerWallet.js';
+import { walletOf as readWallet } from '../../../../tests/helpers/wallet.js';
 
 let db;
 const uid = () => new mongoose.Types.ObjectId();
@@ -11,6 +12,7 @@ const uid = () => new mongoose.Types.ObjectId();
 before(async () => {
     db = await startTestDb();
     await CustomerWallet.syncIndexes();
+    await CustomerWalletTransaction.syncIndexes();
 });
 after(() => db.stop());
 beforeEach(() => db.clear());
@@ -20,9 +22,12 @@ describe('customer wallet', () => {
         const u = uid();
         const r = await credit(u, 100.5, { referenceKey: 'topup:1', description: 'top up' });
         assert.deepEqual([r.applied, r.duplicate, r.balance], [true, false, 100.5]);
-        const w = await CustomerWallet.findOne({ userId: u }).lean();
+        const w = await readWallet(u);
+        assert.equal(w.balancePaise, 10050, 'the balance is whole paise');
         assert.equal(w.transactions.length, 1);
         assert.deepEqual([w.transactions[0].type, w.transactions[0].kind, w.transactions[0].amount], ['addition', 'credit', 100.5]);
+        assert.equal(w.transactions[0].balanceAfterPaise, 10050);
+        assert.equal('transactions' in (await CustomerWallet.findOne({ userId: u }).lean()), false, 'the wallet document holds no history');
     });
 
     test('two wallets that each had a top-up can both pay from the wallet (rows with no payment id must not collide on null)', async () => {
@@ -34,7 +39,7 @@ describe('customer wallet', () => {
         assert.deepEqual([da.applied, db2.applied, da.balance, db2.balance], [true, true, 421, 421]);
         await credit(a, 10, { referenceKey: 'refund:1', type: 'refund' });
         await assert.rejects(() => credit(b, 500, { referenceKey: 'topup:again', razorpayPaymentId: 'pay_A' }), (e) => e.code === 'PAYMENT_ALREADY_USED' || /already been added/.test(e.message));
-        assert.deepEqual((await CustomerWallet.findOne({ userId: a }).lean()).paymentIds, ['pay_A']);
+        assert.deepEqual((await readWallet(a)).transactions.map((t) => t.razorpayPaymentId).filter(Boolean), ['pay_A']);
     });
 
     test('same key twice credits once', async () => {
@@ -59,7 +64,7 @@ describe('customer wallet', () => {
             assert.equal(rs.filter((r) => r.applied).length, 20, `round ${round}: ${rs.filter((r) => !r.applied).length} credits were not applied`);
             assert.equal(rs.filter((r) => r.duplicate).length, 0);
             assert.equal(await getBalance(u), 200);
-            const w = await CustomerWallet.findOne({ userId: u }).lean();
+            const w = await readWallet(u);
             assert.equal(w.transactions.length, 20);
             assert.equal(new Set(w.transactions.map((t) => t.referenceKey)).size, 20);
         }
@@ -88,8 +93,9 @@ describe('customer wallet', () => {
         assert.equal(await getBalance(u), 100);
         const r = await debit(u, 100, { referenceKey: 'd2' });
         assert.equal(r.balance, 0);
-        const w = await CustomerWallet.findOne({ userId: u }).lean();
+        const w = await readWallet(u);
         assert.deepEqual([w.transactions[1].type, w.transactions[1].kind], ['deduction', 'debit']);
+        assert.deepEqual(w.transactions.map((t) => t.balanceAfterPaise), [10000, 0], 'every row carries the balance after it');
     });
 
     test('debit on a user with no wallet is insufficient funds', async () => {
@@ -141,9 +147,61 @@ describe('customer wallet', () => {
     test('refund type credits and is marked as a refund', async () => {
         const u = uid();
         await credit(u, 80, { referenceKey: 'refund:o1', type: 'refund' });
-        const w = await CustomerWallet.findOne({ userId: u }).lean();
+        const w = await readWallet(u);
         assert.deepEqual([w.transactions[0].type, w.transactions[0].kind], ['refund', 'credit']);
         assert.equal(await hasMove(u, 'refund:o1'), true);
         assert.equal(await hasMove(u, 'nope'), false);
+    });
+
+    test('the balance always equals the history: credits minus debits, row by row', async () => {
+        const u = uid();
+        await credit(u, 50, { referenceKey: 'a' });
+        await credit(u, 25.25, { referenceKey: 'b', type: 'refund' });
+        await debit(u, 10.1, { referenceKey: 'c' });
+        await Promise.allSettled(Array.from({ length: 10 }, (_, i) => (i % 2 ? credit(u, 3, { referenceKey: `p${i}` }) : debit(u, 4, { referenceKey: `p${i}` }))));
+        const w = await readWallet(u);
+        const sum = w.transactions.reduce((a, t) => a + (t.kind === 'credit' ? 1 : -1) * t.amountPaise, 0);
+        assert.equal(sum, w.balancePaise, 'history adds up to the balance');
+        assert.equal(w.transactions.at(-1).balanceAfterPaise, w.balancePaise);
+        assert.equal(w.balancePaise >= 0, true);
+    });
+
+    test('history lists newest first with paging and filters; sums add up', async () => {
+        const u = uid();
+        for (let i = 1; i <= 5; i++) await credit(u, i, { referenceKey: `k${i}`, metadata: { source: i % 2 ? 'cashback' : 'other' } });
+        const first = await listMoves(u, { limit: 2 });
+        assert.deepEqual(first.rows.map((r) => r.amount), [5, 4]);
+        assert.equal(first.total, 5);
+        assert.deepEqual((await listMoves(u, { skip: 2, limit: 2 })).rows.map((r) => r.amount), [3, 2]);
+        const cb = await listMoves(u, { filter: { 'metadata.source': 'cashback' } });
+        assert.deepEqual([cb.total, cb.rows.map((r) => r.amount)], [3, [5, 3, 1]]);
+        assert.equal(await sumMoves(u, { 'metadata.source': 'cashback' }), 9);
+        assert.equal(first.rows[0].razorpayPaymentId, null);
+    });
+
+    test('a credit with a limit stops at the limit, even when many arrive together', async () => {
+        const u = uid();
+        const rs = await Promise.all(Array.from({ length: 8 }, (_, i) => credit(u, 10, { referenceKey: `cb${i}`, metadata: { source: 'cashback' }, limit: { source: 'cashback', max: 3 } })));
+        assert.equal(rs.filter((r) => r.applied).length, 3);
+        assert.equal(rs.filter((r) => r.limitReached).length, 5);
+        assert.equal(await getBalance(u), 30);
+    });
+
+    test('summary and the referral total are kept in rupees', async () => {
+        const u = uid();
+        await credit(u, 12.5, { referenceKey: 'a' });
+        await addReferralEarnings(u, 7.25);
+        await addReferralEarnings(u, 0.75);
+        assert.deepEqual(await getSummary(u), { balance: 12.5, refundBalance: 0, referralEarnings: 8 });
+        assert.deepEqual(await getSummary(uid()), { balance: 0, refundBalance: 0, referralEarnings: 0 });
+    });
+
+    test('a failed debit leaves no history row and does not touch the balance', async () => {
+        const u = uid();
+        await credit(u, 5, { referenceKey: 'a' });
+        await assert.rejects(() => debit(u, 6, { referenceKey: 'b' }), (e) => e.code === 'INSUFFICIENT_FUNDS');
+        assert.equal(await CustomerWalletTransaction.countDocuments({ userId: u }), 1);
+        assert.equal(await getBalance(u), 5);
+        assert.equal(await hasMove(u, 'b'), false);
     });
 });

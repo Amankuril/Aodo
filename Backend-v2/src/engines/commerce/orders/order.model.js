@@ -318,7 +318,7 @@ export const createOrderModel = ({ modelName, collection, idPrefix, customerMode
             customerPhone: { type: String, default: '', trim: true },
             pricing: { type: pricingSchema, required: false },
             // Denormalized payment snapshot for fast reads and legacy clients. The authoritative
-            // audit trail is the `food_order_payments` collection.
+            // audit trail is the `payment_order_payments` collection (core/payments/orderPayment.js).
             payment: { type: paymentSchema, required: false },
             orderStatus: { type: String, enum: ALL_STATUSES, default: ORDER_STATUS.CREATED },
             dispatch: { type: dispatchSchemaFor(riderModel), default: () => ({}) },

@@ -4,7 +4,7 @@ import { ApiError } from '../../../../platform/errors/ApiError.js';
 import { sendResponse } from '../../../../platform/http/response.js';
 import { asyncHandler } from '../../../../platform/http/asyncHandler.js';
 import { requireRoles, ROLES } from '../../../../core/auth/guards.js';
-import { CustomerWallet } from '../../../../core/wallet/wallet.model.js';
+import { getSummary } from '../../../../core/wallet/customerWallet.js';
 import { LedgerEntry } from '../../../../core/ledger/ledger.js';
 import { fromPaise } from './money.util.js';
 import { transactionView } from './driverWallet.service.js';
@@ -65,8 +65,8 @@ export const createPassengerWalletRouter = ({ auth, limiters, topup }) => {
     const r = express.Router();
     const signedIn = [auth.authenticate, requireRoles(ROLES.USER)];
     const snapshot = async (userId) => {
-        const [w, doc] = await Promise.all([topup.wallet(userId, { limit: 20 }), CustomerWallet.findOne({ userId: new mongoose.Types.ObjectId(String(userId)) }).select('refundWallet').lean()]);
-        return { balance: w.balance, currency: 'INR', refundWallet: doc?.refundWallet ?? 0, recentTransactions: w.transactions };
+        const [w, summary] = await Promise.all([topup.wallet(userId, { limit: 20 }), getSummary(userId)]);
+        return { balance: w.balance, currency: 'INR', refundWallet: summary.refundBalance, recentTransactions: w.transactions };
     };
     r.get('/', ...signedIn, limiters.apiRateLimiter, asyncHandler(async (req, res) => ok(res, await snapshot(uid(req)), 'Wallet fetched')));
     r.post('/razorpay/order', ...signedIn, limiters.sensitiveActionRateLimiter, asyncHandler(async (req, res) => {

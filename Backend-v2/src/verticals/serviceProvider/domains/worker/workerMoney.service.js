@@ -114,7 +114,7 @@ export const createWorkerMoney = ({ payments, now = () => new Date() } = {}) => 
         const [paid, owing, wallets, settings] = await Promise.all([
             SVBooking.aggregate([{ $match: { status: { $in: ['completed', 'cancelled'] }, finalPaise: { $gt: 0 }, 'payment.status': 'paid', 'payment.method': { $in: ['online', 'cash'] } } }, { $group: { _id: '$payment.method', n: { $sum: 1 }, gross: { $sum: '$finalPaise' }, commission: { $sum: { $ifNull: ['$payment.commissionPaise', 0] } } } }]),
             SVWorker.find({ deletedAt: null, duePaise: { $gt: 0 } }).sort({ duePaise: -1 }).limit(50).select('name phone duePaise status').lean(),
-            mongoose.connection.collection('wallets').aggregate([{ $match: { ownerType: 'WORKER' } }, { $group: { _id: null, total: { $sum: '$balancePaise' } } }]).toArray(),
+            mongoose.connection.collection('payment_wallets').aggregate([{ $match: { ownerType: 'WORKER' } }, { $group: { _id: null, total: { $sum: '$balancePaise' } } }]).toArray(),
             getSettings(),
         ]);
         const by = (m) => paid.find((p) => p._id === m) || { n: 0, gross: 0, commission: 0 };

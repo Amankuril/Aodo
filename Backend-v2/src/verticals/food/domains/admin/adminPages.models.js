@@ -43,7 +43,7 @@ const walletBonusSchema = new mongoose.Schema(
         isActive: { type: Boolean, default: true, index: true },
         createdBy: { type: String, default: '' },
     },
-    { collection: 'food_wallet_bonuses', timestamps: true },
+    { collection: 'payment_food_wallet_bonuses', timestamps: true },
 );
 walletBonusSchema.index({ isActive: 1, isEnabled: 1, createdAt: -1 });
 
@@ -69,5 +69,5 @@ const pageMetaSchema = new mongoose.Schema(
 );
 
 export const FoodCashbackSettings = mongoose.models.FoodCashbackSettings || mongoose.model('FoodCashbackSettings', cashbackSchema, 'food_cashback_settings');
-export const FoodWalletBonus = mongoose.models.FoodWalletBonus || mongoose.model('FoodWalletBonus', walletBonusSchema, 'food_wallet_bonuses');
+export const FoodWalletBonus = mongoose.models.FoodWalletBonus || mongoose.model('FoodWalletBonus', walletBonusSchema, 'payment_food_wallet_bonuses');
 export const FoodPageMeta = mongoose.models.FoodPageMeta || mongoose.model('FoodPageMeta', pageMetaSchema, 'food_page_meta');

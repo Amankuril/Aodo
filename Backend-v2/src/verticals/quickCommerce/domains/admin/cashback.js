@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { logger } from '../../../../platform/logger/logger.js';
 import { events as defaultEvents, EVENTS } from '../../../../core/realtime/events.js';
-import { CustomerWallet, withBothDirections } from '../../../../core/wallet/wallet.model.js';
+import { credit, hasMove } from '../../../../core/wallet/customerWallet.js';
 import { postEntries, toPaise } from '../../../../core/ledger/ledger.js';
 import { getPushService } from '../../../../core/notifications/push.js';
 import { QCOrder } from '../orders/order.model.js';
@@ -51,8 +51,6 @@ export const computeCashbackAmount = (s, subtotal) => {
     return Math.max(0, Math.floor(amount));
 };
 
-const isCashback = { $eq: ['$$t.metadata.source', 'cashback'] };
-
 export const createCashback = ({ Order = QCOrder, push = null, log = logger } = {}) => {
     const awardOrderCashback = async (orderId) => {
         try {
@@ -68,31 +66,18 @@ export const createCashback = ({ Order = QCOrder, push = null, log = logger } = 
 
             const uid = oid(order.userId);
             const key = `cashback:${order._id}`;
-            if (await CustomerWallet.exists({ userId: uid, 'transactions.referenceKey': key })) return { awarded: false, reason: 'already_awarded' };
+            if (await hasMove(uid, key)) return { awarded: false, reason: 'already_awarded' };
             if (offer.firstOrderOnly && await Order.countDocuments({ userId: uid, orderStatus: 'delivered' }) > 1) return { awarded: false, reason: 'not_first_order' };
 
             const limit = Number(offer.perUserLimit) || 0;
-            const filter = { userId: uid, 'transactions.referenceKey': { $ne: key } };
-            if (limit > 0) filter.$expr = { $lt: [{ $size: { $filter: { input: { $ifNull: ['$transactions', []] }, as: 't', cond: isCashback } } }, limit] };
-            const row = withBothDirections({
-                type: 'addition', amount, status: 'Completed', title: 'Cashback', description: `Cashback on order ${order.order_id || order._id}`,
+            // One wallet move, keyed by the order. perUserLimit is checked inside that same move, so two orders delivered together cannot both pass a limit of 1.
+            const moved = await credit(uid, amount, {
+                referenceKey: key, type: 'addition', title: 'Cashback', description: `Cashback on order ${order.order_id || order._id}`,
                 metadata: { source: 'cashback', orderId: String(order._id), orderDisplayId: order.order_id || String(order._id), offerId: String(offer._id) },
-                referenceKey: key, createdAt: new Date(), updatedAt: new Date(), _id: new mongoose.Types.ObjectId(),
+                limit: limit > 0 ? { source: 'cashback', max: limit } : null,
             });
-            // The wallet first (no-op when it exists): MongoDB refuses an upsert whose filter uses $expr.
-            try {
-                await CustomerWallet.collection.updateOne({ userId: uid }, { $setOnInsert: { userId: uid, balance: 0, transactions: [], createdAt: new Date(), updatedAt: new Date() } }, { upsert: true });
-            } catch (err) { if (err?.code !== 11000) throw err; }
-            const res = await CustomerWallet.collection.findOneAndUpdate(filter, [{ $set: {
-                balance: { $round: [{ $add: [{ $ifNull: ['$balance', 0] }, amount] }, 2] },
-                transactions: { $concatArrays: [{ $ifNull: ['$transactions', []] }, [{ $literal: row }]] },
-            } }], { returnDocument: 'after', projection: { _id: 1 } });
-            const doc = res?.value === undefined ? res : res.value;
-            if (!doc) {
-                // The filter missed: this order was already paid, or the customer reached the limit.
-                const paid = await CustomerWallet.exists({ userId: uid, 'transactions.referenceKey': key });
-                return { awarded: false, reason: paid ? 'already_awarded' : 'per_user_limit_reached' };
-            }
+            if (moved.limitReached) return { awarded: false, reason: 'per_user_limit_reached' };
+            if (!moved.applied) return { awarded: false, reason: 'already_awarded' };
             await postEntries(key, 'customer.cashback', [
                 { account: 'platform', accountId: null, direction: 'debit', amountPaise: toPaise(amount) },
                 { account: 'customer', accountId: uid, direction: 'credit', amountPaise: toPaise(amount) },

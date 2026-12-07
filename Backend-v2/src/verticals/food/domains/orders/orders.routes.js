@@ -87,7 +87,7 @@ export const createPaymentWebhookRouter = ({ lifecycle }) => {
     router.post('/', asyncHandler(async (req, res) => {
         const signature = req.headers['x-razorpay-signature'];
         if (!req.rawBody) throw ApiError.badRequest('Empty webhook');
-        await lifecycle.handleWebhook(req.rawBody, Array.isArray(signature) ? signature[0] : signature);
+        await lifecycle.handleWebhook(req.rawBody, Array.isArray(signature) ? signature[0] : signature, { eventId: req.headers['x-razorpay-event-id'] });
         return res.status(200).json({ success: true });
     }));
     return router;

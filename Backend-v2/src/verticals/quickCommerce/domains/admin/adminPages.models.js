@@ -43,7 +43,7 @@ const walletBonusSchema = new mongoose.Schema(
         isActive: { type: Boolean, default: true, index: true },
         createdBy: { type: String, default: '' },
     },
-    { collection: 'qc_wallet_bonuses', timestamps: true },
+    { collection: 'payment_qc_wallet_bonuses', timestamps: true },
 );
 walletBonusSchema.index({ isActive: 1, isEnabled: 1, createdAt: -1 });
 
@@ -69,5 +69,5 @@ const pageMetaSchema = new mongoose.Schema(
 );
 
 export const QCCashbackSettings = mongoose.models.QCCashbackSettings || mongoose.model('QCCashbackSettings', cashbackSchema, 'qc_cashback_settings');
-export const QCWalletBonus = mongoose.models.QCWalletBonus || mongoose.model('QCWalletBonus', walletBonusSchema, 'qc_wallet_bonuses');
+export const QCWalletBonus = mongoose.models.QCWalletBonus || mongoose.model('QCWalletBonus', walletBonusSchema, 'payment_qc_wallet_bonuses');
 export const QCPageMeta = mongoose.models.QCPageMeta || mongoose.model('QCPageMeta', pageMetaSchema, 'qc_page_meta');

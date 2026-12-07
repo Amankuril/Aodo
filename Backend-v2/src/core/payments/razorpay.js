@@ -163,6 +163,19 @@ export const createRazorpayGateway = ({
             }
         },
 
+        /** Every payment attempt made against one gateway order: how the sweep finds a payment whose "I paid" call and webhook were both lost. */
+        fetchOrderPayments: async (gatewayOrderId) => {
+            if (!gatewayOrderId) throw new Error('gatewayOrderId is required');
+            const rz = await client();
+            if (!rz) throw new Error('Razorpay not configured');
+            try {
+                const res = await rz.orders.fetchPayments(String(gatewayOrderId));
+                return Array.isArray(res?.items) ? res.items : [];
+            } catch (error) {
+                throw new Error(errorMessage(error));
+            }
+        },
+
         /**
          * Refund `amountRupees` of a captured payment. Never throws: returns { success, refundId, status } or
          * { success:false, error, status:'failed' }, so the caller records the outcome instead of losing it.

@@ -3,7 +3,7 @@ import { ApiError } from '../../platform/errors/ApiError.js';
 
 /**
  * Earnings wallets for restaurants, riders and home-services workers (customers have their own, wallet.model.js). Collection `wallets`), one per (ownerType, ownerId), balance in integer paise. Every movement
- * has a unique `key`, recorded in `wallet_transactions`; replaying a key does nothing, so a retried
+ * has a unique `key`, recorded in `payment_wallet_transactions`; replaying a key does nothing, so a retried
  * order, refund or settlement cannot pay twice. A debit succeeds only while the balance covers it.
  * Movement and record are written in one transaction.
  */
@@ -13,7 +13,7 @@ const walletSchema = new mongoose.Schema(
         ownerId: { type: mongoose.Schema.Types.ObjectId, required: true },
         balancePaise: { type: Number, default: 0, min: 0 },
     },
-    { collection: 'wallets', timestamps: true },
+    { collection: 'payment_wallets', timestamps: true },
 );
 walletSchema.index({ ownerType: 1, ownerId: 1 }, { unique: true });
 
@@ -27,7 +27,7 @@ const txnSchema = new mongoose.Schema(
         reason: { type: String, default: '' },
         orderId: { type: mongoose.Schema.Types.ObjectId, default: null },
     },
-    { collection: 'wallet_transactions', timestamps: { createdAt: true, updatedAt: false } },
+    { collection: 'payment_wallet_transactions', timestamps: { createdAt: true, updatedAt: false } },
 );
 txnSchema.index({ ownerType: 1, ownerId: 1, createdAt: -1 });
 

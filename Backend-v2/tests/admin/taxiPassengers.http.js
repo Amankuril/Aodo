@@ -12,6 +12,7 @@ import { AdminAccount, tokenRoleOf } from '../../src/core/identity/admin.model.j
 import { hashPassword } from '../../src/core/identity/password.js';
 import { Customer } from '../../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../../src/core/wallet/wallet.model.js';
+import { setWalletBalance } from '../helpers/wallet.js';
 import { credit } from '../../src/core/wallet/customerWallet.js';
 import { notify } from '../../src/core/notifications/inbox.js';
 import { AuditLog } from '../../src/core/audit/audit.js';
@@ -536,7 +537,7 @@ describe('taxi passengers (real app, real replica set)', () => {
             await FoodOrder.collection.updateOne({ _id: order.insertedId }, { $set: { orderStatus: 'cancelled_by_user' } });
             await credit(a.user.id, 30, { referenceKey: 'test-topup:2', type: 'addition' });
             assert.equal((await admin(sa)('DELETE', `/users/${a.user.id}`)).status, 409, 'money in the wallet');
-            await CustomerWallet.updateOne({ userId: uid }, { $set: { balance: 0 } });
+            await setWalletBalance(uid, 0);
             setPassengerRideSource({ hasActiveRide: async () => true });
             assert.equal((await admin(sa)('DELETE', `/users/${a.user.id}`)).status, 409, 'a ride in progress');
             resetPassengerRideSource();

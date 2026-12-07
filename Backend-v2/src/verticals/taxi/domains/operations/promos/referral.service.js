@@ -1,8 +1,7 @@
 import mongoose from 'mongoose';
 import { logger } from '../../../../../platform/logger/logger.js';
 import { Customer } from '../../../../../core/customers/customer.model.js';
-import { credit } from '../../../../../core/wallet/customerWallet.js';
-import { CustomerWallet } from '../../../../../core/wallet/wallet.model.js';
+import { credit, hasMove } from '../../../../../core/wallet/customerWallet.js';
 import { postEntries, toPaise } from '../../../../../core/ledger/ledger.js';
 import { TaxiDriver } from '../../people/drivers/driver.model.js';
 import { TaxiRide } from '../../rides/ride.model.js';
@@ -43,7 +42,7 @@ export const createReferrals = ({ money = null, now = Date.now, log = logger, Pa
         let moved;
         for (let attempt = 0; attempt < 4; attempt += 1) {
             moved = await credit(customerId, rupees(paise), { referenceKey: key, type: 'addition', title: 'Referral reward', description: note, metadata: { source: 'referral' } });
-            if (!moved.duplicate || (await CustomerWallet.exists({ userId: oid(customerId), 'transactions.referenceKey': key }))) break;
+            if (!moved.duplicate || (await hasMove(customerId, key))) break;
             if (attempt === 3) throw new Error('the wallet credit was not applied');
         }
         await postEntries(key, 'customer.referral', [

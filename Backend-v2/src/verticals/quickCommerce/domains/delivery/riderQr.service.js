@@ -4,6 +4,7 @@ import { logger } from '../../../../platform/logger/logger.js';
 import { razorpay as defaultGateway } from '../../../../core/payments/razorpay.js';
 import { toPaise } from '../../../../core/payments/capturedAmount.js';
 import { postEntries } from '../../../../core/ledger/ledger.js';
+import { recordPaymentPaid } from '../../../../core/payments/orderPayment.js';
 import { QCOrder } from '../orders/order.model.js';
 import { ORDER_STATUS } from '../../../../engines/commerce/orders/orderStatus.js';
 
@@ -62,6 +63,7 @@ export const createRiderQr = ({ Order = QCOrder, gateway = defaultGateway, now =
             { account: 'gateway', direction: 'debit', amountPaise: total },
             { account: 'escrow', direction: 'credit', amountPaise: total },
         ], { orderId: order._id, meta: { source: 'payment_link', paymentId: pid } });
+        await recordPaymentPaid(order._id, { paymentId: pid, paidPaise: total, source: 'webhook', method: 'razorpay_qr' });
         return true;
     };
 

@@ -40,7 +40,7 @@ const schema = new mongoose.Schema(
         rejectionReason: { type: String, default: '' },
         resolvedBy: { type: String, default: '' },
     },
-    { collection: 'payout_requests', timestamps: true },
+    { collection: 'payment_payout_requests', timestamps: true },
 );
 schema.index({ ownerType: 1, ownerId: 1, createdAt: -1 });
 schema.index({ ownerType: 1, ownerId: 1 }, { unique: true, partialFilterExpression: { status: 'pending' }, name: 'one_pending_per_owner' });

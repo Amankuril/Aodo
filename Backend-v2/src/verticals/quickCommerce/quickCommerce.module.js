@@ -45,6 +45,8 @@ import { createWalletTopup } from '../../core/wallet/walletTopup.js';
 import { createSupportService } from '../../core/support/tickets.js';
 import { createInboxRouter } from '../../core/notifications/inbox.js';
 import { reconcilePayouts } from '../../core/wallet/payout.js';
+import { createReconciliation } from '../../core/payments/reconciliation.js';
+import { QCOrder } from './domains/orders/order.model.js';
 import { createPartnerOnboarding } from './domains/partner/onboarding.service.js';
 import { createPartnerOnboardingRouter } from './domains/partner/onboarding.routes.js';
 import { createPartnerStockRouter } from './domains/stock/stock.routes.js';
@@ -70,7 +72,8 @@ export const createQuickCommerceModule = ({ gateway, now, admin, otp } = {}) => 
     const clock = now ? { now } : {};
     const dispatch = createDispatchService(clock);
     const riderQr = createRiderQr({ ...(gateway ? { gateway } : {}), ...clock });
-    const lifecycle = createOrderLifecycle({ ...(gateway ? { gateway } : {}), ...clock, onPaymentLinkPaid: riderQr.handlePaid });
+    const lifecycle = createOrderLifecycle({ ...(gateway ? { gateway } : {}), ...clock, onPaymentLinkPaid: riderQr.handlePaid, onWalletPayment: (payment) => walletTopup.settleCaptured(payment) });
+    const paymentReconciliation = createReconciliation({ vertical: 'quickCommerce', Order: QCOrder, lifecycle, ...(gateway ? { gateway } : {}) });
     const settlement = createSettlementService(clock);
     const customerOrders = createCustomerOrders();
     const returns = createReturnsService({ settlement, ...clock });
@@ -179,6 +182,7 @@ export const createQuickCommerceModule = ({ gateway, now, admin, otp } = {}) => 
             { name: 'qc-expire-stale-orders', everyMs: 60_000, run: () => lifecycle.expireStale() },
             { name: 'qc-returns-sweep', everyMs: 30_000, run: () => returns.sweep() },
             { name: 'qc-payout-reconcile', everyMs: 60_000, run: () => reconcilePayouts() },
+            { name: 'qc-payment-reconcile', everyMs: 5 * 60_000, run: () => paymentReconciliation.sweep() },
         ],
     });
 };

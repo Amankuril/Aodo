@@ -8,6 +8,7 @@ import { createTaxiMoney } from '../../src/verticals/taxi/domains/money/money.mo
 import { makePassenger } from '../helpers/taxiRideFixtures.js';
 import { signAccessToken } from '../../src/core/auth/token.js';
 import { CustomerWallet } from '../../src/core/wallet/wallet.model.js';
+import { walletBalance, setWalletBalance } from '../helpers/wallet.js';
 import { FoodDeliveryPartner } from '../../src/verticals/food/domains/delivery/deliveryPartner.model.js';
 import { TaxiServiceStore, TaxiRentalVehicleType, TaxiRentalBooking, TaxiRentalQuote } from '../../src/verticals/taxi/domains/rental/rental.models.js';
 
@@ -55,8 +56,8 @@ describe('taxi rental (self-drive): the catalogue, documents, booking, the walle
     const rental = (method, path, token, body, headers) => call(method, `/rental${path}`, token, body, headers);
     const staffCall = (method, path, token, body) => rental(method, `/staff${path}`, token, body);
     const admin = (method, path, body, token = boss.token) => call(method, `/admin${path}`, token, body);
-    const fund = (p, amount) => CustomerWallet.create({ userId: p.id, balance: amount });
-    const balance = async (p) => (await CustomerWallet.findOne({ userId: p.id }))?.balance ?? 0;
+    const fund = (p, amount) => setWalletBalance(p.id, amount);
+    const balance = async (p) => (await walletBalance(p.id));
     const upload = async (p, kind) => { const m = multipart({ kind }, [{ field: 'file', buffer: PNG }]); const r = await app.call('POST', '/taxi/rental/kyc', { token: p.token, raw: m.raw, headers: m.headers }); assert.equal(r.status, 201, r.text); return r.body.data.key; };
     const kyc = async (p) => ({ drivingLicenseKey: await upload(p, 'drivingLicense'), aadhaarKey: await upload(p, 'aadhaarCard') });
     const bookBody = async (p, over = {}) => ({

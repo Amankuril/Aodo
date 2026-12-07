@@ -5,6 +5,7 @@ import { makeRestaurant, makeItem } from './helpers/foodFactories.js';
 import { signAccessToken } from '../src/core/auth/token.js';
 import { Customer } from '../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { walletBalance, setWalletBalance } from './helpers/wallet.js';
 import { Wallet, getBalancePaise } from '../src/core/wallet/wallet.js';
 import { LedgerEntry } from '../src/core/ledger/ledger.js';
 import { AuditLog } from '../src/core/audit/audit.js';
@@ -74,8 +75,8 @@ describe('admin-configurable cancellation and refund policy (real app, real repl
         address: { street: '12 MG Road', city: 'Indore', state: 'MP', location: point(75.9, 22.75) }, ...over,
     });
     const place = (method, over = {}) => F('POST', '/orders', { body: { ...cart(), paymentMethod: method, note: `n${(seq += 1)}`, ...over } });
-    const fund = async (amount) => { await CustomerWallet.updateOne({ userId: uid }, { $set: { balance: amount } }, { upsert: true }); };
-    const wallet = async () => (await CustomerWallet.findOne({ userId: uid }).lean())?.balance ?? 0;
+    const fund = async (amount) => { await setWalletBalance(uid, amount); };
+    const wallet = async () => (await walletBalance(uid));
     const orderDoc = (id) => FoodOrder.findById(id).lean();
     const setStatus = (id, orderStatus, auth = rToken) => F('PATCH', `/restaurant/orders/${id}/status`, { body: { orderStatus }, auth });
     const cancel = (id, over = {}) => F('PATCH', `/orders/${id}/cancel`, { body: { reason: 'changed my mind', ...over } });

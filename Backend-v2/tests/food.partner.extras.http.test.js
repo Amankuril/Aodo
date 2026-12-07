@@ -16,6 +16,7 @@ import { FeedbackExperience } from '../src/verticals/food/domains/admin/engage.m
 import { LandingSettings } from '../src/core/content/cms.models.js';
 import { Customer } from '../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { setWalletBalance } from './helpers/wallet.js';
 import { Wallet } from '../src/core/wallet/wallet.js';
 import { LedgerEntry } from '../src/core/ledger/ledger.js';
 import { IdempotencyKey } from '../src/core/idempotency/idempotency.js';
@@ -292,7 +293,7 @@ describe('restaurant partner: media, feedback, rider re-notify, old path names, 
             dish = await makeItem(a._id, { name: 'Chicken Biryani', price: 280 });
             await FoodFeeSettings.create({ platformFee: 10, gstRate: 5, platformFeeGstRate: 18 });
             await FoodDeliveryCommissionRule.create({ name: 'All', minDistance: 0, maxDistance: null, userDeliveryFee: 20, commissionPerKm: 0, basePayout: 15 });
-            await CustomerWallet.updateOne({ userId: uid }, { $set: { balance: 5000 } }, { upsert: true });
+            await setWalletBalance(uid, 5000);
             rider = await FoodDeliveryPartner.create({ phone: '9500000001', name: 'Rider', status: 'approved', isOnline: true, location: point(75.861, 22.72) });
         });
         const place = async () => {

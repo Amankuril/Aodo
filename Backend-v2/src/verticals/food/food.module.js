@@ -46,6 +46,8 @@ import { createWalletTopup } from '../../core/wallet/walletTopup.js';
 import { createSupportService } from '../../core/support/tickets.js';
 import { createInboxRouter } from '../../core/notifications/inbox.js';
 import { reconcilePayouts } from '../../core/wallet/payout.js';
+import { createReconciliation } from '../../core/payments/reconciliation.js';
+import { FoodOrder } from '../../engines/commerce/orders/order.model.js';
 import { registerFoodPushTokens, attachFoodSockets } from './sockets/food.realtime.js';
 import { startCashbackOnDelivery } from './domains/admin/cashback.js';
 import { applyTopupBonus } from './domains/admin/walletBonus.js';
@@ -66,7 +68,8 @@ export const createFoodModule = ({ gateway, now, admin, otp } = {}) => {
     const clock = now ? { now } : {};
     const dispatch = createDispatchService(clock);
     const riderQr = createRiderQr({ ...(gateway ? { gateway } : {}), ...clock });
-    const lifecycle = createOrderLifecycle({ ...(gateway ? { gateway } : {}), ...clock, onPaymentLinkPaid: riderQr.handlePaid });
+    const lifecycle = createOrderLifecycle({ ...(gateway ? { gateway } : {}), ...clock, onPaymentLinkPaid: riderQr.handlePaid, onWalletPayment: (payment) => walletTopup.settleCaptured(payment) });
+    const paymentReconciliation = createReconciliation({ vertical: 'food', Order: FoodOrder, lifecycle, ...(gateway ? { gateway } : {}) });
     const settlement = createSettlementService(clock);
     const customerOrders = createCustomerOrders();
     const restaurantOrders = createRestaurantOrders({ lifecycle, dispatch, ...clock });
@@ -168,6 +171,7 @@ export const createFoodModule = ({ gateway, now, admin, otp } = {}) => {
             { name: 'settle-backlog', everyMs: 60_000, run: () => settlement.settleBacklog() },
             { name: 'expire-stale-orders', everyMs: 60_000, run: () => lifecycle.expireStale() },
             { name: 'payout-reconcile', everyMs: 60_000, run: () => reconcilePayouts() },
+            { name: 'payment-reconcile', everyMs: 5 * 60_000, run: () => paymentReconciliation.sweep() },
         ],
     });
 };

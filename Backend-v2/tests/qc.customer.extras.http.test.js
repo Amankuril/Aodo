@@ -9,6 +9,7 @@ import { modules } from '../src/registry.js';
 import { signAccessToken } from '../src/core/auth/token.js';
 import { Customer } from '../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { walletBalance, seedWallet, walletOf as readWallet, hasWallet } from './helpers/wallet.js';
 import { QCOrder } from '../src/verticals/quickCommerce/domains/orders/order.model.js';
 import { QCZone } from '../src/verticals/quickCommerce/domains/admin/pricingConfig.models.js';
 import { QCFeeSettings } from '../src/verticals/quickCommerce/domains/admin/feeSettings.model.js';
@@ -152,12 +153,10 @@ describe('food customer extras over HTTP (zones, fees, referrals, safety, suppor
             assert.equal(pub.body.data.cashbackSettings.isEnabled, false);
             await QCCashbackSettings.create({ title: 'Flat 25', isEnabled: true, cashbackType: 'flat', cashbackValue: 25 }); // the admin's Cashback page
             assert.equal((await call('GET', '/qc/admin/cashback-settings/public', { auth: null })).body.data.cashbackSettings.cashbackValue, 25);
-            await CustomerWallet.create({
-                userId: uid, balance: 75, transactions: [
+            await seedWallet(uid, 75, [
                     { type: 'addition', amount: 25, description: 'Cashback on FOD-1', metadata: { source: 'cashback', orderId: 'x1' }, referenceKey: 'cb1' },
                     { type: 'addition', amount: 50, description: 'Top-up', metadata: {}, referenceKey: 't1' },
-                ],
-            });
+            ]);
             const r = await call('GET', '/qc/user/cashback');
             assert.equal(r.status, 200);
             assert.equal(r.body.data.totalEarned, 25);
@@ -189,7 +188,7 @@ describe('food customer extras over HTTP (zones, fees, referrals, safety, suppor
             await QCReferralSettings.create({ referralRewardUser: 30, referralLimitUser: 2, isActive: true });
             const r = await signUp('9311111111', 'asha1234');
             assert.equal(r.isNewUser, true);
-            const w = await CustomerWallet.findOne({ userId: uid }).lean();
+            const w = await readWallet(uid);
             assert.equal(w.balance, 30);
             assert.equal(w.referralEarnings, 30);
             assert.equal((await Customer.findById(uid).lean()).referralCount, 1);
@@ -209,7 +208,7 @@ describe('food customer extras over HTTP (zones, fees, referrals, safety, suppor
             await signUp('9322222222', 'ASHA1234'); // over the limit
             const logs = await QCReferralLog.find({ referrerId: uid }).sort({ createdAt: 1 }).lean();
             assert.deepEqual(logs.map((l) => [l.status, l.reason]), [['credited', ''], ['rejected', 'limit_reached']]);
-            assert.equal((await CustomerWallet.findOne({ userId: uid }).lean()).balance, 10);
+            assert.equal((await walletBalance(uid)), 10);
 
             // Same phone again (account deleted and re-created): not paid again, even by another inviter.
             await QCReferralSettings.updateMany({}, { $set: { referralLimitUser: 10 } });
@@ -220,7 +219,7 @@ describe('food customer extras over HTTP (zones, fees, referrals, safety, suppor
             await QCReferralSettings.updateMany({}, { $set: { referralRewardUser: 0 } });
             const off = await rewardCustomerReferral({ referrerId: otherId, refereeId: new mongoose.Types.ObjectId(), refereePhone: '9333333333' });
             assert.equal(off.reason, 'reward_disabled');
-            assert.equal(await CustomerWallet.countDocuments({ userId: otherId }), 0);
+            assert.equal(await hasWallet(otherId).then(Number), 0);
         });
 
         test('the same account decided twice pays once; an unknown code signs in normally with no reward', async () => {
@@ -231,7 +230,7 @@ describe('food customer extras over HTTP (zones, fees, referrals, safety, suppor
                 rewardCustomerReferral({ referrerId: uid, refereeId, refereePhone: '9344444444' }),
             ]);
             assert.deepEqual([a.status, b.status].sort(), ['credited', 'duplicate']);
-            assert.equal((await CustomerWallet.findOne({ userId: uid }).lean()).balance, 20);
+            assert.equal((await walletBalance(uid)), 20);
             assert.equal((await Customer.findById(uid).lean()).referralCount, 1);
             const r = await signUp('9355555555', 'NOPE0000');
             assert.equal(r.isNewUser, true);
@@ -244,7 +243,7 @@ describe('food customer extras over HTTP (zones, fees, referrals, safety, suppor
         test('gateway refunds and wallet refunds of MY orders, with the processed total', async () => {
             const a = await makeOrder({ orderStatus: 'cancelled_by_restaurant', payment: { method: 'razorpay', status: 'refunded', refund: { status: 'processed', amount: 300, refundId: 'rfnd_1', processedAt: new Date() } } });
             const b = await makeOrder({ orderStatus: 'cancelled_by_user', payment: { method: 'wallet', status: 'paid' } });
-            await CustomerWallet.create({ userId: uid, balance: 120, transactions: [{ type: 'refund', amount: 120, description: 'Order refund', metadata: { orderId: String(b._id) }, referenceKey: `refund:${b._id}` }] });
+            await seedWallet(uid, 120, [{ type: 'refund', amount: 120, description: 'Order refund', metadata: { orderId: String(b._id) }, referenceKey: `refund:${b._id}` }]);
             await makeOrder({ orderStatus: 'cancelled_by_user', userId: otherId, payment: { method: 'razorpay', status: 'refunded', refund: { status: 'processed', amount: 99 } } });
             await makeOrder({ orderStatus: 'delivered' });
             const r = await call('GET', '/qc/user/refunds');

@@ -11,6 +11,7 @@ import { AuthSession } from '../src/core/auth/sessions.js';
 import { signAccessToken } from '../src/core/auth/token.js';
 import { Customer } from '../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { walletBalance, setWalletBalance, walletOf as readWallet, fundedWallets, hasWallet } from './helpers/wallet.js';
 import { WalletTopup } from '../src/core/wallet/walletTopup.js';
 import { LedgerEntry } from '../src/core/ledger/ledger.js';
 import { QCOrder } from '../src/verticals/quickCommerce/domains/orders/order.model.js';
@@ -403,7 +404,7 @@ describe('customer sign-in, profile and wallet (real app, real replica set)', ()
             let r = await app.call('DELETE', '/qc/user/profile', { token: d.accessToken });
             assert.equal(r.status, 409);
             await QCOrder.deleteMany({});
-            await CustomerWallet.create({ userId: d.user.id, balance: 50 });
+            await setWalletBalance(d.user.id, 50);
             r = await app.call('DELETE', '/qc/user/profile', { token: d.accessToken });
             assert.equal(r.status, 409);
             assert.equal((await Customer.findById(d.user.id).lean()).deletedAt, null);
@@ -461,13 +462,45 @@ describe('customer sign-in, profile and wallet (real app, real replica set)', ()
             assert.equal((await app.call('GET', '/qc/user/wallet')).status, 401);
         });
 
+        const hook = (orderId, paymentId, rupees, { event = 'payment.captured', eventId = 'evt_' + paymentId, sig = 'good', status = 'captured' } = {}) => app.call('POST', '/qc/payments/webhook', {
+            headers: { 'x-razorpay-signature': sig, 'x-razorpay-event-id': eventId },
+            body: { event, payload: { payment: { entity: { id: paymentId, order_id: orderId, amount: Math.round(rupees * 100), status } } } },
+        });
+
+        test('the app died after paying: the gateway webhook credits the top-up, once, even when delivered twice or together with verify', async () => {
+            const d = await signedIn();
+            const o = await topup(d, 120);
+            app.gateway.capture(o.data.razorpay.orderId, 'pay_W1', 120);
+            const rs = await Promise.all([hook(o.data.razorpay.orderId, 'pay_W1', 120), hook(o.data.razorpay.orderId, 'pay_W1', 120), verify(d, pay(o.data, 120, 'pay_W1'))]);
+            assert.deepEqual(rs.map((r) => r.status), [200, 200, 200]);
+            assert.equal(await walletBalance(d.user.id), 120);
+            assert.equal((await readWallet(d.user.id)).transactions.length, 1);
+            assert.equal(await LedgerEntry.countDocuments({ postingKey: 'wallet-topup:pay_W1' }), 2);
+            assert.equal((await WalletTopup.findOne({ razorpayOrderId: o.data.razorpay.orderId }).lean()).status, 'credited');
+            assert.equal((await hook(o.data.razorpay.orderId, 'pay_W1', 120, { eventId: 'evt_other_copy' })).status, 200);
+            assert.equal(await walletBalance(d.user.id), 120, 'a differently-numbered copy of the same payment still credits nothing more');
+        });
+
+        test('the webhook does not credit a wrong amount, an uncaptured payment, an unsigned call or a payment that is not a top-up', async () => {
+            const d = await signedIn();
+            const o = await topup(d, 200);
+            const id = o.data.razorpay.orderId;
+            assert.equal((await hook(id, 'pay_X1', 1)).status, 200);
+            assert.equal((await hook(id, 'pay_X2', 200, { status: 'authorized', eventId: 'evt_x2' })).status, 200);
+            assert.equal((await hook(id, 'pay_X3', 200, { sig: 'bad', eventId: 'evt_x3' })).status, 401);
+            assert.equal((await hook('order_not_ours', 'pay_X4', 200)).status, 200);
+            assert.equal(await walletBalance(d.user.id), 0);
+            assert.equal((await WalletTopup.findOne({ razorpayOrderId: id }).lean()).status, 'created');
+        });
+
         test('bad amounts are refused before any gateway order is made', async () => {
             const d = await signedIn();
+            const ordersBefore = app.gateway.orders; // the fake gateway's counter is shared by the whole file
             for (const amount of [0, -5, 0.5, 0.001, 12.345, 50001, 1e9, 'abc', '', null, undefined, NaN, Infinity, { $gt: 0 }, [100], true, '1e3', '0x10', '10; drop']) {
                 const r = await topup(d, amount);
                 assert.equal(r.status, 400, `${JSON.stringify(amount)} -> ${r.status} ${r.text.slice(0, 80)}`);
             }
-            assert.equal(app.gateway.orders, 0);
+            assert.equal(app.gateway.orders, ordersBefore);
             assert.equal(await WalletTopup.countDocuments({}), 0);
         });
 
@@ -507,7 +540,7 @@ describe('customer sign-in, profile and wallet (real app, real replica set)', ()
             const again = await verify(d, body);
             assert.equal(again.status, 200);
             assert.equal(again.data.alreadyCredited, true);
-            const w = await CustomerWallet.findOne({ userId: d.user.id }).lean();
+            const w = await readWallet(d.user.id);
             assert.equal(w.balance, 100);
             assert.equal(w.transactions.length, 1);
             assert.equal(await LedgerEntry.countDocuments({ postingKey: 'wallet-topup:pay_B1' }), 2);
@@ -519,7 +552,7 @@ describe('customer sign-in, profile and wallet (real app, real replica set)', ()
             assert.equal((await verify(d, pay(o.data, 100, 'pay_C1'))).status, 200);
             const second = pay(o.data, 100, 'pay_C2');
             assert.equal((await verify(d, second)).status, 409);
-            assert.equal((await CustomerWallet.findOne({ userId: d.user.id }).lean()).balance, 100);
+            assert.equal((await walletBalance(d.user.id)), 100);
         });
 
         test('a forged signature, an unpaid payment, a wrong amount or somebody else\'s order credits nothing', async () => {
@@ -554,8 +587,8 @@ describe('customer sign-in, profile and wallet (real app, real replica set)', ()
             app.gateway.payments.set('pay_D6', { id: 'pay_D6', order_id: o6.data.razorpay.orderId, status: 'created', amount: 2000 });
             assert.equal((await verify(d, { razorpayOrderId: o6.data.razorpay.orderId, razorpayPaymentId: 'pay_D6', razorpaySignature: `sig:${o6.data.razorpay.orderId}:pay_D6` })).status, 400);
 
-            assert.equal((await CustomerWallet.findOne({ userId: d.user.id }).lean()).balance, 10);
-            assert.equal(await CustomerWallet.countDocuments({ userId: thief.user.id }), 0);
+            assert.equal((await walletBalance(d.user.id)), 10);
+            assert.equal(await hasWallet(thief.user.id).then(Number), 0);
             assert.equal(await LedgerEntry.countDocuments({}), 2);
         });
 
@@ -567,7 +600,7 @@ describe('customer sign-in, profile and wallet (real app, real replica set)', ()
             app.gateway.payments.set('pay_E1', { id: 'pay_E1', order_id: ob.data.razorpay.orderId, status: 'captured', amount: 3000 });
             const r = await verify(b, { razorpayOrderId: ob.data.razorpay.orderId, razorpayPaymentId: 'pay_E1', razorpaySignature: `sig:${ob.data.razorpay.orderId}:pay_E1` });
             assert.equal(r.status, 409);
-            assert.equal(await CustomerWallet.countDocuments({ userId: b.user.id, balance: { $gt: 0 } }), 0);
+            assert.equal(await fundedWallets([b.user.id]), 0);
         });
 
         test('amounts stay exact: ten top-ups of Rs 0.10 .. and odd paise add up to the paise', async () => {
@@ -580,7 +613,7 @@ describe('customer sign-in, profile and wallet (real app, real replica set)', ()
                 assert.equal((await verify(d, pay(o.data, rupees, `pay_F${i}`))).status, 200);
                 paise += Math.round(rupees * 100);
             }
-            const w = await CustomerWallet.findOne({ userId: d.user.id }).lean();
+            const w = await readWallet(d.user.id);
             assert.equal(Math.round(w.balance * 100), paise);
             assert.equal(w.balance, paise / 100);
             const ledger = await LedgerEntry.aggregate([{ $match: { kind: 'wallet.topup', direction: 'credit' } }, { $group: { _id: null, t: { $sum: '$amountPaise' } } }]);

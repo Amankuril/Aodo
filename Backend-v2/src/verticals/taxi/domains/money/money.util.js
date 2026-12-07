@@ -5,7 +5,7 @@ export { toPaise, fromPaise };
 /**
  * The money rules of a finished ride as PURE functions (no database, no clock), in integer paise.
  *
- * Source of truth for money in Taxi = the core ledger (`ledger_entries`, integer paise, balanced postings). The rides keep
+ * Source of truth for money in Taxi = the core ledger (`payment_ledger_entries`, integer paise, balanced postings). The rides keep
  * rupees (the apps read rupees); a rupee amount is converted to paise ONCE, here, and never converted back and forth.
  *
  * LEDGER ACCOUNTS (credit minus debit = the account's balance, see core/ledger accountBalance):

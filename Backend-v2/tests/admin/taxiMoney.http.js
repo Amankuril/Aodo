@@ -11,6 +11,7 @@ import { TaxiDriver } from '../../src/verticals/taxi/domains/people/drivers/driv
 import { TaxiSetPrice } from '../../src/verticals/taxi/domains/catalog/models/pricing.models.js';
 import { LedgerEntry, accountBalance } from '../../src/core/ledger/ledger.js';
 import { CustomerWallet } from '../../src/core/wallet/wallet.model.js';
+import { walletBalance } from '../helpers/wallet.js';
 import { credit as walletCredit, getBalance } from '../../src/core/wallet/customerWallet.js';
 import { createRazorpayGateway } from '../../src/core/payments/razorpay.js';
 import { makeClock, stubDistance, makeSettings, makeWorld, makePassenger, makeDriver, PICKUP, DROP } from '../helpers/taxiRideFixtures.js';
@@ -384,11 +385,11 @@ describe('taxi money: settlement, payments, wallet, fees, refunds (real app, rea
             assert.equal(c.status, 200, c.text);
             await waitFor(async () => (await TaxiMoneyTask.findOne({ kind: 'driver_cancel_fee', status: 'done' })));
             assert.equal(await accountPaise('taxi_driver', d.id), -1500);
-            assert.equal((await CustomerWallet.findOne({ userId: p.user._id }).lean()).balance, 15);
+            assert.equal((await walletBalance(p.user._id)), 15);
             engine.events.emit('ride.reopened', { rideId: r.id, userId: p.id, driverId: d.id, reason: 'flat tyre', countAgainstDriver: true, ride: await ride(r.id) });
             await new Promise((x) => setTimeout(x, 200));
             assert.equal(await accountPaise('taxi_driver', d.id), -1500, 'replaying the event charges nothing more');
-            assert.equal((await CustomerWallet.findOne({ userId: p.user._id }).lean()).balance, 15);
+            assert.equal((await walletBalance(p.user._id)), 15);
             engine.events.emit('ride.reopened', { rideId: r.id, userId: p.id, driverId: d.id, reason: 'Reassigned by admin', countAgainstDriver: false, ride: await ride(r.id) });
             await new Promise((x) => setTimeout(x, 200));
             assert.equal(await TaxiMoneyTask.countDocuments({ kind: 'driver_cancel_fee' }), 1);

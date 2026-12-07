@@ -51,9 +51,9 @@ export const TaxiWithdrawalRequest = mongoose.models.TaxiWithdrawalRequest || mo
 
 /**
  * One short lock per driver while a withdrawal is created, so two requests at the same moment cannot both read the same balance
- * (collection `taxiwithdrawallocks`, `_id` = the driver). A lock left by a crash expires by itself.
+ * (collection `payment_taxi_withdrawal_locks`, `_id` = the driver). A lock left by a crash expires by itself.
  */
-const lockSchema = new mongoose.Schema({ _id: { type: ObjectId, required: true }, until: { type: Date, required: true } }, { collection: 'taxiwithdrawallocks' });
+const lockSchema = new mongoose.Schema({ _id: { type: ObjectId, required: true }, until: { type: Date, required: true } }, { collection: 'payment_taxi_withdrawal_locks' });
 export const TaxiWithdrawalLock = mongoose.models.TaxiWithdrawalLock || mongoose.model('TaxiWithdrawalLock', lockSchema);
 
 /**

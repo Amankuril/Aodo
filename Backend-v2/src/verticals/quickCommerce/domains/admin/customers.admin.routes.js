@@ -5,7 +5,7 @@ import { ApiError } from '../../../../platform/errors/ApiError.js';
 import { need } from '../../../../core/identity/adminGuard.js';
 import { recordAudit } from '../../../../core/audit/audit.js';
 import { Customer } from '../../../../core/customers/customer.model.js';
-import { CustomerWallet } from '../../../../core/wallet/wallet.model.js';
+import { getBalance } from '../../../../core/wallet/customerWallet.js';
 import { QCOrder } from '../orders/order.model.js';
 import { sessions } from '../../../../core/auth/sessions.js';
 import { ok, parse, oid, qs, qBool, pageOf, metaOf, searchRe, dateRange } from './lib/kit.js';
@@ -49,10 +49,10 @@ export const createCustomersAdminRouter = () => {
         if (!u) throw ApiError.notFound('Customer not found');
         const [agg, wallet, recent] = await Promise.all([
             QCOrder.aggregate([{ $match: { userId: id } }, { $group: { _id: '$orderStatus', count: { $sum: 1 }, total: { $sum: '$pricing.total' } } }]),
-            CustomerWallet.findOne({ userId: id }).select('balance').lean(),
+            getBalance(id),
             QCOrder.find({ userId: id }).select('order_id orderStatus pricing.total payment.method createdAt').sort({ createdAt: -1 }).limit(10).lean(),
         ]);
-        ok(res, { user: { ...u, id: String(u._id), walletBalance: wallet?.balance ?? 0, orderStats: Object.fromEntries(agg.map((x) => [x._id, { count: x.count, total: Math.round(x.total * 100) / 100 }])), totalOrders: agg.reduce((a, x) => a + x.count, 0), recentOrders: recent } });
+        ok(res, { user: { ...u, id: String(u._id), walletBalance: wallet, orderStats: Object.fromEntries(agg.map((x) => [x._id, { count: x.count, total: Math.round(x.total * 100) / 100 }])), totalOrders: agg.reduce((a, x) => a + x.count, 0), recentOrders: recent } });
     }));
 
     r.patch('/customers/:id/status', need('customers', 'write'), asyncHandler(async (req, res) => {

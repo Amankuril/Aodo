@@ -4,7 +4,7 @@
  */
 export const FOOD_RESOURCES = Object.freeze([
     'dashboard', 'subadmins', 'pos', 'orders', 'restaurants', 'foods', 'categories', 'zones', 'delivery', 'customers',
-    'support', 'dining', 'wallet', 'reports', 'promotions', 'referrals', 'fee_settings', 'settings', 'cms',
+    'support', 'dining', 'wallet', 'reports', 'promotions', 'referrals', 'fee_settings', 'settings', 'cms', 'payments',
 ]);
 
 /** Taxi admin resources, all prefixed `taxi_` so a food admin never matches one and a taxi admin never matches a food one. */

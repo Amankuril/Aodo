@@ -9,6 +9,7 @@ import { createQuickCommerceModule } from '../src/verticals/quickCommerce/quickC
 import { signAccessToken } from '../src/core/auth/token.js';
 import { Customer } from '../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { walletBalance } from './helpers/wallet.js';
 import { Wallet, getBalancePaise } from '../src/core/wallet/wallet.js';
 import { LedgerEntry } from '../src/core/ledger/ledger.js';
 import { IdempotencyKey } from '../src/core/idempotency/idempotency.js';
@@ -70,7 +71,7 @@ describe('qc returns: product rule, request, approval, rider pickup, refund to w
         assert.ok(r.status < 300, `${method} ${path} -> ${r.status} ${JSON.stringify(r.body)}`);
         return r.body.data;
     };
-    const walletOf = async () => (await CustomerWallet.findOne({ userId: uid }).lean())?.balance || 0;
+    const walletOf = async () => (await walletBalance(uid));
 
     /** A cash order of 2 shirts + 1 milk taken all the way to delivered. */
     const delivered = async () => {

@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 const { ObjectId, Mixed } = mongoose.Schema.Types;
 
 /**
- * One payment attempt that moves real money (collection `taxipayments`).
+ * One payment attempt that moves real money (collection `payment_taxi_payments`).
  *
  *   purpose   ride (the final fare, plus an optional tip riding with it) | tip (a tip alone, after the ride) | driver_topup
  *   via       razorpay | wallet (a passenger's wallet)
@@ -39,7 +39,7 @@ const paymentSchema = new mongoose.Schema(
         refunds: { type: [refundSchema], default: [] },
         meta: { type: Mixed, default: null },
     },
-    { collection: 'taxipayments', timestamps: true },
+    { collection: 'payment_taxi_payments', timestamps: true },
 );
 paymentSchema.index({ razorpayOrderId: 1 }, { unique: true, partialFilterExpression: { razorpayOrderId: { $type: 'string' } } });
 // A gateway payment id sits on ONE payment, ever.

@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { z } from 'zod';
 import { ApiError } from '../../../../platform/errors/ApiError.js';
 import { Customer } from '../../../../core/customers/customer.model.js';
-import { CustomerWallet } from '../../../../core/wallet/wallet.model.js';
+import { getSummary, listMoves, sumMoves } from '../../../../core/wallet/customerWallet.js';
 import { get as getSetting } from '../../../../core/settings/resolver.js';
 import { QCOrder } from '../orders/order.model.js';
 import { SafetyReport } from '../admin/engage.models.js';
@@ -69,7 +69,7 @@ export const createCustomerExtras = ({ Order = QCOrder, Restaurant = QCSeller, s
     const referralBase = async (userId) => {
         const [me, wallet, s] = await Promise.all([
             Customer.findById(oid(userId)).select('referralCount referralCode').lean(),
-            CustomerWallet.findOne({ userId: oid(userId) }).select('referralEarnings').lean(),
+            getSummary(userId),
             referralSettings(),
         ]);
         return {
@@ -103,15 +103,15 @@ export const createCustomerExtras = ({ Order = QCOrder, Restaurant = QCSeller, s
     // ------------------------------------------------------------------------------------------------------ cashback / refunds
     const cashbackHistory = async (userId, query) => {
         const { page, limit, skip } = pageOf(query);
-        const w = await CustomerWallet.findOne({ userId: oid(userId) }).select('transactions').lean();
-        const all = (w?.transactions || []).filter((t) => t?.metadata?.source === 'cashback').sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-        const items = all.slice(skip, skip + limit).map((t) => ({
+        const cashback = { 'metadata.source': 'cashback' };
+        const [{ rows, total }, totalEarned] = await Promise.all([listMoves(userId, { skip, limit, filter: cashback }), sumMoves(userId, cashback)]);
+        const items = rows.map((t) => ({
             id: String(t._id), amount: Number(t.amount) || 0, description: t.description || '', orderId: t.metadata?.orderId || null,
             orderDisplayId: t.metadata?.orderDisplayId || null, status: t.status || 'Completed', date: t.createdAt, createdAt: t.createdAt,
         }));
         return {
-            totalEarned: round2(all.reduce((s, t) => s + (Number(t.amount) || 0), 0)), items, settings: await cashbackSettings(),
-            pagination: { page, limit, total: all.length, totalPages: Math.max(1, Math.ceil(all.length / limit)) },
+            totalEarned: round2(totalEarned), items, settings: await cashbackSettings(),
+            pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
         };
     };
 
@@ -119,8 +119,8 @@ export const createCustomerExtras = ({ Order = QCOrder, Restaurant = QCSeller, s
     const refundHistory = async (userId, query) => {
         const { page, limit, skip } = pageOf(query);
         const uid = oid(userId);
-        const w = await CustomerWallet.findOne({ userId: uid }).select('transactions').lean();
-        const walletRows = (w?.transactions || []).filter((t) => t?.type === 'refund' && t?.metadata?.orderId && mongoose.Types.ObjectId.isValid(String(t.metadata.orderId)));
+        const { rows } = await listMoves(uid, { limit: 500, filter: { type: 'refund', 'metadata.orderId': { $exists: true, $ne: null } } });
+        const walletRows = rows.filter((t) => mongoose.Types.ObjectId.isValid(String(t.metadata.orderId)));
         const walletByOrder = new Map();
         for (const t of walletRows) walletByOrder.set(String(t.metadata.orderId), round2((walletByOrder.get(String(t.metadata.orderId)) || 0) + (Number(t.amount) || 0)));
         const filter = {

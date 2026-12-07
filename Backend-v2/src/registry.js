@@ -6,6 +6,7 @@ import { registrationDraftsModule } from './core/registrationDrafts/registration
 import { geoModule } from './core/geo/geo.module.js';
 import { locationModule } from './core/tracking/locationSharing.js';
 import { realtimeModule } from './core/realtime/realtime.module.js';
+import { paymentsModule } from './core/payments/payments.module.js';
 import { foodModule } from './verticals/food/food.module.js';
 import { taxiModule } from './verticals/taxi/taxi.module.js';
 import { quickCommerceModule } from './verticals/quickCommerce/quickCommerce.module.js';
@@ -30,5 +31,6 @@ export const modules = [
     taxiModule,
     quickCommerceModule,
     realtimeModule,
+    paymentsModule,
     serviceProviderModule,
 ];

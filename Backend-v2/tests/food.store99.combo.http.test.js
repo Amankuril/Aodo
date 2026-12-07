@@ -5,6 +5,7 @@ import { makeRestaurant, makeItem } from './helpers/foodFactories.js';
 import { signAccessToken } from '../src/core/auth/token.js';
 import { Customer } from '../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../src/core/wallet/wallet.model.js';
+import { walletBalance, setWalletBalance } from './helpers/wallet.js';
 import { FoodItem } from '../src/verticals/food/domains/menu/food.model.js';
 import { FoodOrder } from '../src/engines/commerce/orders/order.model.js';
 import { FoodRestaurant } from '../src/verticals/food/domains/restaurants/restaurant.model.js';
@@ -165,7 +166,7 @@ describe('99 Store (admin ceiling, restaurant special price) and combos (window,
 
         test('commission, tax, delivery and refund follow the special price: the totals are built from it, and a wallet order cancelled gives the same amount back', async () => {
             await putOnShelf(dal, 79);
-            await CustomerWallet.create({ userId: uid, balance: 1000 });
+            await setWalletBalance(uid, 1000);
             const q = (await cust('POST', '/orders/calculate', cart([{ itemId: String(dal._id), quantity: 1, store99: true }]))).body.data.pricing;
             assert.equal(q.subtotal, 79);
             assert.ok(q.total > 79 && q.total < 79 + 80, 'tax, fees and delivery sit on top of the special price');
@@ -173,10 +174,10 @@ describe('99 Store (admin ceiling, restaurant special price) and combos (window,
             assert.equal(placed.status, 201, JSON.stringify(placed.body));
             const order = placed.body.data.order;
             assert.equal(order.pricing.subtotal, 79);
-            assert.equal((await CustomerWallet.findOne({ userId: uid }).lean()).balance, 1000 - order.pricing.total);
+            assert.equal((await walletBalance(uid)), 1000 - order.pricing.total);
             await cust('PATCH', `/orders/${order._id}/cancel`, { reason: 'changed my mind' });
             await cust('PATCH', `/orders/${order._id}/cancel`, {});
-            const w = (await CustomerWallet.findOne({ userId: uid }).lean()).balance;
+            const w = (await walletBalance(uid));
             assert.ok(w > 1000 - order.pricing.total && w <= 1000, 'the refund follows the cancellation rules of the order that was paid');
         });
     });

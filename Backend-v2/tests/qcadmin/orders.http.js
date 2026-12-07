@@ -7,6 +7,7 @@ import { LedgerEntry } from '../../src/core/ledger/ledger.js';
 import { QCOrder } from '../../src/verticals/quickCommerce/domains/orders/order.model.js';
 import { Customer } from '../../src/core/customers/customer.model.js';
 import { CustomerWallet } from '../../src/core/wallet/wallet.model.js';
+import { walletBalance, setWalletBalance } from '../helpers/wallet.js';
 import { IdempotencyKey } from '../../src/core/idempotency/idempotency.js';
 import { QCDeliveryPartner } from '../../src/verticals/quickCommerce/domains/delivery/deliveryPartner.model.js';
 import { QCZone } from '../../src/verticals/quickCommerce/domains/admin/pricingConfig.models.js';
@@ -121,13 +122,13 @@ describe('admin orders: list, status, cancel, refund (integer paise), riders, ex
         });
 
         test('cancelling a wallet-paid order refunds it in full exactly once, however many clicks', async () => {
-            await CustomerWallet.create({ userId: user._id, balance: 0 });
+            await setWalletBalance(user._id, 0);
             const o = await makeOrder({ method: 'wallet', total: 300, status: 'confirmed' });
             assert.equal((await call('POST', `/orders/${o._id}/cancel`, {})).status, 400); // a reason is required
             const rs = await Promise.all([1, 2, 3].map(() => call('POST', `/orders/${o._id}/cancel`, { reason: 'Restaurant closed' })));
             assert.ok(rs.every((r) => r.status === 200), JSON.stringify(rs.map((r) => r.status)));
             assert.equal(rs.filter((r) => r.body.data.changed).length, 1);
-            assert.equal((await CustomerWallet.findOne({ userId: user._id })).balance, 300);
+            assert.equal((await walletBalance(user._id)), 300);
             const legs = await refundLegs(o._id);
             assert.equal(legs.length, 2);
             assert.equal(legs.reduce((a, l) => a + (l.direction === 'debit' ? l.amountPaise : -l.amountPaise), 0), 0);
@@ -135,7 +136,7 @@ describe('admin orders: list, status, cancel, refund (integer paise), riders, ex
             assert.equal(await AuditLog.countDocuments({ action: 'order.cancel' }), 1);
             // later requests are still answered, without a second refund
             assert.equal((await call('POST', `/orders/${o._id}/cancel`, { reason: 'again please' })).body.data.changed, false);
-            assert.equal((await CustomerWallet.findOne({ userId: user._id })).balance, 300);
+            assert.equal((await walletBalance(user._id)), 300);
         });
 
         test('rejecting an order from the status endpoint cancels and refunds the same way', async () => {
@@ -235,10 +236,10 @@ describe('admin orders: list, status, cancel, refund (integer paise), riders, ex
         });
 
         test('a wallet-paid order is refunded to the wallet, not the gateway', async () => {
-            await CustomerWallet.create({ userId: user._id, balance: 0 });
+            await setWalletBalance(user._id, 0);
             const o = await makeOrder({ method: 'wallet', total: 120, status: 'delivered' });
             assert.equal((await refund(o._id, { amount: 45.5, reason: 'Late delivery' })).status, 200);
-            assert.equal((await CustomerWallet.findOne({ userId: user._id })).balance, 45.5);
+            assert.equal((await walletBalance(user._id)), 45.5);
             assert.equal(gw.refunds.length, 0);
         });
     });

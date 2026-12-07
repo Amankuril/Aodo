@@ -21,7 +21,7 @@ const entrySchema = new mongoose.Schema(
         orderId: { type: mongoose.Schema.Types.ObjectId, default: null, index: true },
         meta: { type: mongoose.Schema.Types.Mixed, default: null },
     },
-    { collection: 'ledger_entries', timestamps: { createdAt: true, updatedAt: false } },
+    { collection: 'payment_ledger_entries', timestamps: { createdAt: true, updatedAt: false } },
 );
 entrySchema.index({ account: 1, accountId: 1, createdAt: -1 });
 
