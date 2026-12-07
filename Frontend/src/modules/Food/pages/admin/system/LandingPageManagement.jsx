@@ -12,6 +12,7 @@ import { useValueShelfCap } from "@food/utils/valueShelf"
 import { PLACEHOLDER_400 } from "@food/utils/imagePlaceholder"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
@@ -1404,7 +1405,7 @@ export default function LandingPageManagement() {
                       </button>
                       <span className="text-slate-600"> or drag and drop</span>
                     </div>
-                    <p className="text-xs text-slate-500">GIF, PNG, JPG or WEBP (Max 5 files at once)</p>
+                    <p className="text-xs text-slate-500">{IMAGE_SIZES.homeBanner} Max 5 files at once.</p>
                     <p className="text-xs text-amber-600">
                       A GIF animates. Customers re-download it every time the screen
                       opens, so keep it as small as it can look good.
@@ -1567,7 +1568,7 @@ export default function LandingPageManagement() {
                       </button>
                       <span className="text-slate-600"> or drag and drop</span>
                     </div>
-                    <p className="text-xs text-slate-500">PNG, JPG, WEBP up to 5MB each (Max 5 images at once)</p>
+                    <p className="text-xs text-slate-500">{IMAGE_SIZES.webHero} Up to 5 MB each, max 5 images at once.</p>
                   </div>
                 )}
               </div>
@@ -1683,7 +1684,7 @@ export default function LandingPageManagement() {
                       </button>
                       <span className="text-slate-600"> or drag and drop</span>
                     </div>
-                    <p className="text-xs text-slate-500">PNG, JPG, WEBP up to 5MB each (Max 5 images at once)</p>
+                    <p className="text-xs text-slate-500">{IMAGE_SIZES.webHero} Up to 5 MB each, max 5 images at once.</p>
                   </div>
                 )}
               </div>
@@ -1865,7 +1866,8 @@ export default function LandingPageManagement() {
             {/* Icons Tab Content */}
             {exploreMoreSubTab === 'icons' && (
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h2 className="text-lg font-bold text-slate-900 mb-6">Manage Explore More Icons</h2>
+                <h2 className="text-lg font-bold text-slate-900 mb-1">Manage Explore More Icons</h2>
+                <p className="text-xs text-slate-500 mb-6">{IMAGE_SIZES.webIcon}</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[

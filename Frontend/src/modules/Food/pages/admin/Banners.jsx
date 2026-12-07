@@ -5,6 +5,7 @@ import { getModuleToken } from "@food/utils/auth"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 import BannerTextFields, { BANNER_TEXT_DEFAULTS } from "./BannerTextFields"
 import { useFeatureFlags, moduleOn } from "@/config/featureFlags"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 // What a banner with no restaurant can open in the customer app (stored as ctaLink "app:<name>")
 const APP_SCREENS = [
@@ -652,7 +653,7 @@ export default function Banners() {
                     <p className="text-sm font-medium text-blue-600 mb-1">Click to upload</p>
                     <p className="text-xs text-slate-500 mb-2">Or drag and drop</p>
                     <p className="text-xs text-slate-500">
-                      GIF, JPG, JPEG or PNG · up to {Math.round(MAX_UPLOAD_BYTES / (1024 * 1024))} MB · 2:1 works best
+                      {IMAGE_SIZES.homeBanner} Up to {Math.round(MAX_UPLOAD_BYTES / (1024 * 1024))} MB.
                     </p>
                     <p className="text-xs text-amber-600 mt-1">
                       Every customer downloads this each time the screen opens — keep it as small as it can look good.

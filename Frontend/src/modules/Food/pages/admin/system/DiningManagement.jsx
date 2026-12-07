@@ -6,6 +6,7 @@ import { Input } from "@food/components/ui/input"
 import { Label } from "@food/components/ui/label"
 import { Button } from "@food/components/ui/button"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
@@ -265,6 +266,7 @@ export default function DiningManagement() {
                                     <div>
                                         <Label>{editingCategoryId ? "Replace Image" : "Image"}</Label>
                                         <Input type="file" ref={categoryFileInputRef} onChange={e => setCategoryFile(e.target.files[0])} accept="image/*" className="mt-1" />
+                                        <p className="mt-1 text-xs text-slate-500">{IMAGE_SIZES.category}</p>
                                         {editingCategoryId && editingCategoryImageUrl && !categoryFile && (
                                             <div className="mt-3">
                                                 <img src={editingCategoryImageUrl} alt={categoryName || "Current category"} className="w-24 h-24 rounded-lg object-cover border border-slate-200" />
@@ -328,6 +330,7 @@ export default function DiningManagement() {
                                             accept="image/*"
                                             className="mt-1"
                                         />
+                                        <p className="mt-1 text-xs text-slate-500">{IMAGE_SIZES.webHero}</p>
                                     </div>
                                     <div>
                                         <Label>Promo Text</Label>

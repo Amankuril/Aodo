@@ -12,6 +12,7 @@ import {
   Save,
   RotateCcw
 } from "lucide-react"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
@@ -456,6 +457,7 @@ export default function EmailTemplate() {
                     />
                   </label>
                 </div>
+                <p className="mt-1 text-xs text-slate-500">{IMAGE_SIZES.emailIcon}</p>
               </div>
 
               {/* Header Content */}

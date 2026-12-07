@@ -21,6 +21,7 @@ import autoTable from "jspdf-autotable"
 import { EditBadge, EditDiff } from "@food/components/admin/EditDiff"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 import { isQuickCommerceAdminPath } from "@food/utils/quickCommerceStoreType"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 const defaultFormData = {
   name: "",
@@ -739,6 +740,7 @@ export default function Category() {
                               </label>
                               {uploadingImage && <Loader2 className="h-5 w-5 animate-spin text-blue-600" />}
                             </div>
+                            <p className="text-xs text-slate-500">{IMAGE_SIZES.category}</p>
                           </div>
                         </div>
 

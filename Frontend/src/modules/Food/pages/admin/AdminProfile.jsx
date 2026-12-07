@@ -12,6 +12,7 @@ import {
 } from "@food/components/ui/card";
 import { toast } from "sonner";
 import { User, Mail, Phone, Save, Loader2, Upload, X, Pencil, Eye, EyeOff } from "lucide-react";
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
@@ -527,7 +528,7 @@ export default function AdminProfile() {
                     <p className="text-sm text-neutral-600">
                       {isEditMode ? "Click to upload" : "No profile image"}
                     </p>
-                    <p className="text-xs text-neutral-500 mt-1">PNG, JPG, WEBP (max 5MB)</p>
+                    <p className="text-xs text-neutral-500 mt-1">{IMAGE_SIZES.profilePhoto} Max 5 MB.</p>
                   </label>
                 )}
                 {isEditMode && imagePreview && (

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@food/componen
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 import { svAdmin, apiError } from "./api"
 import { Card, Field, ListState, PageHeader, Toolbar, btnGhost, btnPrimary, inputCls } from "./common"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /* Service categories ("AC Repair", "Plumbing"). A category with services cannot be removed: switch it off instead. */
 
@@ -75,7 +76,7 @@ function CategoryDialog({ open, category, onClose, onSaved }) {
           <Field label="Name">
             <input autoFocus type="text" maxLength={80} value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. AC Repair" className={inputCls} />
           </Field>
-          <Field label="Picture (optional)">
+          <Field label="Picture (optional)" hint={IMAGE_SIZES.serviceCategory}>
             <div className="flex items-center gap-3">
               <div className="h-14 w-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden">
                 {form.image ? <img src={form.image} alt="" className="h-full w-full object-cover" /> : <Shapes className="h-6 w-6 text-slate-300" />}

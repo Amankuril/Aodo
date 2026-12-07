@@ -5,6 +5,7 @@ import { adminAPI, uploadAPI } from "@food/api"
 import { Switch } from "@food/components/ui/switch"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@food/components/ui/dialog"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /*
  * Item brands: the make a dish is sold under ("Amul", "Coca-Cola", "Lay's"). The admin keeps the list here; every dish form (this panel
@@ -100,6 +101,7 @@ function BrandDialog({ open, brand, onClose, onSaved }) {
               ) : null}
               <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={pickLogo} />
             </div>
+            <p className="mt-1 text-xs text-slate-500">{IMAGE_SIZES.brandLogo}</p>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Description (optional)</label>

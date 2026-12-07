@@ -5,6 +5,7 @@ import { toast } from "sonner"
 import { Loader2, Building2, Smartphone, Bike, Wallet, ExternalLink, ImagePlus, Volume2 } from "lucide-react"
 import CashLimitSettings from "./CashLimitSettings"
 import { useFeatureFlags } from "@/config/featureFlags"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /**
  * Master settings: what every service shares, set once for the whole platform
@@ -159,8 +160,8 @@ function BrandTab({ profile, onSaved }) {
           <Field label="App name" hint="Shown in every app, email and SMS" wide>
             <input className={inputCls} value={brand.name} placeholder="Aodo" onChange={(e) => setB("name")(e.target.value)} />
           </Field>
-          <ImageField label="Logo" value={brand.logoUrl} onChange={setB("logoUrl")} folder="platform/brand" />
-          <ImageField label="Favicon" hint="The small icon in the browser tab" value={brand.faviconUrl} onChange={setB("faviconUrl")} folder="platform/brand" />
+          <ImageField label="Logo" hint={IMAGE_SIZES.logo} value={brand.logoUrl} onChange={setB("logoUrl")} folder="platform/brand" />
+          <ImageField label="Favicon" hint={`The small icon in the browser tab. ${IMAGE_SIZES.favicon}`} value={brand.faviconUrl} onChange={setB("faviconUrl")} folder="platform/brand" />
         </div>
         <a href="/admin/food/business-setup" className="mt-4 inline-flex items-center gap-1 text-xs text-neutral-500 hover:text-neutral-900">
           Separate logos for the driver, restaurant and delivery apps <ExternalLink className="h-3 w-3" />

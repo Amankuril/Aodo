@@ -356,7 +356,7 @@ export default function NewAdvertisement() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-medium text-slate-600 mb-2">
-                          Profile Image (Ratio - 1:1)
+                          Profile Image (1:1, 500 x 500 px)
                         </label>
                         <input
                           ref={profileInputRef}
@@ -403,7 +403,7 @@ export default function NewAdvertisement() {
 
                       <div>
                         <label className="block text-sm font-medium text-slate-600 mb-2">
-                          Upload Cover (Ratio - 2:1)
+                          Upload Cover (2:1, 1200 x 600 px)
                         </label>
                         <input
                           ref={coverInputRef}

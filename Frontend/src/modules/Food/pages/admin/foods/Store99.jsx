@@ -5,6 +5,7 @@ import { Card } from "@food/components/ui/card"
 import { Switch } from "@food/components/ui/switch"
 import { adminAPI, uploadAPI } from "@food/api"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /*
  * 99 Store (value shelf). The admin sets the shelf (name, banner, price ceiling); each restaurant puts
@@ -193,6 +194,7 @@ export default function Store99() {
                 {form.banner && <button type="button" onClick={() => setField("banner", "")} className="text-left text-xs text-red-600 underline">Remove banner</button>}
               </div>
             </div>
+            <p className="mt-1 text-xs text-slate-500">{IMAGE_SIZES.store99Banner}</p>
           </div>
           <div className="flex items-center gap-3">
             <Switch checked={form.active} onCheckedChange={(v) => setField("active", v)} aria-label="Shelf active" />

@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@food/components/ui/dialog"
 import { PLACEHOLDER_40, PLACEHOLDER_64 } from "@food/utils/imagePlaceholder"
 import ConfirmModal from "@/core/components/confirm/ConfirmModal"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 const debugError = (...args) => {}
 
@@ -609,7 +610,7 @@ export default function AddonsList() {
                   }}
                   className="text-sm"
                 />
-                <p className="text-xs text-slate-500">PNG, JPG, WEBP up to 5MB</p>
+                <p className="text-xs text-slate-500">{IMAGE_SIZES.addon} Up to 5 MB.</p>
               </div>
             </div>
             <div>

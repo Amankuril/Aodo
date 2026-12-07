@@ -17,6 +17,7 @@ import restaurantIcon from "@food/assets/Dashboard-icons/image2.png"
 import inactiveIcon from "@food/assets/Dashboard-icons/image3.png"
 import { PLACEHOLDER_40, PLACEHOLDER_128 } from "@food/utils/imagePlaceholder"
 import ConfirmModal from "@/core/components/confirm/ConfirmModal"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
@@ -1780,7 +1781,7 @@ export default function RestaurantsList() {
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="md:col-span-2">
-                      <p className="text-xs text-slate-500 mb-2">Profile Image</p>
+                      <p className="text-xs text-slate-500 mb-2">Profile Image · {IMAGE_SIZES.restaurantLogo}</p>
                       <div className="flex items-center gap-4">
                         <div className="w-24 h-24 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
                           {profileImagePreview ? (

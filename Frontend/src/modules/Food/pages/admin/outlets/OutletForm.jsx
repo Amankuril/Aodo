@@ -5,6 +5,7 @@ import { toast } from "sonner"
 import { adminAPI, uploadAPI } from "@food/api"
 import { useZoneForLocation, zoneOptionsFor, zoneIdOf } from "@food/hooks/useZoneForLocation"
 import PlacePicker from "@food/components/admin/PlacePicker"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /*
  * The outlet form, for adding and editing. Same fields as the restaurant app's form (the backend validates both the same way).
@@ -368,10 +369,10 @@ export default function OutletForm() {
         </Section>
 
         <Section title="Photos">
-          <Field label="Main image">
+          <Field label="Main image" hint={IMAGE_SIZES.restaurantCover}>
             <ImagePicker items={mainImage} onChange={setMainImage} max={1} disabled={locked} />
           </Field>
-          <Field label={`Outlet images (up to ${MAX_IMAGES})`}>
+          <Field label={`Outlet images (up to ${MAX_IMAGES})`} hint={IMAGE_SIZES.restaurantCover}>
             <ImagePicker items={images} onChange={setImages} max={MAX_IMAGES} disabled={locked} />
           </Field>
         </Section>

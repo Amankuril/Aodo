@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Monitor, Info, X, ChevronRight, RotateCcw, Save } from "lucide-react";
 import mobileImage1 from "@food/assets/Transaction-report-icons/mobile_image1.png";
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
@@ -1493,6 +1494,7 @@ export default function LandingPageSettings({ type = "admin" }) {
                 <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
                   Banner Image
                 </label>
+                <p className="text-xs text-slate-500 mb-2">{IMAGE_SIZES.webBanner}</p>
                 <div className="relative inline-block">
                   <label className="cursor-pointer">
                     <div className="w-40 h-24 sm:w-48 sm:h-32 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center hover:border-blue-500 transition-colors">

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@food/componen
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 import { svAdmin, apiError } from "./api"
 import { Card, Field, ListState, PageHeader, Toolbar, btnGhost, btnPrimary, inputCls } from "./common"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /*
  * The services a customer can book. The admin sets ONE fixed price per unit (workers never set a rate) and how long the job takes
@@ -119,7 +120,7 @@ function ServiceDialog({ open, service, categories, zones, defaultCategoryId, on
           <Field label="Description (optional)">
             <textarea rows={3} maxLength={1000} value={form.description} onChange={set("description")} className={inputCls} />
           </Field>
-          <Field label={`Pictures (optional, up to ${MAX_IMAGES})`} hint="The first picture is the cover on cards. Customers can slide through all of them on Service Details.">
+          <Field label={`Pictures (optional, up to ${MAX_IMAGES})`} hint={`The first picture is the cover on cards. Customers can slide through all of them on Service Details. ${IMAGE_SIZES.serviceImage}`}>
             <div className="flex flex-wrap items-center gap-3">
               {form.images.map((url, i) => (
                 <div key={url} className="relative h-16 w-16 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden group">

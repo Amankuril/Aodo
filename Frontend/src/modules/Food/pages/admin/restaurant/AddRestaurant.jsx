@@ -9,6 +9,7 @@ import { Button } from "@food/components/ui/button"
 import { adminAPI, uploadAPI } from "@food/api"
 import { toast } from "sonner"
 import { DEFAULT_STORE_TYPE, STORE_TYPES, isQuickCommerceAdminPath } from "@food/utils/quickCommerceStoreType"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /**
  * Add a restaurant (or, under /admin/quick-commerce, a store). A restaurant is the business: identity, owner, tax
@@ -241,7 +242,7 @@ export default function AddRestaurant() {
             </select>
           </Field>
         )}
-        <ImageField label="Logo (optional)" file={f.logo} onChange={(v) => set("logo", v)} />
+        <ImageField label="Logo (optional)" file={f.logo} onChange={(v) => set("logo", v)} hint={IMAGE_SIZES.restaurantLogo} />
         <Field label="Description (optional)">
           <textarea
             value={f.description}

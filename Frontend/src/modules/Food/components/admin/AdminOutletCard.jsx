@@ -6,6 +6,7 @@ import { useZoneForLocation } from "@food/hooks/useZoneForLocation"
 import { Input } from "@food/components/ui/input"
 import { Label } from "@food/components/ui/label"
 import { Button } from "@food/components/ui/button"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /**
  * The outlet of a restaurant: where it cooks and how it serves. The same record the owner edits in the partner app.
@@ -210,10 +211,10 @@ export default function AdminOutletCard({ restaurantId, onSaved }) {
               <Input value={f.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Sharma Restaurant, Vijay Nagar" />
             </div>
             <div className="md:col-span-2">
-              <Photos label="Outlet Logo" items={f.logo ? [f.logo] : []} max={1} onChange={(v) => set("logo", v[0] || "")} hint="PNG or JPG" />
+              <Photos label="Outlet Logo" items={f.logo ? [f.logo] : []} max={1} onChange={(v) => set("logo", v[0] || "")} hint={IMAGE_SIZES.restaurantLogo} />
             </div>
             <div className="md:col-span-2">
-              <Photos label="Outlet Images" items={f.images} max={10} onChange={(v) => set("images", v)} />
+              <Photos label="Outlet Images" items={f.images} max={10} onChange={(v) => set("images", v)} hint={`Up to 10 photos. ${IMAGE_SIZES.restaurantCover}`} />
             </div>
             <div className="md:col-span-2">
               <Label>Outlet Description</Label>

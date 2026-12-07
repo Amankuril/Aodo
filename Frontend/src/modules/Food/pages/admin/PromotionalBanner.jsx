@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react"
 import { Edit, Upload, Info, Trash2, Plus, Calendar, Link as LinkIcon, Save, X, Loader2, Image as ImageIcon } from "lucide-react"
 import api from "@food/api"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 const debugError = (...args) => {}
 
@@ -347,12 +348,12 @@ export default function PromotionalBanner() {
                       ) : (
                         <div className="text-center p-4">
                           <ImageIcon className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                          <p className="text-[10px] text-slate-400 font-medium uppercase tracking-widest">Upload 5:1 Image</p>
+                          <p className="text-[10px] text-slate-400 font-medium uppercase tracking-widest">1600 x 600 px</p>
                         </div>
                       )}
                       <input type="file" accept="image/*" onChange={handleFileChange} className="absolute inset-0 opacity-0 cursor-pointer" />
                     </div>
-                    <p className="text-[10px] text-slate-400">JPEG, PNG or WebP. Max 2MB.</p>
+                    <p className="text-xs text-slate-500">{IMAGE_SIZES.promoBanner}</p>
                   </div>
 
                   <div className="space-y-4">

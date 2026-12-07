@@ -1,6 +1,7 @@
 import { useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, ImagePlus, Star, X } from "lucide-react"
 import { toast } from "sonner"
+import { IMAGE_SIZES } from "@food/constants/imageSizes"
 
 /**
  * Multi-photo control for a dish / product (admin panel).
@@ -116,6 +117,7 @@ export function ItemImagesField({ value = [], onChange, max = MAX_ITEM_IMAGES, d
           </button>
         ) : null}
       </div>
+      <p className="mt-1 text-xs text-slate-500">{IMAGE_SIZES.dish}</p>
       <input ref={input} type="file" accept="image/*" multiple className="hidden" onChange={(e) => add(e.target.files)} />
     </div>
   )
