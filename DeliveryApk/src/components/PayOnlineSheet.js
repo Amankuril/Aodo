@@ -98,16 +98,18 @@ export default function PayOnlineSheet({ visible, order, onClose, onCash, onPaid
   const payCash = async () => {
     if (lock.current) return;
     lock.current = true; setError('');
-    if (mode === 'qr') {
-      // Cancel the link at the gateway first; if the customer has just paid, this is refused and the order counts as paid.
-      setPhase('switching');
-      try { await collectCash(vertical, id); } catch (e) {
-        if (!alive.current) { lock.current = false; return; }
-        setPhase('waiting');
-        setError(errorText(e, 'Could not switch to cash. If the customer already paid, wait a moment and this will show as paid.'));
-        lock.current = false;
-        return;
-      }
+    // Always take back any QR link first, even from the choice screen: a QR made earlier and left by closing the sheet is
+    // still open on the server, and the delivery is refused (PAYMENT_PENDING) until it is cancelled. With no QR open this
+    // is a no-op. If the customer has just paid, it is refused and the order counts as paid.
+    const fromQr = mode === 'qr';
+    setPhase('switching');
+    try { await collectCash(vertical, id); } catch (e) {
+      lock.current = false;
+      if (!alive.current) return;
+      if (e?.code === 'ALREADY_PAID' || e?.data?.code === 'ALREADY_PAID') { setMode('qr'); setPhase('paid'); onPaid?.(); return; }
+      setPhase(fromQr ? 'waiting' : 'idle');
+      setError(errorText(e, 'Could not switch to cash. If the customer already paid, wait a moment and this will show as paid.'));
+      return;
     }
     lock.current = false;
     onClose?.();

@@ -6,10 +6,12 @@ import {
   setBackgroundMessageHandler,
   subscribeToTopic,
   getToken,
+  onTokenRefresh,
   getInitialNotification,
   onNotificationOpenedApp,
 } from '@react-native-firebase/messaging';
 import { locationAskSettled, onHomeReady } from './startup';
+import { api, getSession } from '../api/client';
 
 /**
  * Push notifications (Firebase Cloud Messaging).
@@ -61,6 +63,10 @@ export function startPush() {
       .then(askPermission)
       // Subscribing is safe to repeat; offline it fails and the next launch tries again.
       .then(() => subscribeToTopic(messaging, USER_TOPIC))
+      .catch(() => {})
+      // The token was only sent at sign-in: a customer signed in before a token change (a new Firebase project, an app
+      // update, Firebase rotating it) got no order pushes. Give it to the server on every launch (the server keeps one copy).
+      .then(() => saveToken())
       .catch(() => {});
   };
   let afterHome = null;
@@ -69,6 +75,7 @@ export function startPush() {
     afterHome = setTimeout(ask, 500);
   });
   const atLatest = setTimeout(ask, ASK_AT_LATEST_MS);
+  const offRefresh = onTokenRefresh(messaging, t => { saveToken(t).catch(() => {}); });
   const offMessage = onMessage(messaging, msg => {
     const title = msg.notification?.title || msg.data?.title;
     const body = msg.notification?.body || msg.data?.body || '';
@@ -78,6 +85,7 @@ export function startPush() {
     offReady();
     clearTimeout(afterHome);
     clearTimeout(atLatest);
+    offRefresh();
     offMessage();
   };
 }
@@ -106,6 +114,13 @@ export function onPushOpened(fn) {
     .then(msg => msg && once(msg, fn))
     .catch(() => {});
   return onNotificationOpenedApp(messaging, msg => once(msg, fn));
+}
+
+/** Gives this phone's push token to the signed-in customer's account. Does nothing when signed out or without a token. */
+async function saveToken(token) {
+  if (!getSession()?.accessToken) return;
+  const t = token || (await getPushToken());
+  if (t) await api('/fcm-tokens/mobile/save', { method: 'POST', body: { token: t } });
 }
 
 /** This phone's push address, sent to the server at sign-in so order and ride updates reach it. '' when it cannot be had (offline, no Google services). */

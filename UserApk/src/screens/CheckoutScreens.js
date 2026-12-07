@@ -237,6 +237,9 @@ export function CheckoutScreen() {
   const placingRef = useRef(false);
   // One key per checkout attempt: a retry returns the same order instead of a second one.
   const attemptKey = useRef(newIdempotencyKey());
+  // What the current key was used for. The server refuses a key reused with a different body (422), so a changed
+  // order (another payment method after a cancelled Razorpay sheet, a new tip or note) gets a fresh key.
+  const attemptBody = useRef('');
   const quote = useQuote({ tip });
   const bill = quote.bill;
   const methodsReq = useAsync(`pm:${vertical}`, () => paymentMethods(vertical));
@@ -296,6 +299,9 @@ export function CheckoutScreen() {
         phone: user?.phone,
         expectedTotal: Number(bill.total),
       };
+      const body = JSON.stringify({ ...args, method });
+      if (attemptBody.current && attemptBody.current !== body) attemptKey.current = newIdempotencyKey();
+      attemptBody.current = body;
       let { order, payment } = await placeOrder(
         vertical,
         args,

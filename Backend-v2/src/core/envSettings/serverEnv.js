@@ -87,10 +87,17 @@ export const writeServerEnv = (updates) => {
     const eol = before.includes('\r\n') ? '\r\n' : '\n';
     let text = before;
     for (const [key, value] of Object.entries(changes)) {
-        const line = new RegExp(`^${key}=[^\r\n]*`, 'm');
-        if (!value) text = text.replace(new RegExp(`^${key}=[^\r\n]*(\r?\n)?`, 'm'), '');
-        else if (line.test(text)) text = text.replace(line, () => `${key}=${quoted(value)}`);
-        else text = `${text}${text && !text.endsWith('\n') ? eol : ''}${key}=${quoted(value)}${eol}`;
+        // Every line that sets the key, as dotenv reads it: "KEY=", "KEY = ", "export KEY=". A hand-edited file can hold the key
+        // twice; dotenv takes the LAST one, so only replacing the first left the old value in force (and the save was refused).
+        // The first line gets the new value and the others are dropped.
+        const lines = new RegExp(`^[ \\t]*(?:export[ \\t]+)?${key}[ \\t]*=[^\\r\\n]*(\\r?\\n)?`, 'gm');
+        let seen = false;
+        text = text.replace(lines, (_m, nl = '') => {
+            if (seen || !value) return '';
+            seen = true;
+            return `${key}=${quoted(value)}${nl}`;
+        });
+        if (value && !seen) text = `${text}${text && !text.endsWith('\n') ? eol : ''}${key}=${quoted(value)}${eol}`;
     }
 
     const parsed = dotenv.parse(text);
