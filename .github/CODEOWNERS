@@ -1,0 +1,5 @@
+# The malware guard and CI config. Changes here get an automatic review
+# request to @Amankuril. Enforced only if main requires pull requests with
+# code-owner review; today main allows direct pushes, so this is advisory.
+/.github/           @Amankuril
+/scripts/security/  @Amankuril
