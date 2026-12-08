@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { 
   Search, 
   HelpCircle, 
-  Car, 
+  ShoppingBasket, 
   Utensils, 
   CreditCard, 
   ChevronDown, 
@@ -17,93 +17,109 @@ import {
 import api from "@food/api"
 import { API_ENDPOINTS } from "@food/api/config"
 
-// Default fallback FAQs for a premium out-of-the-box experience
+// Fallback FAQs for Food and Quick. They show when the admin panel has no FAQ categories saved.
 const DEFAULT_HELP_CONTENT = {
   title: "Aodo Support Center",
   description: "We are here to help you. Browse FAQs by topic or search for answers.",
-  contactEmail: "support@quickdropsindia.com",
-  contactPhone: "+91 99999 88888",
+  contactEmail: "support@aodo.com",
+  contactPhone: "",
   categories: [
     {
-      title: "General FAQs",
+      title: "General",
       icon: "HelpCircle",
       faqs: [
         {
-          question: "How do I create an account on Aodo?",
-          answer: "Creating an account is simple! On the login screen, enter your phone number, verify the 4-digit OTP sent to your phone, enter your name if you are a new user, and you will be ready to access both our ride-hailing and food-delivery ecosystems instantly."
+          question: "What can I order on Aodo?",
+          answer: "Meals from restaurants, cafés and cloud kitchens near you on Food, and everyday essentials like fruit, vegetables, dairy, bread, eggs, snacks and household items on Quick."
         },
         {
-          question: "Is my personal data secure?",
-          answer: "Yes, absolutely. We use enterprise-grade end-to-end encryption to secure your phone number, payment details, and personal information. We never share your data with unauthorized third parties."
+          question: "How do I create an account?",
+          answer: "Install the Aodo app from Google Play, enter your phone number and verify it with the OTP we send you. New users add their name, and you are ready to order."
         },
         {
-          question: "Can I use both food delivery and ride-hailing with a single account?",
-          answer: "Yes! Aodo is a unified ecosystem. You only need one phone number and one profile to seamlessly order food and book rides."
-        }
+          question: "How do I change my delivery address?",
+          answer: "Go to Profile, then Addresses. Save your home, work or any other address once and pick the one you want at checkout."
+        },
+        {
+          question: "Is my personal data safe?",
+          answer: "We only use your details to deliver your orders and run your account. Read the Privacy Policy for the full details."
+        },
       ]
     },
     {
-      title: "Ride Hailing",
-      icon: "Car",
-      faqs: [
-        {
-          question: "How do I book a ride?",
-          answer: "After logging in, choose the 'Ride Hailing' service. Set your pick-up and drop-off locations on the map, select your preferred ride category (Economy, Premium, or Auto), check the estimated fare, and click 'Book Ride' to match with the nearest driver."
-        },
-        {
-          question: "Can I schedule a ride in advance?",
-          answer: "Yes, you can schedule rides. While booking, choose the 'Schedule Ride' option and pick your desired date and time. We will match you with a driver shortly before your scheduled departure."
-        },
-        {
-          question: "What should I do if I leave an item in a Aodo ride?",
-          answer: "Please contact our support team immediately at support@quickdropsindia.com or call our hotline. Provide your ride ID, time of travel, and driver details so we can assist you in retrieving your lost item."
-        }
-      ]
-    },
-    {
-      title: "Food Delivery",
+      title: "Food orders",
       icon: "Utensils",
       faqs: [
         {
-          question: "How do I track my food order?",
-          answer: "Once your order is placed, go to the active orders section. You can track your order status in real-time, see restaurant preparation progress, and follow the live GPS location of your delivery partner on the map."
+          question: "How do I place a food order?",
+          answer: "Open Food, choose a restaurant, add dishes to your cart and go to checkout. Pick your address and payment method, then place the order."
         },
         {
-          question: "Can I customize my meals or add special instructions?",
-          answer: "Yes! When choosing food items, you can select customized add-ons. You can also write specific instructions for the restaurant (e.g., 'Make it spicy') or delivery notes for the driver (e.g., 'Leave at the gate') before checkout."
+          question: "Can I track my order?",
+          answer: "Yes. Once the restaurant accepts your order you can follow it in the app, and after pickup you can watch your delivery partner on the map until they reach your door."
         },
         {
-          question: "What happens if my food order is delayed?",
-          answer: "We strive to deliver all orders within the estimated timeframe. If an order is delayed due to high demand or weather conditions, you will receive real-time notifications. You can also chat directly with your assigned delivery partner or contact restaurant support."
-        }
+          question: "Can I cancel my order?",
+          answer: "You can cancel from the order screen until the restaurant starts preparing it. After that, raise a ticket from the order and our team will help."
+        },
+        {
+          question: "An item was missing or wrong. What should I do?",
+          answer: "Open the order in the app and raise a support ticket. Add a photo if you can, and our team will sort it out."
+        },
       ]
     },
     {
-      title: "Payments & Refunds",
+      title: "Quick",
+      icon: "ShoppingBasket",
+      faqs: [
+        {
+          question: "What is Quick?",
+          answer: "Quick is where you order daily essentials from stores near you: fruit, vegetables, dairy, bread, eggs, snacks and home basics, delivered in minutes."
+        },
+        {
+          question: "Why is an item out of stock?",
+          answer: "Stock comes from the store nearest to you and changes through the day. Try again later or pick a similar item."
+        },
+        {
+          question: "Can I order Food and Quick together?",
+          answer: "They are separate orders, because they come from different places. You can place both from the same app and track each one live."
+        },
+        {
+          question: "What if fresh produce arrives damaged?",
+          answer: "Raise a ticket from the order with a photo of the item, and our team will help you with a replacement or refund."
+        },
+      ]
+    },
+    {
+      title: "Payments and refunds",
       icon: "CreditCard",
       faqs: [
         {
-          question: "What payment methods are supported?",
-          answer: "We support a wide variety of payment methods including UPI (Google Pay, PhonePe, Paytm), Debit/Credit cards, Net banking, and cash on delivery. You can manage your wallets and payment settings in your profile."
+          question: "Which payment methods can I use?",
+          answer: "Pay online at checkout, or choose cash on delivery and pay your delivery partner when the order arrives."
         },
         {
-          question: "How long does a refund take?",
-          answer: "Refunds for cancelled rides or food orders are processed instantly on our end. Depending on your bank or payment method, the money will reflect in your account within 3-5 business days for cards/UPI, or immediately if refunded to your Aodo Wallet."
+          question: "How do I apply a coupon?",
+          answer: "At checkout, tap Apply coupon, pick an offer and you will see the new total before you pay."
         },
         {
-          question: "Why did my transaction fail?",
-          answer: "Transaction failures usually happen due to bank network congestion or insufficient balance. If money was debited for a failed transaction, it will be automatically refunded by your bank within 24 hours."
-        }
+          question: "When will I get my refund?",
+          answer: "Refunds for online payments go back to the original payment method. The time it takes depends on your bank or payment provider."
+        },
+        {
+          question: "My payment failed but money was deducted. What now?",
+          answer: "Failed payments are usually reversed automatically by your bank. If it does not show up, raise a ticket with your order details."
+        },
       ]
-    }
+    },
   ]
 }
 
 // Icon Helper mapping string names to Lucide icons
 const getIconComponent = (iconName) => {
   switch (iconName) {
-    case "Car":
-      return Car
+    case "ShoppingBasket":
+      return ShoppingBasket
     case "Utensils":
       return Utensils
     case "CreditCard":
@@ -131,7 +147,13 @@ export default function HelpSupportPage() {
         const endpoint = API_ENDPOINTS.ADMIN.HELP_SUPPORT_PUBLIC || "/food/pages/help_support"
         const response = await api.get(endpoint)
         if (response.data?.success && response.data?.data) {
-          setHelpData(response.data.data)
+          const saved = response.data.data
+          // keep the admin's title, description and contacts; use the built-in FAQs while none are saved
+          setHelpData({
+            ...DEFAULT_HELP_CONTENT,
+            ...saved,
+            categories: saved.categories?.length ? saved.categories : DEFAULT_HELP_CONTENT.categories,
+          })
         }
       } catch (error) {
         console.warn("Failed to fetch dynamic Help & Support content. Using offline defaults.", error)
