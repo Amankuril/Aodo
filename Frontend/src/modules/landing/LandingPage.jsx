@@ -6,12 +6,11 @@ import {
 } from 'lucide-react'
 import './landing.css'
 import {
-  HERO_SHAPES, HOME_FAQ, INTRO_KEY, STOPS, WORLDS,
+  HERO_SHAPES, HOME_FAQ, STOPS, WORLDS,
   hasWebGL, isSmall, reducedMotion,
 } from './content'
 import { ArrowButton, Faq, SiteFooter, SiteNav, StoreButton, scrollToId, useReveal, useSitePage } from './chrome'
 import { PartnerIndex, SmallThings, Statement, TrackShowcase } from './sections'
-import Preloader, { OPEN_AT } from './effects/Preloader'
 import ItemCylinder from './effects/ItemCylinder'
 import NightStreet from './effects/NightStreet'
 
@@ -218,13 +217,7 @@ function Closing() {
 /* ---------- page ---------- */
 
 export default function LandingPage() {
-  const [intro, setIntro] = useState(() => {
-    if (reducedMotion()) return false
-    try { return !sessionStorage.getItem(INTRO_KEY) } catch { return false }
-  })
-  const [revealed, setRevealed] = useState(!intro)
   const [webgl, setWebgl] = useState(() => hasWebGL())
-  const heroDelay = useRef(intro ? OPEN_AT + 0.15 : 0.1).current
   const scrolled = useSitePage('Aodo · Food and Quick, delivered')
   const location = useLocation()
   useReveal()
@@ -239,14 +232,10 @@ export default function LandingPage() {
 
   return (
     <div className="ao">
-      <AnimatePresence>
-        {intro && <Preloader key="pre" onComplete={() => { setIntro(false); setRevealed(true) }} />}
-      </AnimatePresence>
-
       <SiteNav scrolled={scrolled} />
 
       <main>
-        <Hero revealed={revealed} delay={heroDelay} webgl={webgl} onWebglError={() => setWebgl(false)} />
+        <Hero revealed delay={0.1} webgl={webgl} onWebglError={() => setWebgl(false)} />
         <Statement />
         <Worlds animated={webgl && !reducedMotion()} onWebglError={() => setWebgl(false)} />
         <TrackShowcase />

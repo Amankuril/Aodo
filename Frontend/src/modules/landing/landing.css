@@ -124,20 +124,6 @@ html.lenis, html.lenis body { height: auto; }
 .ao-nav__group { margin-top: 24px; font-size: 13px; color: var(--on-ink-3); }
 .ao-nav__panel .ao-pill { margin-top: 24px; align-self: flex-start; }
 
-/* ---------- #8 Preloader ---------- */
-.ao-pre { position: fixed; inset: 0; z-index: 100; }
-.ao-pre__half { position: absolute; left: 0; right: 0; height: 50%; background: var(--ink-0); }
-.ao-pre__half--top { top: 0; }
-.ao-pre__half--bottom { bottom: 0; }
-.ao-pre__half--lime { background: var(--lime); }
-.ao-pre__line { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--lime); transform-origin: left center; }
-.ao-pre__content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 40px 40px; color: var(--on-ink-1); }
-.ao-pre__top { display: flex; align-items: center; justify-content: space-between; height: 52px; }
-.ao-pre__meta { font-size: 14px; color: var(--on-ink-3); }
-.ao-pre__count { font-family: var(--display); font-weight: 500; font-size: clamp(120px, 22vw, 320px); line-height: 0.8; letter-spacing: -0.04em; text-align: right; }
-.ao-pre__bar { height: 2px; background: rgba(238, 241, 250, 0.1); }
-.ao-pre__bar > div { height: 100%; background: var(--lime); transform-origin: left center; }
-
 /* ---------- Hero ---------- */
 .ao-hero { position: relative; min-height: 100svh; color: var(--on-ink-1); overflow: hidden; isolation: isolate; background: linear-gradient(180deg, #0b1642 0%, var(--ink-1) 72%); }
 .ao-hero__grid { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; padding-top: 72px; }
@@ -497,7 +483,6 @@ div.ao-slip__k:first-of-type { margin-top: 20px; }
   .ao-nav__row { height: 64px; }
   .ao-nav__links, .ao-nav__cta { display: none; }
   .ao-nav__menu { display: inline-flex; }
-  .ao-pre__content { padding: 12px 20px 32px; }
   .ao-sec-head { margin-bottom: 40px; }
 
   .ao-hero__grid { grid-template-columns: 1fr; gap: 0; align-items: start; padding-top: 104px; }

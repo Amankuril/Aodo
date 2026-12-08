@@ -7,8 +7,6 @@ export const PLAY_URL = 'https://play.google.com/store/apps/details?id=in.aodo.u
 export const RIDER_PLAY_URL = 'https://play.google.com/store/apps/details?id=in.aodo.driver'
 export const PARTNER_PLAY_URL = 'https://play.google.com/store/apps/details?id=in.aodo.partner'
 
-export const INTRO_KEY = 'aodo_intro_seen'
-
 export const FONT_HREF =
   'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap'
 
