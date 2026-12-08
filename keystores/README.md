@@ -4,9 +4,9 @@ Put these three files here:
 
 | File | App |
 |---|---|
-| `aodo-user-upload.jks` | `in.aodo.user` |
-| `aodo-driver-upload.jks` | `in.aodo.driver` |
-| `aodo-partner-upload.jks` | `in.aodo.partner` |
+| `aodo-user-upload.jks` | `com.aodo.user` |
+| `aodo-driver-upload.jks` | `com.aodo.driver` |
+| `aodo-partner-upload.jks` | `com.aodo.partner` |
 
 Git tracks only the `.jks` files and this README in this folder.
 

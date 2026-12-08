@@ -84,7 +84,7 @@ android {
     namespace "com.superapp.delivery"
     defaultConfig {
         // Must match the Android app registered in Firebase (google-services.json).
-        applicationId "in.aodo.driver"
+        applicationId "com.aodo.driver"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

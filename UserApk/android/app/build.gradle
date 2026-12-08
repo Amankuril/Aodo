@@ -84,7 +84,7 @@ android {
     namespace "com.userapp"
     defaultConfig {
         // Must match the Android app registered in Firebase (google-services.json).
-        applicationId "in.aodo.user"
+        applicationId "com.aodo.user"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

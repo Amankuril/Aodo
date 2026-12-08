@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:456937872211:android:d0fb6adebacda23504dfa6",
+        "mobilesdk_app_id": "1:456937872211:android:75de5242d754cc5c04dfa6",
         "android_client_info": {
-          "package_name": "in.aodo.driver"
+          "package_name": "com.aodo.driver"
         }
       },
       "oauth_client": [],
@@ -26,9 +26,9 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:456937872211:android:d142b39ed0fe652b04dfa6",
+        "mobilesdk_app_id": "1:456937872211:android:9c7ec35b0f1a5f8004dfa6",
         "android_client_info": {
-          "package_name": "in.aodo.partner"
+          "package_name": "com.aodo.partner"
         }
       },
       "oauth_client": [],
@@ -45,9 +45,9 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:456937872211:android:944ebdf632584a7204dfa6",
+        "mobilesdk_app_id": "1:456937872211:android:adf16ca85df6311604dfa6",
         "android_client_info": {
-          "package_name": "in.aodo.user"
+          "package_name": "com.aodo.user"
         }
       },
       "oauth_client": [],
