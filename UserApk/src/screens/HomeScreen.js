@@ -36,6 +36,7 @@ import {
   Moon,
   BadgePercent,
   IndianRupee,
+  Zap,
 } from 'lucide-react-native';
 import { DeferredTheme, useTheme, useThemedStyles, radius, shadow } from '../theme';
 import { useBottomSpace } from '../utils/safeArea';
@@ -75,6 +76,7 @@ import { useHomeModule, selectModule, setHeroVisible, warmModule, setModuleReady
 import { haptic } from '../utils/haptics';
 import { DishCard, RestaurantRowCard, DishCardSkeleton, RestaurantRowSkeleton } from '../components/FoodCards';
 import { ProductCard, ProductCardSkeleton, SellerRailCard, SellerRailCardSkeleton } from '../components/GroceryCards';
+import { QuickHeading, CategoryTile, ShopByCategory, categoriesOf, useQuickSearchStyles, TILE } from '../components/QuickKit';
 import Later, { ProgressiveList } from '../components/Later';
 import { foodHomeFeeds } from '../api/homeFeeds';
 import HRail from '../components/HRail';
@@ -975,6 +977,7 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
   onReadyChange,
 }) {
   const s = useThemedStyles(makeStyles);
+  const qs = useQuickSearchStyles();
   const { colors } = useTheme();
   const nav = useNavigation();
 
@@ -1055,6 +1058,10 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
     if (sellerList.length >= 1) out.push({ key: 'stores', title: 'Top Sellers', items: sellerList, cat: null, stores: true });
     const offers = avail.filter(p => off(p) > 0).sort((a, b) => off(b) - off(a)).slice(0, 10);
     if (offers.length >= 3) out.push({ key: 'offers', title: 'Top Offers', items: offers, cat: null });
+    // the cheapest things on the shelf (what the customer pays: a product sold by sizes counts at its first size)
+    const priceOf = p => (p.variants?.length ? p.variants[0].price : p.price);
+    const cheapest = avail.filter(p => p.image).sort((a, b) => priceOf(a) - priceOf(b)).slice(0, 10);
+    if (cheapest.length >= 4) out.push({ key: 'lowest', title: 'Lowest prices', items: cheapest, cat: null, icon: Zap });
     const by = new Map();
     for (const p of avail) {
       if (!p.category) continue;
@@ -1064,6 +1071,9 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
     for (const [cat, items] of by) out.push({ key: cat, title: cat, items: items.slice(0, 10), cat });
     return out;
   }, [products, topSold.data, qcSellers.data, qcStoreId]);
+
+  // "Shop by category": every category with a photo from its own products
+  const shopCats = useMemo(() => categoriesOf(products), [products]);
 
   const qcBrands = useMemo(() => {
     const by = new Map();
@@ -1123,8 +1133,13 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
   const stickyInset = useSafeAreaInsets().top;
   const loadingDaily = (qc.loading && !qc.data) || (!!qc.data && qcSellers.loading && !qcSellers.data);
   const failedDaily = !!qc.error && !qc.data;
-  const productWidth = Math.floor((width - 32 - 24) / 3);
-  const heading = (title, route, mark, params) => renderSectionHeading(s, colors, nav, 'grocery', title, route, mark, params);
+  // two cards across in a filtered list (the price and the ADD pill need the room), rail cards a little wider than a third of the screen
+  const productWidth = Math.floor((width - 32 - 12) / 2);
+  const railWidth = 132;
+  const openCat = useCallback(c => nav.navigate('Grocery', { cat: c.name }), [nav]);
+  const heading = (title, route, params, icon, count) => (
+    <QuickHeading title={title} icon={icon} count={count} onSeeAll={route ? () => nav.navigate(route, params) : undefined} />
+  );
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -1146,79 +1161,52 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
         <View style={s.stickyBlock}>
           <View style={{ height: stickyInset }} />
           <View style={s.searchRow}>
-            <View style={{ flex: 1 }}>
-              <View style={s.searchInputWrap}>
-                <Search size={18} color={colors.textSecondary} />
-                <View style={s.searchHintBox}>
-                  <TextInput
-                    value={searchQuery}
-                    onChangeText={setSearchQuery}
-                    placeholder={hint ? undefined : placeholder}
-                    placeholderTextColor={colors.muted}
-                    style={[s.searchTextInput, { marginLeft: 0 }]}
-                    returnKeyType="search"
-                    autoCorrect={false}
-                    accessibilityLabel="Search"
-                  />
-                  {!searchQuery && hint ? (
-                    <View pointerEvents="none" style={s.searchHintOverlay}>
-                      <RotatingHint {...hint} style={[s.searchHintText, { color: colors.muted }]} />
-                    </View>
-                  ) : null}
-                </View>
-                {searchQuery ? (
-                  <Press onPress={() => setSearchQuery('')} hitSlop={10} accessibilityLabel="Clear search">
-                    <X size={18} color={colors.textSecondary} />
-                  </Press>
+            <View style={qs.wrap}>
+              <Search size={18} color={colors.verticals.grocery.ink} />
+              <View style={qs.hintBox}>
+                <TextInput
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                  placeholder={hint ? undefined : placeholder}
+                  placeholderTextColor={colors.muted}
+                  style={qs.input}
+                  returnKeyType="search"
+                  autoCorrect={false}
+                  accessibilityLabel="Search"
+                />
+                {!searchQuery && hint ? (
+                  <View pointerEvents="none" style={qs.hintOverlay}>
+                    <RotatingHint {...hint} style={[qs.hintText, { color: colors.muted }]} />
+                  </View>
                 ) : null}
-                <Press onPress={() => onOpenVoice(setSearchQuery)} hitSlop={10} accessibilityRole="button" accessibilityLabel="Search by voice">
-                  <Mic size={18} color={colors.primary} />
-                </Press>
               </View>
+              {searchQuery ? (
+                <Press onPress={() => setSearchQuery('')} hitSlop={12} accessibilityLabel="Clear search">
+                  <X size={18} color={colors.textSecondary} />
+                </Press>
+              ) : null}
+              <View style={qs.divider} />
+              <Press onPress={() => onOpenVoice(setSearchQuery)} hitSlop={12} accessibilityRole="button" accessibilityLabel="Search by voice">
+                <Mic size={18} color={colors.verticals.grocery.ink} />
+              </Press>
             </View>
           </View>
 
-          <ChipRail activeKey={activeCat} hintKey="home-Dailyneeds" eager={8} contentContainerStyle={s.circleCatsContainer}>
+          <ChipRail activeKey={activeCat} hintKey="home-Dailyneeds" eager={8} contentContainerStyle={s.quickCatsContainer}>
             {loadingDaily
               ? [0, 1, 2, 3, 4].map(i => (
-                  <View key={i} style={s.circleCatItem} accessibilityRole="progressbar" accessibilityLabel="Loading categories">
-                    <Skeleton width={52} height={52} rounded={26} />
-                    <View style={{ height: 26, marginTop: 4, alignItems: 'center', justifyContent: 'center', gap: 3 }}>
+                  <View key={i} style={s.quickCatSkel} accessibilityRole="progressbar" accessibilityLabel="Loading categories">
+                    <Skeleton width={TILE.box} height={TILE.box} rounded={radius.md} />
+                    <View style={s.quickCatSkelText}>
                       <Skeleton width={52} height={10} rounded={5} />
                       <Skeleton width={34} height={10} rounded={5} />
                     </View>
                   </View>
                 ))
               : null}
-            {(loadingDaily ? [] : circleCategories).map(cat => {
-              const isSelected = activeCat === cat.id;
-              return (
-                <Press key={cat.id} onPress={() => setActiveCat(cat.id)} style={s.circleCatItem}>
-                  <Pop active={isSelected}>
-                    <View
-                      style={[
-                        s.circleCatImgWrap,
-                        isSelected && [s.circleCatImgWrapActive, { borderColor: dailyColor }],
-                      ]}
-                    >
-                      {cat.icon ? (
-                        <View style={[s.circleCatIconBox, { backgroundColor: isSelected ? dailyColor : colors.chipBg }]}>
-                          <cat.icon size={22} color={isSelected ? '#FFFFFF' : colors.textSecondary} />
-                        </View>
-                      ) : (
-                        <NetImage uri={cat.image} style={s.circleCatImg} />
-                      )}
-                    </View>
-                  </Pop>
-                  <Text
-                    numberOfLines={2}
-                    style={[s.circleCatLabel, isSelected && [s.circleCatLabelActive, { color: dailyColor }]]}
-                  >
-                    {cat.name}
-                  </Text>
-                </Press>
-              );
-            })}
+            {(loadingDaily ? [] : circleCategories).map(cat => (
+              <CategoryTile key={cat.id} cat={cat} active={activeCat === cat.id} onPress={() => setActiveCat(cat.id)} />
+            ))}
           </ChipRail>
         </View>
 
@@ -1240,7 +1228,7 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
                     <Skeleton width={56} height={14} rounded={7} />
                   </View>
                   <View style={{ flexDirection: 'row', gap: 10, overflow: 'hidden', paddingBottom: 6 }}>
-                    {(row.seller ? [0, 1] : [0, 1, 2, 3]).map(k => (row.seller ? <SellerRailCardSkeleton key={k} width={216} /> : <ProductCardSkeleton key={k} width={104} />))}
+                    {(row.seller ? [0, 1] : [0, 1, 2]).map(k => (row.seller ? <SellerRailCardSkeleton key={k} width={232} /> : <ProductCardSkeleton key={k} width={railWidth} />))}
                   </View>
                 </View>
               ))}
@@ -1258,21 +1246,34 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
             />
           ) : !filtersOn ? (
             <>
+              {searchQuery.trim() ? null : (
+                <Later height={260} delay={120}>
+                  <View style={s.quickSectionFirst}>
+                    <ShopByCategory cats={shopCats} onOpen={openCat} onSeeAll={() => nav.navigate('Category')} />
+                  </View>
+                </Later>
+              )}
               {qcSections.map((sec, i) => (
                 <React.Fragment key={sec.key}>
-                  <DeferIf on={!sec.stores} height={250} delay={60 + 110 * i}>
-                    <View style={{ marginTop: i === 0 ? 0 : 14 }}>
-                      {/* Top Sellers opens the full sellers list, Top Offers the shelf with "offers only" on, a category its own shelf */}
-                      {heading(sec.title, sec.stores ? 'GrocerySellers' : 'Grocery', null, sec.cat ? { cat: sec.cat } : sec.key === 'offers' ? { offers: true } : undefined)}
+                  <DeferIf on={!sec.stores} height={290} delay={60 + 110 * i}>
+                    <View style={s.quickSection}>
+                      {/* Top Sellers opens the full sellers list, Top Offers the shelf with "offers only" on, Lowest prices the shelf sorted by price, a category its own shelf */}
+                      {heading(
+                        sec.title,
+                        sec.stores ? 'GrocerySellers' : 'Grocery',
+                        sec.cat ? { cat: sec.cat } : sec.key === 'offers' ? { offers: true } : sec.key === 'lowest' ? { sort: 'low' } : undefined,
+                        sec.icon,
+                        sec.key === 'lowest' || sec.key === 'offers' ? sec.items.length : undefined,
+                      )}
                       <HRail
                         data={sec.items}
-                        contentStyle={{ gap: 10, paddingBottom: 6 }}
+                        contentStyle={s.quickRail}
                         render={(prod, idx) =>
                           sec.stores ? (
                             <SellerRailCard
                               index={idx}
                               store={prod}
-                              width={216}
+                              width={232}
                               onOpen={() => nav.navigate('Grocery', { storeId: prod.id })}
                             />
                           ) : (
@@ -1280,7 +1281,7 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
                               index={idx}
                               p={prod}
                               store={qcStoreRef}
-                              width={104}
+                              width={railWidth}
                               closed={qcStore?.open === false}
                               onOpen={() => nav.navigate('Dish', { id: prod.id, storeId: qcStore?.id, dish: prod, vertical: 'qc' })}
                               onChoose={d => onChoose(d, qcStoreRef)}
@@ -1292,7 +1293,7 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
                   </DeferIf>
                   {i === Math.min(1, qcSections.length - 1) && qcBrands.length > 0 ? (
                     <Later height={150} delay={260}>
-                      <View style={{ marginTop: 14 }}>
+                      <View style={s.quickSection}>
                         <FoodBrands service="grocery" brands={qcBrands} loading={false} selectedId={qcBrand} onSelect={setQcBrand} />
                       </View>
                     </Later>
@@ -1312,7 +1313,7 @@ const DailyneedsTab = React.memo(function DailyneedsTab({
                 </View>
               ) : null}
               <GroceryFilters value={qcFlt} onChange={setQcFlt} />
-              {heading(qcBrand || (activeCat !== 'all' ? activeCat : 'Results'), shownProducts.length ? 'Grocery' : null)}
+              {heading(qcBrand || (activeCat !== 'all' ? activeCat : 'Results'), shownProducts.length ? 'Grocery' : null, activeCat !== 'all' ? { cat: activeCat } : undefined, undefined, shownProducts.length || undefined)}
               {shownProducts.length === 0 ? (
                 <EmptyState
                   icon={ShoppingBasket}
@@ -2227,6 +2228,13 @@ const makeStyles = colors => StyleSheet.create({
   },
 
   stickyBlock: { backgroundColor: colors.bg, paddingBottom: 2 },
+  /* DAILYNEEDS (after the OrangeBasket reference): rounded-square category rail, roomy sections */
+  quickCatsContainer: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8, gap: 8 },
+  quickCatSkel: { width: TILE.item, alignItems: 'center' },
+  quickCatSkelText: { height: 26, marginTop: 8, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  quickSectionFirst: { marginTop: 8 },
+  quickSection: { marginTop: 24 },
+  quickRail: { gap: 12, paddingBottom: 4 },
   /* SEARCH ROW & VEG TOGGLE */
   searchRow: {
     flexDirection: 'row',
