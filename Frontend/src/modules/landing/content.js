@@ -3,9 +3,9 @@
 // Every claim here is a feature that exists in the apps today. No numbers, no cities, by request.
 
 // Android listings, from the applicationId in each app's android/app/build.gradle
-export const PLAY_URL = 'https://play.google.com/store/apps/details?id=in.aodo.user'
-export const RIDER_PLAY_URL = 'https://play.google.com/store/apps/details?id=in.aodo.driver'
-export const PARTNER_PLAY_URL = 'https://play.google.com/store/apps/details?id=in.aodo.partner'
+export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.aodo.user'
+export const RIDER_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.aodo.driver'
+export const PARTNER_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.aodo.partner'
 
 export const INTRO_KEY = 'aodo_intro_seen'
 
