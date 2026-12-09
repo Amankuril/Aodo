@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Heart } from 'lucide-react-native';
 import { Plus, Minus } from './MiniIcons';
-import { useTheme, useThemedStyles, useVertical } from '../theme';
+import { radius, useTheme, useThemedStyles, useVertical } from '../theme';
 import Press from './Pressable';
 import { useToast } from './Kit';
 import { toCartItem, needsChoice } from './CustomizeSheet';
@@ -22,6 +22,7 @@ import { useWishlist } from '../navigation/WishlistContext';
 /**
  * The Home cards' add control in the 30 Oct look, with DishAdd's rules:
  * `variant="circle"` = orange round + / stepper on a dish photo, `variant="capsule"` = green Add pill / stepper on a product card.
+ * `variant="pill"` = the Dailyneeds card's ADD pill in the service's colour (a small + disc inside); it turns into - qty + in place.
  * A dish with sizes or add-ons calls `onChoose(dish)` (opens CustomizeSheet) instead of adding straight away.
  */
 export default function HomeAdd({ dish, store, onChoose, variant = 'circle', closed, service = 'food' }) {
@@ -56,7 +57,7 @@ export default function HomeAdd({ dish, store, onChoose, variant = 'circle', clo
       return;
     }
     const at = e && e.nativeEvent ? { nativeEvent: { pageX: e.nativeEvent.pageX, pageY: e.nativeEvent.pageY } } : null;
-    add(toCartItem(dish, store)).then(ok => ok && playAdd(at, { color: corner ? v.color : circle ? colors.primary : colors.green, image: dish.image }));
+    add(toCartItem(dish, store)).then(ok => ok && playAdd(at, { color: corner || variant === 'pill' ? v.color : circle ? colors.primary : colors.green, image: dish.image }));
   };
   const onRemove = e => {
     e?.stopPropagation?.();
@@ -79,6 +80,28 @@ export default function HomeAdd({ dish, store, onChoose, variant = 'circle', clo
         <Text style={[s.cornerQty, { color: v.onColor }]}>{qty}</Text>
         <Press bounce onPress={onAdd} hitSlop={8} style={s.cornerStep} accessibilityLabel={`Add one more ${dish.name}`}>
           <Plus size={13} color={v.onColor} strokeWidth={3} />
+        </Press>
+      </Animated.View>
+    );
+  }
+
+  // `pill`: sits in the card's footer beside the price (Dailyneeds). Same rules as the others, only the shape differs.
+  if (variant === 'pill') {
+    return qty === 0 ? (
+      <Press bounce feel hitSlop={6} style={[s.pillBtn, { backgroundColor: v.color }]} onPress={onAdd} accessibilityLabel={`Add ${dish.name}`}>
+        <Text style={[s.pillText, { color: v.onColor }]}>ADD</Text>
+        <View style={[s.pillDisc, { backgroundColor: v.onColorSoft || colors.onDarkSoft }]}>
+          <Plus size={11} color={v.onColor} strokeWidth={3.2} />
+        </View>
+      </Press>
+    ) : (
+      <Animated.View entering={ZoomIn.duration(170)} style={[s.pillStepper, { backgroundColor: v.color }]}>
+        <Press onPress={onRemove} hitSlop={8} style={[s.pillDisc, { backgroundColor: v.onColorSoft || colors.onDarkSoft }]} accessibilityLabel={`Remove one ${dish.name}`}>
+          <Minus size={11} color={v.onColor} strokeWidth={3.2} />
+        </Press>
+        <Text style={[s.pillQty, { color: v.onColor }]}>{qty}</Text>
+        <Press bounce onPress={onAdd} hitSlop={8} style={[s.pillDisc, { backgroundColor: v.onColorSoft || colors.onDarkSoft }]} accessibilityLabel={`Add one more ${dish.name}`}>
+          <Plus size={11} color={v.onColor} strokeWidth={3.2} />
         </Press>
       </Animated.View>
     );
@@ -250,6 +273,12 @@ const makeStyles = colors => StyleSheet.create({
   cornerStep: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   cornerQty: { minWidth: 18, textAlign: 'center', fontSize: 12, fontWeight: '700' },
   off: { fontSize: 11, color: colors.textSecondary, fontWeight: '600' },
+  // the Dailyneeds pill: 32 high with an 8 px hit slop (48 to the finger), a soft shadow under it like the reference's add button
+  pillBtn: { height: 32, minWidth: 64, paddingLeft: 12, paddingRight: 4, borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6, shadowColor: colors.dark, shadowOpacity: 0.16, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  pillText: { fontSize: 12, fontWeight: '700', letterSpacing: 0.4 },
+  pillDisc: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  pillStepper: { height: 32, minWidth: 76, paddingHorizontal: 4, borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: colors.dark, shadowOpacity: 0.16, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  pillQty: { minWidth: 18, textAlign: 'center', fontSize: 13, fontWeight: '700', fontVariant: ['tabular-nums'] },
   circlePlusBtn: {
     position: 'absolute',
     top: 8,

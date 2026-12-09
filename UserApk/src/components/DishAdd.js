@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import { Plus, Minus } from 'lucide-react-native';
-import { radius, useTheme, useThemedStyles } from '../theme';
+import { radius, useTheme, useThemedStyles, useVertical } from '../theme';
 import Press from './Pressable';
 import { useCart } from '../navigation/CartContext';
 import { useToast } from './Kit';
@@ -12,12 +12,16 @@ import { toCartItem, needsChoice } from './CustomizeSheet';
 /**
  * ADD that becomes a - / + stepper for one dish (same look as the old AddButton).
  * A dish with sizes or add-ons opens the choice sheet (`onChoose`) instead of adding straight away; one without goes in directly.
+ * `service` ('grocery' ...) paints a filled pill in that service's colour with its own text colour (dark on lime); without it, Food's look.
  * `store` is { id, name, vertical }. A closed store or a sold-out dish shows a plain label instead of a button.
  */
-export default function DishAdd({ dish, store, onChoose, color: colorProp, closed }) {
+export default function DishAdd({ dish, store, onChoose, color: colorProp, closed, service }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
-  const color = colorProp || colors.green;
+  const v = useVertical(service || 'food');
+  const filled = !!service;
+  const color = filled ? v.color : colorProp || colors.green;
+  const onColor = filled ? v.onColor : colors.onPrimary;
   const { add, dec, items } = useCart();
   const toast = useToast();
   // the same dish from the 99 Store and at its normal price are counted apart
@@ -52,20 +56,20 @@ export default function DishAdd({ dish, store, onChoose, color: colorProp, close
 
   if (qty === 0) {
     return (
-      <Press bounce onPress={onAdd} accessibilityLabel={`Add ${dish.name}`} style={[s.addBtn, { borderColor: color }]}>
-        <Text style={[s.addText, { color }]}>ADD</Text>
-        <Plus size={13} color={color} strokeWidth={3} style={{ marginLeft: 2 }} />
+      <Press bounce onPress={onAdd} accessibilityLabel={`Add ${dish.name}`} style={[s.addBtn, { borderColor: color }, filled && [s.filled, { backgroundColor: color }]]}>
+        <Text style={[s.addText, { color: filled ? onColor : color }]}>{filled ? 'Add to cart' : 'ADD'}</Text>
+        <Plus size={13} color={filled ? onColor : color} strokeWidth={3} style={{ marginLeft: 2 }} />
       </Press>
     );
   }
   return (
-    <Animated.View entering={ZoomIn.duration(170)} style={[s.stepper, { backgroundColor: color }]}>
-      <Press onPress={onRemove} accessibilityLabel={`Remove one ${dish.name}`} style={s.stepBtn}>
-        <Minus size={13} color={colors.onPrimary} strokeWidth={3} />
+    <Animated.View entering={ZoomIn.duration(170)} style={[s.stepper, { backgroundColor: color }, filled && s.filledStepper]}>
+      <Press onPress={onRemove} accessibilityLabel={`Remove one ${dish.name}`} style={[s.stepBtn, filled && s.filledStep]}>
+        <Minus size={13} color={onColor} strokeWidth={3} />
       </Press>
-      <Text style={s.qty}>{qty}</Text>
-      <Press bounce onPress={onAdd} accessibilityLabel={`Add one more ${dish.name}`} style={s.stepBtn}>
-        <Plus size={13} color={colors.onPrimary} strokeWidth={3} />
+      <Text style={[s.qty, { color: onColor }]}>{qty}</Text>
+      <Press bounce onPress={onAdd} accessibilityLabel={`Add one more ${dish.name}`} style={[s.stepBtn, filled && s.filledStep]}>
+        <Plus size={13} color={onColor} strokeWidth={3} />
       </Press>
     </Animated.View>
   );
@@ -88,5 +92,9 @@ const makeStyles = colors => StyleSheet.create({
   addText: { fontSize: 13, fontWeight: '600' },
   stepper: { flexDirection: 'row', alignItems: 'center', borderRadius: radius.sm, minHeight: 36 },
   stepBtn: { width: 34, height: 36, alignItems: 'center', justifyContent: 'center' },
-  qty: { color: colors.onPrimary, fontWeight: '600', fontSize: 13, minWidth: 22, textAlign: 'center' },
+  qty: { color: colors.onPrimary, fontWeight: '600', fontSize: 13, minWidth: 22, textAlign: 'center', fontVariant: ['tabular-nums'] },
+  // the service look (Dailyneeds): a full pill, 48 high, like the reference's add button
+  filled: { borderRadius: radius.pill, minHeight: 48, paddingHorizontal: 22 },
+  filledStepper: { borderRadius: radius.pill, minHeight: 48, paddingHorizontal: 4 },
+  filledStep: { width: 44, height: 48 },
 });
