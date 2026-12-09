@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { HelperText, TextInput as PaperInput } from 'react-native-paper';
 import { DatePickerModal } from 'react-native-paper-dates';
 import { Calendar } from 'lucide-react-native';
@@ -31,22 +31,29 @@ export default function DateField({ label, required, value, onChange, error, pla
   const picked = parse(value);
   return (
     <View style={{ marginTop: 14 }}>
-      <PaperInput
-        mode="outlined"
-        label={starLabel(label, required)}
-        placeholder={placeholder}
-        value={value || ''}
-        editable={false}
-        showSoftInputOnFocus={false}
-        outlineColor={colors.cardBorder}
-        activeOutlineColor={colors.primary}
-        textColor={colors.text}
-        error={!!error}
-        right={<PaperInput.Icon icon={() => <Calendar size={20} color={colors.primary} />} onPress={() => setOpen(true)} />}
-        onPressIn={() => setOpen(true)}
+      {/* A non-editable TextInput does not reliably report taps on Android, so the whole field is one Pressable and the input ignores touches. */}
+      <Pressable
+        onPress={() => setOpen(true)}
+        accessibilityRole="button"
         accessibilityLabel={`${label}. ${value || 'Not selected'}. Opens a calendar`}
-        style={{ backgroundColor: colors.cardBg, fontSize: fs.secondary }}
-      />
+      >
+        <View pointerEvents="none">
+          <PaperInput
+            mode="outlined"
+            label={starLabel(label, required)}
+            placeholder={placeholder}
+            value={value || ''}
+            editable={false}
+            showSoftInputOnFocus={false}
+            outlineColor={colors.cardBorder}
+            activeOutlineColor={colors.primary}
+            textColor={colors.text}
+            error={!!error}
+            right={<PaperInput.Icon icon={() => <Calendar size={20} color={colors.primary} />} />}
+            style={{ backgroundColor: colors.cardBg, fontSize: fs.secondary }}
+          />
+        </View>
+      </Pressable>
       {!!error && (
         <HelperText type="error" visible padding="none" style={{ marginTop: 4, fontSize: fs.meta }}>
           {error}
