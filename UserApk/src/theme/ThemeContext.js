@@ -47,7 +47,8 @@ export const userLightPalette = {
   verticals: {
     food: { color: '#DC2626', dark: '#B91C1C', tint: '#FEF2F2', onColor: '#FFFFFF', ink: '#B91C1C' },
     taxi: { color: '#FACC15', dark: '#CA8A04', tint: '#FEFCE8', onColor: '#111827', ink: '#854D0E' },
-    grocery: { color: '#15803D', dark: '#166534', tint: '#F0FDF4', onColor: '#FFFFFF', ink: '#166534' },
+    // Dailyneeds wears the logo's lime (as the site's "Quick" module): night-blue text on the lime, a deep lime as text on the page (5.3:1 on white)
+    grocery: { color: '#9EE03A', dark: '#8CCD2A', tint: '#F3FBE6', onColor: '#0E1736', onColorSoft: 'rgba(14, 23, 54, 0.12)', deep: ['#172248', '#0E1736'], ink: '#3B7A0C' },
     services: { color: '#7C3AED', dark: '#6D28D9', tint: '#F5F3FF', onColor: '#FFFFFF', ink: '#6D28D9' },
   },
 };
@@ -85,7 +86,7 @@ export const userDarkPalette = {
   verticals: {
     food: { color: '#DC2626', dark: '#B91C1C', tint: 'rgba(220, 38, 38, 0.16)', onColor: '#FFFFFF', ink: '#FCA5A5' },
     taxi: { color: '#FACC15', dark: '#CA8A04', tint: 'rgba(250, 204, 21, 0.14)', onColor: '#111827', ink: '#FDE047' },
-    grocery: { color: '#15803D', dark: '#166534', tint: 'rgba(21, 128, 61, 0.2)', onColor: '#FFFFFF', ink: '#86EFAC' },
+    grocery: { color: '#9EE03A', dark: '#8CCD2A', tint: 'rgba(158, 224, 58, 0.14)', onColor: '#0E1736', onColorSoft: 'rgba(14, 23, 54, 0.12)', deep: ['#172248', '#0E1736'], ink: '#B5EC6A' },
     services: { color: '#7C3AED', dark: '#6D28D9', tint: 'rgba(124, 58, 237, 0.18)', onColor: '#FFFFFF', ink: '#C4B5FD' },
   },
 };
