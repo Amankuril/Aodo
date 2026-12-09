@@ -112,7 +112,7 @@ export function SellerInfo({ store, productCount, photo }) {
       </View>
 
       {store.offer ? (
-        <View style={[s.offer, { backgroundColor: `${v.color}1A` }]}>
+        <View style={[s.offer, { backgroundColor: v.tint }]}>
           <Text style={[s.offerText, { color: v.ink }]}>{store.offer}</Text>
         </View>
       ) : null}
@@ -141,7 +141,7 @@ const makeStyles = colors =>
     sheet: { marginTop: -24, borderTopLeftRadius: radius.xl || 24, borderTopRightRadius: radius.xl || 24, backgroundColor: colors.bg, paddingHorizontal: 16, paddingTop: 40 },
     logoWrap: { position: 'absolute', top: -28, left: 16, width: 64, height: 64, borderRadius: radius.md, borderWidth: 3, borderColor: colors.bg, backgroundColor: colors.chipBg, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', ...shadow },
     logo: { width: '100%', height: '100%' },
-    name: { fontSize: 22, fontWeight: '800', color: colors.text },
+    name: { fontSize: 22, lineHeight: 28, fontWeight: '700', color: colors.text, letterSpacing: -0.3 },
     sub: { fontSize: 13, color: colors.textSecondary, marginTop: 2 },
     stats: { flexDirection: 'row', alignItems: 'center', marginTop: 16, paddingVertical: 12, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
     stat: { flex: 1, alignItems: 'center', paddingHorizontal: 4, gap: 2 },

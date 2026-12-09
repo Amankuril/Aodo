@@ -5,7 +5,6 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import AnimatedChip from '../components/AnimatedChip';
 import ChipRail from '../components/ChipRail';
 import { useIsFocused, useNavigation, useFocusEffect, useRoute } from '@react-navigation/native';
 import { useHardwareBack } from '../hooks/useHardwareBack';
@@ -49,6 +48,7 @@ import {
   CreditCard,
   Tag,
   Wallet as WalletIcon,
+  LayoutGrid,
 } from 'lucide-react-native';
 import { useTheme, useThemedStyles, useVertical, radius, shadow } from '../theme';
 import { useMapStyle, ROUTE_LINE, ROUTE_EDGE } from '../theme/mapStyle';
@@ -57,7 +57,7 @@ import Field from '../components/Field';
 import { TextInput as PaperInput } from 'react-native-paper';
 import Press from '../components/Pressable';
 import NetImage from '../components/NetImage';
-import { ScreenHeader, SearchBox, GoldButton } from '../components/Common';
+import { ScreenHeader, GoldButton } from '../components/Common';
 import { Skeleton, EmptyState, ErrorState, BottomSheet } from '../components/Kit';
 import { useAuth } from '../navigation/AuthContext';
 import FloatingCartBar from '../components/FloatingCartBar';
@@ -75,7 +75,8 @@ import { useDeliveryPoint } from '../hooks/useDeliveryPoint';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { SellerHero, SellerInfo, SELLER_HERO_H } from '../components/SellerCard';
 import { takeFlight, useFlightTarget, useSmoothBack, FLIGHT_MS } from '../components/SharedPhoto';
-import { ProductCard } from '../components/GroceryCards';
+import { ProductCard, ProductCardSkeleton } from '../components/GroceryCards';
+import { QuickHeading, CategoryTile, QuickSearchBox, categoriesOf } from '../components/QuickKit';
 import { useAppConfig } from '../navigation/AppConfigContext';
 import {
   listVehicleTypes,
@@ -124,7 +125,6 @@ function CatCircle({ Icon, image, label, tint, on, onPress }) {
 export function GroceryScreen() {
   const s = useThemedStyles(makeStyles);
   const { colors } = useTheme();
-  const v = useVertical('grocery');
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const cw = (width - 32 - 12) / 2;
@@ -162,7 +162,10 @@ export function GroceryScreen() {
     products.slice(0, 8).forEach(p => p.image && Image.prefetch(p.image).catch(() => {}));
   }, [products]);
   // sort by price, a price range, offers only; "Top Offers > View All" opens it with every discounted product (any discount), biggest first
-  const [flt, setFlt] = useState(() => (route.params?.offers ? { ...NO_FILTERS, minOff: 1, sort: 'disc' } : NO_FILTERS));
+  // "Lowest prices > See all" opens it sorted by price, low to high
+  const [flt, setFlt] = useState(() =>
+    route.params?.offers ? { ...NO_FILTERS, minOff: 1, sort: 'disc' } : route.params?.sort ? { ...NO_FILTERS, sort: route.params.sort } : NO_FILTERS,
+  );
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     let base = products.filter(
@@ -174,28 +177,12 @@ export function GroceryScreen() {
     return applyGroceryFilters(base, flt);
   }, [products, q, cat, flt, offersOnly]);
   const cats = useMemo(() => [...new Set(products.map(p => p.category).filter(Boolean))], [products]);
-  // the categories lead the filter row: one row, like Food
-  const catChips = cats.length > 1
-    ? [null, ...cats].map(c => {
-        const on = (cat || null) === c;
-        return (
-          <AnimatedChip
-            key={c || 'all'}
-            on={on}
-            onPress={() => setCat(c)}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: on }}
-            style={s.chip}
-            idleBg={colors.surface}
-            idleBorder={colors.border}
-            onBg={v.color}
-            onBorder={v.color}
-          >
-            <Text style={[s.chipText, on && { color: v.onColor }]} numberOfLines={1}>{c || 'All'}</Text>
-          </AnimatedChip>
-        );
-      })
-    : null;
+  // the categories as the rounded-square tiles of Dailyneeds Home (a photo from each category's own products), "All" first
+  const catTiles = useMemo(() => {
+    if (cats.length < 2) return [];
+    const by = new Map(categoriesOf(products).map(c => [c.name, c]));
+    return [{ id: 'all', name: 'All', icon: LayoutGrid }, ...cats.map(c => ({ id: c, name: c, image: by.get(c)?.image || '' }))];
+  }, [cats, products]);
   const clear = () => {
     setQ('');
     setCat(null);
@@ -220,7 +207,7 @@ export function GroceryScreen() {
         </Animated.View>
         <View style={s.page}>
         <View style={{ height: 16 }} />
-        <SearchBox
+        <QuickSearchBox
           placeholder={grocery?.searchHint || 'Search for products...'}
           value={q}
           onChangeText={setQ}
@@ -233,7 +220,7 @@ export function GroceryScreen() {
             accessibilityLabel="Loading products"
           >
             {[0, 1, 2, 3].map(i => (
-              <Skeleton key={i} width={cw} height={210} rounded={radius.md} />
+              <ProductCardSkeleton key={i} width={cw} />
             ))}
           </View>
         ) : catalog.error && !catalog.data ? (
@@ -258,8 +245,17 @@ export function GroceryScreen() {
                 paused.
               </Text>
             )}
-            <Text style={s.h}>{cat || grocery?.listHeading || 'Products'}</Text>
-            <GroceryFilters value={flt} onChange={setFlt} count={list.length} lead={catChips} leadActiveKey={cat || 'all'} hintKey="seller-chips" />
+            {catTiles.length ? (
+              <ChipRail activeKey={cat || 'all'} hintKey="seller-cats" style={s.tileRail} contentContainerStyle={s.tileRow} keyboardShouldPersistTaps="handled">
+                {catTiles.map(c => (
+                  <CategoryTile key={c.id} cat={c} active={(cat || 'all') === c.id} onPress={() => setCat(c.id === 'all' ? null : c.id)} />
+                ))}
+              </ChipRail>
+            ) : null}
+            <View style={s.quickHead}>
+              <QuickHeading title={cat || grocery?.listHeading || 'Products'} />
+            </View>
+            <GroceryFilters value={flt} onChange={setFlt} count={list.length} hintKey="seller-chips" />
             {list.length === 0 ? (
               <EmptyState
                 icon={ShoppingBasket}
@@ -1183,6 +1179,10 @@ export function TaxiScreen() {
   );
 }
 const makeStyles = colors => StyleSheet.create({
+  // Dailyneeds store: the category tile rail runs edge to edge under the search
+  tileRail: { marginHorizontal: -16, marginTop: 8 },
+  tileRow: { paddingHorizontal: 16, paddingVertical: 8, gap: 8 },
+  quickHead: { marginTop: 16 },
   dropChipsRow: { gap: 8, paddingTop: 14 },
   dropChip: {
     paddingHorizontal: 14,

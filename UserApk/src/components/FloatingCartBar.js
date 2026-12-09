@@ -16,15 +16,18 @@ import { useCart } from '../navigation/CartContext';
 import { useFreeDelivery, freeDeliveryProgress } from '../hooks/useFreeDelivery';
 import Press from './Pressable';
 import NetImage from './NetImage';
-import { useThemedStyles } from '../theme';
+import { useThemedStyles, useVertical } from '../theme';
 
-// The cart bar is green on every tab (Food, Rides, Dailyneeds), light or dark.
+// The cart bar is green for a Food cart, light or dark. A Dailyneeds cart wears its module's night blue with a lime "View cart" pill
+// (the logo's pairing, as on the site's Quick module), so the customer can tell at a glance which cart is open.
 const GREEN = ['#16A34A', '#047857'];
 
 export default function FloatingCartBar({ bottomOffset = 80, visible = true }) {
   const nav = useNavigation();
   const s = useThemedStyles(makeStyles);
   const { count, total, shop, items, vertical } = useCart();
+  const qv = useVertical('grocery');
+  const qc = vertical === 'qc' && !!qv.deep;
   const freeRule = useFreeDelivery(count > 0 ? vertical : null);
   const free = freeDeliveryProgress(freeRule, Number(total) || 0);
   const focused = useIsFocused() && visible;
@@ -99,7 +102,7 @@ export default function FloatingCartBar({ bottomOffset = 80, visible = true }) {
           accessibilityRole="button"
           accessibilityLabel={`View cart, ${label}, total ${amount} rupees`}
         >
-          <LinearGradient colors={GREEN} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.bar}>
+          <LinearGradient colors={qc ? qv.deep : GREEN} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.bar}>
           <View style={s.left}>
             <View style={s.iconWrap}>
               <Animated.View
@@ -109,7 +112,7 @@ export default function FloatingCartBar({ bottomOffset = 80, visible = true }) {
               <Animated.View style={[s.thumbWrap, bagAnim]}>
                 {thumb ? <NetImage uri={thumb} style={s.thumb} /> : <ShoppingBag size={20} color="#FFFFFF" strokeWidth={2.2} />}
               </Animated.View>
-              <Animated.View style={[s.badge, badgeAnim]}>
+              <Animated.View style={[s.badge, qc && { borderColor: qv.color }, badgeAnim]}>
                 <Text style={s.badgeText}>{count > 99 ? '99+' : count}</Text>
               </Animated.View>
             </View>
@@ -123,7 +126,7 @@ export default function FloatingCartBar({ bottomOffset = 80, visible = true }) {
               {free ? (
                 <View style={s.freeWrap} accessibilityLabel={free.reached ? 'Free delivery' : `Add ₹${free.left} more for free delivery`}>
                   <View style={s.freeTrack}>
-                    <View style={[s.freeFill, { width: `${Math.round(free.pct * 100)}%` }]} />
+                    <View style={[s.freeFill, qc && { backgroundColor: qv.color }, { width: `${Math.round(free.pct * 100)}%` }]} />
                   </View>
                   <Text style={s.freeText} numberOfLines={1}>
                     {free.reached ? 'Free delivery unlocked' : `Add ₹${free.left} more for free delivery`}
@@ -133,9 +136,9 @@ export default function FloatingCartBar({ bottomOffset = 80, visible = true }) {
             </View>
           </View>
 
-          <View style={s.right}>
-            <Text style={s.ctaText}>View cart</Text>
-            <ChevronRight size={16} color={s.ctaText.color} strokeWidth={2.8} />
+          <View style={[s.right, qc && { backgroundColor: qv.color }]}>
+            <Text style={[s.ctaText, qc && { color: qv.onColor }]}>View cart</Text>
+            <ChevronRight size={16} color={qc ? qv.onColor : s.ctaText.color} strokeWidth={2.8} />
           </View>
           </LinearGradient>
         </Press>

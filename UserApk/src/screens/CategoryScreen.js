@@ -13,12 +13,12 @@ import Press from '../components/Pressable';
 import NetImage from '../components/NetImage';
 import { SharedPhoto, openWithPhoto } from '../components/SharedPhoto';
 import { Reveal } from '../components/Premium';
-import { SearchBox } from '../components/Common';
+import { QuickSearchBox } from '../components/QuickKit';
 import { Skeleton, EmptyState, ErrorState } from '../components/Kit';
 import { usePullRefresh } from '../hooks/usePullRefresh';
 import AppRefreshControl from '../components/AppRefreshControl';
 
-const COLS = 3;
+const COLS = 4;
 const GAP = 10;
 const PAD = 16;
 
@@ -46,9 +46,7 @@ export default function CategoryScreen() {
   const pull = usePullRefresh(() => [catalog.reload(), sellers.reload()]);
   const [q, setQ] = useState('');
   const card = Math.floor((width - PAD * 2 - GAP * (COLS - 1)) / COLS);
-  const picH = card; // a square photo
-  // a soft tint behind each category's count chip, taken from the theme so light, dark and the accent all apply
-  const tints = [colors.green, colors.blueBright, colors.purple, colors.gold, colors.danger];
+  const picH = Math.round(card * 1.2); // a tall tile, the photo drawn whole in it (the reference's "shop by category")
 
   const products = useMemo(() => catalog.data?.products || [], [catalog.data]);
   const cats = useMemo(() => {
@@ -87,7 +85,7 @@ export default function CategoryScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: PAD, paddingBottom: tabTop + 56 }}
       >
-        <SearchBox placeholder="Search categories or products" value={q} onChangeText={setQ} />
+        <QuickSearchBox placeholder="Search categories or products" value={q} onChangeText={setQ} />
 
         {(sellers.data || []).length > 1 ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.sellerRow} keyboardShouldPersistTaps="handled">
@@ -111,8 +109,11 @@ export default function CategoryScreen() {
 
         {loading ? (
           <View style={[s.grid, { marginTop: 16 }]} accessibilityRole="progressbar" accessibilityLabel="Loading categories">
-            {[0, 1, 2, 3, 4, 5].map(i => (
-              <Skeleton key={i} width={card} height={picH + 44} rounded={radius.lg} />
+            {[0, 1, 2, 3, 4, 5, 6, 7].map(i => (
+              <View key={i} style={{ width: card, gap: 8 }}>
+                <Skeleton width={card} height={picH} rounded={radius.md} />
+                <Skeleton width={card - 12} height={10} rounded={5} />
+              </View>
             ))}
           </View>
         ) : failed ? (
@@ -148,28 +149,23 @@ export default function CategoryScreen() {
               <EmptyState icon={Search} title="Nothing found" body={`No category or product matches "${q.trim()}".`} actionLabel="Clear search" onAction={() => setQ('')} compact />
             ) : shown.length === 0 ? null : (
               <View style={s.grid}>
-                {shown.map((c, i) => {
-                  const tint = tints[i % tints.length];
-                  return (
-                    <Reveal key={c.name} index={i} style={{ width: card }}>
-                      <Press
-                        feel
-                        onPress={() => nav.navigate('Grocery', storeId ? { cat: c.name, storeId } : { cat: c.name })}
-                        accessibilityRole="button"
-                        accessibilityLabel={`${c.name}, ${c.count} products`}
-                        style={[s.card, { width: card }]}
-                      >
-                        <View style={[s.pic, { height: picH, backgroundColor: tint + '1A' }]}>
-                          {c.image ? <NetImage uri={c.image} style={{ width: card, height: picH }} resizeMode="cover" /> : <ShoppingBasket size={26} color={tint} />}
-                        </View>
-                        <View style={s.cardBody}>
-                          <Text style={s.name} numberOfLines={2}>{c.name}</Text>
-                          <Text style={[s.countText, { color: tint }]}>{`${c.count} items`}</Text>
-                        </View>
-                      </Press>
-                    </Reveal>
-                  );
-                })}
+                {shown.map((c, i) => (
+                  <Reveal key={c.name} index={i} style={{ width: card }}>
+                    <Press
+                      feel
+                      onPress={() => nav.navigate('Grocery', storeId ? { cat: c.name, storeId } : { cat: c.name })}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${c.name}, ${c.count} products`}
+                      style={s.card}
+                    >
+                      <View style={[s.pic, { width: card, height: picH, backgroundColor: v.tint }]}>
+                        {c.image ? <NetImage uri={c.image} style={{ width: card - 12, height: picH - 12, borderRadius: radius.sm }} resizeMode="contain" /> : <ShoppingBasket size={26} color={v.ink} />}
+                      </View>
+                      <Text style={s.name} numberOfLines={2}>{c.name}</Text>
+                      <Text style={[s.countText, { color: v.ink }]}>{`${c.count} items`}</Text>
+                    </Press>
+                  </Reveal>
+                ))}
               </View>
             )}
 
@@ -205,21 +201,20 @@ export default function CategoryScreen() {
 const makeStyles = colors =>
   StyleSheet.create({
     head: { paddingHorizontal: PAD, marginBottom: 14 },
-    title: { fontSize: 20, fontWeight: '800', color: colors.text },
+    title: { fontSize: 24, lineHeight: 30, fontWeight: '700', color: colors.text, letterSpacing: -0.3 },
     sub: { fontSize: 13, color: colors.textSecondary, marginTop: 2 },
-    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, marginTop: 4 },
+    grid: { flexDirection: 'row', flexWrap: 'wrap', columnGap: GAP, rowGap: 16, marginTop: 4 },
     heroWrap: { marginTop: 12, marginBottom: 14, borderRadius: radius.lg, ...shadow },
     hero: { borderRadius: radius.lg, paddingHorizontal: 14, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', overflow: 'hidden' },
     heroText: { flex: 1 },
-    heroTitle: { fontSize: 16, fontWeight: '800' },
+    heroTitle: { fontSize: 16, fontWeight: '700' },
     heroSub: { fontSize: 12, marginTop: 2, opacity: 0.9 },
     heroPics: { flexDirection: 'row', alignItems: 'center' },
     heroPic: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: colors.surface, backgroundColor: colors.borderLight },
-    card: { backgroundColor: colors.surface, borderRadius: radius.md, overflow: 'hidden', borderWidth: 1, borderColor: colors.borderLight },
-    pic: { alignItems: 'center', justifyContent: 'center' },
-    cardBody: { paddingHorizontal: 8, paddingVertical: 8, minHeight: 56 },
-    name: { fontSize: 12, fontWeight: '700', color: colors.text },
-    countText: { fontSize: 11, fontWeight: '600', marginTop: 2 },
+    card: { alignItems: 'center' },
+    pic: { alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, overflow: 'hidden' },
+    name: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: colors.text, textAlign: 'center', marginTop: 8, minHeight: 32 },
+    countText: { fontSize: 11, fontWeight: '600', textAlign: 'center', fontVariant: ['tabular-nums'] },
     sellerRow: { gap: 8, paddingTop: 12 },
     sellerChip: { minHeight: 44, maxWidth: 200, paddingHorizontal: 14, justifyContent: 'center', borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     sellerText: { fontSize: 13, fontWeight: '600', color: colors.text },
@@ -229,5 +224,5 @@ const makeStyles = colors =>
     prodMid: { flex: 1 },
     prodName: { fontSize: 14, fontWeight: '700', color: colors.text },
     prodSub: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
-    prodPrice: { fontSize: 14, fontWeight: '800', color: colors.text },
+    prodPrice: { fontSize: 14, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
   });

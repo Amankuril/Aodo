@@ -9,7 +9,7 @@ import { listStores, pointKey } from '../api/commerce';
 import { useAsync } from '../hooks/useAsync';
 import { usePullRefresh } from '../hooks/usePullRefresh';
 import Press from '../components/Pressable';
-import { SearchBox } from '../components/Common';
+import { QuickSearchBox } from '../components/QuickKit';
 import { EmptyState, ErrorState } from '../components/Kit';
 import FloatingCartBar from '../components/FloatingCartBar';
 import AppRefreshControl from '../components/AppRefreshControl';
@@ -61,7 +61,7 @@ export function GrocerySellersScreen() {
         </View>
 
         <View style={{ marginTop: 12 }}>
-          <SearchBox placeholder="Search sellers" value={q} onChangeText={setQ} />
+          <QuickSearchBox placeholder="Search sellers" value={q} onChangeText={setQ} />
         </View>
 
         {loading ? (
@@ -96,6 +96,6 @@ export function GrocerySellersScreen() {
 const makeStyles = colors => StyleSheet.create({
   headRow: { flexDirection: 'row', alignItems: 'center', marginLeft: -8, gap: 8 },
   back: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, fontSize: 24, fontWeight: '600', color: colors.text },
+  title: { flex: 1, fontSize: 24, lineHeight: 30, fontWeight: '700', color: colors.text, letterSpacing: -0.3 },
   list: { gap: 14, marginTop: 14 },
 });

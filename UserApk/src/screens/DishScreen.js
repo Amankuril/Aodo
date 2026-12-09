@@ -3,7 +3,7 @@ import { View, Text, ScrollView, StyleSheet, Share } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowLeft, Share2, Star, Clock, ChevronRight, UtensilsCrossed, ShoppingBasket, Tag } from 'lucide-react-native';
-import { useTheme, useThemedStyles, radius, shadow } from '../theme';
+import { useTheme, useThemedStyles, useVertical, radius, shadow } from '../theme';
 import { useBottomSpace } from '../utils/safeArea';
 import { getStore, getMenu } from '../api/commerce';
 import { useAsync } from '../hooks/useAsync';
@@ -18,6 +18,7 @@ import CustomizeSheet from '../components/CustomizeSheet';
 import FloatingCartBar from '../components/FloatingCartBar';
 import { Skeleton, ErrorState } from '../components/Kit';
 import { ScreenHeader } from '../components/Common';
+import { ProductCard } from '../components/GroceryCards';
 
 const HERO_H = 300;
 const BAR_H = 84;
@@ -51,6 +52,8 @@ export function DishScreen() {
   const vertical = params?.vertical || params?.dish?.vertical || 'food';
   const isQc = vertical === 'qc';
   const noun = isQc ? 'product' : 'dish';
+  const qv = useVertical('grocery'); // a Dailyneeds product wears the lime of its module (savings tags, the add pill)
+  const saveTone = isQc ? { pill: { backgroundColor: qv.tint }, text: { color: qv.ink } } : { pill: null, text: null };
 
   const menuReq = useAsync(storeId ? `menu:${vertical}:${storeId}` : null, () => getMenu(vertical, storeId), { enabled: !!storeId });
   const storeReq = useAsync(storeId ? `store:${vertical}:${storeId}` : null, () => getStore(vertical, storeId), { enabled: !!storeId });
@@ -165,13 +168,13 @@ export function DishScreen() {
             <Text style={s.price}>{hasVariants ? 'From ' : ''}₹{from}</Text>
             {saved ? <Text style={s.mrp}>{`₹${dish.mrp}`}</Text> : null}
             {saved ? (
-              <View style={s.savePill}>
-                <Text style={s.saveText}>{`You save ₹${saved}`}</Text>
+              <View style={[s.savePill, saveTone.pill]}>
+                <Text style={[s.saveText, saveTone.text]}>{`You save ₹${saved}`}</Text>
               </View>
             ) : null}
             {dish.offerLabel ? (
-              <View style={s.savePill}>
-                <Text style={s.saveText}>{dish.offerLabel}</Text>
+              <View style={[s.savePill, saveTone.pill]}>
+                <Text style={[s.saveText, saveTone.text]}>{dish.offerLabel}</Text>
               </View>
             ) : null}
             {dish.unit ? <Text style={s.unit}>{dish.unit}</Text> : null}
@@ -247,6 +250,23 @@ export function DishScreen() {
           {more.length > 0 ? (
             <>
               <Text style={s.h}>{shop.name ? `More from ${shop.name}` : isQc ? 'More from this store' : 'More from this restaurant'}</Text>
+              {/* a Dailyneeds product: the same cards as Dailyneeds Home (photo, price and the ADD pill right there) */}
+              {isQc ? (
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} nestedScrollEnabled contentContainerStyle={s.rail}>
+                  {more.map((d, i) => (
+                    <ProductCard
+                      key={d.id}
+                      index={i}
+                      p={d}
+                      store={{ id: storeId, name: shop.name, vertical: 'qc', rating: store?.rating, time: store?.time }}
+                      width={140}
+                      closed={closed}
+                      onOpen={() => open(d)}
+                      onChoose={setChoosing}
+                    />
+                  ))}
+                </ScrollView>
+              ) : (
               <ScrollView horizontal showsHorizontalScrollIndicator={false} nestedScrollEnabled contentContainerStyle={s.rail}>
                 {more.map(d => (
                   <Press key={d.id} onPress={() => openWithPhoto(d.id, `more-${d.id}`, d.image, () => open(d))} accessibilityRole="button" accessibilityLabel={`${d.name}, ₹${d.price}`} style={s.mini}>
@@ -258,6 +278,7 @@ export function DishScreen() {
                   </Press>
                 ))}
               </ScrollView>
+              )}
             </>
           ) : null}
         </Animated.View>
@@ -266,9 +287,9 @@ export function DishScreen() {
       <View style={[s.bar, { paddingBottom: 12 + inset }]}>
         <View style={s.flex}>
           <Text style={s.barPrice}>{hasVariants ? 'From ' : ''}₹{from}</Text>
-          {saved ? <Text style={s.barSave}>{`You save ₹${saved}`}</Text> : null}
+          {saved ? <Text style={[s.barSave, saveTone.text]}>{`You save ₹${saved}`}</Text> : null}
         </View>
-        <DishAdd dish={dish} store={shop} closed={closed} onChoose={setChoosing} />
+        <DishAdd dish={dish} store={shop} closed={closed} onChoose={setChoosing} service={isQc ? 'grocery' : undefined} />
       </View>
       </Animated.View>
       <FloatingCartBar bottomOffset={BAR_H + inset + 8} />
