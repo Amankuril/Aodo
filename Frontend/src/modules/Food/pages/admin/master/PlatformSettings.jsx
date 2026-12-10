@@ -424,8 +424,22 @@ function DeliveryAppTab({ profile, onSaved }) {
   )
 }
 
+// The customer app's colours: [key, label, built-in colour, what it colours]
+const APP_COLOURS = [
+  ["brand", "Brand colour", "#FF6B00", "Everything outside a module: account, wallet, addresses, sign-in."],
+  ["food", "Food colour", "#DC2626", "Every Food screen: restaurants, dishes, the Food cart and orders."],
+  ["rides", "Rides colour", "#FACC15", "Every Rides screen: bike taxi, cab, parcel, outstation, rental."],
+  ["dailyneeds", "Dailyneeds colour", "#9EE03A", "Every Dailyneeds screen: stores, products, the grocery cart and orders."],
+  ["services", "Services colour", "#7C3AED", "Every Services screen: categories, bookings and their status."],
+]
+// dark text on a light colour, white on a dark one (the same rule the app uses)
+const readableOn = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#111827" : "#FFFFFF"
+}
+
 function CustomerAppTab({ profile, onSaved }) {
-  const [v, setV] = useState({ enabledServices: { food: true, rides: true, dailyneeds: true, services: true }, rideServices: { bikeTaxi: true, parcel: true, outstation: true, rental: true }, foodHeroUrl: "", ridesHeroUrl: "", dailyneedsHeroUrl: "", footerEnabled: true, footerBrand: "", footerFoodTagline: "", footerDailyneedsTagline: "", footerRidesTagline: "", grocerySearchHint: "", groceryListHeading: "", loginImageUrl: "", signupImageUrl: "", verifyImageUrl: "", authPrimaryColor: "", authButtonFrom: "", authButtonTo: "", ...(profile.customerApp || {}) })
+  const [v, setV] = useState({ enabledServices: { food: true, rides: true, dailyneeds: true, services: true }, rideServices: { bikeTaxi: true, parcel: true, outstation: true, rental: true }, foodHeroUrl: "", ridesHeroUrl: "", dailyneedsHeroUrl: "", footerEnabled: true, footerBrand: "", footerFoodTagline: "", footerDailyneedsTagline: "", footerRidesTagline: "", grocerySearchHint: "", groceryListHeading: "", loginImageUrl: "", signupImageUrl: "", verifyImageUrl: "", authPrimaryColor: "", authButtonFrom: "", authButtonTo: "", ...(profile.customerApp || {}), themeColors: { brand: "", food: "", rides: "", dailyneeds: "", services: "", ...((profile.customerApp || {}).themeColors || {}) } })
   const [busy, setBusy] = useState(false)
   const set = (k) => (val) => setV((o) => ({ ...o, [k]: val }))
   // the four tiles at the top of the Rides tab: a missing flag counts as on
@@ -437,7 +451,9 @@ function CustomerAppTab({ profile, onSaved }) {
   const flagOfSvc = { food: flags.food, rides: flags.taxi, dailyneeds: flags.qc, services: flags.services }
   const setSvc = (k) => (on) => setV((o) => ({ ...o, enabledServices: { food: true, rides: true, dailyneeds: true, services: true, ...(o.enabledServices || {}), [k]: on } }))
   const okHex = (x) => !x || COLOR_RE.test(x)
-  const colorsOk = okHex(v.authPrimaryColor) && okHex(v.authButtonFrom) && okHex(v.authButtonTo)
+  const tc = v.themeColors || {}
+  const setTheme = (k) => (val) => setV((o) => ({ ...o, themeColors: { ...(o.themeColors || {}), [k]: val } }))
+  const colorsOk = okHex(v.authPrimaryColor) && okHex(v.authButtonFrom) && okHex(v.authButtonTo) && APP_COLOURS.every(([k]) => okHex(tc[k]))
 
   const save = async () => {
     if (!colorsOk) return toast.error("Colour must look like #E53935")
@@ -577,6 +593,32 @@ function CustomerAppTab({ profile, onSaved }) {
           <Field label="List heading" hint="Shown above the products when no category is chosen. Up to 40 characters. Empty = Popular Products">
             <input className={inputCls} value={v.groceryListHeading || ""} maxLength={40} placeholder="Popular Products" onChange={(e) => set("groceryListHeading")(e.target.value)} />
           </Field>
+        </div>
+      </Card>
+
+      <Card
+        title="App colours"
+        description="The customer app's colours. Each module wears its own colour on every one of its screens: buttons, prices, tags, tabs and highlights. The brand colour is used outside the modules (account, wallet, addresses). Leave a field empty to keep the built-in colour. Customers see the change the next time they open the app."
+        footer={
+          <button type="button" className={btnCls} disabled={busy || !colorsOk} onClick={save}>
+            {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            Save customer app
+          </button>
+        }
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          {APP_COLOURS.filter(([k]) => k === "brand" || flagOfSvc[k] !== false).map(([key, label, def, hintText]) => (
+            <Field key={key} label={label} hint={`${hintText} Empty = built-in (${def})`}>
+              <div className="flex items-center gap-2">
+                <input type="color" aria-label={label} className="h-9 w-12 cursor-pointer rounded border border-neutral-300 bg-white p-1" value={COLOR_RE.test(tc[key] || "") ? tc[key] : def.toLowerCase()} onChange={(e) => setTheme(key)(e.target.value)} />
+                <input className={inputCls} value={tc[key] || ""} placeholder={def} maxLength={7} onChange={(e) => setTheme(key)(e.target.value.trim())} />
+                <span className="flex h-9 shrink-0 items-center rounded-full px-3 text-xs font-semibold" style={{ background: COLOR_RE.test(tc[key] || "") ? tc[key] : def, color: readableOn(COLOR_RE.test(tc[key] || "") ? tc[key] : def) }}>
+                  Add
+                </span>
+              </div>
+              {!okHex(tc[key]) && <p className="mt-1 text-xs text-red-600">Use six hex digits, like {def}</p>}
+            </Field>
+          ))}
         </div>
       </Card>
 
