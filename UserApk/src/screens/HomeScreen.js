@@ -439,6 +439,8 @@ const FoodTab = React.memo(function FoodTab({
   const s = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   const nav = useNavigation();
+  // which rails the admin shows on this page (Platform settings > Customer app > Food home sections)
+  const { foodHome } = useAppConfig();
 
   const [activeCat, setActiveCat] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -471,9 +473,9 @@ const FoodTab = React.memo(function FoodTab({
   const stores = useAsync(feeds.stores[0], feeds.stores[1], { enabled: !!where.point, persist: true });
   // One list for every diet: Veg / Non-veg is filtered on the phone (shownDishes), so the switch is instant and needs no new request.
   const dishes = useAsync(feeds.dishes[0], feeds.dishes[1], { enabled: !!where.point, persist: true });
-  const brands = useAsync(feeds.brands[0], feeds.brands[1], { enabled: !!where.point, persist: true });
+  const brands = useAsync(feeds.brands[0], feeds.brands[1], { enabled: !!where.point && foodHome.brands, persist: true });
   const brandName = (brands.data || []).find(b => b.id === brandId)?.name || '';
-  const brandDishes = useAsync(`dishes:food:${pkey}:b:${brandId}`, () => listPopularDishes('food', { point: where.point, brandId }), { enabled: !!where.point && !!brandId });
+  const brandDishes = useAsync(`dishes:food:${pkey}:b:${brandId}`, () => listPopularDishes('food', { point: where.point, brandId }), { enabled: !!where.point && !!brandId && foodHome.brands });
   const banners = useAsync(feeds.banners[0], feeds.banners[1], { enabled: !!where.point, persist: true });
   const shelf99 = useAsync(feeds.shelf99[0], feeds.shelf99[1], { enabled: !!where.point, persist: true });
   const outOfService = stores.data?.serviceable === false;
@@ -795,45 +797,49 @@ const FoodTab = React.memo(function FoodTab({
             <>
               {loadingFoodBanners ? <HomeBannerSkeleton /> : <HomeBanners banners={banners.data || []} onOpen={onOpenBanner} />}
 
-              {heading(mealHeading || 'Popular Dishes', 'FoodDishList', Flame, { kind: 'popular', title: mealHeading || 'Popular Dishes' })}
-              {loadingDishes ? (
-                <ScrollView horizontal scrollEnabled={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingBottom: 6 }}>
-                  {[0, 1, 2].map(i => <DishCardSkeleton key={i} />)}
-                </ScrollView>
-              ) : failedDishes ? (
-                <ErrorState title="Could not load dishes" body={dishes.error} onAction={dishes.reload} compact />
-              ) : shownDishes.length === 0 ? (
-                <EmptyState
-                  icon={Inbox}
-                  compact
-                  title={filtersOn ? 'No dishes match' : 'No popular dishes yet'}
-                  body={filtersOn ? 'Try another category or clear your filters.' : 'Dishes from open restaurants will show up here.'}
-                  actionLabel={filtersOn ? 'Clear filters' : undefined}
-                  onAction={filtersOn ? clearFilters : undefined}
-                />
-              ) : (
-                <HRail
-                  data={shownDishes.slice(0, 12)}
-                  contentStyle={{ gap: 12, paddingBottom: 6 }}
-                  render={(dish, i) => {
-                    const store = foodStoreOf(dish);
-                    return (
-                      <DishCard
-                        index={i}
-                        flyPhoto
-                        dish={dish}
-                        store={store}
-                        time={storeById.get(dish.storeId)?.time}
-                        onOpen={() => openDish(dish)}
-                        onChoose={d => onChoose(d, store)}
-                      />
-                    );
-                  }}
-                />
-              )}
+              {foodHome.mealRail ? (
+                <>
+                {heading(mealHeading || 'Popular Dishes', 'FoodDishList', Flame, { kind: 'popular', title: mealHeading || 'Popular Dishes' })}
+                {loadingDishes ? (
+                  <ScrollView horizontal scrollEnabled={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingBottom: 6 }}>
+                    {[0, 1, 2].map(i => <DishCardSkeleton key={i} />)}
+                  </ScrollView>
+                ) : failedDishes ? (
+                  <ErrorState title="Could not load dishes" body={dishes.error} onAction={dishes.reload} compact />
+                ) : shownDishes.length === 0 ? (
+                  <EmptyState
+                    icon={Inbox}
+                    compact
+                    title={filtersOn ? 'No dishes match' : 'No popular dishes yet'}
+                    body={filtersOn ? 'Try another category or clear your filters.' : 'Dishes from open restaurants will show up here.'}
+                    actionLabel={filtersOn ? 'Clear filters' : undefined}
+                    onAction={filtersOn ? clearFilters : undefined}
+                  />
+                ) : (
+                  <HRail
+                    data={shownDishes.slice(0, 12)}
+                    contentStyle={{ gap: 12, paddingBottom: 6 }}
+                    render={(dish, i) => {
+                      const store = foodStoreOf(dish);
+                      return (
+                        <DishCard
+                          index={i}
+                          flyPhoto
+                          dish={dish}
+                          store={store}
+                          time={storeById.get(dish.storeId)?.time}
+                          onOpen={() => openDish(dish)}
+                          onChoose={d => onChoose(d, store)}
+                        />
+                      );
+                    }}
+                  />
+                )}
+                </>
+              ) : null}
 
               <Later height={420}>
-                {!loadingDishes && !failedDishes && shownDishes.length > 0 ? (
+                {foodHome.bestDeals && !loadingDishes && !failedDishes && shownDishes.length > 0 ? (
                   <BestDealsRail
                     dishes={shownDishes}
                     foodStore={foodStoreOf}
@@ -869,6 +875,7 @@ const FoodTab = React.memo(function FoodTab({
                   </View>
                 ) : null)}
 
+                {foodHome.brands ? (
                 <View style={{ marginTop: 16 }}>
                   <FoodBrands brands={brands.data} loading={brands.loading} selectedId={brandId} onSelect={setBrandId} />
                   {brandId ? (
@@ -900,8 +907,9 @@ const FoodTab = React.memo(function FoodTab({
                     </View>
                   ) : null}
                 </View>
+                ) : null}
 
-                {!loadingDishes && !failedDishes && shownDishes.length > 0 ? (
+                {foodHome.pocketFriendly && !loadingDishes && !failedDishes && shownDishes.length > 0 ? (
                   <BudgetRail
                     dishes={shownDishes}
                     foodStore={foodStoreOf}
