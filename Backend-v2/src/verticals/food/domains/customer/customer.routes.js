@@ -118,7 +118,7 @@ export const createCustomerAccountRouter = ({ limiters = {}, profile, wallet, ex
  * Public figures the customer app reads before anyone signs in. Mounted ahead of the admin guard:
  *   GET /v1/food/admin/fee-settings/public        { codOrderLimit?, maxAvailableCashLimit? }
  *   GET /v1/food/admin/cashback-settings/public   { cashbackSettings }
- *   GET /v1/app-config                            { walletEnabled, enabledServices: { food, rides, dailyneeds, services }, features: { food, taxi, qc, services }, rideServices: { bikeTaxi, parcel, outstation, rental }, heroImages: { food, rides, dailyneeds }, footer: { enabled, brand, food, dailyneeds, rides }, grocery: { searchHint, listHeading }, auth: { loginImage, signupImage, verifyImage, primaryColor, buttonFrom, buttonTo }, theme: { brand, food, rides, dailyneeds, services }, legal: { terms, privacy } }   ('' = not set by the admin; legal says which policy pages have text)
+ *   GET /v1/app-config                            { walletEnabled, enabledServices: { food, rides, dailyneeds, services }, features: { food, taxi, qc, services }, rideServices: { bikeTaxi, parcel, outstation, rental }, heroImages: { food, rides, dailyneeds }, footer: { enabled, brand, food, dailyneeds, rides }, grocery: { searchHint, listHeading }, auth: { loginImage, signupImage, verifyImage, primaryColor, buttonFrom, buttonTo }, theme: { brand, food, rides, dailyneeds, services }, foodHome: { mealRail, bestDeals, brands, pocketFriendly }, legal: { terms, privacy } }   ('' = not set by the admin; legal says which policy pages have text)
  *   GET /v1/food/referral-settings                { referralSettings: { referralRewardUser, referralRewardDelivery, referralLimitUser, referralLimitDelivery } }
  */
 // the admin's settings page changes rarely and every app start reads it: 10 s in this process
@@ -166,6 +166,8 @@ export const createCustomerPublicMounts = () => {
             auth: { loginImage: abs(c.loginImageUrl), signupImage: abs(c.signupImageUrl || c.loginImageUrl), verifyImage: abs(c.verifyImageUrl), primaryColor: hex(c.authPrimaryColor), buttonFrom: hex(c.authButtonFrom), buttonTo: hex(c.authButtonTo) },
             // the app's colours: brand (outside the modules) and one per module ('' = the app's built-in colour)
             theme: { brand: hex(c.themeColors?.brand), food: hex(c.themeColors?.food), rides: hex(c.themeColors?.rides), dailyneeds: hex(c.themeColors?.dailyneeds), services: hex(c.themeColors?.services) },
+            // which rails the Food home page shows (all on until the admin switches one off)
+            foodHome: { mealRail: c.foodHomeSections?.mealRail !== false, bestDeals: c.foodHomeSections?.bestDeals !== false, brands: c.foodHomeSections?.brands !== false, pocketFriendly: c.foodHomeSections?.pocketFriendly !== false },
             legal: { terms: has(doc.legal?.terms), privacy: has(doc.legal?.privacy) },
         });
     }));

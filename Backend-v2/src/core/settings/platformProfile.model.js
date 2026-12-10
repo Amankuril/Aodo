@@ -136,6 +136,14 @@ const schema = new mongoose.Schema(
                 outstation: { type: Boolean, default: true },
                 rental: { type: Boolean, default: true },
             },
+            // The rails on the Food home page the admin can switch off (false hides it; default: all on). mealRail is the time-of-day
+            // dish rail ("Evening Snacks", "Popular for Lunch"...). The 99 Store has its own switch (Promotions > 99 Store).
+            foodHomeSections: {
+                mealRail: { type: Boolean, default: true },
+                bestDeals: { type: Boolean, default: true },
+                brands: { type: Boolean, default: true },
+                pocketFriendly: { type: Boolean, default: true },
+            },
             dailyneedsHeroUrl: { type: String, default: '', trim: true },
             // The line at the very end of the Food and Dailyneeds home pages: the brand name in large faint letters and a tagline under it.
             // Empty = the built-in words (see /app-config). footerEnabled false hides it.

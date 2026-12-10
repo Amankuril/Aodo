@@ -100,3 +100,30 @@ describe('app colours: admin saves brand and module colours, the app reads (real
         assert.equal((await save({ hotel: '#000000' })).status, 400);
     });
 });
+
+describe('Food home sections: admin switches rails off and on, the app reads (real app)', () => {
+    let app; let sa;
+    before(async () => { app = await startAdminApp(); }, { timeout: 180000 });
+    after(async () => { await app?.stop(); });
+    beforeEach(async () => { await app.db.clear(); sa = await app.superAdmin(); });
+    const save = (foodHomeSections) => app.call('PATCH', '/platform/settings/profile', { token: sa.token, body: { customerApp: { foodHomeSections } } });
+    const rails = async () => (await app.call('GET', '/app-config')).body.data.foodHome;
+    const all = { mealRail: true, bestDeals: true, brands: true, pocketFriendly: true };
+
+    test('all on until switched; one switch saved leaves the others; on again brings it back', async () => {
+        assert.deepEqual(await rails(), all);
+        const r = await save({ mealRail: false, brands: false });
+        assert.equal(r.status, 200, r.text);
+        assert.equal((await save({ pocketFriendly: false })).status, 200);
+        assert.deepEqual(await rails(), { ...all, mealRail: false, brands: false, pocketFriendly: false });
+        assert.equal((await save({ brands: true })).status, 200);
+        assert.deepEqual(await rails(), { ...all, mealRail: false, pocketFriendly: false });
+        const panel = (await app.call('GET', '/platform/settings/profile', { token: sa.token })).body.data.customerApp.foodHomeSections;
+        assert.deepEqual(panel, { ...all, mealRail: false, pocketFriendly: false });
+    });
+
+    test('an unknown rail, or a switch that is not true/false, is refused', async () => {
+        assert.equal((await save({ restaurants: false })).status, 400);
+        assert.equal((await save({ bestDeals: 'no' })).status, 400);
+    });
+});
