@@ -87,8 +87,8 @@ android {
         applicationId "com.aodo.user"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 3
+        versionName "1.0.2"
         // The Google Maps key lives in android/local.properties (git-ignored); an empty key just shows a blank map.
         def mapsProps = new Properties()
         def mapsFile = rootProject.file("local.properties")
