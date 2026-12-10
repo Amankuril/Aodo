@@ -156,6 +156,15 @@ const schema = new mongoose.Schema(
             authPrimaryColor: { type: String, default: '', trim: true },
             authButtonFrom: { type: String, default: '', trim: true },
             authButtonTo: { type: String, default: '', trim: true },
+            // The customer app's colours (#RRGGBB). brand: everything outside a module (account, cart, buttons); one per module: every screen
+            // of that module wears it. Empty = the app's built-in colour.
+            themeColors: {
+                brand: { type: String, default: '', trim: true },
+                food: { type: String, default: '', trim: true },
+                rides: { type: String, default: '', trim: true },
+                dailyneeds: { type: String, default: '', trim: true },
+                services: { type: String, default: '', trim: true },
+            },
         },
         updatedBy: { type: String, default: '' },
     },

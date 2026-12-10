@@ -73,3 +73,30 @@ describe('grocery list screen words: admin saves, the app reads (real app)', () 
         assert.equal((await save({ grocerySearchHint: 'x'.repeat(41) })).status, 400);
     });
 });
+
+describe('app colours: admin saves brand and module colours, the app reads (real app)', () => {
+    let app; let sa;
+    before(async () => { app = await startAdminApp(); }, { timeout: 180000 });
+    after(async () => { await app?.stop(); });
+    beforeEach(async () => { await app.db.clear(); sa = await app.superAdmin(); });
+    const save = (themeColors) => app.call('PATCH', '/platform/settings/profile', { token: sa.token, body: { customerApp: { themeColors } } });
+    const theme = async () => (await app.call('GET', '/app-config')).body.data.theme;
+    const empty = { brand: '', food: '', rides: '', dailyneeds: '', services: '' };
+
+    test('built-in until set; one colour saved leaves the others; empty goes back to built-in', async () => {
+        assert.deepEqual(await theme(), empty);
+        const r = await save({ brand: '#1E40AF', food: '#E11D48' });
+        assert.equal(r.status, 200, r.text);
+        assert.equal((await save({ dailyneeds: '#16A34A' })).status, 200);
+        assert.deepEqual(await theme(), { ...empty, brand: '#1E40AF', food: '#E11D48', dailyneeds: '#16A34A' });
+        assert.equal((await save({ food: '' })).status, 200);
+        assert.deepEqual(await theme(), { ...empty, brand: '#1E40AF', dailyneeds: '#16A34A' });
+        const panel = (await app.call('GET', '/platform/settings/profile', { token: sa.token })).body.data.customerApp.themeColors;
+        assert.deepEqual(panel, { ...empty, brand: '#1E40AF', dailyneeds: '#16A34A' });
+    });
+
+    test('a colour that is not #RRGGBB, or an unknown module, is refused', async () => {
+        assert.equal((await save({ food: 'red' })).status, 400);
+        assert.equal((await save({ hotel: '#000000' })).status, 400);
+    });
+});
