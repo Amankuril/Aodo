@@ -254,7 +254,8 @@ const moduleColors = (colors, key) => {
 };
 
 /** The module keys: 'food' | 'taxi' | 'grocery' | 'services'. Other names the screens use for the same modules map onto them. */
-export const moduleKey = k => ({ food: 'food', taxi: 'taxi', rides: 'taxi', ride: 'taxi', grocery: 'grocery', qc: 'grocery', dailyneeds: 'grocery', services: 'services', service: 'services' }[k] || null);
+const MODULE_NAMES = { food: 'food', restaurant: 'food', taxi: 'taxi', rides: 'taxi', ride: 'taxi', parcel: 'taxi', grocery: 'grocery', qc: 'grocery', dailyneeds: 'grocery', services: 'services', service: 'services' };
+export const moduleKey = k => MODULE_NAMES[String(k || '').toLowerCase()] || null;
 
 /**
  * Everything inside wears this module's colour as its brand colour: `colors.primary` (and primaryDark, primaryLight, primaryGradient,
@@ -279,13 +280,20 @@ export const ModuleTheme = ({ module, children }) => {
   return <ZoneContext.Provider value={store}>{children}</ZoneContext.Provider>;
 };
 
-/** A screen component that always wears one module's colour; `pick(route)` may choose the module from the screen's params. */
+/**
+ * A screen that wears one module's colour. `module` is a module name, or a hook `(route) => name` for a screen several modules share
+ * (the cart, checkout and order pages pick it from the cart or the order). No module = the brand colour.
+ */
 export const inModule = (module, Screen) => {
-  const Wrapped = (props) => (
-    <ModuleTheme module={typeof module === 'function' ? module(props.route) : module}>
-      <Screen {...props} />
-    </ModuleTheme>
-  );
+  const useModule = typeof module === 'function' ? module : () => module;
+  const Wrapped = (props) => {
+    const key = useModule(props.route);
+    return (
+      <ModuleTheme module={key}>
+        <Screen {...props} />
+      </ModuleTheme>
+    );
+  };
   Wrapped.displayName = `InModule(${Screen.displayName || Screen.name || 'Screen'})`;
   return Wrapped;
 };

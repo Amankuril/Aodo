@@ -38,7 +38,7 @@ import {
   IndianRupee,
   Zap,
 } from 'lucide-react-native';
-import { DeferredTheme, useTheme, useThemedStyles, radius, shadow } from '../theme';
+import { DeferredTheme, ModuleTheme, useTheme, useThemedStyles, radius, shadow } from '../theme';
 import { useBottomSpace } from '../utils/safeArea';
 import { listCatalog } from '../api/services';
 import ServicesHome from '../components/ServicesHome';
@@ -1656,14 +1656,15 @@ const ServicesTab = React.memo(function ServicesTab({
   );
 });
 
-/** One tab page. It reads "am I the open module" from the store itself, so a switch re-renders only the two slots that change. */
+/** One tab page, in its module's colour. It reads "am I the open module" from the store itself, so a switch re-renders only the two slots that change. */
 function TabSlot({ k, keySV, children }) {
   const active = useHomeModule(st => st.key === k);
   const drawn = useHomeModule(st => !!st.warm[k]);
   const ready = useHomeModule(st => !!st.ready[k]);
   return (
     <KeepAlive active={active} mounted={active || drawn} ready={ready} style={StyleSheet.absoluteFill} slotKey={k} keySV={keySV}>
-      {children}
+      {/* every part of a module's page wears that module's colour (the admin sets it) */}
+      <ModuleTheme module={k}>{children}</ModuleTheme>
     </KeepAlive>
   );
 }

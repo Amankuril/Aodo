@@ -21,12 +21,14 @@ import {
   CalendarCheck,
   Wrench,
 } from 'lucide-react-native';
-import { DeferredTheme, useTheme, useThemedStyles } from '../theme';
+import { DeferredTheme, inModule, moduleKey, useTheme, useThemedStyles } from '../theme';
 import { useIsFocused } from '@react-navigation/native';
 import { useGuide } from './GuideContext';
 import { useAuth } from './AuthContext';
 import { goToTab, navigationRef } from './ref';
-import { useActiveService } from './activeService';
+import { useActiveService, useFocusedService } from './activeService';
+import { useCart } from './CartContext';
+import { useOrders } from './OrdersContext';
 import CategoryScreen from '../screens/CategoryScreen';
 import ServicesCatalogScreen from '../screens/ServicesCatalogScreen';
 import CartFlyLayer from '../components/CartFlyLayer';
@@ -87,6 +89,46 @@ import {
   AddMoneyScreen,
   ReferScreen,
 } from '../screens/MoreScreens';
+/*
+ * Which module's colour each screen wears (the admin sets one colour per module; see theme/ThemeContext ModuleTheme). Screens of one
+ * module say so; the screens modules share pick it from what they show: the cart from its items, an order page from the order.
+ * Anything else (account, wallet, addresses, help) wears the brand colour.
+ */
+const useCartModule = () => useCart().vertical;
+const useOrderModule = route => {
+  const { getOrder } = useOrders();
+  const o = getOrder(route?.params?.id);
+  return route?.params?.type || o?.type || o?.vertical;
+};
+const useSuccessModule = route => {
+  const { lastVertical } = useCart();
+  const { getOrder } = useOrders();
+  const o = getOrder(route?.params?.id);
+  return o?.type || o?.vertical || lastVertical;
+};
+const useCouponsModule = route => {
+  const { vertical } = useCart();
+  return route?.params?.vertical || vertical;
+};
+const useChatModule = route => (route?.params?.rideId ? 'taxi' : route?.params?.vertical || 'food');
+const SCREEN_MODULE = {
+  Food: 'food', Restaurant: 'food', Dish: 'food', FoodDishList: 'food', Store99: 'food',
+  Taxi: 'taxi', Parcel: 'taxi', Outstation: 'taxi', Rental: 'taxi', RentalBook: 'taxi', RentalTrip: 'taxi', RentalQuote: 'taxi',
+  TaxiTickets: 'taxi', TaxiNewTicket: 'taxi', TaxiTicket: 'taxi', RideServices: 'taxi',
+  Grocery: 'grocery', GrocerySellers: 'grocery',
+  Services: 'services', ServiceCategories: 'services', ServiceDetail: 'services', ServiceBooking: 'services', ServiceBookingReview: 'services',
+  ServiceBookingStatus: 'services', ServiceBookings: 'services', ServiceTickets: 'services', ServiceNewTicket: 'services', ServiceTicket: 'services',
+  Cart: useCartModule, Checkout: useCartModule, Coupons: useCouponsModule, OrderSuccess: useSuccessModule,
+  OrderTracking: useOrderModule, OrderDetail: useOrderModule, RideChat: useChatModule,
+};
+const themedScreens = new Map();
+/** The screen in its module's colour (the same component every render, so the navigator never remounts it). */
+const themed = (name, Screen) => {
+  const module = SCREEN_MODULE[name];
+  if (!module) return Screen;
+  if (!themedScreens.has(name)) themedScreens.set(name, inModule(module, Screen));
+  return themedScreens.get(name);
+};
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 const BAR_PAD = 6;
@@ -172,9 +214,9 @@ const TabItem = React.memo(function TabItem({ route, focused, open, v, x, index 
       </Animated.View>
       <Animated.View pointerEvents="none" style={[s.tabLayer, StyleSheet.absoluteFill, whiteLayer]}>
         <Animated.View style={iconAnim} renderToHardwareTextureAndroid>
-          <Icon size={20} color="#FFFFFF" strokeWidth={2.2} fill={route.name === 'Wishlist' ? '#FFFFFF' : 'none'} />
+          <Icon size={20} color={v.on} strokeWidth={2.2} fill={route.name === 'Wishlist' ? v.on : 'none'} />
         </Animated.View>
-        <Text style={[s.label, s.labelOn, { color: '#FFFFFF' }]} numberOfLines={1}>
+        <Text style={[s.label, s.labelOn, { color: v.on }]} numberOfLines={1}>
           {route.name}
         </Text>
       </Animated.View>
@@ -199,13 +241,11 @@ function TabBar({ state, navigation }) {
   const { user, requireAuth } = useAuth();
   const s = useThemedStyles(makeStyles);
   const insets = useSafeAreaInsets();
-  // one colour for the whole bar: the accent the customer chose in their theme (Profile > Appearance), whichever service they are browsing
-  const { colors, isDark } = useTheme();
-  const v = useMemo(
-    () => ({ color: colors.primary, dark: colors.primaryDark, tint: colors.primaryLight, ink: isDark ? colors.primary : colors.primaryDark }),
-    [colors, isDark],
-  );
+  // the bar wears the colour of the service the customer is browsing (the admin sets one per module)
+  const { colors } = useTheme();
   const service = useActiveService();
+  const mod = colors.verticals[moduleKey(service)] || colors.verticals.food;
+  const v = useMemo(() => ({ color: mod.color, dark: mod.dark, tint: mod.tint, ink: mod.ink, on: mod.onColor }), [mod]);
   const here = state.routeNames[state.index];
   const names = useMemo(() => {
     const base = BARS[service] || BARS.food;
@@ -300,11 +340,12 @@ const tabPage = Screen =>
     );
   }, never);
 const TabHome = tabPage(HomeScreen);
-const TabOrders = tabPage(OrdersScreen);
-const TabCategory = tabPage(CategoryScreen);
-const TabCatalog = tabPage(ServicesCatalogScreen);
-const TabWishlist = tabPage(WishlistScreen);
-const TabBookings = tabPage(BookingsScreen);
+// the other tabs of a bar belong to the service the customer is browsing, so they wear its colour (Profile keeps the brand colour)
+const TabOrders = tabPage(inModule(useFocusedService, OrdersScreen));
+const TabCategory = tabPage(inModule(useFocusedService, CategoryScreen));
+const TabCatalog = tabPage(inModule(useFocusedService, ServicesCatalogScreen));
+const TabWishlist = tabPage(inModule(useFocusedService, WishlistScreen));
+const TabBookings = tabPage(inModule(useFocusedService, BookingsScreen));
 const TabProfile = tabPage(ProfileScreen);
 function Tabs() {
   return (
@@ -360,64 +401,64 @@ export default function RootNavigator() {
 function AppStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, freezeOnBlur: true }}>
-      <Stack.Screen name="Tabs" component={Tabs} />
-      <Stack.Screen name="Food" component={FoodScreen} />
-      <Stack.Screen name="Restaurant" component={RestaurantScreen} options={{ animation: 'fade' }} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
-      <Stack.Screen name="Taxi" component={TaxiScreen} />
-      <Stack.Screen name="Parcel" component={ParcelScreen} />
-      <Stack.Screen name="Outstation" component={OutstationScreen} />
-      <Stack.Screen name="Rental" component={RentalScreen} />
-      <Stack.Screen name="RentalBook" component={RentalBookScreen} />
-      <Stack.Screen name="RentalTrip" component={RentalTripScreen} />
-      <Stack.Screen name="RentalQuote" component={RentalQuoteScreen} />
-      <Stack.Screen name="TaxiTickets" component={TaxiTicketsScreen} />
-      <Stack.Screen name="TaxiNewTicket" component={TaxiNewTicketScreen} />
-      <Stack.Screen name="TaxiTicket" component={TaxiTicketScreen} />
-      <Stack.Screen name="ServiceTickets" component={ServiceTicketsScreen} />
-      <Stack.Screen name="ServiceNewTicket" component={ServiceNewTicketScreen} />
-      <Stack.Screen name="ServiceTicket" component={ServiceTicketScreen} />
-      <Stack.Screen name="RideServices" component={RideServicesScreen} />
-      <Stack.Screen name="RideChat" component={RideChatScreen} />
+      <Stack.Screen name="Tabs" component={themed('Tabs', Tabs)} />
+      <Stack.Screen name="Food" component={themed('Food', FoodScreen)} />
+      <Stack.Screen name="Restaurant" component={themed('Restaurant', RestaurantScreen)} options={{ animation: 'fade' }} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
+      <Stack.Screen name="Taxi" component={themed('Taxi', TaxiScreen)} />
+      <Stack.Screen name="Parcel" component={themed('Parcel', ParcelScreen)} />
+      <Stack.Screen name="Outstation" component={themed('Outstation', OutstationScreen)} />
+      <Stack.Screen name="Rental" component={themed('Rental', RentalScreen)} />
+      <Stack.Screen name="RentalBook" component={themed('RentalBook', RentalBookScreen)} />
+      <Stack.Screen name="RentalTrip" component={themed('RentalTrip', RentalTripScreen)} />
+      <Stack.Screen name="RentalQuote" component={themed('RentalQuote', RentalQuoteScreen)} />
+      <Stack.Screen name="TaxiTickets" component={themed('TaxiTickets', TaxiTicketsScreen)} />
+      <Stack.Screen name="TaxiNewTicket" component={themed('TaxiNewTicket', TaxiNewTicketScreen)} />
+      <Stack.Screen name="TaxiTicket" component={themed('TaxiTicket', TaxiTicketScreen)} />
+      <Stack.Screen name="ServiceTickets" component={themed('ServiceTickets', ServiceTicketsScreen)} />
+      <Stack.Screen name="ServiceNewTicket" component={themed('ServiceNewTicket', ServiceNewTicketScreen)} />
+      <Stack.Screen name="ServiceTicket" component={themed('ServiceTicket', ServiceTicketScreen)} />
+      <Stack.Screen name="RideServices" component={themed('RideServices', RideServicesScreen)} />
+      <Stack.Screen name="RideChat" component={themed('RideChat', RideChatScreen)} />
       {/* the 99 Store is a section of the Food tab; "View All" there opens this */}
-      <Stack.Screen name="Store99" component={Store99Screen} />
-      <Stack.Screen name="FoodDishList" component={FoodDishListScreen} />
-      <Stack.Screen name="GrocerySellers" component={GrocerySellersScreen} />
-      <Stack.Screen name="Services" component={ServicesScreen} />
-      <Stack.Screen name="ServiceCategories" component={ServiceCategoriesScreen} />
-      <Stack.Screen name="ServiceDetail" component={ServiceDetailScreen} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
-      <Stack.Screen name="Grocery" component={GroceryScreen} options={{ animation: 'fade' }} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
-      <Stack.Screen name="Dish" component={DishScreen} options={{ animation: 'fade' }} />
-      <Stack.Screen name="Cart" component={CartScreen} />
-      <Stack.Screen name="Checkout" component={CheckoutScreen} />
-      <Stack.Screen name="Coupons" component={CouponsScreen} />
+      <Stack.Screen name="Store99" component={themed('Store99', Store99Screen)} />
+      <Stack.Screen name="FoodDishList" component={themed('FoodDishList', FoodDishListScreen)} />
+      <Stack.Screen name="GrocerySellers" component={themed('GrocerySellers', GrocerySellersScreen)} />
+      <Stack.Screen name="Services" component={themed('Services', ServicesScreen)} />
+      <Stack.Screen name="ServiceCategories" component={themed('ServiceCategories', ServiceCategoriesScreen)} />
+      <Stack.Screen name="ServiceDetail" component={themed('ServiceDetail', ServiceDetailScreen)} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
+      <Stack.Screen name="Grocery" component={themed('Grocery', GroceryScreen)} options={{ animation: 'fade' }} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
+      <Stack.Screen name="Dish" component={themed('Dish', DishScreen)} options={{ animation: 'fade' }} />
+      <Stack.Screen name="Cart" component={themed('Cart', CartScreen)} />
+      <Stack.Screen name="Checkout" component={themed('Checkout', CheckoutScreen)} />
+      <Stack.Screen name="Coupons" component={themed('Coupons', CouponsScreen)} />
       <Stack.Screen
         name="OrderSuccess"
-        component={OrderSuccessScreen}
+        component={themed('OrderSuccess', OrderSuccessScreen)}
         options={{ gestureEnabled: false }}
       />
-      <Stack.Screen name="OrderTracking" component={OrderTrackingScreen} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
-      <Stack.Screen name="OrderDetail" component={OrderDetailScreen} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
-      <Stack.Screen name="Addresses" component={AddressesScreen} />
-      <Stack.Screen name="AddAddress" component={AddAddressScreen} />
-      <Stack.Screen name="ServiceBooking" component={ServiceBookingScreen} />
-      <Stack.Screen name="ServiceBookingReview" component={ServiceBookingReviewScreen} />
-      <Stack.Screen name="ServiceBookingStatus" component={ServiceBookingStatusScreen} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
-      <Stack.Screen name="ServiceBookings" component={ServiceBookingsScreen} />
-      <Stack.Screen name="Notifications" component={NotificationsScreen} />
-      <Stack.Screen name="Help" component={HelpScreen} />
-      <Stack.Screen name="NewTicket" component={NewTicketScreen} />
-      <Stack.Screen name="MyTickets" component={MyTicketsScreen} />
-      <Stack.Screen name="EditProfile" component={EditProfileScreen} />
-      <Stack.Screen name="AddMoney" component={AddMoneyScreen} />
-      <Stack.Screen name="Refer" component={ReferScreen} />
-      <Stack.Screen name="Wallet" component={WalletScreen} />
-      <Stack.Screen name="WalletTxn" component={WalletTxnScreen} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
+      <Stack.Screen name="OrderTracking" component={themed('OrderTracking', OrderTrackingScreen)} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
+      <Stack.Screen name="OrderDetail" component={themed('OrderDetail', OrderDetailScreen)} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
+      <Stack.Screen name="Addresses" component={themed('Addresses', AddressesScreen)} />
+      <Stack.Screen name="AddAddress" component={themed('AddAddress', AddAddressScreen)} />
+      <Stack.Screen name="ServiceBooking" component={themed('ServiceBooking', ServiceBookingScreen)} />
+      <Stack.Screen name="ServiceBookingReview" component={themed('ServiceBookingReview', ServiceBookingReviewScreen)} />
+      <Stack.Screen name="ServiceBookingStatus" component={themed('ServiceBookingStatus', ServiceBookingStatusScreen)} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
+      <Stack.Screen name="ServiceBookings" component={themed('ServiceBookings', ServiceBookingsScreen)} />
+      <Stack.Screen name="Notifications" component={themed('Notifications', NotificationsScreen)} />
+      <Stack.Screen name="Help" component={themed('Help', HelpScreen)} />
+      <Stack.Screen name="NewTicket" component={themed('NewTicket', NewTicketScreen)} />
+      <Stack.Screen name="MyTickets" component={themed('MyTickets', MyTicketsScreen)} />
+      <Stack.Screen name="EditProfile" component={themed('EditProfile', EditProfileScreen)} />
+      <Stack.Screen name="AddMoney" component={themed('AddMoney', AddMoneyScreen)} />
+      <Stack.Screen name="Refer" component={themed('Refer', ReferScreen)} />
+      <Stack.Screen name="Wallet" component={themed('Wallet', WalletScreen)} />
+      <Stack.Screen name="WalletTxn" component={themed('WalletTxn', WalletTxnScreen)} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
       <Stack.Screen
         name="Login"
         component={LoginScreen}
         options={{ presentation: 'modal' }}
       />
-      <Stack.Screen name="Signup" component={SignupScreen} />
+      <Stack.Screen name="Signup" component={themed('Signup', SignupScreen)} />
     </Stack.Navigator>
   );
 }

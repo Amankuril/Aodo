@@ -20,7 +20,7 @@ describe('bottom tabs and the 99 Store', () => {
   });
 
   test('the 99 Store is a stack screen above the tabs, which the Food tab section opens', () => {
-    expect(nav).toMatch(/<Stack\.Screen name="Store99" component=\{Store99Screen\}/);
+    expect(nav).toMatch(/<Stack\.Screen name="Store99" component=\{(themed\('Store99', )?Store99Screen\)?\}/);
     expect(read('screens/HomeScreen.js')).toMatch(/heading\([^)]*'Store99'[^)]*\)/);
   });
 
