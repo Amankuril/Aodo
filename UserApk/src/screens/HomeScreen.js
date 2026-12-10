@@ -10,11 +10,12 @@ import {
   Dimensions,
   AppState,
   Linking,
+  StatusBar,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Animated, { useSharedValue, useAnimatedScrollHandler, useAnimatedStyle, runOnJS, interpolate, Extrapolation, withTiming, Easing, FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import {
   MapPin,
   ChevronDown,
@@ -70,7 +71,7 @@ import AppRefreshControl from '../components/AppRefreshControl';
 import { usePullRefresh } from '../hooks/usePullRefresh';
 import { Skeleton, EmptyState, ErrorState, BottomSheet, Btn } from '../components/Kit';
 import CustomizeSheet from '../components/CustomizeSheet';
-import { VerticalTint, ModuleIcon, ModuleUnderline, HeroBackdrop, RotatingHint, HeroFloaters } from '../components/Premium';
+import { VerticalTint, ModuleIcon, HeroBackdrop, RotatingHint, HeroFloaters } from '../components/Premium';
 import { markHomeReady, locationAskSettled } from '../utils/startup';
 import { setActiveService, getActiveService, subscribeActiveService } from '../navigation/activeService';
 import { useHomeModule, selectModule, setHeroVisible, warmModule, setModuleReady, resetHomeModule, getHomeModuleKey, whenModuleReady } from '../navigation/homeModule';
@@ -157,6 +158,17 @@ function DeferIf({ on, height, delay, children }) {
   return on ? <Later height={height} delay={delay}>{children}</Later> : <>{children}</>;
 }
 
+/**
+ * Light status bar icons while the dark hero header is behind them; once it has scrolled away (the status bar then sits on the page colour)
+ * the theme's own style comes back. Mounted only while Home is the screen in front, so every other screen keeps the app-wide style (App.js).
+ */
+const HomeStatusBar = React.memo(function HomeStatusBar({ isDark }) {
+  const focused = useIsFocused();
+  const hero = useHomeModule(st => st.hero);
+  if (!focused) return null;
+  return <StatusBar barStyle={hero || isDark ? 'light-content' : 'dark-content'} animated />;
+});
+
 /** Isolated Back-to-top pill so cart-count changes only re-render this small overlay, never the entire tab list. */
 const BackToTopPill = React.memo(function BackToTopPill({ visible, service, tabTop, onPress }) {
   const s = useThemedStyles(makeStyles);
@@ -224,6 +236,10 @@ const HomeHeroHeader = React.memo(function HomeHeroHeader({
   const activeService = (modules.find(m => m.key === activeModuleKey) || modules[0]).service;
   // the pin on the white location disc: the open module's colour, darkened until it shows on white
   const pinColor = useMemo(() => inkOn((colors.verticals[moduleKey(activeService)] || colors.verticals.food).color, '#FFFFFF'), [colors, activeService]);
+  // each module's colour as it reads on the white segment that marks the open one
+  const inkOf = useMemo(() => Object.fromEntries(modules.map(m => [m.key, inkOn(m.color, '#FFFFFF')])), [modules]);
+  // up to three modules sit icon-beside-label; four would not fit a 360 dp phone that way, so then the icon goes above
+  const stacked = modules.length > 3;
   const [slots, setSlots] = useState({});
   const hx = useSharedValue(0);
   const hw = useSharedValue(0);
@@ -302,16 +318,16 @@ const HomeHeroHeader = React.memo(function HomeHeroHeader({
         </Animated.Text>
 
         <View style={s.topRow}>
-          <Press style={s.locPill} onPress={onOpenAddresses}>
+          <Press style={s.locPill} onPress={onOpenAddresses} accessibilityRole="button" accessibilityLabel={`Delivery location, ${addressTitle}. Change`}>
             <View style={s.locIconCircle}>
-              <MapPin size={16} color={pinColor} fill={pinColor} />
+              <MapPin size={17} color={pinColor} fill={pinColor} strokeWidth={2} />
             </View>
-            <View style={{ flex: 1, marginLeft: 8 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+            <View style={s.locTextCol}>
+              <View style={s.locTitleRow}>
                 <Text style={s.locTitle} numberOfLines={1}>
                   {addressTitle}
                 </Text>
-                <ChevronDown size={14} color="#FFFFFF" />
+                <ChevronDown size={16} color="#FFFFFF" strokeWidth={2.4} />
               </View>
               <Text style={s.locSub} numberOfLines={1}>
                 {addressSub}
@@ -326,50 +342,49 @@ const HomeHeroHeader = React.memo(function HomeHeroHeader({
             accessibilityRole="button"
             accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {isDark ? <Sun size={18} color="#FFFFFF" /> : <Moon size={18} color="#FFFFFF" />}
+            {isDark ? <Sun size={19} color="#FFFFFF" strokeWidth={2} /> : <Moon size={19} color="#FFFFFF" strokeWidth={2} />}
           </Press>
           <Press style={s.hdrIcon} onPress={onOpenNotifications} accessibilityRole="button" accessibilityLabel="Notifications">
-            <Bell size={18} color="#FFFFFF" />
+            <Bell size={19} color="#FFFFFF" strokeWidth={2} />
           </Press>
         </View>
 
-        <View ref={modulesRef} collapsable={false} style={s.moduleGlassBar}>
+        {/* the module switch: a segmented control; a white segment slides under the open module, which wears its own colour on it */}
+        <View ref={modulesRef} collapsable={false} style={s.moduleGlassBar} accessibilityRole="tablist">
           {slot ? <Animated.View pointerEvents="none" style={[s.moduleLit, litStyle]} /> : null}
           {modules.map(m => {
             const isActive = activeModuleKey === m.key;
             const Icon = m.icon;
             return (
-              <React.Fragment key={m.key}>
-                {m.key !== modules[0].key ? <View style={s.moduleDivider} /> : null}
-                <Press
-                  onPressIn={() => handleTabTouch(m)}
-                  onPress={() => handleTabTouch(m)}
-                  onLayout={e => onSlot(m.key, e)}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: isActive }}
-                  accessibilityHint={m.disabled ? 'Coming soon' : undefined}
+              <Press
+                key={m.key}
+                onPressIn={() => handleTabTouch(m)}
+                onPress={() => handleTabTouch(m)}
+                onLayout={e => onSlot(m.key, e)}
+                accessibilityRole="tab"
+                accessibilityLabel={m.title}
+                accessibilityState={{ selected: isActive }}
+                accessibilityHint={m.disabled ? 'Coming soon' : undefined}
+                style={[
+                  s.modulePillItem,
+                  stacked && s.modulePillItemStacked,
+                  isActive && !slot && s.modulePillItemActive,
+                  m.disabled && { opacity: 0.45 },
+                ]}
+              >
+                <ModuleIcon icon={Icon} size={stacked ? 18 : 17} active={isActive} heroActive={heroActive} color={inkOf[m.key]} motion={m.motion} />
+                <Text
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={1.2}
                   style={[
-                    s.modulePillItem,
-                    isActive && !slot && s.modulePillItemActive,
-                    m.disabled && { opacity: 0.45 },
+                    s.moduleText,
+                    stacked && s.moduleTextStacked,
+                    isActive ? [s.moduleTextActive, { color: inkOf[m.key] }] : s.moduleTextInactive,
                   ]}
                 >
-                  <View style={s.moduleIconBox}>
-                    <ModuleIcon icon={Icon} size={17} active={isActive} heroActive={heroActive} color={m.color} motion={m.motion} />
-                  </View>
-                  <Text
-                    style={[
-                      s.moduleText,
-                      isActive
-                        ? [s.moduleTextActive, { color: '#FFFFFF' }]
-                        : s.moduleTextInactive,
-                    ]}
-                  >
-                    {m.title}
-                  </Text>
-                  <ModuleUnderline active={isActive} style={[s.moduleUnderline, { backgroundColor: m.color }]} />
-                </Press>
-              </React.Fragment>
+                  {m.title}
+                </Text>
+              </Press>
             );
           })}
         </View>
@@ -2002,6 +2017,7 @@ export default function HomeScreen() {
       />
 
       <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top, backgroundColor: colors.bg, zIndex: 25 }, statusFillStyle]} />
+      <HomeStatusBar isDark={isDark} />
 
 
       <CartBarSlot bottomOffset={tabTop + 10} />
@@ -2077,16 +2093,19 @@ const makeStyles = colors => StyleSheet.create({
   },
   heroBg: {
     width: '100%',
-    paddingBottom: 12,
+    paddingBottom: 16,
     borderBottomLeftRadius: 28,
     borderBottomRightRadius: 28,
     overflow: 'hidden',
   },
   greeting: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '600',
-    marginBottom: 8,
+    color: 'rgba(255, 255, 255, 0.86)',
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '500',
+    letterSpacing: 0.2,
+    marginTop: 4,
+    marginBottom: 6,
     paddingHorizontal: 16,
     textShadowColor: 'rgba(0,0,0,0.35)',
     textShadowRadius: 4,
@@ -2095,44 +2114,53 @@ const makeStyles = colors => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    gap: 10,
+    gap: 8,
   },
+  // the delivery location: no box around it, just the pin disc and two lines, so it reads as the screen's title
   locPill: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.22)',
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.35)',
+    minHeight: 44,
+    paddingRight: 4,
   },
   locIconCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
+    shadowColor: '#000000',
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
   },
+  locTextCol: { flex: 1, marginLeft: 10 },
+  locTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   locTitle: {
+    flexShrink: 1,
     color: '#FFFFFF',
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 17,
+    lineHeight: 22,
+    fontWeight: '700',
+    letterSpacing: -0.2,
   },
   locSub: {
-    color: 'rgba(255, 255, 255, 0.85)',
-    fontSize: 11,
+    marginTop: 1,
+    color: 'rgba(255, 255, 255, 0.78)',
+    fontSize: 12,
+    lineHeight: 16,
     fontWeight: '500',
   },
   hdrIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.22)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.35)',
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(255, 255, 255, 0.32)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -2185,58 +2213,65 @@ const makeStyles = colors => StyleSheet.create({
     borderColor: '#FFFFFF',
   },
 
-  /* 4 modules DARK GLASS PILL BAR */
+  /* the module switch: a frosted segmented control with a sliding white segment */
   moduleGlassBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: 'rgba(18, 18, 22, 0.72)',
+    backgroundColor: 'rgba(12, 12, 16, 0.38)',
     marginHorizontal: 16,
-    marginTop: 16,
-    borderRadius: 18,
+    marginTop: 14,
+    borderRadius: 16,
     padding: 4,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.18)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(255, 255, 255, 0.26)',
   },
   modulePillItem: {
     flex: 1,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 6,
-    borderRadius: 14,
-    position: 'relative',
+    gap: 6,
+    minHeight: 44,
+    paddingHorizontal: 6,
+    borderRadius: 12,
+  },
+  modulePillItemStacked: {
+    flexDirection: 'column',
+    gap: 3,
+    minHeight: 52,
   },
   modulePillItemActive: {
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    backgroundColor: '#FFFFFF',
   },
   moduleLit: {
     position: 'absolute',
     top: 4,
     bottom: 4,
     left: 0,
-    borderRadius: 14,
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
-  },
-  moduleIconBox: {
-    marginBottom: 2,
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#000000',
+    shadowOpacity: 0.16,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
   },
   moduleText: {
+    flexShrink: 1,
+    fontSize: 13,
+    lineHeight: 18,
+    letterSpacing: 0.1,
+  },
+  moduleTextStacked: {
     fontSize: 11,
+    lineHeight: 14,
   },
   moduleTextActive: {
     fontWeight: '700',
   },
   moduleTextInactive: {
-    color: '#D1D5DB',
-    fontWeight: '500',
-  },
-  moduleUnderline: {
-    position: 'absolute',
-    bottom: 2,
-    left: 12,
-    right: 12,
-    height: 2.5,
-    borderRadius: 2,
+    color: 'rgba(255, 255, 255, 0.88)',
+    fontWeight: '600',
   },
 
   stickyBlock: { backgroundColor: colors.bg, paddingBottom: 2 },
@@ -2390,7 +2425,6 @@ const makeStyles = colors => StyleSheet.create({
   },
 
   /* PROMO BANNER */
-  moduleDivider: { width: 1, height: 30, backgroundColor: 'rgba(255,255,255,0.28)' },
   promoBanner: {
     borderRadius: 18,
     padding: 14,

@@ -10,8 +10,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import LinearGradient from 'react-native-linear-gradient';
+import { useBottomSpace, TAB_BAR_H } from '../utils/safeArea';
 import {
   House,
   ClipboardList,
@@ -131,8 +130,10 @@ const themed = (name, Screen) => {
 };
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
-const BAR_PAD = 6;
-const PILL_GAP = 3; // the pill is a little narrower than its slot, so it floats inside the bar
+const BAR_PAD = 8; // the bar's side padding: the tabs share what is left equally
+const IND_W = 56; // the capsule that slides behind the active tab's icon
+const IND_H = 30;
+const IND_TOP = 6;
 const tabIcons = {
   Home: House,
   Orders: ClipboardList,
@@ -151,7 +152,7 @@ const TabItem = React.memo(function TabItem({ route, focused, open, v, x, index 
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const Icon = tabIcons[route.name] || House;
-  // The tab under the sliding pill is white (the pill is solid), the others grey. Both colours are drawn, one over the other, and cross-faded
+  // The tab over the sliding capsule wears the module's ink, the others grey. Both colours are drawn, one over the other, and cross-faded
   // by how close the pill is (the same shared value that moves it, on the UI thread). Colouring by `focused` (React state, which only changes
   // after the new screen has been drawn) left the tab being left white on a white bar in light mode (it vanished) while the pill was already
   // on the next one (whose grey label sat on orange); dark mode hid it because the bar there is dark.
@@ -168,13 +169,14 @@ const TabItem = React.memo(function TabItem({ route, focused, open, v, x, index 
     if (focused) pop.value = withSequence(withTiming(1, { duration: 110 }), withSpring(0, { damping: 7, stiffness: 260, mass: 0.6 }));
   }, [focused, pop]);
   const iconAnim = useAnimatedStyle(() => ({
-    transform: [{ translateY: -3 * pop.value }, { scale: 1 + 0.28 * pop.value }, { rotate: `${-8 * pop.value}deg` }],
+    transform: [{ translateY: -1.5 * pop.value }, { scale: 1 + 0.14 * pop.value }],
   }));
 
   // The tab switches the instant the finger lands, not when it lifts, so even the lightest touch feels immediate.
   // onPress is kept for screen readers (their double-tap never sends a press-in); `pressed` stops one touch from firing twice,
   // however long the finger stays down. There is no time lock: quick taps from tab to tab must all count.
   const pressed = useRef(false);
+  const label = route.name === 'Catalog' ? 'Services' : route.name;
   const fire = () => {
     if (focused) return; // already here: nothing to switch, no buzz
     open(route.name, index);
@@ -200,24 +202,28 @@ const TabItem = React.memo(function TabItem({ route, focused, open, v, x, index 
       onPress={onRelease}
       accessibilityRole="tab"
       accessibilityState={{ selected: focused }}
-      accessibilityLabel={route.name === 'Catalog' ? 'Services' : route.name}
+      accessibilityLabel={label}
     >
       <Animated.View style={[s.tabLayer, greyLayer]}>
-        {/* the icon is drawn once into a GPU texture: the pill's spring changes the opacity of these layers every frame, and without the
+        {/* the icon is drawn once into a GPU texture: the capsule's spring changes the opacity of these layers every frame, and without the
             texture Android re-recorded each SVG every frame (3-11 ms per icon, 30-40 ms frames measured 28 Nov) */}
-        <Animated.View style={iconAnim} renderToHardwareTextureAndroid>
-          <Icon size={20} color={colors.textSecondary} strokeWidth={1.9} fill="none" />
-        </Animated.View>
-        <Text style={[s.label, { color: colors.textSecondary }]} numberOfLines={1}>
-          {route.name}
+        <View style={s.iconSlot}>
+          <Animated.View style={iconAnim} renderToHardwareTextureAndroid>
+            <Icon size={22} color={colors.textSecondary} strokeWidth={1.9} fill="none" />
+          </Animated.View>
+        </View>
+        <Text style={[s.label, { color: colors.textSecondary }]} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+          {label}
         </Text>
       </Animated.View>
       <Animated.View pointerEvents="none" style={[s.tabLayer, StyleSheet.absoluteFill, whiteLayer]}>
-        <Animated.View style={iconAnim} renderToHardwareTextureAndroid>
-          <Icon size={20} color={v.on} strokeWidth={2.2} fill={route.name === 'Wishlist' ? v.on : 'none'} />
-        </Animated.View>
-        <Text style={[s.label, s.labelOn, { color: v.on }]} numberOfLines={1}>
-          {route.name}
+        <View style={s.iconSlot}>
+          <Animated.View style={iconAnim} renderToHardwareTextureAndroid>
+            <Icon size={22} color={v.ink} strokeWidth={2.3} fill={route.name === 'Wishlist' ? v.ink : 'none'} />
+          </Animated.View>
+        </View>
+        <Text style={[s.label, s.labelOn, { color: v.ink }]} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+          {label}
         </Text>
       </Animated.View>
     </Press>
@@ -240,12 +246,14 @@ const TAB_ORDER = ['Home', 'Catalog', 'Category', 'Orders', 'Wishlist', 'Booking
 function TabBar({ state, navigation }) {
   const { user, requireAuth } = useAuth();
   const s = useThemedStyles(makeStyles);
-  const insets = useSafeAreaInsets();
+  // The bar is docked to the bottom edge and reaches down behind the system navigation bar; its top edge sits exactly at `tabTop`
+  // (utils/safeArea), the line every list, cart bar and floating pill already keeps clear of.
+  const { tabTop } = useBottomSpace();
   // the bar wears the colour of the service the customer is browsing (the admin sets one per module)
   const { colors } = useTheme();
   const service = useActiveService();
   const mod = colors.verticals[moduleKey(service)] || colors.verticals.food;
-  const v = useMemo(() => ({ color: mod.color, dark: mod.dark, tint: mod.tint, ink: mod.ink, on: mod.onColor }), [mod]);
+  const v = useMemo(() => ({ color: mod.color, tint: mod.tint, ink: mod.ink }), [mod]);
   const here = state.routeNames[state.index];
   const names = useMemo(() => {
     const base = BARS[service] || BARS.food;
@@ -281,8 +289,8 @@ function TabBar({ state, navigation }) {
   openRef.current = open;
   const press = useCallback((name, i) => openRef.current(name, i), []);
   const pill = useAnimatedStyle(() => ({
-    // the spring overshoots; at the first / last tab that threw the pill out past the edge of the bar, so the position is clamped to the tabs
-    transform: [{ translateX: BAR_PAD + PILL_GAP + Math.min(Math.max(x.value, 0), n - 1) * slot }],
+    // the spring overshoots; at the first / last tab that threw the capsule out past the edge of the bar, so the position is clamped to the tabs
+    transform: [{ translateX: BAR_PAD + (slot - IND_W) / 2 + Math.min(Math.max(x.value, 0), n - 1) * slot }],
   }), [n, slot]);
   // Draw the other tabs once, quietly, a few seconds after the app opens (one at a time), so the first visit to Orders / Wishlist /
   // Profile is a switch, not a build. They sit frozen until opened.
@@ -299,12 +307,8 @@ function TabBar({ state, navigation }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <View style={[s.bar, { bottom: Math.max(insets.bottom, 8) + 4, shadowColor: v.color }]} onLayout={e => setW(e.nativeEvent.layout.width)}>
-      {slot > 0 ? (
-        <Animated.View pointerEvents="none" style={[s.pill, { width: slot - PILL_GAP * 2, shadowColor: v.color }, pill]}>
-          <LinearGradient colors={[v.color, v.dark]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.pillFill} />
-        </Animated.View>
-      ) : null}
+    <View style={[s.bar, { height: tabTop, paddingBottom: tabTop - TAB_BAR_H }]} onLayout={e => setW(e.nativeEvent.layout.width)}>
+      {slot > 0 ? <Animated.View pointerEvents="none" style={[s.pill, { backgroundColor: v.tint }, pill]} /> : null}
       {shown.map((r, i) => {
         const focused = at === i;
         return (
@@ -464,39 +468,35 @@ function AppStack() {
 }
 const makeStyles = colors => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.surface },
+  // docked: full width, a hairline and a soft shadow above, the system navigation bar's space below the tabs (paddingBottom, set inline)
   bar: {
     position: 'absolute',
-    left: 20,
-    right: 20,
-    height: 54,
-    borderRadius: 20,
+    left: 0,
+    right: 0,
+    bottom: 0,
     backgroundColor: colors.surface,
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
+    alignItems: 'flex-start',
     paddingHorizontal: BAR_PAD,
-    borderWidth: 1,
-    borderColor: colors.borderLight,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.3,
-    shadowRadius: 22,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+    shadowColor: '#000000',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: -2 },
+    elevation: 16,
   },
   pill: {
     position: 'absolute',
     left: 0,
-    top: 6,
-    height: 42,
-    borderRadius: 15,
-    shadowOpacity: 0.45,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 6,
+    top: IND_TOP,
+    width: IND_W,
+    height: IND_H,
+    borderRadius: IND_H / 2,
   },
-  pillFill: { flex: 1, borderRadius: 15 },
-  tab: { flex: 1, height: 54, alignItems: 'center', justifyContent: 'center', gap: 0, paddingBottom: 2 },
-  tabLayer: { alignItems: 'center', justifyContent: 'center', paddingBottom: 2 },
-  label: { fontSize: 10, fontWeight: '500' },
-  labelOn: { fontWeight: '600' },
+  tab: { flex: 1, height: TAB_BAR_H, alignItems: 'center' },
+  tabLayer: { alignItems: 'center', paddingTop: IND_TOP },
+  iconSlot: { width: IND_W, height: IND_H, alignItems: 'center', justifyContent: 'center' },
+  label: { marginTop: 2, fontSize: 11, lineHeight: 14, fontWeight: '500', letterSpacing: 0.1 },
+  labelOn: { fontWeight: '700' },
 });
