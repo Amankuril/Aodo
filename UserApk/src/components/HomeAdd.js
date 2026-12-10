@@ -116,7 +116,7 @@ export default function HomeAdd({ dish, store, onChoose, variant = 'circle', clo
       <Press bounce style={s.refAddCapsule} onPress={onAdd} accessibilityLabel={`Add ${dish.name}`}>
         <Text style={s.refAddText}>Add</Text>
         <View style={s.refAddPlusCircle}>
-          <Plus size={11} color="#008374" strokeWidth={3} />
+          <Plus size={11} color={colors.primary} strokeWidth={3} />
         </View>
       </Press>
     );
@@ -298,11 +298,11 @@ const makeStyles = colors => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#008374',
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 4,
     paddingHorizontal: 10,
-    shadowColor: '#008374',
+    shadowColor: colors.primary,
     shadowOpacity: 0.3,
     shadowRadius: 4,
     elevation: 2,
@@ -312,14 +312,14 @@ const makeStyles = colors => StyleSheet.create({
     width: 15,
     height: 15,
     borderRadius: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.onPrimary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   productStepperCapsule: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#008374',
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingHorizontal: 4,
     paddingVertical: 2,

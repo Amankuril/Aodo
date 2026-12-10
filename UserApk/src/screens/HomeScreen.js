@@ -38,7 +38,8 @@ import {
   IndianRupee,
   Zap,
 } from 'lucide-react-native';
-import { DeferredTheme, ModuleTheme, useTheme, useThemedStyles, radius, shadow } from '../theme';
+import { DeferredTheme, ModuleTheme, moduleKey, useTheme, useThemedStyles, radius, shadow } from '../theme';
+import { inkOn } from '../theme/colorMath';
 import { useBottomSpace } from '../utils/safeArea';
 import { listCatalog } from '../api/services';
 import ServicesHome from '../components/ServicesHome';
@@ -221,6 +222,8 @@ const HomeHeroHeader = React.memo(function HomeHeroHeader({
   const activeModuleKey = useHomeModule(st => st.key);
   const heroActive = useHomeModule(st => st.hero);
   const activeService = (modules.find(m => m.key === activeModuleKey) || modules[0]).service;
+  // the pin on the white location disc: the open module's colour, darkened until it shows on white
+  const pinColor = useMemo(() => inkOn((colors.verticals[moduleKey(activeService)] || colors.verticals.food).color, '#FFFFFF'), [colors, activeService]);
   const [slots, setSlots] = useState({});
   const hx = useSharedValue(0);
   const hw = useSharedValue(0);
@@ -301,7 +304,7 @@ const HomeHeroHeader = React.memo(function HomeHeroHeader({
         <View style={s.topRow}>
           <Press style={s.locPill} onPress={onOpenAddresses}>
             <View style={s.locIconCircle}>
-              <MapPin size={16} color="#FF6B00" fill="#FF6B00" />
+              <MapPin size={16} color={pinColor} fill={pinColor} />
             </View>
             <View style={{ flex: 1, marginLeft: 8 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
@@ -2375,7 +2378,7 @@ const makeStyles = colors => StyleSheet.create({
   rupeeIcon: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#854D0E',
+    color: colors.primaryInk,
   },
 
   /* PROMO BANNER */
@@ -2410,7 +2413,7 @@ const makeStyles = colors => StyleSheet.create({
     marginTop: 10,
   },
   orderNowText: {
-    color: '#7E22CE',
+    color: colors.primaryInk,
     fontSize: 11,
     fontWeight: '600',
   },
@@ -2602,13 +2605,13 @@ const makeStyles = colors => StyleSheet.create({
     position: 'absolute',
     top: 6,
     left: 6,
-    backgroundColor: '#0C8340',
+    backgroundColor: colors.primary,
     borderRadius: 4,
     paddingHorizontal: 5,
     paddingVertical: 2,
   },
   discountBadgeText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 9,
     fontWeight: '600',
   },
@@ -2635,14 +2638,14 @@ const makeStyles = colors => StyleSheet.create({
   },
   gridAddBtn: {
     borderWidth: 1.5,
-    borderColor: '#0C8340',
+    borderColor: colors.primaryInk,
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 4,
     backgroundColor: colors.surface,
   },
   gridAddBtnText: {
-    color: '#0C8340',
+    color: colors.primaryInk,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -2709,17 +2712,17 @@ const makeStyles = colors => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#008374',
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 4,
     paddingHorizontal: 10,
-    shadowColor: '#008374',
+    shadowColor: colors.primary,
     shadowOpacity: 0.3,
     shadowRadius: 4,
     elevation: 2,
   },
   refAddText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 11,
     fontWeight: '600',
   },
@@ -2727,7 +2730,7 @@ const makeStyles = colors => StyleSheet.create({
     width: 15,
     height: 15,
     borderRadius: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.onPrimary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -2735,7 +2738,7 @@ const makeStyles = colors => StyleSheet.create({
   productStepperCapsule: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#008374',
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingHorizontal: 4,
     paddingVertical: 2,
@@ -2748,7 +2751,7 @@ const makeStyles = colors => StyleSheet.create({
     justifyContent: 'center',
   },
   productStepQty: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 11,
     fontWeight: '700',
     minWidth: 16,

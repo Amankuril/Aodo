@@ -17,8 +17,6 @@ import { radius, shadow, useTheme, useThemedStyles, useVertical } from '../theme
 import Press from './Pressable';
 import { useCart } from '../navigation/CartContext';
 import { useAuth } from '../navigation/AuthContext';
-export const brandGradient = ['#FF7A1A', '#FF5100'];
-export const gold = brandGradient;
 
 /** `service` ('food' | 'taxi' | 'grocery') paints the button in that service's colour with its own text colour (dark on yellow). */
 export function PrimaryButton({ title, onPress, disabled, style, textStyle, icon: Icon, service }) {

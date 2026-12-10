@@ -761,7 +761,7 @@ export const makeAuthStyles = colors => StyleSheet.create({
     width: 200,
     height: 200,
     borderRadius: 100,
-    backgroundColor: 'rgba(255, 107, 0, 0.14)',
+    backgroundColor: colors.primaryGlow,
   },
   glowBottomLeft: {
     position: 'absolute',
@@ -794,9 +794,9 @@ export const makeAuthStyles = colors => StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 12,
-    backgroundColor: 'rgba(255, 107, 0, 0.15)',
+    backgroundColor: colors.primaryGlow,
     borderWidth: 1,
-    borderColor: 'rgba(255, 107, 0, 0.35)',
+    borderColor: colors.primary,
   },
   brand: { color: '#fff', fontSize: 26, fontWeight: '700', marginTop: 14 },
   brandSub: {

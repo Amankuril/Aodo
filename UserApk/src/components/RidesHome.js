@@ -6,6 +6,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import RIDE_ART from '../assets/rides';
 import { Bike, Car, CarTaxiFront, ChevronRight, Clock, Home, Briefcase, MapPin, Navigation, Package, Pencil, Search, User, ArrowRight } from 'lucide-react-native';
 import { radius, shadow, useTheme, useThemedStyles, useVertical } from '../theme';
+import { alpha, inkOn, mix } from '../theme/colorMath';
 import Press from './Pressable';
 import NetImage from './NetImage';
 import { Skeleton, EmptyState, ErrorState } from './Kit';
@@ -465,16 +466,35 @@ export function ParcelCard({ onPress }) {
   );
 }
 
-// The look of the Rides tab's service area: pastel cards with the picture of what they book. The colours belong to the pictures, so they
-// stay the same in light and dark mode (the words on them use INK, never the theme's text colour).
+// The look of the Rides tab's service area: cards with the picture of what they book, washed in the Rides colour the admin picks (pale in
+// light mode, deep glass with a bar of the colour in dark mode). The words on the pale cards use INK, a fixed night blue that reads on
+// any pale wash; on the deep cards they are white.
 const INK = '#14213D';
-// In dark mode each tile is a dark glass card in its own colour (Bike stays the bright one), with a bar of that colour along the bottom.
+const NAVY = '#0E1736';
 const GLASS_EDGE = 'rgba(255,255,255,0.14)';
+/** Every colour of the Rides cards, worked out from the one Rides colour (see theme/colorMath). */
+const rideLook = (c, isDark) => {
+  const pale = [mix(c, '#FFFFFF', 0.9), mix(c, '#FFFFFF', 0.76)];
+  const wash = isDark ? [mix(c, NAVY, 0.8), mix(c, NAVY, 0.94)] : pale;
+  return {
+    tile: isDark ? { colors: [mix(c, NAVY, 0.6), mix(c, NAVY, 0.85)], edge: alpha(c, 0.5), bar: c, ink: '#FFFFFF' } : { colors: pale, edge: mix(c, '#FFFFFF', 0.62) },
+    wash,
+    edge: isDark ? GLASS_EDGE : pale[1],
+    // the colour as words on the wash (>= 4.5:1)
+    accent: inkOn(c, ...wash),
+    pop: isDark ? [mix(c, NAVY, 0.62), mix(c, NAVY, 0.82), mix(c, NAVY, 0.94)] : [mix(c, '#FFFFFF', 0.9), mix(c, '#FFFFFF', 0.83), mix(c, '#FFFFFF', 0.76)],
+  };
+};
+export const useRideLook = () => {
+  const { colors, isDark } = useTheme();
+  const c = colors.verticals.taxi.color;
+  return useMemo(() => rideLook(c, isDark), [c, isDark]);
+};
 const SERVICE_TILES = [
-  { key: 'bikeTaxi', label: 'Bike', art: 'bike', colors: ['#FFF4E5', '#FFE1BC'], edge: '#FFD6A0', dark: { colors: ['#FFD98A', '#F5A524'], edge: 'rgba(255,214,138,0.7)', bar: '#FACC15', ink: INK } },
-  { key: 'parcel', label: 'Parcel', art: 'parcel', colors: ['#EEF4FF', '#D9E6FF'], edge: '#C6D8FF', dark: { colors: ['#2347A8', '#0F1838'], edge: 'rgba(96,165,250,0.5)', bar: '#3B82F6', ink: '#FFFFFF' } },
-  { key: 'outstation', label: 'Outstation', art: 'car', colors: ['#E9F8EC', '#D2F0DA'], edge: '#BCE6C8', dark: { colors: ['#14604A', '#0A2420'], edge: 'rgba(52,211,153,0.45)', bar: '#10B981', ink: '#FFFFFF' } },
-  { key: 'rental', label: 'Rental', art: 'car', colors: ['#F1EDFF', '#DFD8FB'], edge: '#D0C7F6', dark: { colors: ['#5B2BA8', '#1F103A'], edge: 'rgba(167,139,250,0.5)', bar: '#8B5CF6', ink: '#FFFFFF' } },
+  { key: 'bikeTaxi', label: 'Bike', art: 'bike' },
+  { key: 'parcel', label: 'Parcel', art: 'parcel' },
+  { key: 'outstation', label: 'Outstation', art: 'car' },
+  { key: 'rental', label: 'Rental', art: 'car' },
 ];
 
 /**
@@ -484,15 +504,16 @@ const SERVICE_TILES = [
 export function RideServiceTiles({ services, onService }) {
   const s = useThemedStyles(makeStyles);
   const { isDark } = useTheme();
+  const look = useRideLook();
   const on = SERVICE_TILES.filter(t => services?.[t.key] !== false);
   if (!on.length) return null;
   return (
     <View style={s.svcRow} accessibilityRole="menu">
       {on.map(t => {
-        const d = isDark ? t.dark : null;
+        const d = isDark ? look.tile : null;
         return (
         <Press key={t.key} feel onPress={() => onService(t.key)} accessibilityRole="button" accessibilityLabel={t.soon ? `${t.label}, coming soon` : t.label} style={s.svcPress}>
-          <LinearGradient colors={d ? d.colors : t.colors} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={[s.svcTile, { borderColor: d ? d.edge : t.edge }, d && { shadowColor: d.bar, shadowOpacity: 0.35, shadowRadius: 10 }]}>
+          <LinearGradient colors={look.tile.colors} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={[s.svcTile, { borderColor: look.tile.edge }, d && { shadowColor: d.bar, shadowOpacity: 0.35, shadowRadius: 10 }]}>
             <Image source={RIDE_ART[t.art]} resizeMode="contain" style={s.svcImg} />
             <Text style={[s.svcLabel, d && { color: d.ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t.label}</Text>
             {d ? <View style={[s.svcBar, { backgroundColor: d.bar }]} /> : null}
@@ -516,40 +537,42 @@ export function RideServiceTiles({ services, onService }) {
 export function RidesPromoBanner({ onPress }) {
   const s = useThemedStyles(makeStyles);
   const { colors, isDark } = useTheme();
+  const look = useRideLook();
   const ink = isDark ? colors.text : INK;
   return (
-    <LinearGradient colors={isDark ? ['#1B1F2E', '#0D0F18'] : ['#FFF6EA', '#FFE2C2']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.promo, isDark && { borderColor: GLASS_EDGE }]}>
+    <LinearGradient colors={look.wash} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.promo, { borderColor: look.edge }]}>
       <Svg style={StyleSheet.absoluteFill} viewBox="0 0 340 132" preserveAspectRatio="xMidYMid slice">
         <Path d="M214 128 L214 78 L226 78 L226 128 Z M228 128 L228 54 L244 54 L244 128 Z M246 128 L246 90 L258 90 L258 128 Z M260 128 L260 66 L276 66 L276 128 Z M278 128 L278 96 L292 96 L292 128 Z M294 128 L294 74 L308 74 L308 128 Z" fill="#7FA6DB" opacity="0.28" />
-        <Path d="M170 92 C 196 40, 252 36, 276 52" stroke="#F26A1B" strokeWidth="1.6" strokeDasharray="5 5" fill="none" />
-        <Circle cx="170" cy="92" r="3" fill="#F26A1B" />
-        <Path d="M276 22 C268 22 262 28 262 36 C262 46 276 58 276 58 C276 58 290 46 290 36 C290 28 284 22 276 22 Z" fill="#F26A1B" />
-        <Circle cx="276" cy="36" r="5" fill="#FFFFFF" />
+        <Path d="M170 92 C 196 40, 252 36, 276 52" stroke={look.accent} strokeWidth="1.6" strokeDasharray="5 5" fill="none" />
+        <Circle cx="170" cy="92" r="3" fill={look.accent} />
+        <Path d="M276 22 C268 22 262 28 262 36 C262 46 276 58 276 58 C276 58 290 46 290 36 C290 28 284 22 276 22 Z" fill={look.accent} />
+        <Circle cx="276" cy="36" r="5" fill={look.wash[0]} />
       </Svg>
       <Image source={RIDE_ART.carBanner} resizeMode="contain" style={s.promoCar} />
       <View style={s.promoText}>
         <Text style={[s.promoTitle, { color: ink }]}>Ride Smart</Text>
-        <Text style={[s.promoTitle, { color: isDark ? '#FACC15' : '#F26A1B' }]}>Travel More!</Text>
+        <Text style={[s.promoTitle, { color: look.accent }]}>Travel More!</Text>
         <Text style={[s.promoSub, { color: ink }]}>From city rides to long trips, we have got you covered.</Text>
-        <Press feel onPress={onPress} accessibilityRole="button" accessibilityLabel="Explore services. Plan a ride" style={[s.promoBtn, isDark && { backgroundColor: '#FACC15' }]}>
+        <Press feel onPress={onPress} accessibilityRole="button" accessibilityLabel="Explore services. Plan a ride" style={[s.promoBtn, isDark && { backgroundColor: look.accent }]}>
           <Text style={[s.promoBtnText, isDark && { color: INK }]}>Explore Services</Text>
-          <ArrowRight size={14} color={isDark ? INK : '#FFFFFF'} strokeWidth={2.6} />
+          <ArrowRight size={14} color={isDark ? INK : s.promoBtnText.color} strokeWidth={2.6} />
         </Press>
       </View>
     </LinearGradient>
   );
 }
 
-// The Rides banner slides: the app's own pictures on a light or a dark wash, so they follow the theme (an uploaded banner is one fixed picture).
+// The Rides banner slides: the app's own pictures on a wash of the Rides colour, light or dark (an uploaded banner is one fixed picture).
 const SLIDES = [
-  { key: 'ride', service: null, title: 'Ride Smart', hot: 'Travel More!', sub: 'From city rides to long trips, we have got you covered.', cta: 'Explore Services', art: 'carBanner', light: ['#FFF6EA', '#FFE2C2'], dark: ['#1B1F2E', '#0D0F18'], accentL: '#F26A1B', accentD: '#FACC15' },
-  { key: 'parcel', service: 'parcel', title: 'Send a parcel', hot: 'Across the city', sub: 'Pick-up and drop at your door, tracked live.', cta: 'Send now', art: 'parcelBig', light: ['#EDF3FF', '#D6E4FF'], dark: ['#1B2B63', '#0E1530'], accentL: '#1D4ED8', accentD: '#60A5FA' },
-  { key: 'bike', service: 'bikeTaxi', title: 'Bike Taxi', hot: 'Beat the traffic', sub: 'Quick and affordable rides, a tap away.', cta: 'Book now', art: 'bikeBig', light: ['#FFF3E4', '#FFE0BB'], dark: ['#2E2813', '#141A2A'], accentL: '#E8590C', accentD: '#FACC15' },
+  { key: 'ride', service: null, title: 'Ride Smart', hot: 'Travel More!', sub: 'From city rides to long trips, we have got you covered.', cta: 'Explore Services', art: 'carBanner' },
+  { key: 'parcel', service: 'parcel', title: 'Send a parcel', hot: 'Across the city', sub: 'Pick-up and drop at your door, tracked live.', cta: 'Send now', art: 'parcelBig' },
+  { key: 'bike', service: 'bikeTaxi', title: 'Bike Taxi', hot: 'Beat the traffic', sub: 'Quick and affordable rides, a tap away.', cta: 'Book now', art: 'bikeBig' },
 ];
 
 function RidesBannerStrip({ services, onOpen, onService }) {
   const s = useThemedStyles(makeStyles);
   const { colors, isDark } = useTheme();
+  const look = useRideLook();
   const [w, setW] = useState(0);
   const [at, setAt] = useState(0);
   const listRef = useRef(null);
@@ -582,11 +605,11 @@ function RidesBannerStrip({ services, onOpen, onService }) {
           onScrollBeginDrag={() => { touching.current = true; }}
           onMomentumScrollEnd={e => { touching.current = false; setAt(Math.round(e.nativeEvent.contentOffset.x / w)); }}
           renderItem={({ item: x }) => {
-            const accent = isDark ? x.accentD : x.accentL;
+            const accent = look.accent;
             return (
               <View style={{ width: w }}>
                 <Press feel onPress={() => (x.service ? onService(x.service) : onOpen())} accessibilityRole="button" accessibilityLabel={`${x.title}. ${x.hot}. ${x.cta}`}>
-                  <LinearGradient colors={isDark ? x.dark : x.light} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.promo, { borderColor: isDark ? GLASS_EDGE : x.light[1] }]}>
+                  <LinearGradient colors={look.wash} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.promo, { borderColor: look.edge }]}>
                     <Image source={RIDE_ART[x.art]} resizeMode="contain" style={s.promoCar} />
                     <View style={s.promoText}>
                       <Text style={[s.promoTitle, { color: ink }]} numberOfLines={1}>{x.title}</Text>
@@ -594,7 +617,7 @@ function RidesBannerStrip({ services, onOpen, onService }) {
                       <Text style={[s.promoSub, { color: ink }]} numberOfLines={2}>{x.sub}</Text>
                       <View style={[s.promoBtn, { backgroundColor: isDark ? accent : INK }]}>
                         <Text style={[s.promoBtnText, isDark && { color: INK }]}>{x.cta}</Text>
-                        <ArrowRight size={14} color={isDark ? INK : '#FFFFFF'} strokeWidth={2.6} />
+                        <ArrowRight size={14} color={isDark ? INK : s.promoBtnText.color} strokeWidth={2.6} />
                       </View>
                     </View>
                   </LinearGradient>
@@ -607,7 +630,7 @@ function RidesBannerStrip({ services, onOpen, onService }) {
       {slides.length > 1 ? (
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 6, marginTop: 8 }} accessibilityElementsHidden>
           {slides.map((x, i) => (
-            <View key={x.key} style={{ height: 6, width: i === at ? 18 : 6, borderRadius: 3, backgroundColor: i === at ? (isDark ? x.accentD : x.accentL) : colors.border, opacity: i === at ? 1 : 0.6 }} />
+            <View key={x.key} style={{ height: 6, width: i === at ? 18 : 6, borderRadius: 3, backgroundColor: i === at ? look.accent : colors.border, opacity: i === at ? 1 : 0.6 }} />
           ))}
         </View>
       ) : null}
@@ -616,14 +639,15 @@ function RidesBannerStrip({ services, onOpen, onService }) {
 }
 
 const POPULAR = [
-  { key: 'bikeTaxi', title: 'Bike Taxi', sub: 'Quick & affordable rides', art: 'bikeBig', colors: ['#FFF3E4', '#FFEACF', '#FFE0BB'], accent: '#E8590C', dark: { colors: ['#D9980F', '#2E2813', '#141A2A'], accent: '#FACC15' } },
-  { key: 'parcel', title: 'Parcel', sub: 'Send your parcel anywhere', art: 'parcelBig', colors: ['#EDF3FF', '#E0EBFF', '#D6E4FF'], accent: '#1D4ED8', dark: { colors: ['#2F5BD8', '#1B2B63', '#121A38'], accent: '#60A5FA' } },
+  { key: 'bikeTaxi', title: 'Bike Taxi', sub: 'Quick & affordable rides', art: 'bikeBig' },
+  { key: 'parcel', title: 'Parcel', sub: 'Send your parcel anywhere', art: 'parcelBig' },
 ];
 
 /** "Popular services": the two ways in that most customers use, as bigger cards with a Book Now button. */
 export function PopularServices({ services, onService, onViewAll }) {
   const s = useThemedStyles(makeStyles);
   const { colors, isDark } = useTheme();
+  const look = useRideLook();
   const on = POPULAR.filter(c => services?.[c.key] !== false);
   if (!on.length) return null;
   return (
@@ -636,13 +660,13 @@ export function PopularServices({ services, onService, onViewAll }) {
       </View>
       <View style={s.popRow}>
         {on.map(c => {
-          const d = isDark ? c.dark : null;
-          const accent = d ? d.accent : c.accent;
+          const d = isDark;
+          const accent = look.accent;
           return (
           <Press key={c.key} feel onPress={() => onService(c.key)} accessibilityRole="button" accessibilityLabel={`${c.title}. Book now`} style={s.popPress}>
             <LinearGradient
               key={isDark ? 'dark' : 'light'}
-              colors={d ? d.colors : c.colors}
+              colors={look.pop}
               locations={[0, 0.55, 1]} /* same count of colours and stops in both themes: the native gradient ignores a switch from 3 colours to 2 */
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
@@ -723,7 +747,7 @@ const makeStyles = colors =>
     svcBar: { position: 'absolute', bottom: 0, alignSelf: 'center', width: 40, height: 3, borderTopLeftRadius: 3, borderTopRightRadius: 3 },
     svcSoon: { position: 'absolute', top: 6, right: 6, paddingHorizontal: 6, paddingVertical: 1, borderRadius: radius.pill, backgroundColor: INK },
     svcSoonText: { fontSize: 9, fontWeight: '700', color: '#FFFFFF' },
-    promo: { height: 132, borderRadius: radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: '#FFD9AE' },
+    promo: { height: 132, borderRadius: radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: colors.border },
     promoCar: { position: 'absolute', right: 0, bottom: 4, width: '50%', height: 70 },
     promoText: { flex: 1, width: '60%', paddingLeft: 14, paddingTop: 12 },
     promoTitle: { fontSize: 20, fontWeight: '800', color: INK, lineHeight: 23 },

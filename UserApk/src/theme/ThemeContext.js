@@ -63,6 +63,10 @@ const primaryFrom = v => ({
   primaryGlow: v.glow,
   orange: v.color,
   onPrimary: v.onColor,
+  // the colour as text on the page (>= 4.5:1): prices, links, an outlined button's label
+  primaryInk: v.ink,
+  // a dark gradient that carries the colour; white (onDark) text reads on it
+  primaryDeep: v.deep,
 });
 
 export const userLightPalette = {
@@ -95,6 +99,7 @@ export const userLightPalette = {
   success: '#059669',
   // the bottom tab bar is the same on every tab: neutral, never tinted by an accent
   navPill: 'rgba(17, 24, 39, 0.08)',
+  onDark: '#FFFFFF', // text on a dark fill that stays dark in both modes (the cart bar, the deep module gradient)
   onDarkSoft: 'rgba(255, 255, 255, 0.16)', // a soft light disc on the dark cart bar
 };
 
@@ -127,6 +132,7 @@ export const userDarkPalette = {
   chipBg: '#334155',
   success: '#10B981',
   navPill: 'rgba(248, 250, 252, 0.12)',
+  onDark: '#FFFFFF',
   onDarkSoft: 'rgba(255, 255, 255, 0.16)',
 };
 

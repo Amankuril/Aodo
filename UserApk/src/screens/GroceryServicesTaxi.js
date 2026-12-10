@@ -1199,10 +1199,10 @@ const makeStyles = colors => StyleSheet.create({
     overflow: 'hidden',
     padding: 14,
     justifyContent: 'center',
-    backgroundColor: '#1B6B2F',
+    backgroundColor: colors.primaryDeep[0],
   },
-  heroTitle: { color: '#fff', fontSize: 20, fontWeight: '700', width: '62%' },
-  heroSub: { color: '#E8F5EC', fontSize: 12, marginTop: 4 },
+  heroTitle: { color: colors.onDark, fontSize: 20, fontWeight: '700', width: '62%' },
+  heroSub: { color: colors.onDark, opacity: 0.85, fontSize: 12, marginTop: 4 },
   h: {
     fontSize: 18,
     fontWeight: '600',

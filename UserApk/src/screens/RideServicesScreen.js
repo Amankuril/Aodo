@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, ScrollView, StyleSheet, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import { Car } from 'lucide-react-native';
 import { radius, useTheme, useThemedStyles } from '../theme';
+import { mix } from '../theme/colorMath';
 import { ScreenHeader } from '../components/Common';
 import Press from '../components/Pressable';
 import { EmptyState } from '../components/Kit';
@@ -17,12 +18,13 @@ import RIDE_ART from '../assets/rides';
 const DEFAULT_POINT = { lat: 22.7196, lng: 75.8577 };
 const INK = '#14213D';
 
-// The pictures and colours belong to each service, so they stay the same in light and dark mode (the words on the cards use INK).
+// The cards are a pale wash of the Rides colour the admin picks, the same in light and dark mode (the words on them use INK, a night blue
+// that reads on any pale wash); the Book now button is the Rides colour itself.
 const SERVICES = [
-  { key: 'bikeTaxi', title: 'Bike Taxi', desc: 'Quick, affordable rides for one.', art: 'bikeBig', colors: ['#FFF4E5', '#FFE1BC'], edge: '#FFD6A0', accent: '#E8590C' },
-  { key: 'parcel', title: 'Parcel', desc: 'Send documents and gifts across the city.', art: 'parcelBig', colors: ['#EEF4FF', '#D9E6FF'], edge: '#C6D8FF', accent: '#1D4ED8' },
-  { key: 'outstation', title: 'Outstation', desc: 'Trips to other cities, one way or round trip.', art: 'carBanner', colors: ['#E9F8EC', '#D2F0DA'], edge: '#BCE6C8', accent: '#168C5A' },
-  { key: 'rental', title: 'Rental', desc: 'Rent a self-drive vehicle for as long as you need.', art: 'carBanner', colors: ['#F1EDFF', '#DFD8FB'], edge: '#D0C7F6', accent: '#5B3FD0' },
+  { key: 'bikeTaxi', title: 'Bike Taxi', desc: 'Quick, affordable rides for one.', art: 'bikeBig' },
+  { key: 'parcel', title: 'Parcel', desc: 'Send documents and gifts across the city.', art: 'parcelBig' },
+  { key: 'outstation', title: 'Outstation', desc: 'Trips to other cities, one way or round trip.', art: 'carBanner' },
+  { key: 'rental', title: 'Rental', desc: 'Rent a self-drive vehicle for as long as you need.', art: 'carBanner' },
 ];
 
 /** All the ride services as a grid, two to a row. Which ones show is the admin's choice (Platform settings > Customer app > Rides services). */
@@ -36,6 +38,8 @@ export function RideServicesScreen() {
   const vehicles = useAsync('taxi:vehicles:home', () => listVehicleTypes(selected?.lat ?? DEFAULT_POINT.lat, selected?.lng ?? DEFAULT_POINT.lng));
   const open = useRideServiceOpener(vehicles.data);
   const on = SERVICES.filter(c => rideServices?.[c.key] !== false);
+  const ride = colors.verticals.taxi.color;
+  const wash = useMemo(() => ({ colors: [mix(ride, '#FFFFFF', 0.9), mix(ride, '#FFFFFF', 0.76)], edge: mix(ride, '#FFFFFF', 0.62) }), [ride]);
   const rows = [];
   for (let i = 0; i < on.length; i += 2) rows.push(on.slice(i, i + 2));
   return (
@@ -50,7 +54,7 @@ export function RideServicesScreen() {
             <View key={i} style={s.row}>
               {row.map(c => (
                 <Press key={c.key} feel onPress={() => open(c.key)} accessibilityRole="button" accessibilityLabel={c.soon ? `${c.title}. Coming soon` : `${c.title}. Book now`} style={s.cell}>
-                  <LinearGradient colors={c.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.card, { borderColor: c.edge }]}>
+                  <LinearGradient colors={wash.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.card, { borderColor: wash.edge }]}>
                     <View style={s.art}>
                       <View style={s.disc} />
                       <Image source={RIDE_ART[c.art]} resizeMode="contain" style={s.img} />
@@ -62,7 +66,7 @@ export function RideServicesScreen() {
                         <Text style={s.btnSoonText}>Coming soon</Text>
                       </View>
                     ) : (
-                      <View style={[s.btn, { backgroundColor: c.accent }]}>
+                      <View style={[s.btn, { backgroundColor: colors.primary }]}>
                         <Text style={s.btnText}>Book now</Text>
                       </View>
                     )}
@@ -91,7 +95,7 @@ const makeStyles = colors =>
     title: { fontSize: 17, fontWeight: '800', color: INK },
     desc: { fontSize: 12, color: INK, opacity: 0.72, lineHeight: 17, marginTop: 4, flex: 1 },
     btn: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', height: 38, borderRadius: radius.pill, marginTop: 12 },
-    btnText: { fontSize: 13, fontWeight: '700', color: '#FFFFFF' },
+    btnText: { fontSize: 13, fontWeight: '700', color: colors.onPrimary },
     btnSoon: { backgroundColor: 'rgba(20,33,61,0.08)' },
     btnSoonText: { fontSize: 13, fontWeight: '700', color: INK, opacity: 0.6 },
   });
