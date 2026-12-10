@@ -440,7 +440,7 @@ const luminance = (hex) => {
 const readableOn = (hex) => (1.05 / (luminance(hex) + 0.05) >= 4.5 ? "#FFFFFF" : (luminance(hex) + 0.05) / (luminance("#111827") + 0.05) >= 4.5 ? "#111827" : "#000000")
 
 function CustomerAppTab({ profile, onSaved }) {
-  const [v, setV] = useState({ enabledServices: { food: true, rides: true, dailyneeds: true, services: true }, rideServices: { bikeTaxi: true, parcel: true, outstation: true, rental: true }, foodHeroUrl: "", ridesHeroUrl: "", dailyneedsHeroUrl: "", footerEnabled: true, footerBrand: "", footerFoodTagline: "", footerDailyneedsTagline: "", footerRidesTagline: "", grocerySearchHint: "", groceryListHeading: "", loginImageUrl: "", signupImageUrl: "", verifyImageUrl: "", authPrimaryColor: "", authButtonFrom: "", authButtonTo: "", ...(profile.customerApp || {}), themeColors: { brand: "", food: "", rides: "", dailyneeds: "", services: "", ...((profile.customerApp || {}).themeColors || {}) } })
+  const [v, setV] = useState({ enabledServices: { food: true, rides: true, dailyneeds: true, services: true }, rideServices: { bikeTaxi: true, parcel: true, outstation: true, rental: true }, foodHeroUrl: "", ridesHeroUrl: "", dailyneedsHeroUrl: "", footerEnabled: true, footerBrand: "", footerFoodTagline: "", footerDailyneedsTagline: "", footerRidesTagline: "", grocerySearchHint: "", groceryListHeading: "", loginImageUrl: "", signupImageUrl: "", verifyImageUrl: "", authPrimaryColor: "", authButtonFrom: "", authButtonTo: "", ...(profile.customerApp || {}), themeColors: { brand: "", food: "", rides: "", dailyneeds: "", services: "", ...((profile.customerApp || {}).themeColors || {}) }, foodHomeSections: { mealRail: true, bestDeals: true, brands: true, pocketFriendly: true, ...((profile.customerApp || {}).foodHomeSections || {}) } })
   const [busy, setBusy] = useState(false)
   const set = (k) => (val) => setV((o) => ({ ...o, [k]: val }))
   // the four tiles at the top of the Rides tab: a missing flag counts as on
@@ -453,6 +453,8 @@ function CustomerAppTab({ profile, onSaved }) {
   const setSvc = (k) => (on) => setV((o) => ({ ...o, enabledServices: { food: true, rides: true, dailyneeds: true, services: true, ...(o.enabledServices || {}), [k]: on } }))
   const okHex = (x) => !x || COLOR_RE.test(x)
   const tc = v.themeColors || {}
+  const railOn = (k) => (v.foodHomeSections || {})[k] !== false
+  const setRail = (k) => (on) => setV((o) => ({ ...o, foodHomeSections: { ...(o.foodHomeSections || {}), [k]: on } }))
   const setTheme = (k) => (val) => setV((o) => ({ ...o, themeColors: { ...(o.themeColors || {}), [k]: val } }))
   const colorsOk = okHex(v.authPrimaryColor) && okHex(v.authButtonFrom) && okHex(v.authButtonTo) && APP_COLOURS.every(([k]) => okHex(tc[k]))
 
@@ -532,6 +534,31 @@ function CustomerAppTab({ profile, onSaved }) {
                 <span className="block text-xs text-neutral-500">{sub}</span>
               </span>
               <input type="checkbox" className="h-5 w-5" checked={rideOn(key)} onChange={(e) => setRide(key)(e.target.checked)} />
+            </label>
+          ))}
+        </div>
+      </Card>
+      )}
+
+      {flags.food !== false && (
+      <Card
+        title="Food home sections"
+        description="The rails on the Food home page. Switch one off and it disappears from the app the next time it opens or comes to the front; switch it on to bring it back. A rail with no dishes to show stays hidden anyway. The 99 Store has its own switch in Promotions > 99 Store; Restaurants Near You always shows."
+        footer={
+          <button type="button" className={btnCls} disabled={busy || !colorsOk} onClick={save}>
+            {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            Save customer app
+          </button>
+        }
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
+          {[["mealRail", "Meal of the hour", "Popular for Breakfast / Lunch, Evening Snacks, Dinner, Late-Night Cravings (changes with the time of day)"], ["bestDeals", "Best Deals", "Dishes with the biggest discounts"], ["brands", "Brands", "The row of brand logos and their dishes"], ["pocketFriendly", "Pocket Friendly", "Dishes under ₹99 / 149 / 199 / 249"]].map(([key, label, sub]) => (
+            <label key={key} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-neutral-200 px-4 py-3">
+              <span>
+                <span className="block text-sm font-medium text-neutral-800">{label}</span>
+                <span className="block text-xs text-neutral-500">{sub}</span>
+              </span>
+              <input type="checkbox" className="h-5 w-5" checked={railOn(key)} onChange={(e) => setRail(key)(e.target.checked)} />
             </label>
           ))}
         </div>
