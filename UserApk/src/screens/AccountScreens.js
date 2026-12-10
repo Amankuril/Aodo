@@ -502,7 +502,7 @@ export function ProfileScreen() {
   const { confirm } = useDialog();
   const walletOn = useWalletEnabled();
   // no wallet tile when the admin has the wallet switched off (walletOn)
-  const { isDark, setThemeMode, accent, setAccent, accents, colors } = useTheme();
+  const { isDark, setThemeMode, colors } = useTheme();
   const { balance: walletBalance, loaded: walletLoaded } = useWallet();
   const { orders } = useOrders();
   const { addresses } = useAddresses();
@@ -550,7 +550,7 @@ export function ProfileScreen() {
     paddingHorizontal: 16,
     paddingBottom: Math.max(insets.bottom, 8) + 4 + TAB_BAR_H + 24,
   };
-  const appearance = <AppearanceCard isDark={isDark} setThemeMode={setThemeMode} accent={accent} accents={accents} setAccent={setAccent} />;
+  const appearance = <AppearanceCard isDark={isDark} setThemeMode={setThemeMode} />;
   const helpRow = (
     <Section title="Support">
       <SettingsRow first tint={colors.purple} Icon={HelpCircle} label="Help & Support" hint="Questions, issues and contact" onPress={() => nav.navigate('Help')} />
@@ -605,7 +605,7 @@ export function ProfileScreen() {
         <Reveal index={2}>
           <View style={s.sectionGap}>
             <Text style={s.groupTitle}>Preferences</Text>
-            <PrefsCard isDark={isDark} setThemeMode={setThemeMode} accent={accent} accents={accents} setAccent={setAccent} />
+            <PrefsCard isDark={isDark} setThemeMode={setThemeMode} />
           </View>
         </Reveal>
 

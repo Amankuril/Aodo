@@ -2,11 +2,13 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { AppState, Image } from 'react-native';
 import { publicApi } from '../api/client';
 import { loadPref, savePref } from '../utils/storage';
+import { applyThemeColors } from '../theme';
 
 /**
  * What the admin switches on or off for the customer apps (GET /v1/app-config, no sign-in needed).
  *   walletEnabled  false: the app has no wallet at all (no screen, balance, add money, pay-from-wallet, cashback)
  *   auth           { loginImage, signupImage, verifyImage, primaryColor, buttonFrom, buttonTo }: the log in / sign up look ('' = the app's built-in look)
+ *   theme          { brand, food, rides, dailyneeds, services }: the app's colours, brand and one per module ('' = built-in; see theme/ThemeContext)
  *   legal          { terms, privacy }: which policy pages the admin has written (the checkbox on log in / sign up opens them)
  *   footer         { enabled, brand, food, dailyneeds }: the closing line at the end of the Food and Dailyneeds home pages
  *   rideServices   { bikeTaxi, parcel, outstation, rental }: which of the four tiles at the top of the Rides tab are shown
@@ -21,6 +23,7 @@ const KEY = 'pref.appConfig';
 const sized = u => (typeof u === 'string' && u.includes('/api/v1/files/public/') && !u.includes('?') ? `${u}?w=800` : u || '');
 const EMPTY_AUTH = { loginImage: '', signupImage: '', verifyImage: '', primaryColor: '', buttonFrom: '', buttonTo: '' };
 const EMPTY_FOOTER = { enabled: true, brand: 'aodo', food: 'Great food, delivered to your door.', dailyneeds: 'Fresh essentials, delivered to your doorstep.', rides: 'Safe rides, wherever you are going.' };
+const EMPTY_THEME = { brand: '', food: '', rides: '', dailyneeds: '', services: '' };
 const EMPTY_GROCERY = { searchHint: 'Search for products...', listHeading: 'Popular Products' };
 const EMPTY_RIDE_SERVICES = { bikeTaxi: true, parcel: true, outstation: true, rental: true };
 const EMPTY_ENABLED = { food: true, rides: true, dailyneeds: true, services: true };
@@ -30,7 +33,7 @@ const toFeatures = f => ({ food: f?.food !== false, taxi: f?.taxi !== false, qc:
 let liveFeatures = ALL_FEATURES;
 /** Is this module on? key: food | taxi | qc | services */
 export const featureOn = key => liveFeatures[key] !== false;
-const DEFAULTS = { features: ALL_FEATURES, enabledServices: EMPTY_ENABLED, rideServices: EMPTY_RIDE_SERVICES, grocery: EMPTY_GROCERY, walletEnabled: false, heroImages: { food: '', rides: '', dailyneeds: '' }, auth: EMPTY_AUTH, legal: { terms: false, privacy: false }, footer: EMPTY_FOOTER };
+const DEFAULTS = { features: ALL_FEATURES, enabledServices: EMPTY_ENABLED, rideServices: EMPTY_RIDE_SERVICES, grocery: EMPTY_GROCERY, walletEnabled: false, heroImages: { food: '', rides: '', dailyneeds: '' }, auth: EMPTY_AUTH, theme: EMPTY_THEME, legal: { terms: false, privacy: false }, footer: EMPTY_FOOTER };
 
 const Ctx = createContext({ ...DEFAULTS, loaded: false, refresh: async () => {} });
 
@@ -55,6 +58,7 @@ export function AppConfigProvider({ children, initial }) {
           return a;
         })(),
         legal: { terms: !!d?.legal?.terms, privacy: !!d?.legal?.privacy },
+        theme: { ...EMPTY_THEME, ...(d?.theme || {}) },
         footer: { ...EMPTY_FOOTER, ...(d?.footer || {}), enabled: d?.footer?.enabled !== false },
         grocery: { ...EMPTY_GROCERY, ...(d?.grocery || {}) },
       };
@@ -77,7 +81,7 @@ export function AppConfigProvider({ children, initial }) {
       // the saved picture is fetched at once, before the first screen asks for it
       if (saved?.auth) ['loginImage', 'signupImage', 'verifyImage'].forEach(k => { if (saved.auth[k]) Image.prefetch(saved.auth[k]).catch(() => {}); });
       if (saved?.heroImages) Object.values(saved.heroImages).forEach(u => { if (u) Image.prefetch(u).catch(() => {}); });
-      if (saved) setConfig(c => ({ ...c, ...saved, heroImages: { ...c.heroImages, ...(saved.heroImages || {}) }, auth: { ...c.auth, ...(saved.auth || {}) }, legal: { ...c.legal, ...(saved.legal || {}) }, footer: { ...c.footer, ...(saved.footer || {}) }, grocery: { ...c.grocery, ...(saved.grocery || {}) }, rideServices: { ...c.rideServices, ...(saved.rideServices || {}) }, enabledServices: { ...c.enabledServices, ...(saved.enabledServices || {}) }, features: toFeatures(saved.features) }));
+      if (saved) setConfig(c => ({ ...c, ...saved, heroImages: { ...c.heroImages, ...(saved.heroImages || {}) }, auth: { ...c.auth, ...(saved.auth || {}) }, legal: { ...c.legal, ...(saved.legal || {}) }, footer: { ...c.footer, ...(saved.footer || {}) }, grocery: { ...c.grocery, ...(saved.grocery || {}) }, theme: { ...c.theme, ...(saved.theme || {}) }, rideServices: { ...c.rideServices, ...(saved.rideServices || {}) }, enabledServices: { ...c.enabledServices, ...(saved.enabledServices || {}) }, features: toFeatures(saved.features) }));
     });
     refresh();
     // an admin change shows up when the app comes back to the front
@@ -88,6 +92,8 @@ export function AppConfigProvider({ children, initial }) {
   }, [refresh, initial]);
 
   liveFeatures = config.features || ALL_FEATURES;
+  // the admin's colours: the saved ones at start, the fresh ones when /app-config answers (the theme repaints only if they changed)
+  useEffect(() => applyThemeColors(config.theme), [config.theme]);
   const value = useMemo(() => ({ ...config, loaded, refresh }), [config, loaded, refresh]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -432,11 +432,12 @@ const APP_COLOURS = [
   ["dailyneeds", "Dailyneeds colour", "#9EE03A", "Every Dailyneeds screen: stores, products, the grocery cart and orders."],
   ["services", "Services colour", "#7C3AED", "Every Services screen: categories, bookings and their status."],
 ]
-// dark text on a light colour, white on a dark one (the same rule the app uses)
-const readableOn = (hex) => {
+// white text while it reads (>= 4.5:1), else dark: the same rule the app uses
+const luminance = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#111827" : "#FFFFFF"
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
+const readableOn = (hex) => (1.05 / (luminance(hex) + 0.05) >= 4.5 ? "#FFFFFF" : (luminance(hex) + 0.05) / (luminance("#111827") + 0.05) >= 4.5 ? "#111827" : "#000000")
 
 function CustomerAppTab({ profile, onSaved }) {
   const [v, setV] = useState({ enabledServices: { food: true, rides: true, dailyneeds: true, services: true }, rideServices: { bikeTaxi: true, parcel: true, outstation: true, rental: true }, foodHeroUrl: "", ridesHeroUrl: "", dailyneedsHeroUrl: "", footerEnabled: true, footerBrand: "", footerFoodTagline: "", footerDailyneedsTagline: "", footerRidesTagline: "", grocerySearchHint: "", groceryListHeading: "", loginImageUrl: "", signupImageUrl: "", verifyImageUrl: "", authPrimaryColor: "", authButtonFrom: "", authButtonTo: "", ...(profile.customerApp || {}), themeColors: { brand: "", food: "", rides: "", dailyneeds: "", services: "", ...((profile.customerApp || {}).themeColors || {}) } })

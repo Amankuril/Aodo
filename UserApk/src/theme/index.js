@@ -1,15 +1,8 @@
 export * from './ThemeContext';
-import { userLightPalette, USER_ACCENT_PRESETS } from './ThemeContext';
+import { BUILT_IN_COLORS } from './ThemeContext';
 
-export const colors = {
-  ...userLightPalette,
-  primary: USER_ACCENT_PRESETS[0].color,
-  primaryDark: USER_ACCENT_PRESETS[0].dark,
-  primaryLight: USER_ACCENT_PRESETS[0].light,
-  primaryGradient: USER_ACCENT_PRESETS[0].gradient,
-  primaryGlow: 'rgba(255, 107, 0, 0.25)',
-  orange: USER_ACCENT_PRESETS[0].color,
-};
+/** The light colours with the built-in brand, for code outside React. Screens use useTheme() / useThemedStyles() so the admin's colours and dark mode apply. */
+export { FALLBACK_COLORS as colors } from './ThemeContext';
 
 /** The shadow for cards; dark mode keeps it (it is only visible on light surfaces). */
 
@@ -31,7 +24,7 @@ export const shadow = {
 };
 
 export const shadowPrimary = {
-  shadowColor: '#FF6B00',
+  shadowColor: BUILT_IN_COLORS.brand,
   shadowOpacity: 0.35,
   shadowRadius: 12,
   shadowOffset: { width: 0, height: 6 },

@@ -1,16 +1,69 @@
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useSyncExternalStore, useState, useMemo } from 'react';
 import { loadPref, savePref } from '../utils/storage';
+import { HEX, alpha, inkOn, mix, readableOn } from './colorMath';
 
 const MODE_KEY = 'pref.themeMode';
-const ACCENT_KEY = 'pref.accent';
 
-export const USER_ACCENT_PRESETS = [
-  { id: 'orange', name: 'Aodo Orange', color: '#FF6B00', dark: '#E05500', light: '#FFF4EC', gradient: ['#FF7A1A', '#FF5100'] },
-  { id: 'green', name: 'Fresh Emerald', color: '#059669', dark: '#047857', light: '#ECFDF5', gradient: ['#10B981', '#059669'] },
-  { id: 'blue', name: 'Speed Sapphire', color: '#2563EB', dark: '#1D4ED8', light: '#EFF6FF', gradient: ['#3B82F6', '#1D4ED8'] },
-  { id: 'purple', name: 'Elite Violet', color: '#7C3AED', dark: '#6D28D9', light: '#F5F3FF', gradient: ['#8B5CF6', '#6D28D9'] },
-  { id: 'rose', name: 'Cherry Ruby', color: '#E11D48', dark: '#BE123C', light: '#FFF1F2', gradient: ['#F43F5E', '#BE123C'] },
-];
+/**
+ * The app's colours: one brand colour (everything outside a module) and one per module. The admin sets them in Master > Platform settings >
+ * Customer app (they arrive with /app-config, see AppConfigContext); a colour the admin left empty is the built-in one below.
+ * The customer only chooses light or dark.
+ */
+export const BUILT_IN_COLORS = { brand: '#FF6B00', food: '#DC2626', taxi: '#FACC15', grocery: '#9EE03A', services: '#7C3AED' };
+
+let themeColors = BUILT_IN_COLORS;
+const colorListeners = new Set();
+const subscribeColors = cb => {
+  colorListeners.add(cb);
+  return () => colorListeners.delete(cb);
+};
+const readColors = () => themeColors;
+
+/** Takes the admin's colours (/app-config `theme`: { brand, food, rides, dailyneeds, services }, '' = built-in) and repaints the app if they changed. */
+export const applyThemeColors = theme => {
+  const t = theme || {};
+  const pick = (v, def) => (HEX.test(v || '') ? v.toUpperCase() : def);
+  const next = {
+    brand: pick(t.brand, BUILT_IN_COLORS.brand),
+    food: pick(t.food, BUILT_IN_COLORS.food),
+    taxi: pick(t.rides, BUILT_IN_COLORS.taxi),
+    grocery: pick(t.dailyneeds, BUILT_IN_COLORS.grocery),
+    services: pick(t.services, BUILT_IN_COLORS.services),
+  };
+  if (Object.keys(next).every(k => next[k] === themeColors[k])) return;
+  themeColors = next;
+  colorListeners.forEach(cb => cb());
+};
+
+/**
+ * Everything a screen needs from one picked colour. `color` is the fill, `onColor` the text on it (dark on light colours), `ink` the colour
+ * as text on the page (>= 4.5:1, light and dark), `tint` a pale wash of it, `deep` a dark gradient that carries it, `gradient` a button fill.
+ */
+const shades = (hex, isDark) => {
+  const onColor = readableOn(hex);
+  return {
+    color: hex,
+    dark: mix(hex, '#000000', 0.15),
+    tint: isDark ? alpha(hex, 0.16) : mix(hex, '#FFFFFF', 0.92),
+    onColor,
+    onColorSoft: alpha(onColor, 0.12),
+    ink: isDark ? inkOn(hex, '#1E293B', '#080A11') : inkOn(hex, '#F8F9FA', '#FFFFFF'),
+    deep: [mix(hex, '#0E1736', 0.8), mix(hex, '#0E1736', 0.9)],
+    gradient: [mix(hex, '#FFFFFF', 0.12), mix(hex, '#000000', 0.1)],
+    glow: alpha(hex, 0.25),
+  };
+};
+
+/** The brand colours (primary, primaryDark ...) for one picked colour: used for the app's own brand, and inside a module for that module. */
+const primaryFrom = v => ({
+  primary: v.color,
+  primaryDark: v.dark,
+  primaryLight: v.tint,
+  primaryGradient: v.gradient,
+  primaryGlow: v.glow,
+  orange: v.color,
+  onPrimary: v.onColor,
+});
 
 export const userLightPalette = {
   bg: '#F8F9FA',
@@ -43,14 +96,6 @@ export const userLightPalette = {
   // the bottom tab bar is the same on every tab: neutral, never tinted by an accent
   navPill: 'rgba(17, 24, 39, 0.08)',
   onDarkSoft: 'rgba(255, 255, 255, 0.16)', // a soft light disc on the dark cart bar
-  // one colour per service. `color` is the fill, `onColor` the text on it (dark on yellow), `ink` is safe as text on the page (>= 4.5:1)
-  verticals: {
-    food: { color: '#DC2626', dark: '#B91C1C', tint: '#FEF2F2', onColor: '#FFFFFF', ink: '#B91C1C' },
-    taxi: { color: '#FACC15', dark: '#CA8A04', tint: '#FEFCE8', onColor: '#111827', ink: '#854D0E' },
-    // Dailyneeds wears the logo's lime (as the site's "Quick" module): night-blue text on the lime, a deep lime as text on the page (5.3:1 on white)
-    grocery: { color: '#9EE03A', dark: '#8CCD2A', tint: '#F3FBE6', onColor: '#0E1736', onColorSoft: 'rgba(14, 23, 54, 0.12)', deep: ['#172248', '#0E1736'], ink: '#3B7A0C' },
-    services: { color: '#7C3AED', dark: '#6D28D9', tint: '#F5F3FF', onColor: '#FFFFFF', ink: '#6D28D9' },
-  },
 };
 
 export const userDarkPalette = {
@@ -83,12 +128,6 @@ export const userDarkPalette = {
   success: '#10B981',
   navPill: 'rgba(248, 250, 252, 0.12)',
   onDarkSoft: 'rgba(255, 255, 255, 0.16)',
-  verticals: {
-    food: { color: '#DC2626', dark: '#B91C1C', tint: 'rgba(220, 38, 38, 0.16)', onColor: '#FFFFFF', ink: '#FCA5A5' },
-    taxi: { color: '#FACC15', dark: '#CA8A04', tint: 'rgba(250, 204, 21, 0.14)', onColor: '#111827', ink: '#FDE047' },
-    grocery: { color: '#9EE03A', dark: '#8CCD2A', tint: 'rgba(158, 224, 58, 0.14)', onColor: '#0E1736', onColorSoft: 'rgba(14, 23, 54, 0.12)', deep: ['#172248', '#0E1736'], ink: '#B5EC6A' },
-    services: { color: '#7C3AED', dark: '#6D28D9', tint: 'rgba(124, 58, 237, 0.18)', onColor: '#FFFFFF', ink: '#C4B5FD' },
-  },
 };
 
 // How the theme reaches components. Not through a context VALUE (React walked every mounted page when it changed, even hidden ones that
@@ -113,25 +152,22 @@ const createStore = (initial) => {
 const ZoneContext = createContext(null);
 const noSubscribe = () => () => {};
 
-// One colours object per (mode, accent), built once and reused. A new object on every toggle would miss the style cache in
+// One colours object per (mode, colour set), built once and reused. A new object on every toggle would miss the style cache in
 // useThemedStyles and rebuild every StyleSheet of every mounted screen; with a stable object, flipping back is a cache hit.
 const colorsCache = new Map();
-function buildColors(isDark, accent) {
-  const key = `${isDark ? 'd' : 'l'}:${accent.id}`;
+export function buildColors(isDark, set) {
+  const key = `${isDark ? 'd' : 'l'}:${set.brand}:${set.food}:${set.taxi}:${set.grocery}:${set.services}`;
   let c = colorsCache.get(key);
   if (!c) {
     const base = isDark ? userDarkPalette : userLightPalette;
-    const rgb = `${parseInt(accent.color.slice(1, 3), 16)}, ${parseInt(accent.color.slice(3, 5), 16)}, ${parseInt(accent.color.slice(5, 7), 16)}`;
-    c = {
-      ...base,
-      primary: accent.color,
-      primaryDark: accent.dark,
-      // a pale tint of the accent on light; on dark it must stay dark, or white text on it disappears
-      primaryLight: isDark ? `rgba(${rgb}, 0.16)` : accent.light,
-      primaryGradient: accent.gradient,
-      primaryGlow: `rgba(${rgb}, 0.25)`,
-      orange: accent.color,
+    // one colour per service; every screen of a module wears it (see ModuleTheme)
+    const verticals = {
+      food: shades(set.food, isDark),
+      taxi: shades(set.taxi, isDark),
+      grocery: shades(set.grocery, isDark),
+      services: shades(set.services, isDark),
     };
+    c = { ...base, ...primaryFrom(shades(set.brand, isDark)), brand: set.brand, verticals };
     colorsCache.set(key, c);
   }
   return c;
@@ -139,18 +175,12 @@ function buildColors(isDark, accent) {
 
 export const ThemeProvider = ({ children }) => {
   const [isDark, setIsDark] = useState(false);
-  const [accentId, setAccentId] = useState('orange');
-  // the customer's choice is kept on the phone
+  // the customer's light / dark choice is kept on the phone; the colours come from the admin
   useEffect(() => {
     loadPref(MODE_KEY, 'light').then(m => setIsDark(m === 'dark'));
-    loadPref(ACCENT_KEY, 'orange').then(a => setAccentId(a));
   }, []);
-
-  const activeAccent = useMemo(() => {
-    return USER_ACCENT_PRESETS.find((a) => a.id === accentId) || USER_ACCENT_PRESETS[0];
-  }, [accentId]);
-
-  const colors = useMemo(() => buildColors(isDark, activeAccent), [isDark, activeAccent]);
+  const set = useSyncExternalStore(subscribeColors, readColors, readColors);
+  const colors = useMemo(() => buildColors(isDark, set), [isDark, set]);
 
   // stable functions and a memoized value: nearly every component reads this context, so a new object on each render would re-render them all
   // the flip itself is the only thing done before the repaint; saving the choice waits until the new colours are on screen
@@ -166,22 +196,9 @@ export const ThemeProvider = ({ children }) => {
     setIsDark(mode === 'dark');
     savePref(MODE_KEY, mode === 'dark' ? 'dark' : 'light');
   }, []);
-  const setAccent = useCallback((id) => {
-    setAccentId(id);
-    savePref(ACCENT_KEY, id);
-  }, []);
   const themeValue = useMemo(
-    () => ({
-      isDark,
-      mode: isDark ? 'dark' : 'light',
-      toggleTheme,
-      setThemeMode,
-      accent: activeAccent,
-      setAccent,
-      accents: USER_ACCENT_PRESETS,
-      colors,
-    }),
-    [isDark, toggleTheme, setThemeMode, activeAccent, setAccent, colors],
+    () => ({ isDark, mode: isDark ? 'dark' : 'light', toggleTheme, setThemeMode, colors }),
+    [isDark, toggleTheme, setThemeMode, colors],
   );
 
   // the root zone: its store holds the live theme, and is told after the commit so the open page repaints first
@@ -195,8 +212,8 @@ export const ThemeProvider = ({ children }) => {
 };
 
 /**
- * Re-colours the brand inside one part of the app (the log in and sign up screens use the admin's colours). `brand` is
- * { primary, dark, light, gradient: [from, to], glow }; anything missing keeps the app's own colour. Light/dark mode is untouched.
+ * Re-colours the brand inside one part of the app. `brand` is { primary, dark, light, gradient: [from, to], glow } (the log in and sign
+ * up screens use the admin's log in colours); anything missing keeps the colour above. Light/dark mode is untouched.
  */
 export const ThemeOverride = ({ brand, children }) => {
   const parent = useContext(ZoneContext);
@@ -207,7 +224,7 @@ export const ThemeOverride = ({ brand, children }) => {
     const derive = (p) => {
       if (p === lastIn) return lastOut;
       const c = { ...p.colors };
-      if (brand.primary) { c.primary = brand.primary; c.orange = brand.primary; }
+      if (brand.primary) { c.primary = brand.primary; c.orange = brand.primary; c.onPrimary = readableOn(brand.primary); }
       if (brand.dark) c.primaryDark = brand.dark;
       if (brand.light) c.primaryLight = p.isDark ? brand.glow || c.primaryLight : brand.light;
       if (brand.gradient) c.primaryGradient = brand.gradient;
@@ -219,6 +236,58 @@ export const ThemeOverride = ({ brand, children }) => {
     return { get: () => derive(parent.get()), subscribe: parent.subscribe };
   }, [parent, brand]);
   return <ZoneContext.Provider value={store}>{children}</ZoneContext.Provider>;
+};
+
+// one colours object per (palette, module), so every screen of a module shares one style cache entry
+const moduleCache = new WeakMap();
+const moduleColors = (colors, key) => {
+  let byKey = moduleCache.get(colors);
+  if (!byKey) {
+    byKey = {};
+    moduleCache.set(colors, byKey);
+  }
+  if (!byKey[key]) {
+    const v = colors.verticals[key];
+    byKey[key] = v ? { ...colors, ...primaryFrom(v), module: key } : colors;
+  }
+  return byKey[key];
+};
+
+/** The module keys: 'food' | 'taxi' | 'grocery' | 'services'. Other names the screens use for the same modules map onto them. */
+export const moduleKey = k => ({ food: 'food', taxi: 'taxi', rides: 'taxi', ride: 'taxi', grocery: 'grocery', qc: 'grocery', dailyneeds: 'grocery', services: 'services', service: 'services' }[k] || null);
+
+/**
+ * Everything inside wears this module's colour as its brand colour: `colors.primary` (and primaryDark, primaryLight, primaryGradient,
+ * primaryGlow, onPrimary) become the module's, so every button, price, tag and highlight of a Food screen is the Food colour the admin
+ * picked. `module` may be any name moduleKey knows; an unknown or empty one keeps the colours above.
+ */
+export const ModuleTheme = ({ module, children }) => {
+  const parent = useContext(ZoneContext);
+  const key = moduleKey(module);
+  const store = useMemo(() => {
+    if (!parent || !key) return parent;
+    let lastIn = null;
+    let lastOut = null;
+    const derive = (p) => {
+      if (p === lastIn) return lastOut;
+      lastIn = p;
+      lastOut = { ...p, colors: moduleColors(p.colors, key) };
+      return lastOut;
+    };
+    return { get: () => derive(parent.get()), subscribe: parent.subscribe };
+  }, [parent, key]);
+  return <ZoneContext.Provider value={store}>{children}</ZoneContext.Provider>;
+};
+
+/** A screen component that always wears one module's colour; `pick(route)` may choose the module from the screen's params. */
+export const inModule = (module, Screen) => {
+  const Wrapped = (props) => (
+    <ModuleTheme module={typeof module === 'function' ? module(props.route) : module}>
+      <Screen {...props} />
+    </ModuleTheme>
+  );
+  Wrapped.displayName = `InModule(${Screen.displayName || Screen.name || 'Screen'})`;
+  return Wrapped;
 };
 
 /**
@@ -274,23 +343,13 @@ export const DeferredTheme = ({ active, lag, children }) => {
   return <ZoneContext.Provider value={parent ? mine.current.store : null}>{frozen.current}</ZoneContext.Provider>;
 };
 
+export const FALLBACK_COLORS = buildColors(false, BUILT_IN_COLORS);
 const FALLBACK = {
   isDark: false,
   mode: 'light',
   toggleTheme: () => {},
   setThemeMode: () => {},
-  accent: USER_ACCENT_PRESETS[0],
-  setAccent: () => {},
-  accents: USER_ACCENT_PRESETS,
-  colors: {
-    ...userLightPalette,
-    primary: USER_ACCENT_PRESETS[0].color,
-    primaryDark: USER_ACCENT_PRESETS[0].dark,
-    primaryLight: USER_ACCENT_PRESETS[0].light,
-    primaryGradient: USER_ACCENT_PRESETS[0].gradient,
-    primaryGlow: 'rgba(255, 107, 0, 0.25)',
-    orange: USER_ACCENT_PRESETS[0].color,
-  },
+  colors: FALLBACK_COLORS,
 };
 const getFallback = () => FALLBACK;
 
@@ -302,7 +361,7 @@ export const useTheme = () => {
 
 /**
  * Styles that follow the theme: `const s = useThemedStyles(makeStyles)` where `const makeStyles = colors => StyleSheet.create({...})`.
- * The styles are built again only when the light/dark mode or the accent colour changes.
+ * The styles are built again only when the light/dark mode or the colours change.
  */
 // one StyleSheet per (style factory, palette), shared by every instance: thirty cards on a list build their styles once, not thirty times
 const styleCache = new WeakMap();

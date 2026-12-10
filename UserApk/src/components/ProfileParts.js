@@ -2,13 +2,13 @@ import React from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
-import { Phone, Mail, Pencil, ChevronRight, Palette, Sun, Moon, Check, Gift, User as UserIcon, Plus, Wallet as WalletGlyph, LifeBuoy } from 'lucide-react-native';
+import { Phone, Mail, Pencil, ChevronRight, Palette, Sun, Moon, Gift, User as UserIcon, Plus, Wallet as WalletGlyph, LifeBuoy } from 'lucide-react-native';
 import { radius, shadow, useTheme, useThemedStyles } from '../theme';
 import Press from './Pressable';
 import NetImage from './NetImage';
 
 /**
- * Pieces of the Profile screen. Every colour, radius and shadow comes from the theme, so light, dark and the accent colour all apply.
+ * Pieces of the Profile screen. Every colour, radius and shadow comes from the theme, so light, dark and the admin's colours all apply.
  * The cover band is decoration only (no text on it): text sits on the white card, where it keeps its contrast.
  */
 
@@ -186,8 +186,8 @@ export function SettingsRow({ Icon, label, hint, onPress, first, tint, badge, ac
   );
 }
 
-/** Light / Dark and the accent colour. */
-export function AppearanceCard({ isDark, setThemeMode, accent, accents, setAccent }) {
+/** Light or dark: the only look the customer chooses (the colours come from the admin). */
+export function AppearanceCard({ isDark, setThemeMode }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const modes = [
@@ -212,31 +212,6 @@ export function AppearanceCard({ isDark, setThemeMode, accent, accents, setAccen
               <Text style={[s.segText, { color: on ? colors.primary : colors.muted, fontWeight: on ? '700' : '500' }]}>{label}</Text>
             </Press>
           ))}
-        </View>
-        <View style={s.accentBlock}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <Palette size={16} color={colors.muted} />
-            <Text style={s.accentLabel}>Accent colour</Text>
-            <Text style={[s.rowHint, { marginTop: 0 }]}>{accent.name}</Text>
-          </View>
-          <View style={s.swatchRow}>
-            {accents.map(acc => {
-              const selected = accent.id === acc.id;
-              return (
-                <Press
-                  key={acc.id}
-                  onPress={() => setAccent(acc.id)}
-                  accessibilityRole="radio"
-                  accessibilityLabel={acc.name}
-                  accessibilityState={{ selected }}
-                  hitSlop={6}
-                  style={[s.swatch, { backgroundColor: acc.color }, selected && { borderWidth: 3, borderColor: colors.surface, ...shadow }]}
-                >
-                  {selected ? <Check size={16} color={colors.onPrimary} strokeWidth={3} /> : null}
-                </Press>
-              );
-            })}
-          </View>
         </View>
       </View>
     </View>
@@ -318,8 +293,8 @@ export function StatsCard({ stats }) {
   );
 }
 
-/** Theme and accent colour in one compact card (two rows). */
-export function PrefsCard({ isDark, setThemeMode, accent, accents, setAccent }) {
+/** The light / dark switch in one compact row (the colours come from the admin). */
+export function PrefsCard({ isDark, setThemeMode }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const modes = [
@@ -348,30 +323,6 @@ export function PrefsCard({ isDark, setThemeMode, accent, accents, setAccent }) 
           ))}
         </View>
       </View>
-      <View style={[s.prefRow, { borderTopWidth: 1, borderTopColor: colors.borderLight }]}>
-        <View style={[s.bubbleSm, { backgroundColor: colors.primaryLight }]}>
-          <Palette size={18} color={colors.primary} />
-        </View>
-        <Text style={[s.rowLabel, { flex: 1, marginLeft: 12 }]}>Accent</Text>
-        <View style={s.swatches}>
-          {accents.map(acc => {
-            const selected = accent.id === acc.id;
-            return (
-              <Press
-                key={acc.id}
-                onPress={() => setAccent(acc.id)}
-                accessibilityRole="radio"
-                accessibilityLabel={acc.name}
-                accessibilityState={{ selected }}
-                hitSlop={8}
-                style={[s.swatchSm, { backgroundColor: acc.color }, selected && { borderWidth: 2.5, borderColor: colors.surface, ...shadow }]}
-              >
-                {selected ? <Check size={13} color={colors.onPrimary} strokeWidth={3} /> : null}
-              </Press>
-            );
-          })}
-        </View>
-      </View>
     </View>
   );
 }
@@ -397,8 +348,6 @@ const makeStyles = colors => StyleSheet.create({
   miniSeg: { flexDirection: 'row', padding: 3, borderRadius: radius.pill, backgroundColor: colors.bg },
   miniSegBtn: { minWidth: 58, minHeight: 34, paddingHorizontal: 12, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   miniSegText: { fontSize: 12, fontWeight: '700' },
-  swatches: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  swatchSm: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   actionPill: { minHeight: 32, paddingHorizontal: 12, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', marginRight: 6 },
   actionPillText: { fontSize: 12, fontWeight: '700' },
   hdr: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
@@ -467,10 +416,6 @@ const makeStyles = colors => StyleSheet.create({
   segBtn: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: radius.sm },
   segOn: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.primary },
   segText: { fontSize: 13 },
-  accentBlock: { marginTop: 16 },
-  swatchRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 },
-  accentLabel: { fontSize: 13, fontWeight: '600', color: colors.text },
-  swatch: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 
   refer: { marginTop: 24, flexDirection: 'row', alignItems: 'center', padding: 16, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight, ...shadow },
   referIcon: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
