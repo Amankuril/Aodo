@@ -13,7 +13,7 @@ const TermsPage = lazy(() => import('../modules/auth/pages/TermsPage'))
 const PrivacyPage = lazy(() => import('../modules/auth/pages/PrivacyPage'))
 const PartnerApp = lazy(() => import('../modules/partner/PartnerApp'))
 const DeveloperApp = lazy(() => import('../modules/Developer/DeveloperApp'))
-const LandingPage = lazy(() => import('../modules/landing/LandingPage'))
+const LandingPage = lazy(() => import('../modules/LandingPage/LandingPage'))
 const PartnerPage = lazy(() => import('../modules/landing/PartnerPage'))
 import ProtectedRoute from '@food/components/ProtectedRoute'
 import { useFeatureFlags } from '../config/featureFlags'
@@ -164,8 +164,8 @@ const AppRoutes = () => {
   return (
     <>
       <Routes>
-        {/* Root → public landing page (Food and Daily needs only) */}
-        <Route path="/" element={<Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#050916' }} />}><LandingPage /></Suspense>} />
+        {/* Root → public landing page */}
+        <Route path="/" element={<Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#ffffff' }} />}><LandingPage /></Suspense>} />
         <Route path="/restaurant-partner" element={<Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#050916' }} />}><PartnerPage kind="restaurant" /></Suspense>} />
         <Route path="/delivery-partner" element={<Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#050916' }} />}><PartnerPage kind="delivery" /></Suspense>} />
 
