@@ -281,7 +281,7 @@ export function CartScreen() {
               onOpen={() => nav.navigate('Coupons', { subtotal: total, storeId, vertical })}
               onRemove={() => setCoupon(null)}
               accent={accent}
-              tint={colors.primaryLight}
+             
             />
           </Reveal>
         ) : null}
@@ -553,7 +553,7 @@ export function ProfileScreen() {
   const appearance = <AppearanceCard isDark={isDark} setThemeMode={setThemeMode} />;
   const helpRow = (
     <Section title="Support">
-      <SettingsRow first tint={colors.purple} Icon={HelpCircle} label="Help & Support" hint="Questions, issues and contact" onPress={() => nav.navigate('Help')} />
+      <SettingsRow first Icon={HelpCircle} label="Help & Support" hint="Questions, issues and contact" onPress={() => nav.navigate('Help')} />
     </Section>
   );
   if (!user) {
@@ -573,9 +573,9 @@ export function ProfileScreen() {
   }
   const name = user.name || 'Aodo user';
   const heroStats = [
-    { label: 'Orders', value: String(orderCount), Icon: ShoppingBag, tint: colors.primary },
-    { label: 'Addresses', value: String(addressCount), Icon: MapPin, tint: colors.blue, onPress: () => nav.navigate('Addresses') },
-    ...(walletOn ? [{ label: 'Wallet', value: walletLoaded ? `₹${formatMoney(walletBalance)}` : '-', Icon: WalletIcon, tint: colors.green, onPress: () => nav.navigate('Wallet') }] : []),
+    { label: 'Orders', value: String(orderCount) },
+    { label: 'Addresses', value: String(addressCount), onPress: () => nav.navigate('Addresses') },
+    ...(walletOn ? [{ label: 'Wallet', value: walletLoaded ? `₹${formatMoney(walletBalance)}` : '-', onPress: () => nav.navigate('Wallet') }] : []),
   ];
   const body = { paddingHorizontal: 16 };
   return (
@@ -594,11 +594,11 @@ export function ProfileScreen() {
       <View style={body}>
         <Reveal index={1}>
           <Section title="My account">
-            <SettingsRow first tint={colors.blue} Icon={MapPin} label="Addresses" hint={addressCount ? `${addressCount} saved ${addressCount === 1 ? 'address' : 'addresses'}` : 'Add your delivery address'} onPress={() => nav.navigate('Addresses')} />
+            <SettingsRow first Icon={MapPin} label="Addresses" hint={addressCount ? `${addressCount} saved ${addressCount === 1 ? 'address' : 'addresses'}` : 'Add your delivery address'} onPress={() => nav.navigate('Addresses')} />
             {walletOn ? (
-              <SettingsRow tint={colors.green} Icon={WalletIcon} label="Wallet" hint={walletLoaded ? `Balance ₹${formatMoney(walletBalance)}` : 'Your balance and payments'} actionLabel="Add money" onAction={() => nav.navigate('AddMoney')} onPress={() => nav.navigate('Wallet')} />
+              <SettingsRow Icon={WalletIcon} label="Wallet" hint={walletLoaded ? `Balance ₹${formatMoney(walletBalance)}` : 'Your balance and payments'} actionLabel="Add money" onAction={() => nav.navigate('AddMoney')} onPress={() => nav.navigate('Wallet')} />
             ) : null}
-            <SettingsRow tint={colors.purple} Icon={Bell} label="Notifications" hint="Order and offer updates" onPress={() => nav.navigate('Notifications')} />
+            <SettingsRow Icon={Bell} label="Notifications" hint="Order and offer updates" onPress={() => nav.navigate('Notifications')} />
           </Section>
         </Reveal>
 
@@ -611,8 +611,8 @@ export function ProfileScreen() {
 
         <Reveal index={3}>
           <Section title="Support & more">
-            <SettingsRow first tint={colors.blue} Icon={HelpCircle} label="Help & Support" hint="FAQs, issues and contact" onPress={() => nav.navigate('Help')} />
-            <SettingsRow tint={colors.gold} Icon={Gift} label="Refer & Earn" hint="Invite friends with your code" onPress={() => nav.navigate('Refer')} />
+            <SettingsRow first Icon={HelpCircle} label="Help & Support" hint="FAQs, issues and contact" onPress={() => nav.navigate('Help')} />
+            <SettingsRow Icon={Gift} label="Refer & Earn" hint="Invite friends with your code" onPress={() => nav.navigate('Refer')} />
           </Section>
         </Reveal>
 
@@ -831,7 +831,7 @@ const makeStyles = colors => StyleSheet.create({
   },
   logoutOutline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: 52, borderRadius: radius.pill, borderWidth: 1.5, borderColor: colors.danger, backgroundColor: colors.surface, marginTop: 24 },
   sectionGap: { marginTop: 24 },
-  groupTitle: { fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: colors.textSecondary, marginBottom: 8, marginLeft: 4 },
+  groupTitle: { fontSize: 14, fontWeight: '600', color: colors.textSecondary, marginBottom: 8, marginLeft: 4 },
   groupCard: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderLight, overflow: 'hidden', ...shadow },
   logoutRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 56 },
   logoutText: { fontSize: 15, fontWeight: '700', color: colors.danger },

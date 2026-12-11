@@ -30,10 +30,7 @@ function Cover() {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   return (
-    <LinearGradient colors={colors.primaryGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.cover}>
-      <View style={[s.blob, s.blobA, { backgroundColor: colors.onDarkSoft }]} />
-      <View style={[s.blob, s.blobB, { backgroundColor: colors.onDarkSoft }]} />
-    </LinearGradient>
+    <View style={[s.cover, { backgroundColor: colors.primary }]} />
   );
 }
 
@@ -153,8 +150,8 @@ export function Section({ title, children }) {
   );
 }
 
-/** One row of a Section: tinted icon, label, optional hint, chevron. */
-export function SettingsRow({ Icon, label, hint, onPress, first, tint, badge, actionLabel, onAction, danger }) {
+/** One row of a Section: a plain icon in the secondary text colour, label, optional hint, chevron. */
+export function SettingsRow({ Icon, label, hint, onPress, first, badge, actionLabel, onAction, danger }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   return (
@@ -164,21 +161,21 @@ export function SettingsRow({ Icon, label, hint, onPress, first, tint, badge, ac
       accessibilityLabel={label}
       style={[s.rowItem, !first && { borderTopWidth: 1, borderTopColor: colors.borderLight }]}
     >
-      <View style={[s.bubbleSm, { backgroundColor: tint ? `${tint}1F` : colors.primaryLight }]}>
-        <Icon size={18} color={tint || colors.primary} />
+      <View style={s.rowIcon}>
+        <Icon size={20} strokeWidth={1.8} color={danger ? colors.danger : colors.textSecondary} />
       </View>
-      <View style={{ flex: 1, marginLeft: 12 }}>
+      <View style={{ flex: 1, marginLeft: 14 }}>
         <Text style={[s.rowLabel, danger && { color: colors.danger }]}>{label}</Text>
         {hint ? <Text style={s.rowHint} numberOfLines={1}>{hint}</Text> : null}
       </View>
       {actionLabel ? (
-        <Press feel onPress={onAction} accessibilityRole="button" accessibilityLabel={actionLabel} style={[s.actionPill, { backgroundColor: tint ? `${tint}1F` : colors.primaryLight }]}>
-          <Text style={[s.actionPillText, { color: tint || colors.primary }]}>{actionLabel}</Text>
+        <Press feel onPress={onAction} accessibilityRole="button" accessibilityLabel={actionLabel} style={s.actionPill}>
+          <Text style={s.actionPillText}>{actionLabel}</Text>
         </Press>
       ) : null}
       {badge ? (
-        <View style={[s.badge, { backgroundColor: tint ? `${tint}1F` : colors.primaryLight }]}>
-          <Text style={[s.badgeText, { color: tint || colors.primary }]}>{badge}</Text>
+        <View style={s.badge}>
+          <Text style={s.badgeText}>{badge}</Text>
         </View>
       ) : null}
       <ChevronRight size={18} color={colors.muted} />
@@ -245,9 +242,7 @@ export function ProfileTop({ name, phone, email, initial, photo, onEdit }) {
   const s = useThemedStyles(makeStyles);
   const insets = useSafeAreaInsets();
   return (
-    <LinearGradient colors={colors.primaryGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.top, { paddingTop: insets.top + 14 }]}>
-      <View style={[s.blob, s.topBlobA, { backgroundColor: colors.onDarkSoft }]} />
-      <View style={[s.blob, s.topBlobB, { backgroundColor: colors.onDarkSoft }]} />
+    <View style={[s.top, { paddingTop: insets.top + 16, backgroundColor: colors.primary }]}>
       <View style={s.topRow}>
         <View style={s.topRing}>
           <View style={s.topAvatar}>
@@ -263,7 +258,7 @@ export function ProfileTop({ name, phone, email, initial, photo, onEdit }) {
           <Pencil size={18} color={colors.onPrimary} />
         </Press>
       </View>
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -282,9 +277,6 @@ export function StatsCard({ stats }) {
           accessibilityLabel={`${st.label}: ${st.value}`}
           style={[s.statCell, i > 0 && { borderLeftWidth: 1, borderLeftColor: colors.borderLight }]}
         >
-          <View style={[s.statIcon, { backgroundColor: `${st.tint}1F` }]}>
-            <st.Icon size={18} color={st.tint} />
-          </View>
           <Text style={s.statVal} numberOfLines={1}>{st.value}</Text>
           <Text style={s.statLab} numberOfLines={1}>{st.label}</Text>
         </Press>
@@ -304,10 +296,10 @@ export function PrefsCard({ isDark, setThemeMode }) {
   return (
     <View style={s.group}>
       <View style={s.prefRow}>
-        <View style={[s.bubbleSm, { backgroundColor: `${colors.gold}1F` }]}>
-          {isDark ? <Moon size={18} color={colors.gold} /> : <Sun size={18} color={colors.gold} />}
+        <View style={s.rowIcon}>
+          {isDark ? <Moon size={20} strokeWidth={1.8} color={colors.textSecondary} /> : <Sun size={20} strokeWidth={1.8} color={colors.textSecondary} />}
         </View>
-        <Text style={[s.rowLabel, { flex: 1, marginLeft: 12 }]}>Theme</Text>
+        <Text style={[s.rowLabel, { flex: 1, marginLeft: 14 }]}>Theme</Text>
         <View style={s.miniSeg}>
           {modes.map(({ id, label, on }) => (
             <Press
@@ -316,9 +308,9 @@ export function PrefsCard({ isDark, setThemeMode }) {
               accessibilityRole="radio"
               accessibilityLabel={`${label} theme`}
               accessibilityState={{ selected: on }}
-              style={[s.miniSegBtn, on && { backgroundColor: colors.primary }]}
+              style={[s.miniSegBtn, on && s.miniSegOn]}
             >
-              <Text style={[s.miniSegText, { color: on ? colors.onPrimary : colors.textSecondary }]}>{label}</Text>
+              <Text style={[s.miniSegText, { color: on ? colors.text : colors.textSecondary }]}>{label}</Text>
             </Press>
           ))}
         </View>
@@ -339,17 +331,18 @@ const makeStyles = colors => StyleSheet.create({
   topInitial: { fontSize: 30, fontWeight: '700' },
   topName: { fontSize: 20, fontWeight: '700', color: colors.onPrimary },
   topInfo: { fontSize: 13, color: colors.onPrimary, opacity: 0.9, marginTop: 3 },
-  statsCard: { flexDirection: 'row', marginHorizontal: 16, marginTop: -40, borderRadius: radius.xl, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight, ...shadow },
-  statCell: { flex: 1, alignItems: 'center', paddingVertical: 14, paddingHorizontal: 4, minHeight: 92 },
+  statsCard: { flexDirection: 'row', marginHorizontal: 16, marginTop: -36, borderRadius: radius.xl, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight, ...shadow },
+  statCell: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 16, paddingHorizontal: 4, minHeight: 72 },
   statIcon: { width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  statVal: { fontSize: 16, fontWeight: '700', color: colors.text, marginTop: 8 },
-  statLab: { fontSize: 11, color: colors.textSecondary, marginTop: 2 },
+  statVal: { fontSize: 18, fontWeight: '700', color: colors.text },
+  statLab: { fontSize: 12, color: colors.textSecondary, marginTop: 4 },
   prefRow: { flexDirection: 'row', alignItems: 'center', minHeight: 64, paddingHorizontal: 16, paddingVertical: 10 },
-  miniSeg: { flexDirection: 'row', padding: 3, borderRadius: radius.pill, backgroundColor: colors.bg },
+  miniSeg: { flexDirection: 'row', padding: 4, borderRadius: radius.pill, backgroundColor: colors.chipBg },
   miniSegBtn: { minWidth: 58, minHeight: 34, paddingHorizontal: 12, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  miniSegText: { fontSize: 12, fontWeight: '700' },
-  actionPill: { minHeight: 32, paddingHorizontal: 12, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', marginRight: 6 },
-  actionPillText: { fontSize: 12, fontWeight: '700' },
+  miniSegText: { fontSize: 13, fontWeight: '600' },
+  miniSegOn: { backgroundColor: colors.surface, ...shadow },
+  actionPill: { minHeight: 32, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', marginRight: 8 },
+  actionPillText: { fontSize: 12, fontWeight: '600', color: colors.primary },
   hdr: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   hello: { fontSize: 14, color: colors.text },
   helloName: { fontSize: 22, fontWeight: '700', color: colors.text, marginTop: 2 },
@@ -394,8 +387,8 @@ const makeStyles = colors => StyleSheet.create({
   stat: { flex: 1, alignItems: 'center', minHeight: 48, justifyContent: 'center', paddingHorizontal: 4 },
   statValue: { fontSize: 15, fontWeight: '700', color: colors.text },
   statLabel: { fontSize: 11, color: colors.textSecondary, marginTop: 2 },
-  badge: { minWidth: 28, paddingHorizontal: 8, height: 24, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', marginRight: 6 },
-  badgeText: { fontSize: 12, fontWeight: '700' },
+  badge: { minWidth: 28, paddingHorizontal: 8, height: 24, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', marginRight: 8, backgroundColor: colors.chipBg },
+  badgeText: { fontSize: 12, fontWeight: '600', color: colors.text },
   loginBtn: { marginTop: 20, minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   loginText: { fontSize: 16, fontWeight: '700', color: colors.onPrimary },
 
@@ -405,11 +398,12 @@ const makeStyles = colors => StyleSheet.create({
   tileSub: { fontSize: 12, color: colors.textSecondary },
 
   section: { marginTop: 24 },
-  sectionTitle: { fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: colors.textSecondary, marginBottom: 8, marginLeft: 4 },
+  sectionTitle: { fontSize: 14, fontWeight: '600', color: colors.textSecondary, marginBottom: 8, marginLeft: 4 },
+  rowIcon: { width: 24, alignItems: 'center', justifyContent: 'center' },
   group: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderLight, overflow: 'hidden', ...shadow },
   rowItem: { flexDirection: 'row', alignItems: 'center', minHeight: 64, paddingHorizontal: 16, paddingVertical: 12 },
   bubbleSm: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryLight },
-  rowLabel: { fontSize: 14, fontWeight: '600', color: colors.text },
+  rowLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
   rowHint: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
 
   segment: { flexDirection: 'row', backgroundColor: colors.bg, borderRadius: radius.md, padding: 4, gap: 4 },

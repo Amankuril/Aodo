@@ -24,11 +24,26 @@ import { usePageActive } from './KeepAlive';
 export function Reveal({ index = 0, children, style }) {
   // only the first screenful animates in: a card added later by scrolling is drawn plain (a layout animation per card costs frames)
   if (index >= 6) return <View style={style}>{children}</View>;
-  return (
-    <Animated.View entering={FadeInDown.delay(Math.min(index, 10) * 40).duration(320)} style={style}>
-      {children}
-    </Animated.View>
-  );
+  return <RevealIn index={index} style={style}>{children}</RevealIn>;
+}
+
+/**
+ * Driven by a shared value that always lands on 1, not by a layout animation (`entering`). On Android an entering animation that was
+ * interrupted (the Profile tab is drawn off screen, then slid in) could stop part way: the card stayed see-through and its elevation
+ * shadow showed through as a grey frame with a white patch behind the text.
+ */
+function RevealIn({ index, children, style }) {
+  const reduced = useReducedMotion();
+  const p = useSharedValue(reduced ? 1 : 0);
+  useEffect(() => {
+    if (reduced) {
+      p.value = 1;
+      return;
+    }
+    p.value = withDelay(index * 40, withTiming(1, { duration: 320, easing: Easing.out(Easing.cubic) }));
+  }, [index, reduced, p]);
+  const a = useAnimatedStyle(() => ({ opacity: p.value, transform: [{ translateY: (1 - p.value) * 20 }] }));
+  return <Animated.View style={[style, a]}>{children}</Animated.View>;
 }
 
 const T = 110; // one beat of the icon's little motion, ms
