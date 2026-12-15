@@ -97,7 +97,9 @@ export const legalHtmlToPlainText = (html) => {
   text = text.replace(/<br\s*\/?>/gi, "\n");
   text = text.replace(/<div[^>]*>/gi, "").replace(/<\/div>/gi, "\n");
   text = text.replace(/<\/(h1|h2|h3)>/gi, "\n");
-  text = text.replace(/<(h1|h2|h3)[^>]*>/gi, "");
+  // Back to the marks plainTextToLegalHtml reads, so opening and saving a page keeps its headings and bold text.
+  text = text.replace(/<h([1-3])[^>]*>/gi, (_, n) => `${"#".repeat(Number(n))} `);
+  text = text.replace(/<\/?(strong|b)>/gi, "**");
   text = text.replace(/<\/li>/gi, "\n");
   text = text.replace(/<li[^>]*>/gi, "- ");
   text = text.replace(/<\/ul>/gi, "\n").replace(/<ul[^>]*>/gi, "");

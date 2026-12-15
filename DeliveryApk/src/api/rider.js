@@ -70,7 +70,7 @@ export const reverifyRider = form => verticalPublic(entryVertical(), '/delivery/
 export const fetchAppConfig = () => publicApi('/partner-app/delivery-config');
 /** Which policy pages have text. Older servers have no delivery-config yet: their partner-app config lists the same pages. */
 export const fetchLegalFlags = () => fetchAppConfig().catch(e => (e?.status === 404 ? publicApi('/partner-app/config') : Promise.reject(e)));
-export const fetchLegal = kind => publicApi(`/partner-app/legal/${kind}`);
+export const fetchLegal = kind => publicApi(`/partner-app/legal/${kind}?app=delivery`);
 
 // ---- Quick Commerce return pickups (QC riders only): collect returned items from the customer, drop them at the store
 export const fetchReturnPickups = () => api('qc', `${D}/returns/available`); // { returns }

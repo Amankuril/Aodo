@@ -213,10 +213,10 @@ export function NotificationsScreen() {
     </View>
   );
 }
-// always shown (the app stores require a way to ask for deletion); how to ask depends on whether the admin has given a support email
+// always shown (the app stores require a way to delete the account, in the app and without it)
 const deleteFaq = email => ({
   q: 'How do I delete my account?',
-  a: `Account deletion is handled by our team, not inside the app. ${email ? `Email ${email} from the address on your profile with your mobile number` : 'Raise a support ticket from this page'}, and ask us to delete your account.`,
+  a: `Open Profile, tap Delete account and confirm. Your account and saved details are removed for good. Finish any order in progress and use your wallet balance first. ${email ? `If you cannot open the app, email ${email} with your mobile number and ask us to delete your account.` : 'If it does not work, raise a support ticket from this page.'}`,
 });
 export function HelpScreen() {
   const nav = useNavigation();
