@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { startTestDb } from './helpers/testDb.js';
 import { startPartnerApp } from './helpers/partnerHarness.js';
 import { PlatformProfile } from '../src/core/settings/platformProfile.model.js';
-import { CmsPage } from '../src/core/content/cms.models.js';
 
 describe('partner app: public config before sign-in', () => {
     let db; let app;
@@ -57,22 +56,6 @@ describe('partner app: public config before sign-in', () => {
         assert.equal((await app.call('GET', '/partner-app/legal/cancellation')).body.data.title, 'Cancellation Policy');
         const blank = (await app.call('GET', '/partner-app/legal/shipping')).body.data;
         assert.deepEqual([blank.title, blank.text], ['Shipping Policy', '']);
-    });
-
-    test('Terms and Privacy come from the CMS pages, each app its own; the platform text is only the fallback', async () => {
-        await PlatformProfile.create({ _id: 'platform', legal: { terms: '<p>Old shared terms</p>', refund: '<p>Refunds</p>' } });
-        await CmsPage.create([{ key: 'privacy', content: '<h1>Customer</h1><ul><li>Name</li><li>Phone &amp; email</li></ul>' }, { key: 'privacy_restaurant', content: '<p>Partner</p>' }, { key: 'privacy_delivery', content: '<p>Rider</p>' }, { key: 'terms', content: '<p><br></p>' }, { key: 'terms_delivery', content: '<p>Rider terms</p>' }]);
-        const text = async (path) => (await app.call('GET', `/partner-app/legal/${path}`)).body.data.text;
-        assert.equal(await text('privacy?app=user'), 'Customer\n\u2022 Name\n\u2022 Phone & email');
-        assert.equal(await text('privacy?app=restaurant'), 'Partner');
-        assert.equal(await text('privacy?app=delivery'), 'Rider');
-        assert.match(await text('privacy'), /^Customer/, 'an older app that does not say which it is gets the customer page');
-        assert.match(await text('privacy?app=constructor'), /^Customer/);
-        assert.equal(await text('terms?app=user'), 'Old shared terms', 'a blank CMS page falls back');
-        assert.equal(await text('terms?app=delivery'), 'Rider terms');
-        assert.equal(await text('refund?app=delivery'), 'Refunds');
-        assert.deepEqual((await app.call('GET', '/partner-app/config')).body.data.legal, { terms: true, privacy: true, refund: true, cancellation: false, shipping: false });
-        assert.equal((await app.call('GET', '/partner-app/delivery-config')).body.data.legal.privacy, true);
     });
 
     test('delivery app config: empty by default, saved values served, bad colour dropped, pictures fall back, partner app untouched', async () => {

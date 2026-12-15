@@ -14,7 +14,6 @@ import { firebaseWebConfig } from '../../../../core/settings/firebaseWebConfig.j
 import { PlatformProfile } from '../../../../core/settings/platformProfile.model.js';
 import { getFeatureFlags } from '../../../../core/settings/featureFlags.js';
 import { ttlMemo } from '../../../../platform/cache/ttlMemo.js';
-import { legalForApp } from '../../../../core/content/legalPages.js';
 
 const str = (v, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '');
 const roleOfRefresh = (token) => { try { return String(verifyRefreshToken(String(token || '')).role).toUpperCase(); } catch { return null; } };
@@ -123,10 +122,7 @@ export const createCustomerAccountRouter = ({ limiters = {}, profile, wallet, ex
  *   GET /v1/food/referral-settings                { referralSettings: { referralRewardUser, referralRewardDelivery, referralLimitUser, referralLimitDelivery } }
  */
 // the admin's settings page changes rarely and every app start reads it: 10 s in this process
-const appConfigDoc = ttlMemo(10_000, async () => {
-    const doc = await PlatformProfile.findById('platform').select('customerApp legal.terms legal.privacy').lean();
-    return { ...doc, legal: await legalForApp('user', doc?.legal) };
-});
+const appConfigDoc = ttlMemo(10_000, () => PlatformProfile.findById('platform').select('customerApp legal.terms legal.privacy').lean());
 export const createCustomerPublicMounts = () => {
     const cache = (res, s) => res.setHeader('Cache-Control', `public, max-age=${s}`);
     const fee = express.Router();

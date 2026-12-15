@@ -5,16 +5,14 @@ import { ApiError } from '../../platform/errors/ApiError.js';
 import { PlatformProfile } from './platformProfile.model.js';
 import { mapSettings } from './mapSettings.js';
 import { getFeatureFlags } from './featureFlags.js';
-import { legalForApp, legalText } from '../content/legalPages.js';
 
 /**
  * What the partner app (restaurant / grocery) asks for before anyone has signed in. No token, small, cacheable.
  *
  *   GET /v1/partner-app/config        { features: { food, taxi, qc, services }, loginImageUrl, verifyImageUrl, welcomeImageUrl, primaryColor, headerColorFrom, headerColorTo, tagline, promo: { title, subtitle, button, imageUrl }, brandName, sounds: { orderUrl, rideUrl }, mapsApiKey, legal: { terms, privacy, refund, cancellation, shipping } }
  *   GET /v1/partner-app/delivery-config   { features: { food, taxi, qc, services }, loginImageUrl, verifyImageUrl, welcomeImageUrl, primaryColor, headerColorFrom, headerColorTo, tagline, requestSoundUrl, mapsApiKey, welcomeTitle, welcomeSubtitle, welcomePerks[], brandName, legal }   (the delivery partner app)
- *   GET /v1/partner-app/legal/:kind?app=   { kind, title, text }     kind: terms | privacy | refund | cancellation | shipping; app: user (default) | restaurant | delivery
+ *   GET /v1/partner-app/legal/:kind   { kind, title, text }     kind: terms | privacy | refund | cancellation | shipping
  *
- * Terms and Privacy are written per app in Master > CMS - Pages (core/content/legalPages.js).
  * `legal` in the config says which of the admin's policy pages have text, so the app lists only those.
  *
  * Empty strings mean "not set in Master settings": the app keeps its built-in image and colour.
@@ -22,11 +20,11 @@ import { legalForApp, legalText } from '../content/legalPages.js';
  */
 const COLOR = /^#[0-9a-fA-F]{6}$/;
 const LEGAL = { terms: 'Terms & Conditions', privacy: 'Privacy Policy', refund: 'Refund Policy', cancellation: 'Cancellation Policy', shipping: 'Shipping Policy' };
-/** Which policy pages have text, for one app. */
-const written = async (app, legal) => {
-    const pages = await legalForApp(app, legal);
-    return Object.fromEntries(Object.keys(LEGAL).map((k) => [k, Boolean(legalText(pages[k]))]));
-};
+const toText = (html) => String(html || '')
+    .replace(/<\s*(br|\/p|\/div|\/h[1-6]|\/li)\s*\/?>/gi, '\n')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/\n{3,}/g, '\n\n').trim();
 
 export const createPartnerAppRouter = () => {
     const r = express.Router();
@@ -54,7 +52,7 @@ export const createPartnerAppRouter = () => {
             // The platform's Google Maps key (Master settings > Map APIs, then the server's env): the store-location map uses it.
             mapsApiKey: (await mapSettings.getGoogleMapsApiKey().catch(() => '')) || '',
             brandName: d.brand?.name || '',
-            legal: await written('restaurant', d.legal),
+            legal: Object.fromEntries(Object.keys(LEGAL).map((k) => [k, Boolean(toText(d.legal?.[k]))])),
             // which whole modules this deployment offers (Master > Feature flags): the app hides a switched-off one
             features: await getFeatureFlags(),
         });
@@ -83,7 +81,7 @@ export const createPartnerAppRouter = () => {
             welcomeSubtitle: p.welcomeSubtitle || '',
             welcomePerks: [p.welcomePerk1, p.welcomePerk2, p.welcomePerk3].map((x) => String(x || '').trim()).filter(Boolean),
             brandName: d.brand?.name || '',
-            legal: await written('delivery', d.legal),
+            legal: Object.fromEntries(Object.keys(LEGAL).map((k) => [k, Boolean(toText(d.legal?.[k]))])),
             features: await getFeatureFlags(), // Master > Feature flags: food/qc decide the delivery businesses, taxi the driver side
         });
     }));
@@ -91,9 +89,9 @@ export const createPartnerAppRouter = () => {
     r.get('/legal/:kind', asyncHandler(async (req, res) => {
         const kind = String(req.params.kind || '').toLowerCase();
         if (!LEGAL[kind]) throw ApiError.notFound('Unknown page');
-        const pages = await legalForApp(String(req.query.app || 'user'), (await load())?.legal);
+        const d = (await load()) || {};
         res.setHeader('Cache-Control', 'public, max-age=60');
-        sendResponse(res, 200, LEGAL[kind], { kind, title: LEGAL[kind], text: legalText(pages[kind]) });
+        sendResponse(res, 200, LEGAL[kind], { kind, title: LEGAL[kind], text: toText(d.legal?.[kind]) });
     }));
 
     return r;

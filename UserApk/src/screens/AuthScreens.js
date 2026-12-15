@@ -107,7 +107,7 @@ function LegalCheck({ checked, onChange, error }) {
   const load = async kind => {
     setPage({ loading: true, text: '', error: '' });
     try {
-      const d = await publicApi(`/partner-app/legal/${kind}?app=user`);
+      const d = await publicApi(`/partner-app/legal/${kind}`);
       setPage({ loading: false, text: d?.text || '', error: '' });
     } catch (e) {
       setPage({ loading: false, text: '', error: e?.message || 'Could not load this page' });
