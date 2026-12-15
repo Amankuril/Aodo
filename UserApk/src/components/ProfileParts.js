@@ -237,7 +237,7 @@ export function ReferBanner({ onPress }) {
  * The signed-in top of Profile: a full-width accent band (it runs under the status bar) with the avatar, the name and the phone on it,
  * and the bell and Edit as round buttons. White text sits on the accent gradient, like the buttons of the rest of the app.
  */
-export function ProfileTop({ name, phone, email, initial, photo, onEdit }) {
+export function ProfileTop({ name, phone, email, customerCode, initial, photo, onEdit }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const insets = useSafeAreaInsets();
@@ -253,6 +253,11 @@ export function ProfileTop({ name, phone, email, initial, photo, onEdit }) {
           <Text style={s.topName} numberOfLines={1}>{name}</Text>
           <Text style={s.topInfo} numberOfLines={1}>+91 {phone}</Text>
           {email ? <Text style={s.topInfo} numberOfLines={1}>{email}</Text> : null}
+          {customerCode ? (
+            <View style={s.topCode} accessibilityLabel={`Customer ID ${customerCode}`}>
+              <Text style={s.topCodeText} numberOfLines={1} selectable>ID {customerCode}</Text>
+            </View>
+          ) : null}
         </View>
         <Press feel onPress={onEdit} accessibilityRole="button" accessibilityLabel="Edit profile" style={[s.topBtn, { marginLeft: 10 }]}>
           <Pencil size={18} color={colors.onPrimary} />
@@ -331,6 +336,8 @@ const makeStyles = colors => StyleSheet.create({
   topInitial: { fontSize: 30, fontWeight: '700' },
   topName: { fontSize: 20, fontWeight: '700', color: colors.onPrimary },
   topInfo: { fontSize: 13, color: colors.onPrimary, opacity: 0.9, marginTop: 3 },
+  topCode: { alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, backgroundColor: colors.onDarkSoft },
+  topCodeText: { fontSize: 12, fontWeight: '700', letterSpacing: 0.4, color: colors.onPrimary },
   statsCard: { flexDirection: 'row', marginHorizontal: 16, marginTop: -36, borderRadius: radius.xl, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight, ...shadow },
   statCell: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 16, paddingHorizontal: 4, minHeight: 72 },
   statIcon: { width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },

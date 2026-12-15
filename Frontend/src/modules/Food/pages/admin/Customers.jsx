@@ -48,7 +48,8 @@ export default function Customers() {
       result = result.filter(customer =>
         customer.name.toLowerCase().includes(query) ||
         customer.email.toLowerCase().includes(query) ||
-        customer.phone.includes(query)
+        customer.phone.includes(query) ||
+        String(customer.customerCode || '').toLowerCase().includes(query)
       )
     }
 
@@ -486,12 +487,17 @@ export default function Customers() {
                               <span className="text-xs font-semibold">{getInitials(customer.name)}</span>
                             )}
                           </div>
-                          <span 
-                            className="text-sm font-medium text-slate-900 cursor-pointer hover:text-blue-600 transition-colors"
-                            onClick={() => handleViewDetails(customer._id || customer.id || customer.sl)}
-                          >
-                            {customer.name}
-                          </span>
+                          <div className="flex flex-col min-w-0">
+                            <span 
+                              className="text-sm font-medium text-slate-900 cursor-pointer hover:text-blue-600 transition-colors"
+                              onClick={() => handleViewDetails(customer._id || customer.id || customer.sl)}
+                            >
+                              {customer.name}
+                            </span>
+                            {customer.customerCode && (
+                              <span className="text-[11px] font-mono text-slate-500">{customer.customerCode}</span>
+                            )}
+                          </div>
                         </div>
                       </td>
                       <td className="px-6 py-4">
@@ -564,6 +570,11 @@ export default function Customers() {
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       <h3 className="text-lg font-bold text-slate-900">{userDetails.name}</h3>
+                      {userDetails.customerCode && (
+                        <span className="px-2 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-700">
+                          {userDetails.customerCode}
+                        </span>
+                      )}
                       {userDetails.isActive ? (
                         <span className="px-2 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 flex items-center gap-1">
                           <CheckCircle className="w-3 h-3" />

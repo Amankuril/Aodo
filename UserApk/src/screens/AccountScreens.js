@@ -585,6 +585,7 @@ export function ProfileScreen() {
         name={name}
         phone={user.phone}
         email={user.email}
+        customerCode={user.customerCode}
         photo={user.profileImage ? assetUrl(user.profileImage) : ''}
         initial={(user.name || user.phone || 'U').slice(0, 1).toUpperCase()}
         onEdit={() => nav.navigate('EditProfile')}

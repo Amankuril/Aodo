@@ -51,6 +51,7 @@ const UserList = () => {
         const mapped = (resData.data?.results || []).map(u => ({
           id: u._id,
           name: u.name || 'Anonymous',
+          customerCode: u.customerCode || '',
           gender: GENDER_LABELS[u.gender] || 'N/A',
           email: u.email || 'N/A',
           phone: u.mobile || 'N/A',
@@ -287,6 +288,9 @@ const UserList = () => {
                         >
                           {user.name}
                         </button>
+                        {user.customerCode && (
+                          <p className="text-[11px] font-mono text-gray-500">{user.customerCode}</p>
+                        )}
                       </div>
                     </div>
                   </td>

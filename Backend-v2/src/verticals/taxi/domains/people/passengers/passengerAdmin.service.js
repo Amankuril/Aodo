@@ -65,7 +65,7 @@ export const createPassengerAdmin = ({ Model = Customer, sessions = defaultSessi
             // Digits search the phone from its start (uses the phone index); words search name and email.
             filter.$or = d.length >= 3 && d.length === q.replace(/[\s+-]/g, '').length
                 ? [{ phone: { $regex: `^${esc(d.slice(-10))}` } }]
-                : [{ name: { $regex: esc(q), $options: 'i' } }, { email: { $regex: esc(q), $options: 'i' } }, { phone: { $regex: `^${esc(q)}` } }];
+                : [{ name: { $regex: esc(q), $options: 'i' } }, { email: { $regex: esc(q), $options: 'i' } }, { phone: { $regex: `^${esc(q)}` } }, { customerCode: { $regex: `^${esc(q.toUpperCase())}` } }];
         }
         if (status === 'active') Object.assign(filter, { isActive: { $ne: false }, active: { $ne: false } });
         else if (status === 'inactive') filter.$and = [{ $or: [{ isActive: false }, { active: false }] }];

@@ -5,6 +5,7 @@
 export const toCustomerProfile = (c) => ({
     id: String(c._id),
     _id: String(c._id),
+    customerCode: c.customerCode || '',
     phone: c.phone,
     countryCode: c.countryCode || '+91',
     name: c.name || '',

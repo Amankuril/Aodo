@@ -29,7 +29,7 @@ export const createCustomersAdminRouter = () => {
         const cod = qBool(req.query, 'isBlockedFromCOD');
         if (cod !== undefined) filter.isBlockedFromCOD = cod;
         const search = searchRe(qs(req.query, 'search'));
-        if (search) filter.$or = [{ name: search }, { phone: search }, { email: search }];
+        if (search) filter.$or = [{ name: search }, { phone: search }, { email: search }, { customerCode: search }];
         const range = dateRange(req.query, 'joiningDate', 'joiningDateTo') || dateRange(req.query);
         if (range) filter.createdAt = range;
         const sort = SORTS[qs(req.query, 'sortBy', 12)] || SORTS.newest;

@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { nextSequence } from '../counters/counter.js';
 
 /**
  * A customer. One collection (`users`) for every vertical: food, quick commerce and taxi
@@ -39,6 +40,8 @@ const addressSchema = new mongoose.Schema(
 const customerSchema = new mongoose.Schema(
     {
         phone: { type: String, required: true, trim: true },
+        // The customer number people see (Profile, admin, support): AODO100001, AODO100002, ...
+        customerCode: { type: String, trim: true },
         countryCode: { type: String, default: '+91' },
         name: { type: String },
         email: { type: String },
@@ -64,5 +67,41 @@ const customerSchema = new mongoose.Schema(
 
 customerSchema.index({ phone: 1 }, { unique: true });
 customerSchema.index({ 'addresses.location': '2dsphere' });
+customerSchema.index({ customerCode: 1 }, { unique: true, partialFilterExpression: { customerCode: { $type: 'string' } } });
+
+export const CUSTOMER_CODE_PREFIX = 'AODO';
+export const CUSTOMER_CODE_START = 100001;
+const CUSTOMER_CODE_KEY = 'customer:code';
+
+/** The next free customer number, e.g. AODO100001. A counter, so two sign-ups at once never get the same one. */
+export const nextCustomerCode = async () => `${CUSTOMER_CODE_PREFIX}${await nextSequence(CUSTOMER_CODE_KEY, { start: CUSTOMER_CODE_START })}`;
+
+// Every new customer gets a number, whichever app they signed up in.
+customerSchema.pre('save', async function assignCustomerCode(next) {
+    try {
+        if (!this.customerCode) this.customerCode = await nextCustomerCode();
+        next();
+    } catch (err) {
+        next(err);
+    }
+});
 
 export const Customer = mongoose.models.Customer || mongoose.model('Customer', customerSchema);
+
+/**
+ * Gives an older account (made before customer numbers existed) its number. Returns the code, or '' if it could not be
+ * given. Safe to call twice at once: only the first write lands, the second reads it back.
+ */
+export const ensureCustomerCode = async (customer, Model = Customer) => {
+    if (!customer?._id) return '';
+    if (customer.customerCode) return customer.customerCode;
+    const code = await nextCustomerCode();
+    const r = await Model.updateOne({ _id: customer._id, customerCode: { $not: { $type: 'string' } } }, { $set: { customerCode: code } });
+    if (r.modifiedCount) {
+        customer.customerCode = code;
+        return code;
+    }
+    const now = await Model.findById(customer._id).select('customerCode').lean();
+    customer.customerCode = now?.customerCode || '';
+    return customer.customerCode;
+};

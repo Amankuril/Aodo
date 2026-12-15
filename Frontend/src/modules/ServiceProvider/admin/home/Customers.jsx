@@ -50,6 +50,7 @@ function CustomerDialog({ id, onClose, onChanged }) {
         {c ? (
           <div className="space-y-4 text-sm">
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-slate-700">
+              {c.customerCode && <div>Customer ID: <span className="font-mono text-slate-900">{c.customerCode}</span></div>}
               <div>Phone: <span className="text-slate-900">{c.phone || "—"}</span></div>
               <div>Email: <span className="text-slate-900">{c.email || "—"}</span></div>
               <div>Account since: {day(c.joinedAt)}</div>
@@ -162,7 +163,7 @@ export default function Customers() {
               <tbody>
                 {rows.map((c) => (
                   <tr key={c.id} onClick={() => setOpenId(c.id)} className="border-t border-slate-100 hover:bg-slate-50 cursor-pointer">
-                    <td className="px-4 py-3 text-slate-900">{c.name || "—"}<div className="text-xs text-slate-500">{c.phone}</div></td>
+                    <td className="px-4 py-3 text-slate-900">{c.name || "—"}{c.customerCode && <div className="text-[11px] font-mono text-slate-500">{c.customerCode}</div>}<div className="text-xs text-slate-500">{c.phone}</div></td>
                     <td className="px-4 py-3 text-right text-slate-700">{c.bookings}</td>
                     <td className="px-4 py-3 text-right text-slate-700">{c.completed}</td>
                     <td className="px-4 py-3 text-right text-slate-700">{c.cancelled}</td>

@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import { z } from 'zod';
 import { ApiError } from '../../../../../platform/errors/ApiError.js';
 import { fileStorage } from '../../../../../core/files/storage.js';
-import { Customer } from '../../../../../core/customers/customer.model.js';
+import { Customer, ensureCustomerCode } from '../../../../../core/customers/customer.model.js';
 import { createInboxService } from '../../../../../core/notifications/inbox.js';
 import { toPassenger } from './passenger.serializers.js';
 import { requireName, normalizeGender, emailField, isInactive, ownPhoto } from './passenger.kit.js';
@@ -44,6 +44,7 @@ export const createPassengerProfile = ({ storage = fileStorage, inbox = createIn
             await Model.updateOne({ _id: c._id, $or: [{ referralCode: { $exists: false } }, { referralCode: '' }, { referralCode: null }] }, { $set: { referralCode: code } });
             c = await load(userId);
         }
+        await ensureCustomerCode(c, Model);
         return { user: toPassenger(c) };
     };
 

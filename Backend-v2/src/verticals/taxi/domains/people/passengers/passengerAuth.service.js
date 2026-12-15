@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { ApiError } from '../../../../../platform/errors/ApiError.js';
 import { otp as defaultOtp, normalizePhone } from '../../../../../core/otp/otp.js';
 import { sessions as defaultSessions } from '../../../../../core/auth/sessions.js';
-import { Customer } from '../../../../../core/customers/customer.model.js';
+import { Customer, ensureCustomerCode } from '../../../../../core/customers/customer.model.js';
 import { createSignupGrants, deviceHashOf } from './passenger.models.js';
 import { toPassenger } from './passenger.serializers.js';
 import { requireName, normalizeGender, emailField, isInactive, ownPhoto } from './passenger.kit.js';
@@ -60,6 +60,7 @@ export const createPassengerAuth = ({
     };
 
     const sessionFor = async (customer, { fcmToken, platform } = {}) => {
+        if (!customer.customerCode) await ensureCustomerCode(customer, Model);
         if (fcmToken) await saveToken(customer._id, platform === 'mobile' || platform === 'android' || platform === 'ios' ? 'fcmTokenMobile' : 'fcmTokens', fcmToken);
         const tokens = await sessions.issue({ userId: customer._id, role: 'USER' });
         return { ...tokens, token: tokens.accessToken, user: toPassenger(customer) };

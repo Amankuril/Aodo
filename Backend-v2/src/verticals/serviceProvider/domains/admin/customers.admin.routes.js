@@ -59,14 +59,14 @@ export const createCustomersAdminRouter = () => {
         const rows = out?.rows || [];
         const total = out?.total?.[0]?.n || 0;
         // today's name/phone from the account (it may have changed since the booking)
-        const accounts = new Map((await Customer.find({ _id: { $in: rows.map((x) => x._id) } }).select('name phone').lean()).map((c) => [String(c._id), c]));
+        const accounts = new Map((await Customer.find({ _id: { $in: rows.map((x) => x._id) } }).select('name phone customerCode').lean()).map((c) => [String(c._id), c]));
         const blockedCount = blocks.length;
         ok(res, {
             customers: rows.map((x) => {
                 const acc = accounts.get(String(x._id));
                 const b = blockOf.get(String(x._id));
                 return {
-                    id: String(x._id), name: acc?.name || x.name || '', phone: acc?.phone || x.phone || '',
+                    id: String(x._id), customerCode: acc?.customerCode || '', name: acc?.name || x.name || '', phone: acc?.phone || x.phone || '',
                     bookings: x.bookings, completed: x.completed, cancelled: x.cancelled, spent: rupees(x.spentPaise),
                     firstBookingAt: x.firstAt, lastBookingAt: x.lastAt,
                     blocked: Boolean(b), blockReason: b?.reason || '',
@@ -79,7 +79,7 @@ export const createCustomersAdminRouter = () => {
     r.get('/customers/:id', need('sv_customers'), asyncHandler(async (req, res) => {
         const id = oid(req.params.id, 'customer id');
         const [acc, statsRow, bookings, block, tickets] = await Promise.all([
-            Customer.findById(id).select('name phone email createdAt').lean(),
+            Customer.findById(id).select('name phone email customerCode createdAt').lean(),
             SVBooking.aggregate([{ $match: { customerId: id } }, ...statsStages]),
             SVBooking.find({ customerId: id }).sort({ createdAt: -1 }).limit(30).lean(),
             SVCustomerBlock.findOne({ customerId: id }).lean(),
@@ -89,7 +89,7 @@ export const createCustomersAdminRouter = () => {
         const st = statsRow[0] || { bookings: 0, completed: 0, cancelled: 0, spentPaise: 0 };
         ok(res, {
             customer: {
-                id: String(id), name: acc?.name || st.name || '', phone: acc?.phone || st.phone || '', email: acc?.email || '', joinedAt: acc?.createdAt || null,
+                id: String(id), customerCode: acc?.customerCode || '', name: acc?.name || st.name || '', phone: acc?.phone || st.phone || '', email: acc?.email || '', joinedAt: acc?.createdAt || null,
                 bookings: st.bookings, completed: st.completed, cancelled: st.cancelled, spent: rupees(st.spentPaise),
                 firstBookingAt: st.firstAt || null, lastBookingAt: st.lastAt || null, tickets,
                 blocked: Boolean(block), block: block ? { reason: block.reason, at: block.at } : null,

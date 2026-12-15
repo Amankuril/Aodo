@@ -4,7 +4,7 @@ import { ApiError } from '../../../../platform/errors/ApiError.js';
 import { otp as defaultOtp, normalizePhone } from '../../../../core/otp/otp.js';
 import { sessions as defaultSessions } from '../../../../core/auth/sessions.js';
 import { fileStorage } from '../../../../core/files/storage.js';
-import { Customer } from '../../../../core/customers/customer.model.js';
+import { Customer, ensureCustomerCode } from '../../../../core/customers/customer.model.js';
 import { getBalance } from '../../../../core/wallet/customerWallet.js';
 import { QCOrder } from '../orders/order.model.js';
 import { TERMINAL_STATUSES } from '../../../../engines/commerce/orders/orderStatus.js';
@@ -52,7 +52,11 @@ export const createCustomerProfile = ({ otp = defaultOtp, sessions = defaultSess
         return c;
     };
 
-    const get = async (userId) => ({ user: toCustomerProfile(await load(userId)) });
+    const get = async (userId) => {
+        const c = await load(userId);
+        await ensureCustomerCode(c);
+        return { user: toCustomerProfile(c) };
+    };
 
     const update = async (userId, body) => {
         if (!body || typeof body !== 'object' || Array.isArray(body)) throw ApiError.badRequest('Nothing to update');

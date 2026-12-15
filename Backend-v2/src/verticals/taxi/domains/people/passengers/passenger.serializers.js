@@ -9,6 +9,7 @@ const NO_SUBSCRIPTION = Object.freeze({ activeCount: 0, hasUnlimitedPlan: false,
 export const toPassenger = (c) => ({
     id: String(c._id),
     _id: String(c._id),
+    customerCode: c.customerCode || '',
     name: c.name || '',
     phone: c.phone || '',
     countryCode: c.countryCode || '+91',
@@ -31,6 +32,7 @@ export const toPassenger = (c) => ({
 export const toAdminUser = (c, { wallet = null, taxi = null } = {}) => ({
     _id: String(c._id),
     id: String(c._id),
+    customerCode: c.customerCode || '',
     name: c.name || '',
     mobile: c.phone || '',
     phone: c.phone || '',

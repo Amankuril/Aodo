@@ -3,7 +3,7 @@ import { ApiError } from '../../../../platform/errors/ApiError.js';
 import { otp as defaultOtp, normalizePhone } from '../../../../core/otp/otp.js';
 import { sessions as defaultSessions } from '../../../../core/auth/sessions.js';
 import { verifyRefreshToken } from '../../../../core/auth/token.js';
-import { Customer } from '../../../../core/customers/customer.model.js';
+import { Customer, ensureCustomerCode } from '../../../../core/customers/customer.model.js';
 import { toCustomerProfile } from './customer.serializers.js';
 import { rewardCustomerReferral } from './referral.js';
 
@@ -77,6 +77,7 @@ export const createCustomerAuth = ({ otp = defaultOtp, sessions = defaultSession
                 Object.assign(customer, patch);
             }
         }
+        if (!customer.customerCode) await ensureCustomerCode(customer, Model);
         if (fcmToken) await saveToken(customer._id, platform === 'mobile' ? 'fcmTokenMobile' : 'fcmTokens', fcmToken);
         const tokens = await sessions.issue({ userId: customer._id, role: 'USER' });
         const user = toCustomerProfile(customer.toObject ? customer.toObject() : customer);
@@ -104,6 +105,7 @@ export const createCustomerAuth = ({ otp = defaultOtp, sessions = defaultSession
     const me = async (userId) => {
         const c = await Model.findOne({ _id: userId, deletedAt: null }).lean();
         if (!c) throw ApiError.unauthorized('Account not found');
+        await ensureCustomerCode(c, Model);
         return { user: toCustomerProfile(c) };
     };
 

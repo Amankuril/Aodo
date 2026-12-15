@@ -9,9 +9,10 @@ export const exportCustomersToCSV = (customers, filename = "customers") => {
     return
   }
 
-  const headers = ["SI", "Name", "Email", "Phone", "Total Order", "Total Order Amount", "Joining Date", "Status"]
+  const headers = ["SI", "Customer ID", "Name", "Email", "Phone", "Total Order", "Total Order Amount", "Joining Date", "Status"]
   const rows = customers.map((customer, index) => [
     customer.sl || index + 1,
+    customer.customerCode || "-",
     customer.name || "N/A",
     customer.email || "N/A",
     customer.phone || "N/A",
@@ -57,9 +58,10 @@ export const exportCustomersToExcel = (customers, filename = "customers") => {
     return
   }
 
-  const headers = ["SI", "Name", "Email", "Phone", "Total Order", "Total Order Amount", "Joining Date", "Status"]
+  const headers = ["SI", "Customer ID", "Name", "Email", "Phone", "Total Order", "Total Order Amount", "Joining Date", "Status"]
   const rows = customers.map((customer, index) => [
     customer.sl || index + 1,
+    customer.customerCode || "-",
     customer.name || "N/A",
     customer.email || "N/A",
     customer.phone || "N/A",
@@ -142,6 +144,7 @@ export const exportCustomersToPDF = (customers, filename = "customers") => {
         // Prepare table data
         const tableData = customers.map((customer, index) => [
           customer.sl || index + 1,
+          customer.customerCode || "-",
           customer.name || "N/A",
           customer.email || "N/A",
           customer.phone || "N/A",
@@ -153,7 +156,7 @@ export const exportCustomersToPDF = (customers, filename = "customers") => {
 
         // Add table using autoTable
         autoTable(doc, {
-          head: [["SI", "Name", "Email", "Phone", "Total Order", "Total Order Amount", "Joining Date", "Status"]],
+          head: [["SI", "Customer ID", "Name", "Email", "Phone", "Total Order", "Total Order Amount", "Joining Date", "Status"]],
           body: tableData,
           startY: 28,
           styles: {
@@ -169,14 +172,15 @@ export const exportCustomersToPDF = (customers, filename = "customers") => {
             fillColor: [248, 250, 252],
           },
           columnStyles: {
-            0: { cellWidth: 15 }, // SI
-            1: { cellWidth: 35 }, // Name
-            2: { cellWidth: 45 }, // Email
-            3: { cellWidth: 30 }, // Phone
-            4: { cellWidth: 25 }, // Total Order
-            5: { cellWidth: 30 }, // Total Order Amount
-            6: { cellWidth: 30 }, // Joining Date
-            7: { cellWidth: 25 }, // Status
+            0: { cellWidth: 12 }, // SI
+            1: { cellWidth: 26 }, // Customer ID
+            2: { cellWidth: 32 }, // Name
+            3: { cellWidth: 42 }, // Email
+            4: { cellWidth: 28 }, // Phone
+            5: { cellWidth: 22 }, // Total Order
+            6: { cellWidth: 28 }, // Total Order Amount
+            7: { cellWidth: 28 }, // Joining Date
+            8: { cellWidth: 22 }, // Status
           },
           margin: { top: 28, left: 14, right: 14 },
         })
@@ -210,6 +214,7 @@ export const exportCustomersToJSON = (customers, filename = "customers") => {
     totalRecords: customers.length,
     customers: customers.map(customer => ({
       id: customer.id || customer.sl,
+      customerCode: customer.customerCode || "",
       name: customer.name || "N/A",
       email: customer.email || "N/A",
       phone: customer.phone || "N/A",

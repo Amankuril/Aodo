@@ -60,6 +60,7 @@ const UserDetails = () => {
         if (u) {
           setUser({
             id: u._id,
+            customerCode: u.customerCode || '',
             name: u.name || u.user_id?.name || 'Anonymous',
             phone: u.mobile || u.mobile_number || u.user_id?.mobile || 'N/A',
             email: u.email || u.user_id?.email || 'N/A',
@@ -262,6 +263,9 @@ const UserDetails = () => {
             </div>
             <div>
               <h2 className="text-2xl font-black text-gray-900 tracking-tight">{user.name}</h2>
+              {user.customerCode && (
+                <span className="mt-1 inline-block px-2 py-0.5 rounded-full bg-gray-100 text-xs font-mono font-bold text-gray-700">{user.customerCode}</span>
+              )}
               <div className="mt-2 space-y-1.5">
                 <div className="flex items-center gap-2 text-[13px] font-bold text-gray-400">
                   <Phone size={14} className="text-indigo-500" /> {user.phone}

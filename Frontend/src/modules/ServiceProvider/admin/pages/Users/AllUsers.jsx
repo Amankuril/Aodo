@@ -148,7 +148,7 @@ const AllUsers = () => {
                         </div>
                         <div>
                           <p className="font-bold text-gray-900 text-xs">{user.name}</p>
-                          <p className="text-[10px] text-gray-400">ID: {user._id.slice(-6).toUpperCase()}</p>
+                          <p className="text-[10px] text-gray-400">ID: {user.customerCode || user._id.slice(-6).toUpperCase()}</p>
                         </div>
                       </div>
                     </td>
