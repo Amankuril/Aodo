@@ -21,6 +21,11 @@ let refreshing = null;
 export const setOnSessionLost = fn => {
   onSessionLost = fn;
 };
+/** Runs whenever the server refuses an order, ride or booking because the customer still owes the deposit: one place for every service. */
+let onDepositRequired = null;
+export const setOnDepositRequired = fn => {
+  onDepositRequired = fn;
+};
 export const getSession = () => session;
 
 // Whether the last request could reach the server. The app shows a "no internet" bar while this is false.
@@ -173,6 +178,7 @@ async function signedIn(path, opts) {
   try {
     return await send(path, opts);
   } catch (e) {
+    if (e.status === 403 && (e.data?.code ?? e.data?.error?.code) === 'DEPOSIT_REQUIRED') onDepositRequired?.();
     if (e.status !== 401) throw e;
     try {
       await refresh();

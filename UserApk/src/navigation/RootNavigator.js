@@ -55,6 +55,7 @@ import {
   ProfileScreen,
 } from '../screens/AccountScreens';
 import WalletTxnScreen from '../screens/WalletTxnScreen';
+import DepositScreen from '../screens/DepositScreen';
 import WishlistScreen from '../screens/WishlistScreen';
 import { Store99Screen } from '../screens/Store99Screen';
 import { FoodDishListScreen } from '../screens/FoodDishListScreen';
@@ -456,6 +457,7 @@ function AppStack() {
       <Stack.Screen name="AddMoney" component={themed('AddMoney', AddMoneyScreen)} />
       <Stack.Screen name="Refer" component={themed('Refer', ReferScreen)} />
       <Stack.Screen name="Wallet" component={themed('Wallet', WalletScreen)} />
+      <Stack.Screen name="Deposit" component={themed('Deposit', DepositScreen)} />
       <Stack.Screen name="WalletTxn" component={themed('WalletTxn', WalletTxnScreen)} getId={({ params }) => (params && params.id ? String(params.id) : undefined)} />
       <Stack.Screen
         name="Login"

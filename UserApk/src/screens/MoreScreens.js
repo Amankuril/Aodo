@@ -154,6 +154,7 @@ export function NotificationsScreen() {
   const openNotice = n => {
     const m = /^\/orders\/([0-9a-fA-F]{24})$/.exec(n.link || '');
     if (m) return () => nav.navigate('OrderTracking', { id: m[1], type: 'food' });
+    if (n.link === '/deposit') return () => nav.navigate('Deposit');
     if (n.link === '/wallet' && walletOnInbox) return () => nav.navigate('Wallet');
     return undefined;
   };

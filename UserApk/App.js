@@ -10,6 +10,7 @@ import { AuthProvider } from './src/navigation/AuthContext';
 import { CartProvider } from './src/navigation/CartContext';
 import { AddressProvider } from './src/navigation/AddressContext';
 import { WalletProvider } from './src/navigation/WalletContext';
+import { DepositProvider } from './src/navigation/DepositContext';
 import { AppConfigProvider } from './src/navigation/AppConfigContext';
 import { OrdersProvider } from './src/navigation/OrdersContext';
 import { WishlistProvider } from './src/navigation/WishlistContext';
@@ -85,6 +86,7 @@ export default function App() {
                 <CartProvider>
                   <AddressProvider>
                     <WalletProvider>
+                      <DepositProvider>
                       <OrdersProvider>
                         <WishlistProvider>
                           <GuideProvider>
@@ -99,6 +101,7 @@ export default function App() {
                           </GuideProvider>
                         </WishlistProvider>
                       </OrdersProvider>
+                      </DepositProvider>
                     </WalletProvider>
                   </AddressProvider>
                 </CartProvider>

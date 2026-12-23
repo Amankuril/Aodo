@@ -37,6 +37,7 @@ import {
   Check,
   ArrowLeft,
   Bell,
+  ShieldCheck,
   Headset,
   ShoppingBasket,
 } from 'lucide-react-native';
@@ -57,6 +58,7 @@ import {
 import { useAuth } from '../navigation/AuthContext';
 import { useCart } from '../navigation/CartContext';
 import { useWallet } from '../navigation/WalletContext';
+import { useDeposit } from '../navigation/DepositContext';
 import { WalletHero, TxnGroups } from '../components/WalletParts';
 import { formatMoney } from '../utils/money';
 import { GuestHero, Section, SettingsRow, AppearanceCard, ProfileTop, StatsCard, PrefsCard, StatusScrim } from '../components/ProfileParts';
@@ -504,6 +506,7 @@ export function ProfileScreen() {
   // no wallet tile when the admin has the wallet switched off (walletOn)
   const { isDark, setThemeMode, colors } = useTheme();
   const { balance: walletBalance, loaded: walletLoaded } = useWallet();
+  const { deposit } = useDeposit(); // null when this customer has no Application Support Deposit
   const { orders } = useOrders();
   const { addresses } = useAddresses();
   const orderCount = orders.length;
@@ -598,6 +601,16 @@ export function ProfileScreen() {
             <SettingsRow first Icon={MapPin} label="Addresses" hint={addressCount ? `${addressCount} saved ${addressCount === 1 ? 'address' : 'addresses'}` : 'Add your delivery address'} onPress={() => nav.navigate('Addresses')} />
             {walletOn ? (
               <SettingsRow Icon={WalletIcon} label="Wallet" hint={walletLoaded ? `Balance ₹${formatMoney(walletBalance)}` : 'Your balance and payments'} actionLabel="Add money" onAction={() => nav.navigate('AddMoney')} onPress={() => nav.navigate('Wallet')} />
+            ) : null}
+            {deposit ? (
+              <SettingsRow
+                Icon={ShieldCheck}
+                label="Application Support Deposit"
+                hint={deposit.required ? `Pay ₹${formatMoney(deposit.amount)} to start ordering` : `₹${formatMoney(deposit.balance)} left of ₹${formatMoney(deposit.amount)}`}
+                actionLabel={deposit.required ? 'Pay' : undefined}
+                onAction={() => nav.navigate('Deposit')}
+                onPress={() => nav.navigate('Deposit')}
+              />
             ) : null}
             <SettingsRow Icon={Bell} label="Notifications" hint="Order and offer updates" onPress={() => nav.navigate('Notifications')} />
           </Section>
