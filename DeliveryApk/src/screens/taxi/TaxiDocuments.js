@@ -9,12 +9,14 @@ import { errorText } from '../../utils/errorText';
 import { pickPhotoDataUrl } from '../../utils/pickPhoto';
 import AppText from '../../components/AppText';
 import Badge from '../../components/Badge';
+import Button from '../../components/Button';
 import Card from '../../components/Card';
 import Pressable from '../../components/Pressable';
 import Screen from '../../components/Screen';
 import { EmptyState, ErrorState } from '../../components/States';
 
 const TONE = { approved: 'success', pending: 'warning', rejected: 'danger', declined: 'danger', expired: 'danger', missing: 'neutral' };
+const isLicence = key => /licen[cs]e|^dl/i.test(String(key));
 const pretty = key => String(key).replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
 
 /**
@@ -75,6 +77,7 @@ export default function TaxiDocuments({ navigation }) {
               </Pressable>
             ))}
           </View>
+          {d.status === 'approved' && isLicence(d.key) ? <Button title="Renew licence" variant="ghost" size="md" onPress={() => navigation.navigate('LicenceRenewal')} style={{ marginTop: space.sm }} /> : null}
         </Card>
       ))}
     </Screen>

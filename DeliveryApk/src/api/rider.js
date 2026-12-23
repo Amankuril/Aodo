@@ -1,4 +1,4 @@
-import { api, publicApi, verticalPublic } from './client';
+import { api, publicApi, sessionVerticals, verticalPublic } from './client';
 import { entryVertical } from '../utils/features';
 
 /**
@@ -79,3 +79,9 @@ export const acceptReturn = id => api('qc', `${D}/returns/${id}/accept`, { metho
 export const declineReturn = id => api('qc', `${D}/returns/${id}/reject`, { method: 'PATCH' });
 export const pickupReturn = (id, otp) => api('qc', `${D}/returns/${id}/pickup`, { method: 'PATCH', body: { otp } });
 export const dropReturn = id => api('qc', `${D}/returns/${id}/drop`, { method: 'PATCH' });
+
+// ---- driving licence: one per person, whichever services they work on, so any one of their sessions will do
+const licenceApi = opts => api(sessionVerticals()[0] || 'taxi', '/driver-licence', { noPrefix: true, ...opts });
+export const fetchLicence = () => licenceApi();
+/** The renewed licence (multipart: number, expiryDate YYYY-MM-DD, photo). It counts once the admin approves it. */
+export const submitLicence = form => licenceApi({ method: 'POST', body: form, form: true });

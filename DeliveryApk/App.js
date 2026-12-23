@@ -11,6 +11,7 @@ import { ToastProvider } from './src/context/ToastContext';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { DutyProvider } from './src/context/DutyContext';
 import { JobProvider } from './src/context/JobContext';
+import { LicenceProvider } from './src/context/LicenceContext';
 import LocationSharing from './src/components/LocationSharing';
 import AppNavigator from './src/navigation/AppNavigator';
 import { startAppUpdateChecks } from './src/utils/appUpdate';
@@ -43,7 +44,9 @@ export default function App() {
               <AuthProvider>
                 <DutyProvider>
                   <JobProvider>
-                    <Root />
+                    <LicenceProvider>
+                      <Root />
+                    </LicenceProvider>
                     <LocationSharing />
                   </JobProvider>
                 </DutyProvider>

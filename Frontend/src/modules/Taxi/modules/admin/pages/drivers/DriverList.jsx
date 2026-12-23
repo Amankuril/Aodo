@@ -22,6 +22,7 @@ import { useNavigate } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
 import { useDriverPaths } from './driverPaths';
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
+import { LICENCE_FILTERS, LicenceBadge } from '@food/components/admin/DriverLicencePanel';
 
 const ACTION_MENU_WIDTH = 176;
 const ACTION_MENU_GAP = 8;
@@ -31,6 +32,7 @@ const DriverList = ({ mode = 'approved' }) => {
   const navigate = useNavigate();
   const driverPaths = useDriverPaths();
   const [searchTerm, setSearchTerm] = useState('');
+  const [licence, setLicence] = useState('');
   const [activeMenu, setActiveMenu] = useState(null);
   const [menuPosition, setMenuPosition] = useState(null);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -48,6 +50,7 @@ const DriverList = ({ mode = 'approved' }) => {
       const responseData = await adminService.getDrivers(nextPage, nextLimit, {
         ...(mode === 'active' ? { isOnline: true } : { approve: true }),
         search: String(nextSearch || '').trim(),
+        ...(licence ? { licence } : {}),
       });
       const driversList = responseData.data?.results || [];
       if (responseData.success) {
@@ -61,6 +64,7 @@ const DriverList = ({ mode = 'approved' }) => {
             ? Number(d.rating || d.average_rating || d.avg_rating || 0)
             : 0,
           isOnline: Boolean(d.isOnline),
+          licence: d.licence,
           registeredAt: d.createdAt || null,
           status: mode === 'active' ? 'Online' : (d.approve ? 'Approved' : (d.status || 'Approved')),
         }));
@@ -87,7 +91,7 @@ const DriverList = ({ mode = 'approved' }) => {
       setPage(1);
     }, 250);
     return () => window.clearTimeout(timeoutId);
-  }, [searchTerm]);
+  }, [searchTerm, licence]);
 
   useEffect(() => {
     fetchDrivers({ nextPage: page, nextLimit: itemsPerPage, nextSearch: searchTerm });
@@ -273,6 +277,14 @@ const DriverList = ({ mode = 'approved' }) => {
             <button className="bg-primary-orange/50 text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 shadow-sm uppercase tracking-wide">
               <Filter size={14} /> Filters
             </button>
+            <select
+              value={licence}
+              onChange={(e) => setLicence(e.target.value)}
+              aria-label="Filter by driving licence"
+              className="px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white text-gray-700"
+            >
+              {LICENCE_FILTERS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
             <div className="relative">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
@@ -319,7 +331,10 @@ const DriverList = ({ mode = 'approved' }) => {
               ) : (
                 drivers.map((driver) => (
                   <tr key={driver.id} className="hover:bg-gray-50/50 transition-colors">
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900">{driver.name}</td>
+                    <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                      <span className="mr-2">{driver.name}</span>
+                      <LicenceBadge licence={driver.licence} />
+                    </td>
                     <td className="px-4 py-4 text-sm text-gray-500">{driver.serviceLocation}</td>
                     <td className="px-4 py-4 text-sm text-gray-500">{driver.phone}</td>
                     <td className="px-4 py-4 text-sm text-gray-500">{driver.transportType}</td>

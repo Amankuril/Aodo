@@ -6,6 +6,9 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useTheme } from '../theme';
 import { useAuth } from '../context/AuthContext';
 import { useAppConfig } from '../context/AppConfigContext';
+import { useDuty } from '../context/DutyContext';
+import { useJobs } from '../context/JobContext';
+import { useLicence } from '../context/LicenceContext';
 import OfflineBanner from '../components/OfflineBanner';
 import ServiceUnavailable from '../components/ServiceUnavailable';
 import DutyOverlays from '../components/DutyOverlays';
@@ -41,17 +44,25 @@ import TaxiDocuments from '../screens/taxi/TaxiDocuments';
 import IncentivesScreen from '../screens/profile/IncentivesScreen';
 import TaxiNotifications from '../screens/taxi/TaxiNotifications';
 import TaxiSupport from '../screens/taxi/TaxiSupport';
+import LicenceExpiredScreen from '../screens/licence/LicenceExpiredScreen';
 import { RentalStoreScreen, RentalBookingScreen } from '../screens/taxi/RentalStaffScreens';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-/** The four main tabs. A taxi / parcel driver with no Food or QC account gets the same four tabs made from the taxi account. */
+/**
+ * The four main tabs. A taxi / parcel driver with no Food or QC account gets the same four tabs made from the taxi account.
+ * With an expired driving licence Home is the licence page, except while a delivery or ride is in hand: that one is finished first.
+ */
 function Tabs() {
   const { taxiOnly } = useAuth();
+  const { blocked } = useLicence();
+  const { active: order } = useDuty();
+  const { active: trip } = useJobs();
+  const Home = blocked && !order && !trip ? LicenceExpiredScreen : taxiOnly ? TaxiHome : HomeScreen;
   return (
     <Tab.Navigator tabBar={props => <TabBar {...props} />} backBehavior="history" screenOptions={{ headerShown: false }}>
-      <Tab.Screen name="Home" component={taxiOnly ? TaxiHome : HomeScreen} />
+      <Tab.Screen name="Home" component={Home} />
       <Tab.Screen name="Wallet" component={taxiOnly ? TaxiWallet : WalletScreen} />
       <Tab.Screen name="History" component={taxiOnly ? TaxiHistory : HistoryScreen} />
       <Tab.Screen name="Profile" component={taxiOnly ? TaxiProfile : ProfileScreen} />
@@ -100,6 +111,7 @@ export default function AppNavigator() {
             <Stack.Screen name="Incentives" component={IncentivesScreen} />
             <Stack.Screen name="OrderSettings" component={OrderSettingsScreen} />
             <Stack.Screen name="Legal" component={LegalScreen} />
+            <Stack.Screen name="LicenceRenewal" component={LicenceExpiredScreen} />
             <Stack.Screen name="TaxiDocuments" component={TaxiDocuments} />
             <Stack.Screen name="TaxiNotifications" component={TaxiNotifications} />
             <Stack.Screen name="TaxiSupport" component={TaxiSupport} />

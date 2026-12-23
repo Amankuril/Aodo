@@ -92,6 +92,7 @@ export default function DocumentsScreen({ navigation }) {
               loadingTitle="Uploading…" loading={busyField === d.field} disabled={busy && busyField !== d.field}
               onPress={() => setTarget(d)} style={{ marginTop: space.md }}
             />
+            {d.key === 'drivingLicense' ? <Button title="Renew licence" variant="ghost" size="md" onPress={() => navigation.navigate('LicenceRenewal')} style={{ marginTop: space.xs }} /> : null}
           </Card>
         );
       })}

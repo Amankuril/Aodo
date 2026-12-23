@@ -15,6 +15,7 @@ import {
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
 import DriverServicesPanel from '@food/components/admin/DriverServicesPanel';
+import DriverLicencePanel from '@food/components/admin/DriverLicencePanel';
 import { DELHI_CENTER, HAS_VALID_GOOGLE_MAPS_KEY, useAppGoogleMapsLoader } from '../../utils/googleMaps';
 import { API_BASE_URL } from '../../../../shared/api/runtimeConfig';
 import BikeIcon from '@/assets/icons/bike.png';
@@ -539,6 +540,7 @@ const DriverDetails = () => {
 
         <div className="mt-5 grid grid-cols-2 gap-3">
           <DriverServicesPanel kind="taxi" id={id} />
+          <DriverLicencePanel kind="taxi" id={id} />
         </div>
 
         <div className="mt-5 flex flex-wrap items-start gap-4">

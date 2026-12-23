@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { exportDeliverymenToExcel, exportDeliverymenToPDF } from "@food/components/admin/deliveryman/deliverymanExportUtils"
 import { toast } from "sonner"
 import DriverServicesPanel from "@food/components/admin/DriverServicesPanel"
+import DriverLicencePanel, { LICENCE_FILTERS, LicenceBadge } from "@food/components/admin/DriverLicencePanel"
 import { confirmDialog } from "@/core/components/confirm/confirmDialog"
 const debugError = () => {}
 
@@ -19,6 +20,7 @@ const formatCurrency = (amount) => {
 export default function DeliverymanList() {
   // Verticals the driver may work, editable here after approval.
   const [searchQuery, setSearchQuery] = useState("")
+  const [licenceFilter, setLicenceFilter] = useState("")
   const [deliverymen, setDeliverymen] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -84,6 +86,7 @@ export default function DeliverymanList() {
       if (searchQuery.trim()) {
         params.search = searchQuery.trim()
       }
+      if (licenceFilter) params.licence = licenceFilter
 
       const [partnersResponse, walletRowsResult] = await Promise.allSettled([
         adminAPI.getDeliveryPartners(params),
@@ -156,7 +159,7 @@ availableCashLimit: wallet?.availableCashLimit || 0,
 
     return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery])
+  }, [searchQuery, licenceFilter])
 
   const filteredDeliverymen = useMemo(() => {
     // Backend already handles search, but we can do client-side filtering if needed
@@ -418,6 +421,15 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               </div>
 
+              <select
+                value={licenceFilter}
+                onChange={(e) => setLicenceFilter(e.target.value)}
+                aria-label="Filter by driving licence"
+                className="px-3 py-2.5 text-sm rounded-lg border border-slate-300 bg-white text-slate-700"
+              >
+                {LICENCE_FILTERS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+
               <button
                 onClick={handleExportPDF}
                 className="px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 transition-all"
@@ -600,6 +612,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                                     <span className="text-xs text-slate-600">{dm.rating.toFixed(1)}</span>
                                   </div>
                                 )}
+                                <LicenceBadge licence={dm.licence} />
                               </div>
                             </div>
                           </td>
@@ -751,6 +764,7 @@ availableCashLimit: deliveryman.availableCashLimit || 0,
                       <p className="text-sm font-medium text-slate-900 mt-1">{viewDetails.deliveryId || "N/A"}</p>
                     </div>
                     <DriverServicesPanel kind="rider" id={viewDetails._id} />
+                    <DriverLicencePanel kind="rider" id={viewDetails._id} onChange={fetchDeliverymen} />
                     <div>
                       <label className="text-xs font-semibold text-slate-500 uppercase">Status</label>
                       <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
