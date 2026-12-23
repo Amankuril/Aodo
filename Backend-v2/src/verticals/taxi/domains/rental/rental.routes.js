@@ -11,6 +11,7 @@ import { ok, parse, isId, oid, qs, withId, adminChain, needAny, flag } from '../
 import { TaxiServiceStore, TaxiRentalVehicleType, TaxiRentalPackageType, TaxiRentalQuote, TaxiRentalBooking } from './rental.models.js';
 import { vehicleView } from './rental.service.js';
 import { BOOKING_STATUS as S } from './rental.rules.js';
+import { needDeposit } from '../../../../core/deposit/deposit.service.js';
 
 /**
  * Self-drive rental, over HTTP.
@@ -297,7 +298,7 @@ export const createRentalPublicMounts = ({ auth, limiters = {}, service }) => {
         vehicleTypeId: txt(30), packageId: txt(40), serviceStoreId: txt(30), pickupDateTime: txt(40), returnDateTime: txt(40), paymentMethod: txt(20).optional(),
         clientRequestId: txt(100).optional(), kyc: z.object({ drivingLicenseKey: txt(400), aadhaarKey: txt(400) }),
     });
-    authed.post('/bookings', sensitive, asyncHandler(async (req, res) => {
+    authed.post('/bookings', sensitive, needDeposit, asyncHandler(async (req, res) => {
         const out = await service.book({ userId: me(req), body: parse(bookBody, req.body), idempotencyKey: req.get('Idempotency-Key') || '' });
         // the checkout of an online advance rides inside the data (the apps read only `data`)
         ok(res, out.checkout ? { ...out.booking, checkout: out.checkout } : out.booking, out.replayed ? 'Already booked' : 'Booked', out.replayed ? 200 : 201);

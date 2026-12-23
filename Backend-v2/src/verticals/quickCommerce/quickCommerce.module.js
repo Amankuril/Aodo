@@ -58,6 +58,7 @@ import { createChatService } from './domains/chat/chat.service.js';
 import { createChatRouter } from './domains/chat/chat.routes.js';
 import { createReturnsService } from './domains/returns/returns.service.js';
 import { createCustomerReturnsRouter, createStoreReturnsRouter, createRiderReturnsRouter } from './domains/returns/returns.routes.js';
+import { createDeposits, deposits as defaultDeposits } from '../../core/deposit/deposit.service.js';
 
 /**
  * Quick Commerce: restaurants and food ordering.
@@ -72,7 +73,8 @@ export const createQuickCommerceModule = ({ gateway, now, admin, otp } = {}) => 
     const clock = now ? { now } : {};
     const dispatch = createDispatchService(clock);
     const riderQr = createRiderQr({ ...(gateway ? { gateway } : {}), ...clock });
-    const lifecycle = createOrderLifecycle({ ...(gateway ? { gateway } : {}), ...clock, onPaymentLinkPaid: riderQr.handlePaid, onWalletPayment: (payment) => walletTopup.settleCaptured(payment) });
+    const deposits = gateway ? createDeposits({ gateway }) : defaultDeposits;
+    const lifecycle = createOrderLifecycle({ ...(gateway ? { gateway } : {}), ...clock, onPaymentLinkPaid: riderQr.handlePaid, onWalletPayment: async (payment) => { const topup = await walletTopup.settleCaptured(payment); return topup.handled || topup.reason !== 'not a wallet top-up' ? topup : deposits.settleCaptured(payment); } });
     const paymentReconciliation = createReconciliation({ vertical: 'quickCommerce', Order: QCOrder, lifecycle, ...(gateway ? { gateway } : {}) });
     const settlement = createSettlementService(clock);
     const customerOrders = createCustomerOrders();

@@ -8,6 +8,7 @@ import { offerView } from './ride.views.js';
 import { createRideRoute } from './rideRoute.js';
 import { readOfferPass } from './offerToken.js';
 import { issueLocationToken } from '../../../../core/tracking/locationSharing.js';
+import { needDeposit } from '../../../../core/deposit/deposit.service.js';
 
 /**
  * /api/v1/taxi/rides: one mount for both the passenger (USER token) and the driver (DRIVER token). Routes that exist for
@@ -128,7 +129,7 @@ export const createRidesRouter = ({ auth, limiters, rides, lifecycle, dispatch, 
     }));
 
     // ------------------------------------------------------------------------------------------------- booking
-    r.post('/', passenger, limiters.sensitiveActionRateLimiter, asyncHandler(async (req, res) => {
+    r.post('/', passenger, limiters.sensitiveActionRateLimiter, needDeposit, asyncHandler(async (req, res) => {
         const b = parse(schemas.book, req.body);
         const out = await rides.createRide({ userId: req.user.userId, body: b, idempotencyKey: req.get('Idempotency-Key') || '' });
         ok(res, { ride: out.ride, realtime: { rideId: out.ride.id } }, out.replayed ? 'Ride already booked' : 'Ride requested', out.replayed ? 200 : 201);

@@ -4,6 +4,7 @@ import { customersModule } from './core/customers/customers.module.js';
 import { filesModule } from './core/files/files.module.js';
 import { registrationDraftsModule } from './core/registrationDrafts/registrationDrafts.module.js';
 import { driverLicenceModule } from './core/riders/driverLicence.routes.js';
+import { depositModule } from './core/deposit/deposit.module.js';
 import { geoModule } from './core/geo/geo.module.js';
 import { locationModule } from './core/tracking/locationSharing.js';
 import { realtimeModule } from './core/realtime/realtime.module.js';
@@ -27,6 +28,7 @@ export const modules = [
     filesModule,
     registrationDraftsModule,
     driverLicenceModule,
+    depositModule,
     geoModule,
     locationModule,
     foodModule,

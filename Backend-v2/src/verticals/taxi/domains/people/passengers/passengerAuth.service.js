@@ -7,6 +7,7 @@ import { Customer, ensureCustomerCode } from '../../../../../core/customers/cust
 import { createSignupGrants, deviceHashOf } from './passenger.models.js';
 import { toPassenger } from './passenger.serializers.js';
 import { requireName, normalizeGender, emailField, isInactive, ownPhoto } from './passenger.kit.js';
+import { deposits } from '../../../../../core/deposit/deposit.service.js';
 
 /**
  * Taxi passenger sign-in. The passenger is the SAME person as a food customer (one `users` record, role USER), so one
@@ -125,6 +126,7 @@ export const createPassengerAuth = ({
                 if (err?.code === 11000) throw ApiError.conflict('Phone number is already registered');
                 throw err;
             }
+            await deposits.onSignup(customer._id); // the Application Support Deposit, while the admin has it on
             // The inviter's reward belongs to the taxi referral rules (Promotions); here only the count moves.
             if (referredBy) await Model.updateOne({ _id: referredBy }, { $inc: { referralCount: 1 } });
             return await sessionFor(customer, { fcmToken, platform });

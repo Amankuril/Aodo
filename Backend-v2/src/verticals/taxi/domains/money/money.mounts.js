@@ -10,6 +10,7 @@ import { createRefunds } from './refunds.service.js';
 import { createTasks } from './tasks.service.js';
 import { createTaxiFinance } from './finance/finance.mounts.js';
 import { createRidePaymentsRouter, createDriverWalletRouter, createPassengerWalletRouter, createTaxiWebhookRouter } from './money.routes.js';
+import { deposits } from '../../../../core/deposit/deposit.service.js';
 
 /**
  * Taxi money (Slice 4A): settlement of finished rides, passenger payments (cash, wallet, Razorpay), the driver wallet, cancellation
@@ -40,6 +41,7 @@ export const createTaxiMoney = ({ engine, gateway = defaultGateway, config = def
     if (subscribe && engine?.events) {
         // A completed ride is settled right away (cash: the commission is taken now; online: only once it has been paid).
         offs.push(engine.events.on('ride.completed', async ({ rideId }) => { try { await payments.autoPayWalletRide(rideId); await settlement.settleRide(rideId); } catch (err) { log.warn(`taxi settle ${rideId} failed (the sweep will retry): ${err?.message}`); } }));
+        offs.push(engine.events.on('ride.completed', ({ userId }) => deposits.onSpend(userId)));
         offs.push(tasks.subscribe(engine.events));
     }
     const stop = () => { offs.splice(0).forEach((off) => off?.()); };

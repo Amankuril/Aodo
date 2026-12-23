@@ -8,6 +8,7 @@ import { creditWallet, debitWallet, getBalancePaise } from '../../../../core/wal
 import { SVBooking } from './booking.model.js';
 import { SVWorker } from '../worker/worker.model.js';
 import { presentBooking } from './bookings.service.js';
+import { deposits } from '../../../../core/deposit/deposit.service.js';
 
 /**
  * Getting paid for a finished job, and splitting the money.
@@ -116,6 +117,7 @@ export const createPayments = ({ gateway = createRazorpayGateway(), dispatch, no
         return b;
     };
     const afterPaid = async (b) => {
+        void deposits.onSpend(b.customerId);
         await settle(b._id).catch((e) => log.error(`services settlement of ${b._id} failed: ${e.message}`));
         await tell('WORKER', b.workerId, { title: 'Payment received', message: `${b.number}: ${b.payment.method === 'online' ? 'the customer paid online' : 'cash collected'}.`, category: 'sv_job', dedupeKey: `sv-paid-${b._id}`, data: { bookingId: String(b._id), kind: 'sv_job' } });
     };

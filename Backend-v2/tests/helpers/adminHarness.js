@@ -16,12 +16,12 @@ const quiet = { error() {}, warn() {}, info() {}, debug() {} };
 /**
  * A real app on a real (in-memory) replica set for the admin HTTP tests. `gateway` is the fake payment gateway,
  * `mailer` captures outgoing mail so a test can read the reset code, and `taxi` ({ engine, realtime }) replaces the taxi ride engine
- * and its realtime layer. `sockets: true` also attaches Socket.IO to the server (`rt` in the result; its close() closes the server).
+ * and its realtime layer. `swap` ({ name: module }) replaces whole modules. `sockets: true` also attaches Socket.IO to the server (`rt` in the result; its close() closes the server).
  */
-export const startAdminApp = async ({ gateway, mailer, taxi, sockets = false } = {}) => {
+export const startAdminApp = async ({ gateway, mailer, taxi, sockets = false, swap = {} } = {}) => {
     const db = await startTestDb();
     // `taxi: { engine }` swaps in a ride engine built with a fake clock / distance resolver (see createRideEngine).
-    const mods = modules.map((m) => (m.name === 'food' ? createFoodModule({ gateway, admin: { auth: { mailer } } }) : m.name === 'taxi' && taxi ? createTaxiModule(taxi) : m));
+    const mods = modules.map((m) => (swap[m.name] ? swap[m.name] : m.name === 'food' ? createFoodModule({ gateway, admin: { auth: { mailer } } }) : m.name === 'taxi' && taxi ? createTaxiModule(taxi) : m));
     const app = createApp({ modules: mods, healthCheck: async () => ({ status: 'UP' }), rateLimit: false });
     const server = http.createServer(app);
     const rt = sockets ? await startRealtime({ server, config, auth: app.locals.auth, modules: mods, log: quiet, env: { SOCKET_CONNECTS_PER_MINUTE_PER_IP: '100000' } }) : null;

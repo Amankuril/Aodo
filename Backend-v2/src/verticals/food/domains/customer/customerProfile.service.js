@@ -11,6 +11,7 @@ import { TERMINAL_STATUSES } from '../../../../engines/commerce/orders/orderStat
 import { createImageResolver } from '../partner/images.js';
 import { toCustomerProfile } from './customer.serializers.js';
 import { cleanName } from './customerAuth.service.js';
+import { deposits } from '../../../../core/deposit/deposit.service.js';
 
 /**
  * The customer's own profile: read, edit (name, email, phone, birthday, gender, avatar), change phone (needs a code to the
@@ -130,6 +131,9 @@ export const createCustomerProfile = ({ otp = defaultOtp, sessions = defaultSess
         }
         if ((await getBalance(userId)) > 0) {
             throw ApiError.conflict('Your wallet still has money in it. Use it or contact support before deleting your account.', { code: 'WALLET_BALANCE' });
+        }
+        if ((await deposits.heldBy(userId)) > 0) {
+            throw ApiError.conflict('Your Application Support Deposit still has money in it. Contact support before deleting your account.', { code: 'DEPOSIT_BALANCE' });
         }
         // Released phone: the unique index on `phone` must not block the same number signing up again.
         const done = await Customer.updateOne(

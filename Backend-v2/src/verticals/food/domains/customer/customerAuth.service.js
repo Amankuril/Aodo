@@ -6,6 +6,7 @@ import { verifyRefreshToken } from '../../../../core/auth/token.js';
 import { Customer, ensureCustomerCode } from '../../../../core/customers/customer.model.js';
 import { toCustomerProfile } from './customer.serializers.js';
 import { rewardCustomerReferral } from './referral.js';
+import { deposits } from '../../../../core/deposit/deposit.service.js';
 
 /**
  * Customer sign-in: a code to the phone, then tokens. There is no separate sign-up: the first correct code for a number
@@ -48,6 +49,7 @@ export const createCustomerAuth = ({ otp = defaultOtp, sessions = defaultSession
         }
         try {
             const created = await Model.create({ phone, countryCode: '+91', ...(name ? { name } : {}), isVerified: true, referralCode: newReferralCode(), referredBy });
+            await deposits.onSignup(created._id); // the Application Support Deposit, while the admin has it on
             // Pays the inviter when the referral rules allow it; never fails the sign-in.
             if (referredBy) await rewardReferral({ referrerId: referredBy, refereeId: created._id, refereePhone: phone });
             return created;

@@ -7,6 +7,7 @@ import { idempotency } from '../../../../core/idempotency/idempotency.js';
 import { ACTORS } from '../../../../engines/commerce/orders/orderStatus.js';
 import { validatePlaceOrderDto, validateVerifyPaymentDto, validateObjectId } from './orders.validators.js';
 import { toCustomerOrder } from './customerOrders.service.js';
+import { needDeposit } from '../../../../core/deposit/deposit.service.js';
 
 /** The customer's order endpoints, mounted at /v1/food/orders behind sign-in as a USER. */
 export const createCustomerOrdersRouter = ({ limiters, lifecycle, customerOrders }) => {
@@ -14,7 +15,7 @@ export const createCustomerOrdersRouter = ({ limiters, lifecycle, customerOrders
 
     // Placing is idempotent: the same Idempotency-Key replays; with no key, the same body from the same customer within
     // 10 s is one request (the shipped app sends no key, and a double tap used to place two orders).
-    router.post('/', limiters.sensitiveActionRateLimiter, idempotency({ implicitWindowMs: 10_000 }), asyncHandler(async (req, res) => {
+    router.post('/', limiters.sensitiveActionRateLimiter, needDeposit, idempotency({ implicitWindowMs: 10_000 }), asyncHandler(async (req, res) => {
         const dto = validatePlaceOrderDto(req.body);
         const { order, razorpay } = await lifecycle.createOrder(req.user.userId, dto);
         return sendResponse(res, 201, 'Order placed', { order: toCustomerOrder(order), razorpay });

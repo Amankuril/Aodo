@@ -12,6 +12,7 @@ import {
     BOOKING_STATUS as S, ACTIVE_STATUSES, canMove, resolvePackage, advanceFor, checkWindow, computeFinalCharge, cancellationRefund,
     zoneStatusOf, trackingStatusOf, distanceMeters, round2,
 } from './rental.rules.js';
+import { deposits } from '../../../../core/deposit/deposit.service.js';
 
 /**
  * Self-drive rental: what a customer, a store and the admin can do with a booking. Every state change is ONE conditional update ("only from
@@ -406,6 +407,7 @@ export const createRentalService = ({ now = Date.now, storage = fileStorage, log
             collected: { amount: collected, method: clean(collectMethod, 20) || 'cash', at: collected > 0 ? t : null, byName: actor.name || '' },
             'rentalTracking.trackingStatus': 'inactive',
         } });
+        void deposits.onSpend(b.userId);
         return { booking: bookingView(won, { audience: actor.role }), changed: true, charge: f, due };
     };
 

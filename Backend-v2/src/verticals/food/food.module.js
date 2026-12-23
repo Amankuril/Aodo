@@ -54,6 +54,7 @@ import { applyTopupBonus } from './domains/admin/walletBonus.js';
 import { registerFoodNotificationPrefs } from './domains/admin/notificationPrefs.js';
 import { createChatService } from './domains/chat/chat.service.js';
 import { createChatRouter } from './domains/chat/chat.routes.js';
+import { createDeposits, deposits as defaultDeposits } from '../../core/deposit/deposit.service.js';
 
 /**
  * Food: restaurants and food ordering.
@@ -68,7 +69,8 @@ export const createFoodModule = ({ gateway, now, admin, otp } = {}) => {
     const clock = now ? { now } : {};
     const dispatch = createDispatchService(clock);
     const riderQr = createRiderQr({ ...(gateway ? { gateway } : {}), ...clock });
-    const lifecycle = createOrderLifecycle({ ...(gateway ? { gateway } : {}), ...clock, onPaymentLinkPaid: riderQr.handlePaid, onWalletPayment: (payment) => walletTopup.settleCaptured(payment) });
+    const deposits = gateway ? createDeposits({ gateway }) : defaultDeposits;
+    const lifecycle = createOrderLifecycle({ ...(gateway ? { gateway } : {}), ...clock, onPaymentLinkPaid: riderQr.handlePaid, onWalletPayment: async (payment) => { const topup = await walletTopup.settleCaptured(payment); return topup.handled || topup.reason !== 'not a wallet top-up' ? topup : deposits.settleCaptured(payment); } });
     const paymentReconciliation = createReconciliation({ vertical: 'food', Order: FoodOrder, lifecycle, ...(gateway ? { gateway } : {}) });
     const settlement = createSettlementService(clock);
     const customerOrders = createCustomerOrders();

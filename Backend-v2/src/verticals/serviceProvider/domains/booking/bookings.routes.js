@@ -2,6 +2,7 @@ import express from 'express';
 import { asyncHandler } from '../../../../platform/http/asyncHandler.js';
 import { sendResponse } from '../../../../platform/http/response.js';
 import { idempotency } from '../../../../core/idempotency/idempotency.js';
+import { needDeposit } from '../../../../core/deposit/deposit.service.js';
 
 /**
  * Booking endpoints.
@@ -41,7 +42,7 @@ const send = (res, message, data, status = 200) => sendResponse(res, status, mes
 export const createCustomerBookingRouter = ({ limiters, bookings, jobs, payments }) => {
     const r = express.Router();
     const me = (req) => req.user.userId;
-    r.post('/', limiters.sensitiveActionRateLimiter, idempotency({ implicitWindowMs: 10_000 }), asyncHandler(async (req, res) => send(res, 'Booking placed', await bookings.create(me(req), req.body), 201)));
+    r.post('/', limiters.sensitiveActionRateLimiter, needDeposit, idempotency({ implicitWindowMs: 10_000 }), asyncHandler(async (req, res) => send(res, 'Booking placed', await bookings.create(me(req), req.body), 201)));
     r.get('/slots', asyncHandler(async (_req, res) => send(res, 'Booking slots', await bookings.slots())));
     r.get('/', asyncHandler(async (req, res) => send(res, 'Bookings', { bookings: await bookings.list(me(req), { scope: typeof req.query.scope === 'string' ? req.query.scope : '' }) })));
     r.get('/:id', asyncHandler(async (req, res) => send(res, 'Booking', await bookings.one(me(req), req.params.id))));
