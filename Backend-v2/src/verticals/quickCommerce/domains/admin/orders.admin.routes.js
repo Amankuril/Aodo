@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { asyncHandler } from '../../../../platform/http/asyncHandler.js';
 import { ApiError } from '../../../../platform/errors/ApiError.js';
 import { need, zoneScope } from '../../../../core/identity/adminGuard.js';
+import { driverLicences } from '../../../../core/riders/driverLicence.js';
 import { recordAudit } from '../../../../core/audit/audit.js';
 import { idempotency } from '../../../../core/idempotency/idempotency.js';
 import { toPaise, fromPaise } from '../../../../core/ledger/ledger.js';
@@ -244,7 +245,7 @@ export const createOrdersAdminRouter = ({ lifecycle, Order = QCOrder, Partner = 
         const limit = pageOf(req.query, { def: 20, max: 50 }).limit;
         const search = searchRe(qs(req.query, 'q'));
         const busy = (await Order.distinct('dispatch.deliveryPartnerId', { 'dispatch.status': 'accepted', orderStatus: { $in: ACTIVE_FOR_RIDER } })).filter(Boolean).map(String);
-        const filter = { status: 'approved', vertical: 'quickCommerce', ...(search ? { $or: [{ name: search }, { phone: search }] } : {}) };
+        const filter = { status: 'approved', vertical: 'quickCommerce', 'licence.state': { $ne: 'expired' }, ...(search ? { $or: [{ name: search }, { phone: search }] } : {}) };
         const riders = await Partner.find(filter).select('name phone isOnline location cashInHand rating').sort({ isOnline: -1, name: 1 }).limit(limit).lean();
         // Nearest first: the admin picks by distance from the store. A rider with no location yet shows no distance and sorts last.
         const store = await QCSeller.findById(o.restaurantId).select('location').lean();
@@ -268,8 +269,9 @@ export const createOrdersAdminRouter = ({ lifecycle, Order = QCOrder, Partner = 
         const o = await load(req, false);
         if (!BEFORE_PICKUP.includes(o.orderStatus)) throw ApiError.conflict('A rider can only be assigned after the restaurant accepts and before pickup.', { code: 'BAD_STATUS' });
         const pid = oid(b.deliveryPartnerId, 'rider id');
-        const rider = await Partner.findOne({ _id: pid, status: 'approved', vertical: 'quickCommerce' }).select('name vehicleType').lean();
+        const rider = await Partner.findOne({ _id: pid, status: 'approved', vertical: 'quickCommerce' }).select('name phone vehicleType').lean();
         if (!rider) throw ApiError.badRequest('That rider is not an approved food rider.');
+        if (await driverLicences.isBanned(rider.phone)) throw ApiError.conflict('This rider\'s driving licence has expired. Unban them first, or choose another rider.', { code: 'LICENCE_EXPIRED' });
         // A bulk order limited to bigger vehicles: an admin may still send a smaller one, but only on purpose (force), like a busy rider.
         const limit = o.orderType === 'bulk' ? (o.bulk?.allowedVehicleTypes || []) : [];
         if (limit.length && !limit.includes(rider.vehicleType) && !b.force) {

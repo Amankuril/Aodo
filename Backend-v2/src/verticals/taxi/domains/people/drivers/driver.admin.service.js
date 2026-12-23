@@ -8,6 +8,7 @@ import { DRIVER_INTENTS } from '../../../../../core/riders/driverClasses.js';
 import { TaxiServiceLocation } from '../../catalog/models/geo.models.js';
 import { TaxiVehicle } from '../../catalog/models/vehicle.models.js';
 import { pageOf, paginatorOf, qs, isId } from '../../catalog/lib.js';
+import { driverLicences, licenceFilter } from '../../../../../core/riders/driverLicence.js';
 import { TaxiDriver } from './driver.model.js';
 import { STATUS, statusWord, normalizePhone, normalizeVehicleNumber, VEHICLE_NUMBER_RE, escapeRegex, adminListItem, adminDetail } from './driver.shared.js';
 import { createDocumentStore, cleanDate, bufferFromDataUrl } from './driver.documents.js';
@@ -65,6 +66,8 @@ export const createDriverAdmin = ({ lifecycle, templates = createTemplates(), do
         if (loc) { if (!isId(loc)) throw ApiError.badRequest('Invalid service location id'); q.service_location_id = loc; }
         const cls = qs(query, 'driverClass', 20);
         if (cls) q.driverClass = cls;
+        const lic = licenceFilter(qs(query, 'licence', 12));
+        if (lic) and.push(lic);
         const search = qs(query, 'search', 60);
         if (search) { const re = new RegExp(escapeRegex(search), 'i'); and.push({ $or: [{ name: re }, { phone: re }, { email: re }, { vehicleNumber: re }] }); }
         if (and.length) q.$and = and;
@@ -219,6 +222,7 @@ export const createDriverAdmin = ({ lifecycle, templates = createTemplates(), do
         const word = statusWord(b.status);
         const target = word ?? (b.approve !== undefined ? (bool(b.approve) ? STATUS.APPROVED : STATUS.REJECTED) : null);
         if (target) await lifecycle.setStatus(d._id, target, { reason: first(b, 'reason', 'rejection_reason', 'comment') ?? '', by: { id: admin?.id, type: 'admin' } });
+        if (set.documents || target) await driverLicences.sync(set.phone || d.phone);
         for (const c of changes) await tell(d._id, c.status === 'rejected' ? { title: 'A document was rejected', message: `${c.key}: ${c.note}` } : { title: 'A document was approved', message: c.key });
         return get(d._id);
     };

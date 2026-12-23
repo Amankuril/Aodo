@@ -5,6 +5,7 @@ import { ApiError } from '../../../../../platform/errors/ApiError.js';
 import { recordAudit } from '../../../../../core/audit/audit.js';
 import { ok, parse, oid, qs, flag, adminChain, needAny, objectId } from '../../catalog/lib.js';
 import { createDriverServices, SERVICES } from '../../../../../core/riders/driverServices.js';
+import { addLicenceAdminRoutes } from '../../../../../core/riders/driverLicence.routes.js';
 import { TaxiDriver } from './driver.model.js';
 
 /**
@@ -80,6 +81,7 @@ export const createDriversAdminRouter = ({ auth, admin, audit = recordAudit }) =
     // Services (Food, QC, Rides, Parcel): which ones this driver is on, and adding / removing one. The driver's phone ties the accounts together.
     const services = createDriverServices();
     const phoneOf = async (req) => { const d = await TaxiDriver.findOne({ _id: oid(req.params.id, 'driver id'), deletedAt: null }).select('phone').lean(); if (!d) throw ApiError.notFound('Driver not found'); return d.phone; };
+    addLicenceAdminRoutes(r, { read, write, phone: phoneOf, audit, entity: 'taxi_driver' });
     r.get('/:id/services', read, asyncHandler(async (req, res) => ok(res, { services: await services.getServices(await phoneOf(req)) })));
     r.post('/:id/services', write, asyncHandler(async (req, res) => {
         const b = parse(serviceBody, req.body);

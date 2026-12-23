@@ -21,6 +21,8 @@ import { listPayouts, decidePayout } from './lib/payouts.js';
 import { tellAccount } from '../../../../core/notifications/accountNotice.js';
 import { rewardRiderReferral } from '../rider/riderReferral.js';
 import { DOC_KEYS, RIDER_DOCS, docLabel } from '../../../../core/riders/riderDocs.js';
+import { driverLicences, licenceFilter } from '../../../../core/riders/driverLicence.js';
+import { addLicenceAdminRoutes } from '../../../../core/riders/driverLicence.routes.js';
 import { privateLink } from '../../../../core/files/storage.js';
 
 const mask = (v) => (v ? `${'•'.repeat(Math.max(0, String(v).length - 4))}${String(v).slice(-4)}` : v);
@@ -95,7 +97,7 @@ export const createDeliveryAdminRouter = ({ Partner = QCDeliveryPartner, Order =
     r.get('/delivery/join-requests', need('delivery'), listBy((req) => ({ status: ['pending', 'rejected'].includes(qs(req.query, 'status', 12)) ? qs(req.query, 'status', 12) : 'pending' })));
     r.get('/delivery/partners', need('delivery'), listBy((req) => {
         const s = qs(req.query, 'status', 12);
-        return { status: ['approved', 'deactivated', 'pending', 'rejected'].includes(s) ? s : { $in: ['approved', 'deactivated'] } };
+        return { status: ['approved', 'deactivated', 'pending', 'rejected'].includes(s) ? s : { $in: ['approved', 'deactivated'] }, ...licenceFilter(qs(req.query, 'licence', 12)) };
     }));
 
     // --------------------------------------------------------------------------------------------- wallets
@@ -134,6 +136,7 @@ export const createDeliveryAdminRouter = ({ Partner = QCDeliveryPartner, Order =
         const p = await Partner.findOneAndUpdate({ _id: cur._id, status: { $ne: to }, deletedAt: null }, { $set: set }, { new: true }).select('-fcmTokens').lean();
         if (!p) return ok(res, { delivery: present(cur), changed: false }, `Delivery partner already ${to}`);
         await recordAudit(req, `delivery.${to === 'approved' ? 'approve' : 'reject'}`, { entity: 'delivery_partner', entityId: cur._id, before: { status: cur.status }, after: { status: to, reason: extra.reason, docs: (extra.docs || []).map((d) => d.key) } });
+        if (to === 'approved') await driverLicences.sync(p.phone);
         // The rider who referred this one is paid on approval (once per account; never fails the approval).
         await tellAccount('DELIVERY_PARTNER', cur._id, to === 'approved'
             ? { title: 'You are approved', message: 'Your delivery partner account is approved. Go online to start taking orders.', link: '/delivery', kind: 'rider_approved', key: 'approved' }
@@ -141,6 +144,7 @@ export const createDeliveryAdminRouter = ({ Partner = QCDeliveryPartner, Order =
         const referral = to === 'approved' ? await rewardRiderReferral(cur._id) : undefined;
         return ok(res, { delivery: present(p), changed: true, ...(referral ? { referral } : {}) }, `Delivery partner ${to}`);
     };
+    addLicenceAdminRoutes(r, { base: '/delivery', read: need('delivery'), write: need('delivery', 'write'), phone: async (req) => (await load(req, 'phone')).phone, audit: recordAudit, entity: 'delivery_partner' });
     r.patch('/delivery/:id/approve', need('delivery', 'write'), asyncHandler((req, res) => decide(req, res, 'approved')));
     r.patch('/delivery/:id/reject', need('delivery', 'write'), asyncHandler((req, res) => decide(req, res, 'rejected', parse(rejectBody, req.body))));
     r.patch('/delivery/:id/capabilities', need('delivery', 'write'), asyncHandler(async (req, res) => {

@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { ApiError } from '../../../../platform/errors/ApiError.js';
+import { driverLicences } from '../../../../core/riders/driverLicence.js';
 import { logger } from '../../../../platform/logger/logger.js';
 import { config as defaultConfig } from '../../../../platform/config/env.js';
 import { round2 } from '../../../../core/pricing/money.js';
@@ -358,7 +359,7 @@ export const createReturnsService = ({
         if (!Array.isArray(coords) || coords.length !== 2) return { offered: [] };
         const skip = [...(ret.offeredTo || []).map((o) => o.partnerId), ...(await busyRiderIds())];
         const riders = await Partner.find({
-            status: 'approved', vertical: 'quickCommerce', isOnline: true, _id: { $nin: skip },
+            status: 'approved', vertical: 'quickCommerce', isOnline: true, 'licence.state': { $ne: 'expired' }, _id: { $nin: skip },
             location: { $near: { $geometry: { type: 'Point', coordinates: coords }, $maxDistance: searchRadiusKm * 1000 } },
         }).select('_id').limit(fanout).lean();
         if (!riders.length) return { offered: [] };
@@ -396,6 +397,7 @@ export const createReturnsService = ({
             || await Return.exists({ _id: { $ne: filter._id }, riderId: pid, status: { $in: RIDER_ACTIVE_RETURNS } })) {
             throw ApiError.conflict('Finish your current delivery before accepting another pickup.', { code: 'RIDER_BUSY' });
         }
+        if (!(await Return.exists({ ...filter, riderId: pid }))) await driverLicences.assertCanWork((await Partner.findById(pid).select('phone').lean())?.phone);
         const won = await Return.findOneAndUpdate({ ...filter, ...offeredFilter(pid) }, { $set: { status: S.PICKUP_ASSIGNED, riderId: pid, assignedAt: now() } }, { new: true }).lean();
         if (won) {
             await tell('USER', won.userId, won, 'Pickup on the way', `A delivery partner is coming for return ${won.returnNumber}. Share your pickup code with them.`, 'assigned');

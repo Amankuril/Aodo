@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { ApiError } from '../../../../platform/errors/ApiError.js';
+import { driverLicences } from '../../../../core/riders/driverLicence.js';
 import { logger } from '../../../../platform/logger/logger.js';
 import { round2 } from '../../../../core/pricing/money.js';
 import { getBalancePaise } from '../../../../core/wallet/wallet.js';
@@ -249,8 +250,10 @@ export const createRiderOrders = ({
 
     const setAvailability = async (partnerId, { status, latitude, longitude, accuracy, heading, speed, ageMs }) => {
         const set = {};
-        if (status === 'online') set.isOnline = true;
-        else if (status === 'offline') set.isOnline = false;
+        if (status === 'online') {
+            await driverLicences.assertCanWork((await Partner.findById(oid(partnerId)).select('phone').lean())?.phone);
+            set.isOnline = true;
+        } else if (status === 'offline') set.isOnline = false;
         const hasFix = latitude != null || longitude != null;
         if (!hasFix && !Object.keys(set).length) throw ApiError.badRequest('Nothing to update');
         if (hasFix) await savePosition(partnerId, { latitude, longitude, accuracy, heading, speed, ageMs });

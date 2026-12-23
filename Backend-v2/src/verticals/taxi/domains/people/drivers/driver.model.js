@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { licenceField } from '../../../../../core/riders/driverLicence.js';
 
 const { ObjectId, Mixed } = mongoose.Schema.Types;
 
@@ -94,6 +95,7 @@ const driverSchema = new mongoose.Schema(
         // How exact the last position was, in metres (the phone's own figure: smaller is better). null = not known (an older app): treated as good.
         locationAccuracy: { type: Number, default: null },
         documents: { type: Mixed, default: {} },
+        licence: licenceField, // copy of the licence expiry state, kept by core/riders/driverLicence.js
         emergencyContacts: {
             type: [{ name: { type: String, required: true, trim: true }, phone: { type: String, required: true, trim: true }, source: { type: String, enum: ['manual', 'device'], default: 'manual' } }],
             default: [],

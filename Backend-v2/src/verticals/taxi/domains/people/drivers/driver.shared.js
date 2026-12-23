@@ -116,7 +116,7 @@ export const adminListItem = (d, locationNames = new Map()) => {
         vehicle_number: d.vehicleNumber || '', vehicle_color: d.vehicleColor || '', driverClass: d.driverClass || '',
         rating: d.ratingCount > 0 ? d.rating : 0, rating_count: d.ratingCount || 0, isOnline: Boolean(d.isOnline), isOnRide: Boolean(d.isOnRide),
         approve: status === STATUS.APPROVED, status, active: status === STATUS.APPROVED, rejectionReason: d.rejectionReason || '', suspensionReason: d.suspensionReason || '',
-        documents_summary: documentsSummary(d.documents), deletionRequest: { status: d.deletionRequest?.status || 'none' },
+        documents_summary: documentsSummary(d.documents), licence: { state: d.licence?.state || '', review: Boolean(d.licence?.review), expiry: d.licence?.expiry || null }, deletionRequest: { status: d.deletionRequest?.status || 'none' },
         createdAt: d.createdAt, updatedAt: d.updatedAt,
     };
 };

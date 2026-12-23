@@ -59,7 +59,8 @@ describe('admin money tools: commission schedules, global price adjustment, coup
             assert.equal((await S('POST', '/commission-schedules', body({ commission: { type: 'percentage', value: -1 } }))).status, 400);
             assert.equal((await S('POST', '/commission-schedules', body({ commission: { type: 'weird', value: 5 } }))).status, 400);
             assert.equal((await S('POST', '/commission-schedules', body({ startsAt: iso(5), endsAt: iso(1) }))).status, 400);
-            assert.equal((await S('POST', '/commission-schedules', body({ startsAt: iso(2), endsAt: iso(2) }))).status, 400);
+            const same = iso(2); // one reading of the clock: two could fall in different milliseconds
+            assert.equal((await S('POST', '/commission-schedules', body({ startsAt: same, endsAt: same }))).status, 400);
             assert.equal((await S('POST', '/commission-schedules', body({ startsAt: 'not a date' }))).status, 400);
             assert.equal((await S('POST', '/commission-schedules', body({ restaurantId: 'nope' }))).status, 400);
             assert.equal((await S('POST', '/commission-schedules', body({ restaurantId: String(new mongoose.Types.ObjectId()) }))).status, 400);

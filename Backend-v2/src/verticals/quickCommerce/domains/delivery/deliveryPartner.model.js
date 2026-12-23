@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { licenceField } from '../../../../core/riders/driverLicence.js';
 
 /**
  * A food delivery rider (collection `qc_delivery_partners`). Only what dispatch and the money path need:
@@ -44,6 +45,7 @@ const partnerSchema = new mongoose.Schema(
         drivingLicenseNumber: { type: String, trim: true, default: '' },
         drivingLicensePhoto: { type: String, default: '' },
         drivingLicenseExpiry: { type: Date, default: null },
+        licence: licenceField, // copy of the expiry state, kept by core/riders/driverLicence.js
         // Personal and vehicle details asked at sign-up.
         dob: { type: Date, default: null },
         gender: { type: String, enum: ['', 'male', 'female', 'other'], default: '' },

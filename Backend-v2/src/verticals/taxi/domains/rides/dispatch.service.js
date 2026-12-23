@@ -76,7 +76,7 @@ export const createDispatch = ({ now = Date.now, events, settings, canGoOnline, 
     const eligibleFilter = (ride, { crossZone = true } = {}) => {
         const vehicleIds = (ride.vehicleTypeIds?.length ? ride.vehicleTypeIds : [ride.vehicleTypeId]).filter(Boolean);
         return {
-            deletedAt: null, approve: true, status: 'approved', isOnline: true, isOnRide: { $ne: true }, 'activeAssignments.0': { $exists: false },
+            deletedAt: null, approve: true, status: 'approved', isOnline: true, isOnRide: { $ne: true }, 'activeAssignments.0': { $exists: false }, 'licence.state': { $ne: 'expired' },
             // a parcel goes to drivers who carry parcels (and have not limited themselves to taxi work); an outstation trip to drivers who switched Outstation on; a passenger ride to taxi drivers
             ...(ride.serviceType === 'parcel' ? { serviceCapabilities: 'parcel', workMode: { $in: ['all', 'delivery'] } }
                 : ride.serviceType === 'outstation' ? { serviceCapabilities: 'outstation', workMode: { $in: ['all', 'taxi'] } }
@@ -91,7 +91,7 @@ export const createDispatch = ({ now = Date.now, events, settings, canGoOnline, 
     const nearbyDrivers = (ride, radiusKm, limit = CANDIDATE_POOL, opts = {}) => TaxiDriver.find({
         ...eligibleFilter(ride, opts),
         location: { $near: { $geometry: { type: 'Point', coordinates: ride.pickupLocation.coordinates }, $maxDistance: radiusKm * 1000 } },
-    }).select('_id name vehicleNumber vehicleTypeId location locationAccuracy documents status approve vehicleMake driverClass').limit(limit).lean();
+    }).select('_id name vehicleNumber vehicleTypeId location locationAccuracy documents licence status approve vehicleMake driverClass').limit(limit).lean();
 
     /** Nearest first by the database's own ordering; the distance is recomputed here for the offer card. */
     const distanceTo = (ride, driver) => {

@@ -6,6 +6,7 @@ import { ORDER_STATUS } from '../../../../engines/commerce/orders/orderStatus.js
 import { FoodRestaurant } from '../restaurants/restaurant.model.js';
 import { get as getSetting } from '../../../../core/settings/resolver.js';
 import { FoodDeliveryPartner } from './deliveryPartner.model.js';
+import { driverLicences } from '../../../../core/riders/driverLicence.js';
 import { riderMaxAgeMs, GOOD_ACCURACY_M, MAX_ACCURACY_M } from '../../../../core/tracking/locationRules.js';
 import { announceOffer, announceAccepted, announceExpired, announceReleased } from './dispatchEvents.js';
 
@@ -55,7 +56,7 @@ export const createDispatchService = ({
         // used to take the first rounds and make the customer wait; such riders now only fill the places left over. Nobody is shut out:
         // an app in the background may not report, and a push still reaches it.
         const eligible = {
-            status: 'approved', vertical: 'food', isOnline: true,
+            status: 'approved', vertical: 'food', isOnline: true, 'licence.state': { $ne: 'expired' },
             location: { $near: { $geometry: { type: 'Point', coordinates: coords }, $maxDistance: searchRadiusKm * 1000 } },
         };
         // A cash order is not offered to a rider already holding the cash ceiling: Accept would refuse them (CASH_LIMIT_REACHED),
@@ -112,6 +113,7 @@ export const createDispatchService = ({
         // orders are fine, and a repeat accept of an order the rider already holds is not "new".
         const wanted = await Order.findById(oid(orderId)).select('payment.method dispatch.status dispatch.deliveryPartnerId').lean();
         const alreadyMine = wanted?.dispatch?.status === 'accepted' && String(wanted.dispatch.deliveryPartnerId) === String(pid);
+        if (!alreadyMine) await driverLicences.assertCanWork((await Partner.findById(pid).select('phone').lean())?.phone);
         if (wanted?.payment?.method === 'cash' && !alreadyMine) {
             const limit = await cashLimitOf(pid);
             if (limit > 0) {

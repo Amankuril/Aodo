@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { ApiError } from '../../../../../platform/errors/ApiError.js';
 import { keyFromReference, fileStorage } from '../../../../../core/files/storage.js';
+import { driverLicences, isLicenceKey, EXPIRED_MESSAGE } from '../../../../../core/riders/driverLicence.js';
 import { TaxiDriver } from './driver.model.js';
 import { STATUS, canonicalStatus, normalizePhone, normalizeVehicleNumber, VEHICLE_NUMBER_RE, ownView, documentsView } from './driver.shared.js';
 import { createDocumentStore, hasFile, isExpired } from './driver.documents.js';
@@ -41,10 +42,12 @@ export const createDriverSelf = ({ lifecycle, templates = createTemplates(), doc
     const canGoOnline = async (driver) => {
         if (canonicalStatus(driver) !== STATUS.APPROVED) return 'Your driver account is not approved yet.';
         if (!driver.vehicleNumber || !driver.vehicleTypeId) return 'Add your vehicle details before going online.';
+        // Dispatch passes a trimmed row (no phone): it reads the copy on the row. Going online and accepting read the live answer.
+        if (driver.phone ? await driverLicences.isBanned(driver.phone) : driver.licence?.state === 'expired') return EXPIRED_MESSAGE;
         const docs = driver.documents || {};
-        for (const d of Object.values(docs)) {
+        for (const [key, d] of Object.entries(docs)) {
             if (d?.status === 'rejected') return 'One of your documents was rejected. Please upload it again.';
-            if (isExpired(d?.expiryDate)) return `Your ${d.key || 'document'} has expired. Please upload a new one.`;
+            if (!isLicenceKey(key) && isExpired(d?.expiryDate)) return `Your ${d.key || 'document'} has expired. Please upload a new one.`;
         }
         const required = await templates.requiredFor({ role: 'driver', driverClass: driver.driverClass || '' });
         for (const t of required) {
@@ -121,6 +124,12 @@ export const createDriverSelf = ({ lifecycle, templates = createTemplates(), doc
         const d = await load(id);
         const allowed = await templates.allowedDocumentKeys({ role: 'driver', driverClass: d.driverClass || '' });
         if (allowed.size && !allowed.has(key)) throw ApiError.badRequest(`"${String(key).slice(0, 40)}" is not a document we ask for`);
+        // An approved driver's licence date only changes through a renewal an admin approves (core/riders/driverLicence.js).
+        if (isLicenceKey(key) && canonicalStatus(d) === STATUS.APPROVED) {
+            const held = d.documents?.[key]?.expiryDate || '';
+            const sent = value?.expiryDate ?? value?.expiry_date;
+            if ((held && sent !== undefined && String(sent).slice(0, 10) !== held) || await driverLicences.isBanned(d.phone)) throw ApiError.conflict('Send your new licence from "Update licence".', { code: 'LICENCE_RENEWAL' });
+        }
         const doc = await documents.build(key, value, d.documents?.[key] || null);
         const updated = await TaxiDriver.findByIdAndUpdate(d._id, { $set: { [`documents.${key}`]: doc } }, { new: true });
         return { document: documentsView({ [key]: doc })[key], documents: documentsView(updated.documents) };

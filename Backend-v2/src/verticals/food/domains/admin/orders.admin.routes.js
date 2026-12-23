@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { asyncHandler } from '../../../../platform/http/asyncHandler.js';
 import { ApiError } from '../../../../platform/errors/ApiError.js';
 import { need, zoneScope } from '../../../../core/identity/adminGuard.js';
+import { driverLicences } from '../../../../core/riders/driverLicence.js';
 import { recordAudit } from '../../../../core/audit/audit.js';
 import { idempotency } from '../../../../core/idempotency/idempotency.js';
 import { toPaise, fromPaise } from '../../../../core/ledger/ledger.js';
@@ -241,7 +242,7 @@ export const createOrdersAdminRouter = ({ lifecycle, Order = FoodOrder, Partner 
         const limit = pageOf(req.query, { def: 20, max: 50 }).limit;
         const search = searchRe(qs(req.query, 'q'));
         const busy = (await Order.distinct('dispatch.deliveryPartnerId', { 'dispatch.status': 'accepted', orderStatus: { $in: ACTIVE_FOR_RIDER } })).filter(Boolean).map(String);
-        const filter = { status: 'approved', vertical: 'food', ...(search ? { $or: [{ name: search }, { phone: search }] } : {}) };
+        const filter = { status: 'approved', vertical: 'food', 'licence.state': { $ne: 'expired' }, ...(search ? { $or: [{ name: search }, { phone: search }] } : {}) };
         const riders = await Partner.find(filter).select('name phone isOnline location cashInHand rating').sort({ isOnline: -1, name: 1 }).limit(limit).lean();
         // Nearest first: the admin picks by distance from the store. A rider with no location yet shows no distance and sorts last.
         const store = await FoodRestaurant.findById(o.restaurantId).select('location').lean();
@@ -265,8 +266,9 @@ export const createOrdersAdminRouter = ({ lifecycle, Order = FoodOrder, Partner 
         const o = await load(req, false);
         if (!BEFORE_PICKUP.includes(o.orderStatus)) throw ApiError.conflict('A rider can only be assigned after the restaurant accepts and before pickup.', { code: 'BAD_STATUS' });
         const pid = oid(b.deliveryPartnerId, 'rider id');
-        const rider = await Partner.findOne({ _id: pid, status: 'approved', vertical: 'food' }).select('name').lean();
+        const rider = await Partner.findOne({ _id: pid, status: 'approved', vertical: 'food' }).select('name phone').lean();
         if (!rider) throw ApiError.badRequest('That rider is not an approved food rider.');
+        if (await driverLicences.isBanned(rider.phone)) throw ApiError.conflict('This rider\'s driving licence has expired. Unban them first, or choose another rider.', { code: 'LICENCE_EXPIRED' });
         if (String(o.dispatch?.deliveryPartnerId || '') === String(pid) && o.dispatch?.status === 'accepted') return ok(res, { order: view(await Order.findById(o._id).populate(POPULATE).lean()), changed: false }, 'Rider is already assigned');
         const busy = await Order.exists({ 'dispatch.deliveryPartnerId': pid, 'dispatch.status': 'accepted', orderStatus: { $in: ACTIVE_FOR_RIDER }, _id: { $ne: o._id } });
         if (busy && !b.force) throw ApiError.conflict('That rider already has a delivery. Send force: true to assign anyway.', { code: 'RIDER_BUSY' });
