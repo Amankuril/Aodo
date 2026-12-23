@@ -7,6 +7,7 @@
  */
 
 import axios from "axios";
+import { openDepositIfRequired } from "@/core/deposit/depositRequired";
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
 
@@ -457,6 +458,7 @@ apiClient.interceptors.response.use(
   (response) => response,
   async (err) => {
     const original = err?.config;
+    if (openDepositIfRequired(err)) return Promise.reject(err);
     if (err?.response?.status === 429) {
       return Promise.reject(err);
     }

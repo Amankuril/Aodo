@@ -50,7 +50,7 @@ const resolveBackPath = ({ pathname, search, state }) => {
     return explicitBackPath || "/food/user/profile"
   }
 
-  if (normalizedPath === "/user/wallet") {
+  if (normalizedPath === "/user/wallet" || normalizedPath === "/user/deposit") {
     return "/food/user/profile"
   }
 

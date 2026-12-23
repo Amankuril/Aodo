@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { API_BASE_URL, BACKEND_ORIGIN } from './runtimeConfig';
+import { openDepositIfRequired } from '@/core/deposit/depositRequired';
 import { syncAdminSessionBridge } from '../../modules/admin/services/adminSession';
 
 const api = axios.create({
@@ -370,6 +371,7 @@ api.interceptors.response.use(
     return response.data;
   },
   async (error) => {
+    openDepositIfRequired(error);
     if (error.response) {
       // Global error handling: e.g. deleted or inactive account logout
       if (error.response.status === 401 || error.response.status === 403) {

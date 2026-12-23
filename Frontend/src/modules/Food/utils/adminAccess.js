@@ -202,6 +202,7 @@ const PAGE_RULES = [
   ["/cashback", "promotions"],
   ["/referral-settings", "referrals"],
   ["/customers", "customers"],
+  ["/support-deposits", "wallet"],
   ["/support-tickets", "support"],
   ["/delivery-support-tickets", "support"],
   ["/contact-messages", "support"],

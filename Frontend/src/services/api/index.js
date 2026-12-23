@@ -317,6 +317,14 @@ export const adminAPI = {
   deleteCashbackOffer: (id) =>
     apiClient.delete(`/food/admin/cashback-offers/${String(id)}`, { contextModule: "admin" }),
   /** Payments monitor (core/payments admin API). */
+  // Application Support Deposit (rupees everywhere)
+  getDepositSettings: () => apiClient.get("/admin/deposits/settings", { contextModule: "admin" }),
+  saveDepositSettings: (body) => apiClient.put("/admin/deposits/settings", body, { contextModule: "admin" }),
+  getDeposits: (params = {}) => apiClient.get("/admin/deposits", { params, contextModule: "admin" }),
+  getDepositDetail: (userId) => apiClient.get(`/admin/deposits/${String(userId)}`, { contextModule: "admin" }),
+  releaseDeposit: (userId, body) => apiClient.post(`/admin/deposits/${String(userId)}/release`, body, { contextModule: "admin" }),
+  waiveDeposit: (userId) => apiClient.post(`/admin/deposits/${String(userId)}/waive`, {}, { contextModule: "admin" }),
+  requireDeposit: (userId) => apiClient.post(`/admin/deposits/${String(userId)}/require`, {}, { contextModule: "admin" }),
   getPaymentsOverview: () => apiClient.get("/admin/payments/overview", { contextModule: "admin" }),
   getPaymentRecords: (params = {}) => apiClient.get("/admin/payments/orders", { params, contextModule: "admin" }),
   getPaymentRecord: (orderId) => apiClient.get(`/admin/payments/orders/${String(orderId)}`, { contextModule: "admin" }),
@@ -2704,6 +2712,10 @@ export const userAPI = {
   /** GET /food/user/referrals/details (Bearer USER) */
   getReferralDetails: () =>
     apiClient.get("/food/user/referrals/details", { contextModule: "user" }),
+  /** The customer's Application Support Deposit; `visible: false` = nothing to show. */
+  getDeposit: () => apiClient.get("/deposit", { contextModule: "user" }),
+  createDepositOrder: () => apiClient.post("/deposit/order", {}, { contextModule: "user" }),
+  verifyDeposit: (body) => apiClient.post("/deposit/verify", body, { contextModule: "user" }),
   /** POST /food/user/wallet/topup/order (Bearer USER). Body: { amount } */
   createWalletTopupOrder: (amount) =>
     apiClient.post(

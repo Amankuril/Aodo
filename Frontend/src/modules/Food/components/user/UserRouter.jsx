@@ -86,6 +86,7 @@ const Notifications = lazy(() => import("@food/pages/user/Notifications"))
 
 // Wallet
 const Wallet = lazy(() => import("@food/pages/user/Wallet"))
+const Deposit = lazy(() => import("@food/pages/user/Deposit"))
 
 // Complaints
 const SubmitComplaint = lazy(() => import("@food/pages/user/complaints/SubmitComplaint"))
@@ -316,6 +317,16 @@ export default function UserRouter() {
             element={
               <ProtectedRoute requiredRole="user" loginPath="/login">
                 <Wallet />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Application Support Deposit - Protected (user auth) */}
+          <Route
+            path="deposit"
+            element={
+              <ProtectedRoute requiredRole="user" loginPath="/login">
+                <Deposit />
               </ProtectedRoute>
             }
           />

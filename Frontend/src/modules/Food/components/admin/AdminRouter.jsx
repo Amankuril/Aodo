@@ -97,6 +97,7 @@ const Customers = lazy(() => import("@food/pages/admin/Customers"));
 const SupportTickets = lazy(() => import("@food/pages/admin/SupportTickets"));
 const AddFund = lazy(() => import("@food/pages/admin/wallet/AddFund"));
 const Bonus = lazy(() => import("@food/pages/admin/wallet/Bonus"));
+const SupportDeposits = lazy(() => import("@food/pages/admin/wallet/SupportDeposits"));
 const PaymentMonitor = lazy(() => import("@food/pages/admin/payments/PaymentMonitor"));
 const LoyaltyPointReport = lazy(() => import("@food/pages/admin/loyalty-point/Report"));
 const SubscribedMailList = lazy(() => import("@food/pages/admin/SubscribedMailList"));
@@ -358,6 +359,7 @@ const verticalAdminRoutes = (
             <Route path="support-tickets" element={<SupportTickets />} />
             <Route path="wallet/add-fund" element={<AddFund />} />
             <Route path="wallet/bonus" element={<Bonus />} />
+            <Route path="support-deposits" element={<SupportDeposits />} />
             <Route path="payment-monitor" element={<PaymentMonitor />} />
             <Route path="loyalty-point/report" element={<LoyaltyPointReport />} />
             <Route path="subscribed-mail-list" element={<SubscribedMailList />} />

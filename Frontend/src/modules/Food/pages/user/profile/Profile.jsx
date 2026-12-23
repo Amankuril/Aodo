@@ -24,6 +24,7 @@ import {
   MapPin,
   Share2,
   Trash2,
+  ShieldCheck,
 } from "lucide-react";
 
 import AnimatedPage from "@food/components/user/AnimatedPage";
@@ -87,6 +88,7 @@ export default function Profile() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [referralReward, setReferralReward] = useState(0);
   const [walletBalance, setWalletBalance] = useState(0);
+  const [deposit, setDeposit] = useState(null); // Application Support Deposit; hidden unless it applies
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   // Trigger web push registration when profile mounts to ensure FCM token is saved
@@ -262,6 +264,17 @@ export default function Profile() {
         const bal = Number(w?.balance);
         if (mounted) setWalletBalance(Number.isFinite(bal) ? bal : 0);
       })
+      .catch(() => { });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    userAPI
+      .getDeposit()
+      .then((res) => { if (mounted) setDeposit(res?.data?.data || null); })
       .catch(() => { });
     return () => {
       mounted = false;
@@ -525,6 +538,40 @@ export default function Profile() {
               </Card>
             </motion.div>
           </Link>
+
+          {deposit?.visible ? (
+          <Link to="/user/deposit" className="block">
+            <motion.div
+              whileHover={{ x: 4, scale: 1.01 }}
+              transition={{ duration: 0.2, type: "spring", stiffness: 300 }}>
+              <Card className="bg-white dark:bg-[#1a1a1a] py-0 rounded-xl shadow-sm border-0 dark:border-gray-800 cursor-pointer">
+                <CardContent className="p-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <motion.div
+                      className="bg-gray-100 dark:bg-gray-800 rounded-full p-2"
+                      whileHover={{ rotate: 15, scale: 1.1 }}
+                      transition={{ duration: 0.3 }}>
+                      <ShieldCheck className="h-5 w-5 text-gray-700 dark:text-gray-300" />
+                    </motion.div>
+                    <span className="text-base font-medium text-gray-900 dark:text-white">
+                      Application Support Deposit
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-base font-semibold text-green-600 dark:text-green-400">
+                      {deposit.required ? `Pay \u20B9${deposit.amount}` : `\u20B9${deposit.balance}`}
+                    </span>
+                    <motion.div
+                      whileHover={{ x: 4 }}
+                      transition={{ duration: 0.2 }}>
+                      <ChevronRight className="h-5 w-5 text-gray-400 dark:text-gray-500" />
+                    </motion.div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </Link>
+          ) : null}
 
           <Link to="/user/profile/coupons" className="block">
             <motion.div

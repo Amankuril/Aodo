@@ -306,6 +306,7 @@ export const adminSidebarMenu = [
           { label: "All Customers", path: "/admin/food/customers" },
           { label: "Customer Complaints", path: "/admin/food/customers/complaints" },
           { label: "Blocked Customers", path: "/admin/food/customers/blocked" },
+          { label: "Application Support Deposit", path: "/admin/food/support-deposits" },
         ],
       },
 
