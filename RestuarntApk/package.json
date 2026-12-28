@@ -5,7 +5,7 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
-    "start": "node initiate && node initiate && react-native start",
+    "start": "node initiate && node initiate && node initiate && react-native start",
     "test": "jest"
   },
   "dependencies": {
